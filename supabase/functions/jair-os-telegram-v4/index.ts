@@ -7,7 +7,7 @@ import postgres from "npm:postgres@3.4.5";
 import { makeCentral, type Ctx } from "./central.ts";
 import { runSelftest } from "./selftest.ts";
 
-const VERSION = "2.0.0";
+const VERSION = "2.0.1";
 const GCID = Deno.env.get("GOOGLE_CLIENT_ID") || "", GCSEC = Deno.env.get("GOOGLE_CLIENT_SECRET") || "";
 const BOT = Deno.env.get("TELEGRAM_BOT_TOKEN") || "";
 const INTERNAL = Deno.env.get("JAIR_OS_INTERNAL_CHANNEL_SECRET") || "";
