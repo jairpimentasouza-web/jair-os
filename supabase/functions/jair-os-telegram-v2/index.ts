@@ -6,7 +6,7 @@ import { parseGrades } from "./parser.ts";
 import { hubOp, HubError, parseMoney, parseTasks } from "./hub.ts";
 import { classify, makeChat } from "./chat.ts";
 
-const VERSION = "1.5.0";
+const VERSION = "1.6.0";
 const BOT = Deno.env.get("TELEGRAM_BOT_TOKEN") || "";
 const BASE = Deno.env.get("SUPABASE_URL") || "";
 const INTERNAL = Deno.env.get("JAIR_OS_INTERNAL_CHANNEL_SECRET") || "";
@@ -62,6 +62,10 @@ async function authenticate(initData: unknown): Promise<Who> {
   return { owner: String(rows[0].owner_id), tgUser, firstName: String(user.first_name || "") };
 }
 class HttpError extends Error { constructor(public status: number, msg: string) { super(msg); } }
+// registro de uso do app (o que foi tocado, se deu certo, quanto demorou) — para diagnosticar sem depender de print do celular
+function appLog(tgUser: number | null, op: string, ok: boolean, ms: number, error: string | null, detail: unknown = null) {
+  sql`insert into jair_os.miniapp_events(tg_user, op, ok, ms, error, detail) values(${tgUser}, ${op.slice(0, 40)}, ${ok}, ${ms}, ${error ? error.slice(0, 400) : null}, ${detail ? sql.json(detail as any) : null})`.catch(() => {});
+}
 
 async function tg(method: string, payload: unknown) {
   const r = await fetch(`https://api.telegram.org/bot${BOT}/${method}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload), signal: AbortSignal.timeout(15_000) });
@@ -419,6 +423,14 @@ async function selftest(req: Request) {
       const [rv] = await sql`select value from jair_os.school_entries where batch_id=${g.batch_id}::uuid and official_name=${e0.official_name}`;
       check(`${tag}: alterar nota no rascunho`, ed.mode === "editado" && Math.abs(Number(rv?.value) - nv) < 0.001 && ed.status === "draft");
       await expectFail(`${tag}: alteração sem mudança é recusada`, () => editGrades(w, { batch_id: g.batch_id, entries: [{ official_name: e0.official_name, value: nv }] }), "nada_mudou");
+      // corrigir nota de lote já lançado: vira lote de correção só com a nota mudada (sem lançar no teste)
+      await sql`update jair_os.school_entry_batches set status='verified' where id=${g.batch_id}::uuid`;
+      const nv2 = nv === 1 ? 0.5 : 1;
+      const cr: any = await editGrades(w, { batch_id: g.batch_id, entries: [{ official_name: e0.official_name, value: nv2 }], confirm: false });
+      if (cr.batch_id) created.push(cr.batch_id);
+      const crItems = await sql`select official_name, value from jair_os.school_entries where batch_id=${cr.batch_id}::uuid`;
+      check(`${tag}: corrigir nota já lançada cria lote de correção`, cr.mode === "correcao" && crItems.length === 1 && Math.abs(Number(crItems[0].value) - nv2) < 0.001, { mode: cr.mode, itens: crItems.length });
+      await sql`update jair_os.school_entry_batches set status='draft' where id=${g.batch_id}::uuid`;
       await expectFail(`${tag}: alteração acima do máximo é recusada`, () => editGrades(w, { batch_id: g.batch_id, entries: [{ official_name: e0.official_name, value: a0.max + 1 }] }), "nota_invalida");
       await expectFail(`${tag}: nota acima do máximo é recusada`, () => saveBatch(w, { kind: "grade", class_id: t.id, label: a0.key, max_value: a0.max, entries: [{ official_name: alunos[0].official_name, value: a0.max + 1 }] }), "nota_invalida");
       await expectFail(`${tag}: aluno fora da lista é recusado`, () => saveBatch(w, { kind: "grade", class_id: t.id, label: a0.key, max_value: a0.max, entries: [{ official_name: "ALUNO INEXISTENTE", value: 1 }] }), "aluno_fora_da_lista");
@@ -437,6 +449,7 @@ async function selftest(req: Request) {
   } finally {
     if (created.length) {
       await sql`delete from jair_os.school_entries where batch_id = any(${created}::uuid[])`;
+      await sql`delete from jair_os.audit_events where event_type in ('school_batch_edited','school_batch_confirmed') and payload->>'batch_id' = any(${created}::text[])`;
       await sql`delete from jair_os.school_entry_batches where id = any(${created}::uuid[])`;
     }
   }
@@ -456,7 +469,7 @@ async function selftest(req: Request) {
   // porteiro do chat: frases reais precisam ir para o lugar certo (sem IA)
   const GATE: [string, string | null][] = [["mercado 45,90 no pix", "fin"], ["uber 18", "fin"], ["recebi 300 de aula particular", "fin"], ["/g 30 padaria", "fin"],
     ["lembrar de ligar pro banco amanhã às 10h", "task"], ["/t corrigir provas sexta", "task"], ["comprar leite e café", "list"], ["Mercado: ovos", "list"],
-    ["saldo", "q_fin"], ["/hoje", "q_task"], ["lista do mercado", "q_list"], ["2301 AV1: Amir 6,5", "grades"],
+    ["saldo", "q_fin"], ["/hoje", "q_task"], ["lista do mercado", "q_list"], ["2301 AV1: Amir 6,5", "grades"], ["corrigir 2301 AV1: Amir para 7", "grades"], ["alterar nota 2201 AV2 Sara 8", "grades"],
     ["quanto custa uma passagem para SP?", null], ["bom dia", null], ["me explica a lei de Ohm", null], ["reunião às 14h com a coordenação", null],
     ["gastos com educação cresceram 10% em 2025", null], ["a turma 2201 vai ter prova dia 3", null]];
   const gateBad = GATE.filter(([t, k]) => (classify(t, ["Mercado"])?.kind ?? null) !== k).map(([t]) => t);
@@ -588,8 +601,29 @@ Deno.serve(async (req: Request) => {
     if (a.op === "chat_capture") return out(req, await chatCapture(req, a));
     if (a.op === "chat_callback") return out(req, await chatCallback(req, a));
     if (a.op === "voice_capture") return out(req, await voiceCapture(req, a));
-    const w = await authenticate(a.initData);
-    switch (String(a.op || "bootstrap")) {
+    const t0 = Date.now(), op = String(a.op || "bootstrap");
+    let w: Who;
+    try { w = await authenticate(a.initData); }
+    catch (e) { appLog(null, op, false, Date.now() - t0, e instanceof Error ? e.message : String(e)); throw e; }
+    if (op === "client_log") {
+      appLog(w.tgUser, "client_log", false, 0, String(a.message || "").slice(0, 400), { where: String(a.where || "").slice(0, 80), tab: a.tab, module: a.module, v: a.v, ua: String(a.ua || "").slice(0, 160) });
+      return out(req, { ok: true });
+    }
+    try {
+      const res = await route(w, op, a, req);
+      if (op !== "batch_live") appLog(w.tgUser, op, true, Date.now() - t0, null, op === "edit_grades" || op === "save_batch" ? { batch_id: a.batch_id || null, n: Array.isArray(a.entries) ? a.entries.length : null } : null);
+      return res;
+    } catch (e) { appLog(w.tgUser, op, false, Date.now() - t0, e instanceof Error ? e.message : String(e)); throw e; }
+  } catch (e) {
+    const status = e instanceof HttpError || e instanceof HubError ? (e as any).status : 500;
+    if (status === 500) console.error("jair-os-escola", e);
+    return out(req, { ok: false, error: e instanceof Error ? e.message : String(e) }, status);
+  }
+});
+
+async function route(w: Who, op: string, a: any, req: Request): Promise<Response> {
+  {
+    switch (op) {
       case "bootstrap": return out(req, await bootstrap(w));
       case "roster": { const c = await klass(w.owner, String(a.class_id)); return out(req, { ok: true, turma: c.label, alunos: await roster(c.id) }); }
       case "roster_import": return out(req, await rosterImport(w, a));
@@ -603,13 +637,10 @@ Deno.serve(async (req: Request) => {
       case "send_csv": return out(req, await sendCsv(w, a));
       case "batch_live": return out(req, await batchLive(w, a));
       default: {
-        const r = await hubOp(sql, w, String(a.op), a);
-        return r === undefined ? out(req, { error: "operacao_desconhecida" }, 400) : out(req, r);
+        const r = await hubOp(sql, w, op, a);
+        if (r === undefined) throw new HttpError(400, "operacao_desconhecida");
+        return out(req, r);
       }
     }
-  } catch (e) {
-    const status = e instanceof HttpError || e instanceof HubError ? (e as any).status : 500;
-    if (status === 500) console.error("jair-os-escola", e);
-    return out(req, { ok: false, error: e instanceof Error ? e.message : String(e) }, status);
   }
-});
+}

@@ -49,14 +49,41 @@
     }
     return j;
   }
+  // Registro de erros do app (vai para o Jair OS; ajuda a achar falhas que só acontecem no celular)
+  const APP_V = "1.6.0";
+  function logClient(where, err) {
+    try {
+      const message = String((err && (err.message || err)) || "").slice(0, 400);
+      fetch(API, { method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ op: "client_log", initData: tg ? tg.initData : "", where: String(where).slice(0, 80), message, tab: state.tab, module: state.module, v: APP_V, ua: navigator.userAgent.slice(0, 160) }) }).catch(() => {});
+    } catch (_) {}
+  }
+  window.addEventListener("error", (e) => logClient("onerror", e.error || e.message));
+  window.addEventListener("unhandledrejection", (e) => logClient("promise", e.reason));
+
+  // Botão de ação fixo na própria tela. Antes dependia do botão nativo do Telegram (MainButton), que em vários
+  // celulares fica escondido atrás do teclado ou não aparece — e aí "Lançar", "Salvar" e "Alterar" não faziam nada.
+  const bar = (() => {
+    const b = document.createElement("div"); b.id = "actionbar"; b.hidden = true;
+    const btn = document.createElement("button"); btn.className = "btn"; btn.type = "button";
+    b.append(btn); document.body.append(b); return { b, btn };
+  })();
+  let busy = false;
   function setMain(text, handler, enabled = true) {
-    if (!tg) return;
-    if (state.mainHandler) tg.MainButton.offClick(state.mainHandler);
+    if (tg) { try { tg.MainButton.hide(); } catch (_) {} }
     state.mainHandler = null;
-    if (!text) { tg.MainButton.hide(); return; }
-    state.mainHandler = async () => { if (!enabled) return; try { tg.MainButton.showProgress(); await handler(); } catch (e) { notifyH("error"); toast(e.message); } finally { tg.MainButton.hideProgress(); } };
-    tg.MainButton.setParams({ text, is_active: enabled, is_visible: true });
-    tg.MainButton.onClick(state.mainHandler);
+    if (!text) { bar.b.hidden = true; document.body.classList.remove("hasbar"); bar.btn.onclick = null; return; }
+    const run = async () => {
+      if (!enabled || busy) return;
+      busy = true; haptic("medium");
+      const label = bar.btn.textContent; bar.btn.disabled = true; bar.btn.textContent = "⏳ Aguarde…";
+      try { await handler(); }
+      catch (e) { notifyH("error"); toast(e.message); logClient(`acao:${text}`.slice(0, 80), e); }
+      finally { busy = false; if (bar.btn.textContent === "⏳ Aguarde…") { bar.btn.textContent = label; bar.btn.disabled = !enabled; } }
+    };
+    state.mainHandler = run;
+    bar.btn.textContent = text; bar.btn.disabled = !enabled; bar.btn.onclick = run;
+    bar.b.hidden = false; document.body.classList.add("hasbar");
   }
   const confirmDialog = (msg) => new Promise((res) => (tg && tg.showConfirm ? tg.showConfirm(msg, res) : res(window.confirm(msg))));
   const allTurmas = () => (state.data ? state.data.turmas : []);
@@ -172,7 +199,7 @@
         catch (e) { notifyH("error"); toast(e.message); }
       } }, "✨ Interpretar"),
       t && md(t).segunda_chamada_codigo != null ? h("p", { class: "hint" }, `Quem faltou vai como ${md(t).segunda_chamada_codigo} (segunda chamada) no ${SYSTEM[t.system] || t.system}.`) : null,
-      state.parsed ? renderParsed(a) : h("p", { class: "hint" }, "Nada é lançado agora: primeiro você confere a tabela e confirma."),
+      state.parsed ? renderParsed(a) : h("p", { class: "hint" }, "Nada é lançado agora: primeiro você confere a tabela e confirma. Para corrigir uma nota que já está no sistema, dite só o aluno com a nota nova (ex.: “Amir 7”): o robô sobrescreve e confere. Notas lançadas pelo app também podem ser corrigidas em 📥 Fila → ✏️."),
     );
     if (!state.parsed) setMain(null);
     return wrap;

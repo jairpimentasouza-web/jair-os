@@ -9,7 +9,7 @@ const UNITS: Record<string, number> = {
   onze: 11, doze: 12, treze: 13, quatorze: 14, catorze: 14, quinze: 15, dezesseis: 16, dezessete: 17, dezoito: 18, dezenove: 19,
 };
 const TENS: Record<string, number> = { vinte: 20, trinta: 30, quarenta: 40, cinquenta: 50, sessenta: 60, setenta: 70, oitenta: 80, noventa: 90 };
-const FILLER = new Set(["nota", "tirou", "ficou", "com", "teve", "e", "de", "foi", "valor", "pontos", "ponto"]);
+const FILLER = new Set(["nota", "tirou", "ficou", "com", "teve", "e", "de", "foi", "valor", "pontos", "ponto", "para", "pra", "vai", "passa", "agora"]);
 const ABSENT = /\b(faltou|ausente|falta|nao fez|não fez|sem nota|nao veio|não veio)\b/i;
 
 export const plain = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();

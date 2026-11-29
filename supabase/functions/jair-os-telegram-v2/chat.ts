@@ -58,7 +58,7 @@ export function classify(raw: string, listNames: string[] = []): Intent | null {
   if (m) return { kind: "q_list", list: m[1] ? m[1].trim() : null };
   // 3) notas escolares: turma (código ou série) + avaliação + valores
   const head = p.slice(0, 80);
-  const lead = p.replace(/^((notas?|lancar|lanca|lance|mater|legacy|turma|da|do|de|na|no|a|o)\s+)+/, "");
+  const lead = p.replace(/^((notas?|lancar|lanca|lance|corrigir|corrige|corrija|alterar|altera|altere|mudar|muda|mude|trocar|troca|mater|legacy|turma|da|do|de|na|no|a|o)\s+)+/, "");
   if (/^((2101|2201|2301)\b|(primeira|segunda|terceira|1a|2a|3a|1ª|2ª|3ª)\s+serie\b|(av\s?1|av\s?2|eo|teste|prova|recuperacao|ponto extra)\b)/.test(lead) &&
       /(\b(2101|2201|2301)\b|(^|\s)(primeira|segunda|terceira|1a|2a|3a|1ª|2ª|3ª)\s+serie\b)/.test(head) && ASSESS.test(head) &&
       /\p{L}{2,}\s*(-|:|=)?\s*(\d|um\b|dois\b|tres\b|quatro\b|cinco\b|seis\b|sete\b|oito\b|nove\b|dez\b|zero\b|faltou\b)/u.test(p.slice(lead === p ? 0 : 0)) && !/\b(vai|vou|sera|quando|qual|quantos?)\b/.test(head)) {
@@ -256,7 +256,7 @@ export function makeChat(d: Deps) {
     const cls = cands[0];
     const a = (cls.assessments || []).find((x: any) => akey(x.key) === akey(am[1]) || akey(x.label) === akey(am[1]));
     // remove o cabeçalho (turma, série, avaliação, escola) e mantém só os alunos
-    let body = text.replace(/^(?:\s*(?:notas?|lan[çc]ar|lan[çc]a|lance|turma|da|do|de|na|no|mater|legacy|s[ée]rie|primeira|segunda|terceira|[123][aª]|2101|2201|2301|av\s?1|av\s?2|av um|av dois|eo|teste|prova|recupera[çc][ãa]o|re|ponto extra)(?=[\s,:;.\-]|$)[\s,:;.\-]*)+/i, "");
+    let body = text.replace(/^(?:\s*(?:notas?|lan[çc]ar|lan[çc]a|lance|corrigir|corrige|corrija|alterar|altera|altere|mudar|muda|mude|trocar|troca|turma|da|do|de|na|no|mater|legacy|s[ée]rie|primeira|segunda|terceira|[123][aª]|2101|2201|2301|av\s?1|av\s?2|av um|av dois|eo|teste|prova|recupera[çc][ãa]o|re|ponto extra)(?=[\s,:;.\-]|$)[\s,:;.\-]*)+/i, "");
     const items = parseGrades(body);
     if (!items.length) return false;
     const roster = await sql`select number, official_name from jair_os.school_roster where class_id=${cls.id}::uuid and active order by number nulls last, official_name`;
