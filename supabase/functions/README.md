@@ -1,0 +1,10 @@
+# Funções do Jair OS no Supabase (código publicado)
+
+| Pasta (slug) | O que faz |
+|---|---|
+| `jair-os-telegram-v2` | API do Mini App do Telegram (Escola, Finanças, Tarefas, Listas) e porteiro do chat. Autoteste: `op: selftest`. |
+| `jair-os-telegram-v3` | Sincronização com o ProfGestor (Firebase): espelho de alunos, aulas e despesas, e gravação de aulas. |
+| `jair-os-telegram-v4` | Aulas particulares no Telegram + **Central** (`central.ts`): dia unificado, briefings, lembretes, eventos e contas pelo chat, revisão do backlog e autodiagnóstico. Autoteste: `op: central_selftest`. |
+
+Os slugs `-v2/-v3/-v4` foram reaproveitados por causa do limite de funções do plano.
+Publicação: `import_map_path: deno.json`, `verify_jwt: false` (as funções fazem a própria autenticação).
