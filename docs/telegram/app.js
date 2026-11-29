@@ -35,6 +35,10 @@
     usuario_telegram_nao_pareado: "Este Telegram não está pareado com o Jair OS.",
     sessao_expirada_reabra_o_app: "Sessão expirada. Feche e abra o app de novo.",
     abra_pelo_telegram: "Abra pelo botão 🏫 Escola no Telegram.",
+    nada_mudou: "Nenhuma nota mudou.",
+    lancando_agora_espere_terminar_e_corrija: "O robô está lançando este lote agora. Espere terminar e use ✏️ Corrigir.",
+    nota_invalida: "Nota inválida (acima do máximo ou negativa).",
+    nota_vazia: "Preencha a nota ou marque falta.",
   };
   async function api(op, body = {}) {
     const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ op, initData: tg ? tg.initData : "", ...body }) });
@@ -358,12 +362,61 @@
         h("div", { class: "row", style: "margin:0 4px 6px;gap:8px" }, h("span", { class: "muted" }, `${b.turma} · ${fmt(b.occurred_on)}`), h("span", { class: `pill ${cls}` }, st)),
         b.readback && b.readback.note ? h("div", { class: "card" }, b.readback.note) : null,
         items,
+        b.kind === "grade" && b.status !== "cancelled" ? h("button", { class: "btn ghost", onclick: () => editBatch(d) },
+          ["verified", "partial", "failed"].includes(b.status) ? "✏️ Corrigir notas já lançadas" : "✏️ Alterar notas") : null,
         b.status === "draft" ? h("button", { class: "btn", onclick: async () => { await api("confirm_batch", { batch_id: id }); notifyH("success"); showLive([id], `${kl} · ${b.turma}`); load().catch(() => {}); } }, "⚡ Lançar agora") : null,
         ["confirmed", "dispatched"].includes(b.status) ? h("button", { class: "btn ghost", onclick: () => showLive([id], `${kl} · ${b.turma}`) }, "Acompanhar ao vivo") : null,
         h("button", { class: "btn ghost", onclick: async () => { try { await api("send_csv", { batch_id: id }); notifyH("success"); toast("📄 Planilha enviada no chat."); } catch (e) { toast(e.message); } } }, "📄 Enviar planilha no chat"),
         ["draft", "confirmed"].includes(b.status) ? h("button", { class: "btn danger", onclick: async () => { if (!(await confirmDialog("Cancelar este lote?"))) return; await api("cancel_batch", { batch_id: id }); toast("Cancelado."); await load(); go("queue"); } }, "Cancelar lote") : null));
       setMain(null);
     } catch (e) { toast(e.message); go("queue"); }
+  }
+
+  // --- Alterar / corrigir notas de um lote ---
+  async function editBatch(d) {
+    haptic();
+    const b = d.lote; const max = b.max_value == null ? null : Number(b.max_value);
+    const launched = ["verified", "partial", "failed"].includes(b.status);
+    const absentOf = (e) => e.value == null && /ausente/.test(String(e.note || ""));
+    const rows = d.itens.map((e) => ({ official_name: e.official_name, orig: e.value == null ? null : Number(e.value), origAbsent: absentOf(e), value: e.value == null ? null : Number(e.value), absent: absentOf(e), novo: false }));
+    let roster = [];
+    try { roster = (await api("roster", { class_id: b.class_id })).alunos.map((x) => x.official_name); } catch (_) {}
+    state.tab = "edit"; if (tg) tg.BackButton.show();
+    const list = h("div", { class: "list" });
+    const bad = (r) => !r.absent && (r.value == null || Number.isNaN(r.value) || r.value < 0 || (max != null && r.value > max));
+    const changed = () => rows.filter((r) => r.novo ? (r.absent || r.value != null) : (r.absent !== r.origAbsent || (!r.absent && r.value !== r.orig)));
+    const refresh = () => {
+      const ch = changed(); const invalid = ch.some(bad);
+      const label = launched ? `⚡ Lançar correção (${ch.length})` : b.status === "draft" ? `Salvar alterações (${ch.length})` : `Salvar e lançar (${ch.length})`;
+      setMain(invalid ? "Há nota inválida" : ch.length ? label : "Altere alguma nota", submit, ch.length > 0 && !invalid);
+    };
+    const rowEl = (r) => {
+      const val = h("input", { class: "val", inputmode: "decimal", value: r.absent || r.value == null ? "" : String(r.value).replace(".", ","), placeholder: r.absent ? "falta" : "—",
+        oninput: (e) => { r.value = num(e.target.value); el.classList.toggle("warn", bad(r)); refresh(); } });
+      const ft = h("button", { class: `pill ${r.absent ? "bad" : "info"}`, onclick: () => { r.absent = !r.absent; haptic(); val.value = r.absent ? "" : r.value == null ? "" : String(r.value).replace(".", ","); val.placeholder = r.absent ? "falta" : "—"; ft.className = `pill ${r.absent ? "bad" : "info"}`; ft.textContent = r.absent ? "faltou" : "presente"; refresh(); } }, r.absent ? "faltou" : "presente");
+      const el = h("div", { class: "item" }, h("div", { class: "grow" }, h("div", { class: "name" }, r.official_name),
+        h("div", { class: "sub" }, r.novo ? "novo nesta avaliação" : `antes: ${r.origAbsent ? "falta" : r.orig == null ? "—" : String(r.orig).replace(".", ",")}`, " ", ft)), val);
+      return el;
+    };
+    rows.forEach((r) => list.append(rowEl(r)));
+    const missing = roster.filter((n) => !rows.some((r) => r.official_name === n));
+    const add = missing.length ? h("select", { onchange: (e) => { const n = e.target.value; if (!n) return; const r = { official_name: n, orig: null, origAbsent: false, value: null, absent: false, novo: true }; rows.push(r); list.append(rowEl(r)); e.target.querySelector(`option[value="${CSS.escape(n)}"]`)?.remove(); e.target.value = ""; refresh(); } },
+      h("option", { value: "" }, "➕ Incluir aluno que ficou de fora"), ...missing.map((n) => h("option", { value: n }, n))) : null;
+    async function submit() {
+      const ch = changed();
+      if (launched && !(await confirmDialog(`Corrigir ${ch.length} nota(s) de ${b.label || "avaliação"} — ${b.turma}?\nO iMac sobrescreve no sistema da escola e confere relendo.`))) return;
+      const r = await api("edit_grades", { batch_id: b.id, entries: ch.map((x) => ({ official_name: x.official_name, value: x.absent ? null : x.value, absent: x.absent })) });
+      notifyH("success");
+      if (r.mode === "correcao" || r.status === "confirmed") { showLive([r.batch_id], `Correção · ${b.label || ""} · ${b.turma}`); load().catch(() => {}); }
+      else { toast(`✏️ ${r.alteradas} nota(s) alterada(s).`); openBatch(b.id); }
+    }
+    $view.replaceChildren(h("div", { class: "fade" },
+      h("h2", {}, `✏️ ${launched ? "Corrigir" : "Alterar"} notas · ${b.label || ""}`),
+      h("p", { class: "muted", style: "margin:0 4px 8px" }, `${b.turma}${max != null ? ` · máx. ${String(max).replace(".", ",")}` : ""}`),
+      h("div", { class: "card" }, launched ? "Essas notas já estão no sistema da escola. Mude só as erradas: vai um lote de correção com elas, o robô sobrescreve e confere relendo."
+        : b.status === "draft" ? "Rascunho: as mudanças ficam salvas e você lança quando quiser." : "Ainda não entrou no sistema da escola: a alteração vale para o próximo envio, que sai na hora."),
+      list, add));
+    refresh();
   }
 
   // --- Lançamento ao vivo (sem fila: confirma e acompanha aqui) ---
@@ -457,7 +510,7 @@
     }
     tg.ready(); tg.expand();
     try { tg.setHeaderColor("secondary_bg_color"); } catch (_) {}
-    tg.BackButton.onClick(() => go(state.tab === "batch" || state.tab === "live" ? "queue" : "home"));
+    tg.BackButton.onClick(() => go(state.tab === "batch" || state.tab === "live" || state.tab === "edit" ? "queue" : "home"));
     $view.replaceChildren(h("div", { class: "skeleton" }), h("div", { class: "skeleton" }), h("div", { class: "skeleton" }));
     try {
       await load();
