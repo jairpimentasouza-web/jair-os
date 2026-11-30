@@ -36,3 +36,7 @@ Fonte: A = capítulo da apostila do módulo em `apostila/` (Módulo 1: `apostila
 
 ## 4. Limites
 Se o limite de uso esgotar no meio, nada se perde: o item continua no topo da fila e o próximo disparo retoma.
+
+## 5. Narração
+- Narração: evite "I.A." nos steps (o TTS emenda em "ida"); escreva "inteligência artificial" ou "a ferramenta". Nos slides, "IA" pode ficar.
+- Perguntas muito curtas isoladas num step ("Quanto custa?") saem apressadas: complete a frase.
