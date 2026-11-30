@@ -74,10 +74,10 @@
   "A46",
   "A47",
   "A48",
-  "A49"
+  "A49",
+  "A50"
  ],
  "fila": [
-  "A50",
   "I1",
   "I2",
   "I3",
@@ -265,9 +265,9 @@
  ],
  "em_producao": null,
  "ultima_entrega": {
-  "id": "A49",
-  "titulo": "Transparência e vieses: IA com responsabilidade",
-  "qa": "99.7%",
+  "id": "A50",
+  "titulo": "Política de uso de IA e fechamento do Módulo 1",
+  "qa": "98.8%",
   "data": "2026-11-30"
  },
  "drive_pendente": [],
