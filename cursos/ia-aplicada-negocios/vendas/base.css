@@ -1,0 +1,4 @@
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:Inter,sans-serif;background:#14213D;color:#fff;overflow:hidden}
+.k{color:#0F8B8D;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.t{font-weight:800;line-height:1.05}
+.bar{background:#E76F51;height:8px}.pill{display:inline-block;background:#0F8B8D;color:#fff;font-weight:700;border-radius:999px}
+.chips span{display:inline-block;border:2px solid rgba(255,255,255,.35);border-radius:999px;font-weight:600;color:#E8EDF5}
