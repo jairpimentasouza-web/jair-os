@@ -43,10 +43,10 @@
   "X3",
   "X4",
   "KIT1",
-  "A18"
+  "A18",
+  "A19"
  ],
  "fila": [
-  "A19",
   "A20",
   "A21",
   "A22",
@@ -265,9 +265,9 @@
  ],
  "em_producao": null,
  "ultima_entrega": {
-  "id": "A18",
-  "titulo": "Nivelamento: arquivos, pastas e nuvem",
-  "qa": "95.0%",
+  "id": "A19",
+  "titulo": "E-mails e comunicados profissionais com IA",
+  "qa": "96.5%",
   "data": "2026-11-30"
  },
  "drive_pendente": [],
