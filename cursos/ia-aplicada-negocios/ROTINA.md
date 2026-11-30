@@ -10,5 +10,6 @@ Disparada pela tarefa agendada (a cada hora). Uma aula por disparo. Ser econômi
 6. **Produção:** mesmo comando sem PREVIEW (em segundo plano).
 7. **Auditoria:** `PYTHONPATH=../cenas /tmp/claude-0/ttsenv/bin/python qa.py aulaXX_cenas /tmp/claude-0/out/XX/narracao.wav` → exigir acerto ≥ 93%; `ffprobe` 1920×1080 com áudio; 2 quadros conferidos. Falhou → corrigir e refazer.
 8. **Entrega:** SendUserFile do `final_legendado.mp4` (legenda: "Aula XX — título · duração · 1080p, narração e legendas").
+8b. **Drive (via Asus):** `split -b 2900000 -d -a 2 final_legendado.mp4 <scratchpad>/transf/XX.part` (as partes precisam estar no scratchpad para envio por referência); enviar cada parte com Google Drive create_file (`disableConversionToGoogleType`) para a pasta `_transferencia` (id 1Mu2kTBunSOnsC0yh7YTZEQa97lscCab5); no Asus (Desktop Commander, device 8fc48900-4e2f-4748-bf7d-74124ee30c31, PowerShell) rodar `& C:\Users\HOME1\JairOS\juntar_videos.ps1 XX <nº de partes> <bytes>` → espera "OK". Asus offline → anotar XX em `drive_pendente` no estado.json e enviar no próximo disparo.
 9. **Registro:** mover o item para `concluidas`, atualizar `ultima_entrega`, `git add` cenas + estado, commit e push no branch de trabalho.
 10. **Limite de uso esgotado:** não fazer nada especial — o próximo disparo horário retoma do item pendente.

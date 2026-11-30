@@ -60,5 +60,6 @@
   "A50"
  ],
  "em_producao": null,
- "ultima_entrega": "A06 (30/11/2026)"
+ "ultima_entrega": "A06 (30/11/2026)",
+ "drive_pendente": []
 }
