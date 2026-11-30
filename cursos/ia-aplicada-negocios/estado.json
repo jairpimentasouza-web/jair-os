@@ -61,10 +61,10 @@
   "A33",
   "A34",
   "A35",
-  "A36"
+  "A36",
+  "A37"
  ],
  "fila": [
-  "A37",
   "A38",
   "A39",
   "A40",
@@ -265,9 +265,9 @@
  ],
  "em_producao": null,
  "ultima_entrega": {
-  "id": "A36",
-  "titulo": "Probabilidade básica para decisões",
-  "qa": "97.4%",
+  "id": "A37",
+  "titulo": "Quanto vale uma hora economizada? (entrega)",
+  "qa": "98.4%",
   "data": "2026-11-30"
  },
  "drive_pendente": [],
