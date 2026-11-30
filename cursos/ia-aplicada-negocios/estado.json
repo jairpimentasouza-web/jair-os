@@ -16,10 +16,10 @@
   "A08",
   "A09",
   "A10",
-  "A11"
+  "A11",
+  "A12"
  ],
  "fila": [
-  "A12",
   "A13",
   "A14",
   "A15",
@@ -264,7 +264,7 @@
   "KIT2"
  ],
  "em_producao": null,
- "ultima_entrega": "A11 (30/11/2026)",
+ "ultima_entrega": "A12 (30/11/2026)",
  "drive_pendente": [],
  "drive_pastas": {
   "A01-A50": "M*dulo 1*",
