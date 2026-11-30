@@ -1,0 +1,7 @@
+out*/
+*.mp4
+*.wav
+*.png
+*.pdf
+apostila/paged.polyfill.js
+apostila/apostila.html

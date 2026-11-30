@@ -1,0 +1,121 @@
+# Roteiro de narração da Aula 01, por cena e por etapa de revelação.
+# Cada cena: tipo, dados visuais e "steps" (lista de falas). A etapa i revela os elementos com data-step <= i.
+AULA = "Aula 01"
+TITULO = "Boas-vindas: como esta formação vai mudar seu trabalho"
+
+CENAS = [
+ {"tipo": "capa", "kicker": "FORMAÇÃO EM IA APLICADA A NEGÓCIOS", "titulo": "Aula 01", "sub": TITULO,
+  "rodape": "Prof. Jair Pimenta  ·  Módulo 1  ·  Fundamentos e IA no escritório",
+  "steps": ["Olá! Seja muito bem-vindo, seja muito bem-vinda à Formação em IA Aplicada a Negócios. Eu sou o professor Jair Pimenta, e vou te acompanhar nessa jornada."]},
+
+ {"tipo": "lista", "titulo": "Nesta aula", "itens": ["Por que este curso existe", "Que profissional você vai se tornar", "Como você vai estudar para chegar lá"], "numerada": True,
+  "steps": ["Nesta primeira aula, eu ainda não vou te ensinar nenhuma ferramenta. Vou te mostrar três coisas.",
+            "Primeiro: por que este curso existe.",
+            "Segundo: que profissional você vai se tornar.",
+            "E terceiro: como você vai estudar para chegar lá."]},
+
+ {"tipo": "lista", "titulo": "Quem é o seu professor", "itens": ["Jair Gabriel Pimenta de Souza", "Professor de Física e Matemática", "Consultor educacional", "Usa IA todos os dias para organizar aulas, materiais, agenda e tarefas"],
+  "destaque": "A IA não é difícil. O que falta é método.",
+  "steps": ["Deixa eu me apresentar. Eu sou professor de Física e Matemática e consultor educacional. Nos últimos anos, passei a construir sistemas com inteligência artificial para organizar o meu próprio trabalho: aulas, materiais, agenda e tarefas.",
+            "E foi fazendo isso que eu percebi uma coisa: a IA não é difícil. O que falta para a maioria das pessoas é método. E é exatamente isso que eu vou te passar."],
+  "step_itens": [0, 0, 0, 0], "step_destaque": 1},
+
+ {"tipo": "numeros", "titulo": "A oportunidade em 3 números",
+  "cards": [["52%", "dos pequenos negócios usaram IA nas últimas 2 semanas"], ["38%", "dos que não pretendem usar citam falta de conhecimento"], ["82%", "vendem e atendem principalmente pelo WhatsApp"]],
+  "fonte": "Fonte: Sebrae, Transformação Digital nos Pequenos Negócios e Pulso dos Pequenos Negócios, 2026",
+  "conclusao": "Quer usar IA + já atende no WhatsApp + não sabe montar = oportunidade",
+  "steps": ["Olha estes três números. Eles vêm de pesquisas do Sebrae de 2026, com milhares de donos de pequenos negócios do Brasil inteiro.",
+            "Primeiro: 52%. Mais da metade dos pequenos negócios usou inteligência artificial nas duas semanas anteriores à pesquisa. A IA já chegou na padaria, no salão e na clínica.",
+            "Segundo: 38%. Entre os que não pretendem usar IA nos próximos seis meses, quase quatro em cada dez dizem que o motivo é falta de conhecimento. Não é falta de vontade. É falta de saber como.",
+            "Terceiro: 82%. Oito em cada dez pequenos negócios usam o WhatsApp como principal canal de venda e de atendimento.",
+            "Junte os três números e a oportunidade aparece. O dono do negócio quer usar IA, já atende pelo WhatsApp, e não sabe montar a solução. Quem souber montar, vai ter trabalho."]},
+
+ {"tipo": "barras", "titulo": "A IA saiu da TI e foi para as áreas de negócio",
+  "barras": [["Comunicação e Marketing", 200], ["Telemarketing", 186], ["Financeira", 146], ["Administração", 78], ["Informática", -9]],
+  "fonte": "Vagas que exigem IA, jan.–jul. de 2026 contra o mesmo período de 2025. Fonte: Catho",
+  "steps": ["E isso já aparece nas vagas de emprego. A Catho comparou janeiro a julho de 2026 com o mesmo período do ano anterior. As vagas que pedem conhecimento de IA cresceram 78% em Administração, 146% na área Financeira, 186% em Telemarketing e 200% em Comunicação e Marketing.",
+            "Agora repare numa coisa curiosa. Na área de Informática, essas vagas caíram 9%. A procura por IA saiu da TI e foi para as áreas de negócio. As empresas não procuram só programador. Procuram gente que usa IA para fazer o negócio andar. E é essa pessoa que você vai ser."]},
+
+ {"tipo": "definicao", "titulo": "Você vai ser um implementador de IA",
+  "definicao": "Quem descobre onde a IA economiza tempo ou traz cliente, monta a solução, treina a equipe e mede o resultado. Com segurança e dentro da lei.",
+  "itens": ["Não precisa saber programar para começar", "Programação entra como ferramenta, não como objetivo", "Foco: atendimento, marketing, financeiro e escritório"],
+  "steps": ["Eu chamo esse profissional de implementador de IA. É quem olha para um negócio, descobre onde a inteligência artificial economiza tempo ou traz cliente, monta a solução, treina a equipe e mede o resultado. Com segurança, e dentro da lei.",
+            "E você não precisa saber programar para começar. Ao longo do curso, você vai aprender um pouco de programação, sim, mas como ferramenta, não como objetivo. O foco é o atendimento, o marketing, o financeiro e o escritório."]},
+
+ {"tipo": "cards3", "titulo": "O que você vai ser capaz de fazer",
+  "cards": [["Padaria Pão do Bairro", "Perde encomendas que chegam à noite", "Assistente no WhatsApp que anota a encomenda"],
+            ["Clínica Sorriso", "Muitas faltas de pacientes", "Confirmação automática e painel de faltas"],
+            ["Escritório Contábil Exato", "Horas procurando documentos", "Fluxo que organiza arquivos e lembra prazos"]],
+  "nota": "Negócios fictícios, usados para treinar durante todo o curso. A IA tira o trabalho repetitivo; a equipe fica.",
+  "steps": ["Deixa eu te dar três exemplos do que você vai ser capaz de fazer. Esses negócios são fictícios: a gente vai usá-los o curso inteiro para treinar.",
+            "A Padaria Pão do Bairro perde encomendas de bolo, porque ninguém responde o WhatsApp à noite. Você monta um assistente que responde às dúvidas, anota a encomenda e passa para a atendente de manhã.",
+            "A Clínica Sorriso tem muita falta de paciente. Você cria uma confirmação automática de consulta no dia anterior, e a recepção passa a acompanhar as faltas num painel.",
+            "O Escritório Contábil Exato perde horas procurando documentos de clientes. Você monta um fluxo que recebe, organiza e lembra dos prazos.",
+            "Repare que, em nenhum desses casos, a IA demite alguém. Ela tira o trabalho repetitivo e deixa as pessoas fazerem o que importa. Aliás, a mesma pesquisa do Sebrae mostrou que 90% dos negócios que usam IA mantiveram o tamanho da equipe."]},
+
+ {"tipo": "modulos", "titulo": "A jornada: 4 módulos, 200 aulas, 4 certificados",
+  "cards": [["Módulo 1", "IA no escritório", "Assistente de IA para Rotinas Administrativas"], ["Módulo 2", "Dados e marketing", "Assistente de Marketing e Dados com IA"],
+            ["Módulo 3", "Automação e atendimento", "Operador de Automação e Atendimento com IA"], ["Módulo 4", "Implantação e carreira", "Certificado final da Formação"]],
+  "steps": ["A formação tem quatro módulos e 200 videoaulas. E cada módulo dá um certificado, então você não precisa esperar o fim do curso para colocar no currículo.",
+            "No Módulo 1, você aprende os fundamentos e usa a IA no escritório: textos, planilhas, apresentações, matemática de negócio e LGPD. Certificado de Assistente de IA para Rotinas Administrativas.",
+            "No Módulo 2: dados e marketing. Análise de planilhas, painéis de indicadores, conteúdo para redes sociais e um primeiro contato com Python. Certificado de Assistente de Marketing e Dados com IA.",
+            "No Módulo 3: automação e atendimento. Fluxos automáticos, assistentes de WhatsApp e assistentes que respondem com os documentos da empresa. Certificado de Operador de Automação e Atendimento com IA.",
+            "E no Módulo 4, você implanta tudo num negócio real, aprende a vender o seu serviço e monta o seu portfólio."]},
+
+ {"tipo": "ciclo", "titulo": "Como cada aula funciona", "passos": ["Vídeo", "Apostila", "Prática guiada", "Quiz", "Desafio aplicado"],
+  "nota": "O desafio aplicado leva cada aula para um negócio de verdade.",
+  "steps": ["Toda aula segue o mesmo ciclo de cinco passos.",
+            "Primeiro, você assiste ao vídeo.",
+            "Segundo, lê a apostila da aula, com os exemplos e os cuidados.",
+            "Terceiro, faz a prática guiada, repetindo o que eu mostrei.",
+            "Quarto, responde ao quiz de cinco questões.",
+            "E quinto, faz o desafio aplicado: leva a aula para um negócio de verdade. O seu trabalho, o negócio da família, ou um comércio do seu bairro.",
+            "Esse quinto passo é o que transforma curso em experiência. No fim, você vai ter casos reais para mostrar."]},
+
+ {"tipo": "grande", "titulo": "Seu ritmo de estudo", "grande": "3 aulas", "legenda": "por semana · cerca de 15 h com as práticas",
+  "itens": ["Escolha hoje os 3 dias e o horário", "Coloque na agenda do celular", "Constância vence intensidade"],
+  "steps": ["Meu conselho de ritmo: três aulas por semana. Isso dá umas quinze horas de estudo, contando as práticas.",
+            "Escolha agora os seus três dias e o horário, e coloque na agenda do celular. Constância vence intensidade."]},
+
+ {"tipo": "regra", "titulo": "Regra de ouro nº 1", "frase": "Trate a IA como um estagiário brilhante e distraído.",
+  "itens": ["Escreve rápido e tem boas ideias", "Às vezes inventa dados com total confiança", "Confira sempre: fatos, números, nomes e preços"],
+  "steps": ["Antes de começar, duas regras que valem para o curso inteiro. Regra de ouro número um: trate a IA como um estagiário brilhante e distraído.",
+            "Ela escreve rápido e tem boas ideias, mas às vezes inventa um dado com a maior confiança do mundo. Por isso, tudo o que a IA produzir, você confere antes de usar: fatos, números, nomes e preços."]},
+
+ {"tipo": "regra", "titulo": "Regra de ouro nº 2", "frase": "Dado pessoal não entra na IA sem necessidade e sem cuidado.",
+  "itens": ["CPF, dados de saúde e informações de crianças são protegidos pela LGPD", "Na dúvida, não cole", "Quem responde pelo resultado é você, não a máquina"],
+  "steps": ["Regra de ouro número dois: dado pessoal não entra na IA sem necessidade e sem cuidado.",
+            "CPF, dados de saúde, informações de crianças: tudo isso é protegido pela Lei Geral de Proteção de Dados, a LGPD. A gente vai estudar esse tema a fundo no fim do Módulo 1. Até lá, a regra é simples: na dúvida, não cole. E lembre sempre: quem responde pelo resultado é você, não a máquina."]},
+
+ {"tipo": "chat", "titulo": "Demonstração 1: o pedido fraco", "cor": "laranja",
+  "pedido": "Responde essa cliente: vocês fazem bolo?",
+  "resposta": "Olá! Sim, fazemos bolos deliciosos! Temos vários sabores, como chocolate, morango, limão e coco. Qual você prefere? 😊",
+  "aviso": "Genérica e com sabores inventados (limão e coco)",
+  "steps": ["Agora deixa eu te mostrar, na prática, a diferença que o método faz. Primeiro, um pedido fraco, do jeito que a maioria das pessoas faz: responde essa cliente, vocês fazem bolo?",
+            "Olha a resposta. É genérica. A IA não sabe o nome da padaria, o preço nem o prazo. E repare: ela inventou sabores, limão e coco, que a padaria nem faz."]},
+
+ {"tipo": "chat", "titulo": "Demonstração 2: o pedido completo", "cor": "verde",
+  "pedido": "Sou atendente da Padaria Pão do Bairro. Responda no WhatsApp uma cliente que perguntou se fazemos bolo de aniversário para sábado. Informações: encomenda com 48 h de antecedência; sabores chocolate, ninho e morango; R$ 65 o quilo; sinal de 50% por Pix. Tom simpático e direto, no máximo 5 linhas, sem prometer entrega em casa. Termine com uma pergunta para fechar a encomenda.",
+  "resposta": "Oi! Fazemos sim, e vai ser um prazer fazer parte desse aniversário! Nossos bolos são sob encomenda com 48 h de antecedência, nos sabores chocolate, ninho e morango, a R$ 65 o quilo. Para garantir o sábado, pedimos um sinal de 50% por Pix. Qual sabor e quantos quilos você gostaria?",
+  "aviso": "Pronta para enviar, depois de conferir preço, prazo e agenda",
+  "steps": ["Agora, o mesmo pedido, completo. Eu digo quem sou, o que preciso, quais são os sabores, o preço, o prazo e o sinal, o tom da mensagem, o tamanho, e o que não pode prometer.",
+            "Viu a diferença? A resposta está pronta para mandar. Só falta conferir: o preço está certo? O prazo está certo? Sábado ainda tem vaga na agenda? Isso é a regra de ouro número um funcionando."]},
+
+ {"tipo": "bairro", "titulo": "Método BAIRRO",
+  "letras": [["B", "Base", "Quem sou eu e qual é o negócio?"], ["A", "Alvo", "Qual é a tarefa exata?"], ["I", "Informações", "Que dados a IA precisa ter?"],
+             ["R", "Restrições", "Tom, tamanho e o que não dizer"], ["R", "Resultado", "Em que formato quero a resposta?"], ["O", "Olhar crítico", "O que vou conferir antes de usar?"]],
+  "steps": ["Esse pedido completo segue um método que eu chamo de Método BAIRRO.",
+            "B de Base: quem você é e qual é o negócio. A de Alvo: a tarefa exata. I de Informações: os dados que a IA precisa ter.",
+            "R de Restrições: tom, tamanho e o que não dizer. O outro R, de Resultado: o formato da resposta. E O de Olhar crítico: o que você vai conferir antes de usar. Esse método vai ser o coração das próximas aulas."]},
+
+ {"tipo": "lista", "titulo": "Sua tarefa de hoje", "numerada": True,
+  "itens": ["Crie uma conta Google e uma conta gratuita em um assistente de IA", "Crie no Drive a pasta “Minha Formação IA”", "Responda ao quiz da Aula 01", "Desafio: liste 3 tarefas repetitivas do seu trabalho ou de um negócio que você conhece"],
+  "steps": ["Sua tarefa de hoje tem quatro passos, e está tudo na apostila da aula.",
+            "Um: crie, se ainda não tiver, uma conta Google e uma conta gratuita em pelo menos um assistente de IA.",
+            "Dois: crie no seu Google Drive uma pasta chamada Minha Formação IA. Tudo o que você produzir no curso vai para lá. Ela vai virar o seu portfólio.",
+            "Três: responda ao quiz da Aula 1.",
+            "E quatro, o desafio aplicado: escreva três tarefas repetitivas do seu trabalho, ou de um negócio que você conhece, que tomam tempo toda semana. Guarde essa lista. A gente vai voltar nela várias vezes."]},
+
+ {"tipo": "capa", "kicker": "PRÓXIMA AULA", "titulo": "Aula 02", "sub": "O que é inteligência artificial (e o que ela não é)", "rodape": "Te vejo lá!  ·  Prof. Jair Pimenta",
+  "steps": ["Na próxima aula, a gente vai entender, sem complicação, o que é inteligência artificial de verdade, e o que ela não é. Entender o básico de como ela funciona é o que separa quem usa a IA de quem é usado por ela. Te vejo na Aula 2. Um abraço!"]},
+]
