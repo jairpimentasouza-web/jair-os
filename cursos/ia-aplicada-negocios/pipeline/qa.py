@@ -9,8 +9,12 @@ hyp = " ".join(s.text for s in segs)
 def norm(t):
     t = unicodedata.normalize("NFKD", t.lower()); t = "".join(ch for ch in t if not unicodedata.combining(ch))
     t = re.sub(r"chatgpt", "chat gpt", t)
-    W = {"0":"zero","1":"um","2":"dois","3":"tres","4":"quatro","5":"cinco","6":"seis","7":"sete","8":"oito","9":"nove","10":"dez","20":"vinte","30":"trinta","50":"cinquenta","100":"cem"}
-    return [W.get(w, w) for w in re.sub(r"[^a-z0-9% ]", " ", t).split()]
+    from num2words import num2words
+    t = re.sub(r"e-?mail", "e mail", t)
+    t = re.sub(r"r\$ ?(\d+),(\d\d)", lambda m: f"{m.group(1)} reais e {int(m.group(2))} centavos", t)
+    t = re.sub(r"\d+", lambda m: num2words(int(m.group()), lang="pt_BR"), t)
+    t = unicodedata.normalize("NFKD", t); t = "".join(ch for ch in t if not unicodedata.combining(ch))
+    return re.sub(r"[^a-z% ]", " ", t).split()
 R, H = norm(ref), norm(hyp)
 sm = difflib.SequenceMatcher(None, R, H, autojunk=False)
 ok = sum(b.size for b in sm.get_matching_blocks())
