@@ -16,7 +16,7 @@ TAG = f"{mod.AULA}  ·  Formação em IA Aplicada a Negócios"
 
 # ---------- pronúncia (a legenda mantém a grafia correta) ----------
 FALA = [(r"\bIA\b", "I.A."), (r"\bWhatsApp\b", "uótsap"), (r"\bTI\b", "tê í"), (r"\bPython\b", "Páiton"),
-        (r"\bChatGPT\b", "tchat gê pê tê"), (r"\bFree\b", "Frí"), (r"\bTeam\b", "Tím"), (r"\bEnterprise\b", "Énterpraiz"), (r"\bpricing\b", "práicin"), (r"\bPremium\b", "Prímium"), (r"\bUltra\b", "Últra"), (r"\bBAIRRO\b", "Bairro"), (r"R\$ ?(\d+)", r"\1 reais")]
+        (r"\bChatGPT\b", "tchat gê pê tê"), (r"\bFree\b", "Frí"), (r"\bfew-shot\b", "fiu xót"), (r"\bTeam\b", "Tím"), (r"\bEnterprise\b", "Énterpraiz"), (r"\bpricing\b", "práicin"), (r"\bPremium\b", "Prímium"), (r"\bUltra\b", "Últra"), (r"\bBAIRRO\b", "Bairro"), (r"R\$ ?(\d+)", r"\1 reais")]
 def fala(t):
     for a, b in FALA: t = re.sub(a, b, t)
     return t
