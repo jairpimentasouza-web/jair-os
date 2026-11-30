@@ -148,7 +148,7 @@ def corpo(c, s):
         def col(tt, xs, cor, bg, st):
             li = "".join(f'<li style="margin-bottom:22px">{e(x)}</li>' for x in xs)
             return f'<div class="card{vis(st, s)}" style="background:{bg}"><h3 style="font-size:46px;font-weight:800;color:{cor};margin-bottom:28px">{tt}</h3><ul class="l" style="font-size:38px">{li}</ul></div>'
-        return h + f'<div class="body"><div class="grid">{col(c.get("titulos", ["✔ Faz bem", "✘ Faz mal"])[0], c["bem"], "#1F7A3A", "#EEF8F1", 0)}{col(c.get("titulos", ["✔ Faz bem", "✘ Faz mal"])[1], c["mal"], "#B5431F", "#FDEEE9", 1)}</div></div>'
+        return h + f'<div class="body"><div class="grid">{col(c.get("titulos", ["✔ Faz bem", "✘ Faz mal"])[0], c["bem"], *(("#B5431F", "#FDEEE9") if c.get("inverter") else ("#1F7A3A", "#EEF8F1")), 0)}{col(c.get("titulos", ["✔ Faz bem", "✘ Faz mal"])[1], c["mal"], *(("#1F7A3A", "#EEF8F1") if c.get("inverter") else ("#B5431F", "#FDEEE9")), 1)}</div></div>'
     raise ValueError(t)
 
 def pagina(c, s):
