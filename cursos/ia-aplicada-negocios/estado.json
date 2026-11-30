@@ -25,10 +25,10 @@
   "A17",
   "C1",
   "C2",
-  "C3"
+  "C3",
+  "C4"
  ],
  "fila": [
-  "C4",
   "C5",
   "G1",
   "G2",
@@ -264,7 +264,12 @@
   "KIT2"
  ],
  "em_producao": null,
- "ultima_entrega": "C3 (30/11/2026)",
+ "ultima_entrega": {
+  "id": "C4",
+  "titulo": "Planos do ChatGPT: como assinar, pagar e cancelar",
+  "qa": "94.5%",
+  "data": "2026-11-30"
+ },
  "drive_pendente": [],
  "drive_pastas": {
   "A01-A50": "M*dulo 1*",
