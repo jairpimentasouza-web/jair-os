@@ -5,3 +5,4 @@ out*/
 *.pdf
 apostila/paged.polyfill.js
 apostila/apostila.html
+__pycache__/
