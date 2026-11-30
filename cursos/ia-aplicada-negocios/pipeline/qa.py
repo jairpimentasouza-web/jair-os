@@ -12,6 +12,9 @@ def norm(t):
     from num2words import num2words
     t = re.sub(r"e-?mail", "e mail", t)
     t = re.sub(r"r\$ ?(\d+),(\d\d)", lambda m: f"{m.group(1)} reais e {int(m.group(2))} centavos", t)
+    t = re.sub(r"(\d)\.(\d{3})", r"\1\2", t)
+    t = re.sub(r"(\d+),(\d+)", r"\1 vírgula \2", t)
+    t = t.replace("%", " por cento").replace(" e meio por cento", " vírgula cinco por cento")
     t = re.sub(r"\d+", lambda m: num2words(int(m.group()), lang="pt_BR"), t)
     t = unicodedata.normalize("NFKD", t); t = "".join(ch for ch in t if not unicodedata.combining(ch))
     return re.sub(r"[^a-z% ]", " ", t).split()
