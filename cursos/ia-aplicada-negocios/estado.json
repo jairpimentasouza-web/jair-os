@@ -60,10 +60,10 @@
   "A32",
   "A33",
   "A34",
-  "A35"
+  "A35",
+  "A36"
  ],
  "fila": [
-  "A36",
   "A37",
   "A38",
   "A39",
@@ -265,9 +265,9 @@
  ],
  "em_producao": null,
  "ultima_entrega": {
-  "id": "A35",
-  "titulo": "Amostra e pesquisa de satisfação",
-  "qa": "98.3%",
+  "id": "A36",
+  "titulo": "Probabilidade básica para decisões",
+  "qa": "97.4%",
   "data": "2026-11-30"
  },
  "drive_pendente": [],
