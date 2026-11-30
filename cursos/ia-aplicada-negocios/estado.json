@@ -29,10 +29,10 @@
   "C4",
   "C5",
   "G1",
-  "G2"
+  "G2",
+  "G3"
  ],
  "fila": [
-  "G3",
   "G4",
   "G5",
   "M1",
@@ -265,9 +265,9 @@
  ],
  "em_producao": null,
  "ultima_entrega": {
-  "id": "G2",
-  "titulo": "Criando a conta e navegando no Gemini",
-  "qa": "95.6%",
+  "id": "G3",
+  "titulo": "Gemini no Google Workspace",
+  "qa": "99.1%",
   "data": "2026-11-30"
  },
  "drive_pendente": [],
