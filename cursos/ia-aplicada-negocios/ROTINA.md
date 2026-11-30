@@ -1,6 +1,6 @@
 # Rotina automática — Formação em IA Aplicada a Negócios (Prof. Jair Pimenta)
 
-Disparada pela tarefa agendada (a cada 2 h). **Um item da fila por disparo.** Econômico em tokens, sem explicações longas.
+Disparada pela tarefa agendada (de hora em hora, das 5h56 às 22h56, horário de Brasília) e **encadeada**: ao concluir um item com sucesso, chamar `fire_trigger` (trig_01GSPkCfVUhnsF3rWu7w9rBa) para produzir o próximo em seguida, até o limite de uso esgotar. **Um item por disparo.** Econômico em tokens, sem explicações longas.
 Autoria de tudo: Jair Gabriel Pimenta de Souza. Nunca citar o CEJA nos materiais do curso.
 
 ## 0. Início de todo disparo
