@@ -51,10 +51,10 @@
   "A23",
   "A24",
   "A25",
-  "A26"
+  "A26",
+  "A27"
  ],
  "fila": [
-  "A27",
   "A28",
   "A29",
   "A30",
@@ -265,8 +265,8 @@
  ],
  "em_producao": null,
  "ultima_entrega": {
-  "id": "A26",
-  "titulo": "NotebookLM: estudar e consultar documentos",
+  "id": "A27",
+  "titulo": "Kit do escritório (entrega)",
   "qa": "98.0%",
   "data": "2026-11-30"
  },
