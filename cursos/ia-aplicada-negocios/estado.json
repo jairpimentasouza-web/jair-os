@@ -6,10 +6,10 @@
   "A04",
   "A05",
   "A06",
-  "B1"
+  "B1",
+  "B2"
  ],
  "fila": [
-  "B2",
   "B3",
   "B4",
   "B5",
@@ -264,7 +264,7 @@
   "KIT2"
  ],
  "em_producao": null,
- "ultima_entrega": "B1 (30/11/2026)",
+ "ultima_entrega": "B2 (30/11/2026)",
  "drive_pendente": [],
  "drive_pastas": {
   "A01-A50": "M*dulo 1*",
