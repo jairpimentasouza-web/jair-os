@@ -85,10 +85,10 @@
   "V1",
   "V2",
   "V3",
-  "V4"
+  "V4",
+  "V5"
  ],
  "fila": [
-  "V5",
   "V6",
   "S1",
   "S2",
@@ -265,9 +265,9 @@
  ],
  "em_producao": null,
  "ultima_entrega": {
-  "id": "V4",
-  "titulo": "Avatares e apresentadores virtuais: ética e autorização",
-  "qa": "97.6%",
+  "id": "V5",
+  "titulo": "Reel com IA (Padaria Pão do Bairro)",
+  "qa": "97.3%",
   "data": "2026-11-30"
  },
  "drive_pendente": [],
