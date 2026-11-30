@@ -36,10 +36,10 @@
   "M1",
   "M2",
   "M3",
-  "P1"
+  "P1",
+  "P2"
  ],
  "fila": [
-  "P2",
   "X1",
   "X2",
   "X3",
@@ -265,9 +265,9 @@
  ],
  "em_producao": null,
  "ultima_entrega": {
-  "id": "P1",
-  "titulo": "Pesquisa com fontes (Perplexity)",
-  "qa": "97.1%",
+  "id": "P2",
+  "titulo": "Planos, conta e rotina de pesquisa (Perplexity)",
+  "qa": "97.8%",
   "data": "2026-11-30"
  },
  "drive_pendente": [],
