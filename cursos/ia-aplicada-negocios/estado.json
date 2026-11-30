@@ -35,10 +35,10 @@
   "G5",
   "M1",
   "M2",
-  "M3"
+  "M3",
+  "P1"
  ],
  "fila": [
-  "P1",
   "P2",
   "X1",
   "X2",
@@ -265,9 +265,9 @@
  ],
  "em_producao": null,
  "ultima_entrega": {
-  "id": "M3",
-  "titulo": "Planos do Copilot e como começar",
-  "qa": "96.3%",
+  "id": "P1",
+  "titulo": "Pesquisa com fontes (Perplexity)",
+  "qa": "97.1%",
   "data": "2026-11-30"
  },
  "drive_pendente": [],
