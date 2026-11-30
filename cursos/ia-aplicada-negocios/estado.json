@@ -58,10 +58,10 @@
   "A30",
   "A31",
   "A32",
-  "A33"
+  "A33",
+  "A34"
  ],
  "fila": [
-  "A34",
   "A35",
   "A36",
   "A37",
@@ -265,9 +265,9 @@
  ],
  "em_producao": null,
  "ultima_entrega": {
-  "id": "A33",
-  "titulo": "Dispersão: quando a média engana",
-  "qa": "97.5%",
+  "id": "A34",
+  "titulo": "Lendo gráficos sem ser enganado",
+  "qa": "99.4%",
   "data": "2026-11-30"
  },
  "drive_pendente": [],
