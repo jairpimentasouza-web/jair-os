@@ -38,10 +38,10 @@
   "M3",
   "P1",
   "P2",
-  "X1"
+  "X1",
+  "X2"
  ],
  "fila": [
-  "X2",
   "X3",
   "X4",
   "KIT1",
@@ -265,9 +265,9 @@
  ],
  "em_producao": null,
  "ultima_entrega": {
-  "id": "X1",
-  "titulo": "O que é o Grok e para que ele serve",
-  "qa": "96.0%",
+  "id": "X2",
+  "titulo": "Criando a conta e navegando no Grok",
+  "qa": "96.6%",
   "data": "2026-11-30"
  },
  "drive_pendente": [],
