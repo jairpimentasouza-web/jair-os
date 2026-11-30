@@ -66,10 +66,10 @@
   "A38",
   "A39",
   "A40",
-  "A41"
+  "A41",
+  "A42"
  ],
  "fila": [
-  "A42",
   "A43",
   "A44",
   "A45",
@@ -265,9 +265,9 @@
  ],
  "em_producao": null,
  "ultima_entrega": {
-  "id": "A41",
-  "titulo": "Atendimento presencial, telefone e WhatsApp",
-  "qa": "98.8%",
+  "id": "A42",
+  "titulo": "Indicadores de atendimento",
+  "qa": "98.2%",
   "data": "2026-11-30"
  },
  "drive_pendente": [],
