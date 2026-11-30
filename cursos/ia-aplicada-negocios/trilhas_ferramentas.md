@@ -41,7 +41,7 @@ I6 · Kit visual completo da Loja Bella Moda (entrega)
 
 ## Vídeo para marketing — V1 a V6
 V1 · Google Veo: vídeos curtos a partir de texto
-V2 · Sora (OpenAI) e Runway: geração e edição de vídeo
+V2 · Runway: gerar e editar vídeo (e o fim do Sora — descontinuado pela OpenAI em 2026)
 V3 · CapCut com IA: legendas automáticas, cortes e reels
 V4 · Avatares e apresentadores virtuais (HeyGen e similares) — ética e autorização
 V5 · Roteiro, gravação e edição de um reel com IA (Padaria Pão do Bairro)

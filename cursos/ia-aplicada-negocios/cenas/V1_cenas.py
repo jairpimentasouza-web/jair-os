@@ -33,6 +33,6 @@ CENAS = [
   "itens": ["Um vídeo de produto e um de ambiente", "Use a receita das 5 partes", "Compare com um pedido feito sem a receita"],
   "steps": ["O desafio: crie dois vídeos curtos para as redes de um negócio real. Um de produto, e um do ambiente da loja.",
             "Use a receita das cinco partes, e compare com um pedido feito sem a receita. Você vai ver a diferença."]},
- {"tipo": "capa", "kicker": "PRÓXIMA AULA", "titulo": "Bônus V2", "sub": "Sora (OpenAI) e Runway: geração e edição de vídeo", "rodape": "Te vejo lá!  ·  Prof. Jair Pimenta",
-  "steps": ["Na próxima aula: o Sora, da OpenAI, e o Runway, para gerar e editar vídeos. Te vejo lá. Um abraço!"]},
+ {"tipo": "capa", "kicker": "PRÓXIMA AULA", "titulo": "Bônus V2", "sub": "Runway: gerar e editar vídeo (e o fim do Sora)", "rodape": "Te vejo lá!  ·  Prof. Jair Pimenta",
+  "steps": ["Na próxima aula: o Runway, para gerar e editar vídeos, e uma lição importante sobre o fim do Sora, da OpenAI. Te vejo lá. Um abraço!"]},
 ]
