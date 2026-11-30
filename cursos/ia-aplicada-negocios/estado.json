@@ -57,10 +57,10 @@
   "A29",
   "A30",
   "A31",
-  "A32"
+  "A32",
+  "A33"
  ],
  "fila": [
-  "A33",
   "A34",
   "A35",
   "A36",
@@ -265,9 +265,9 @@
  ],
  "em_producao": null,
  "ultima_entrega": {
-  "id": "A32",
-  "titulo": "Média, mediana e moda nas vendas",
-  "qa": "98.0%",
+  "id": "A33",
+  "titulo": "Dispersão: quando a média engana",
+  "qa": "97.5%",
   "data": "2026-11-30"
  },
  "drive_pendente": [],
