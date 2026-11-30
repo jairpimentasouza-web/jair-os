@@ -72,10 +72,10 @@
   "A44",
   "A45",
   "A46",
-  "A47"
+  "A47",
+  "A48"
  ],
  "fila": [
-  "A48",
   "A49",
   "A50",
   "I1",
@@ -265,9 +265,9 @@
  ],
  "em_producao": null,
  "ultima_entrega": {
-  "id": "A47",
-  "titulo": "Direitos autorais e conteúdo gerado por IA",
-  "qa": "98.4%",
+  "id": "A48",
+  "titulo": "Deepfakes, golpes e engenharia social",
+  "qa": "99.2%",
   "data": "2026-11-30"
  },
  "drive_pendente": [],
