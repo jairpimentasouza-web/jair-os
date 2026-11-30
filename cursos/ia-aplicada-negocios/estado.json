@@ -59,10 +59,10 @@
   "A31",
   "A32",
   "A33",
-  "A34"
+  "A34",
+  "A35"
  ],
  "fila": [
-  "A35",
   "A36",
   "A37",
   "A38",
@@ -265,9 +265,9 @@
  ],
  "em_producao": null,
  "ultima_entrega": {
-  "id": "A34",
-  "titulo": "Lendo gráficos sem ser enganado",
-  "qa": "99.4%",
+  "id": "A35",
+  "titulo": "Amostra e pesquisa de satisfação",
+  "qa": "98.3%",
   "data": "2026-11-30"
  },
  "drive_pendente": [],
