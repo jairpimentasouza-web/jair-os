@@ -1,7 +1,7 @@
 :root{--navy:#14213D;--teal:#0F8B8D;--teal2:#0B5E60;--tealL:#E6F1F2;--or:#E76F51;--orL:#FDE8E2;--sand:#FFF6DF;--grey:#5B6470;--line:#D9E1E7}
 @page{size:A4;margin:22mm 17mm 20mm 19mm;
-  @top-left{content:string(cap);font:600 7.5pt Inter;color:#8A94A3;text-transform:uppercase;letter-spacing:.6pt;vertical-align:bottom;padding-bottom:4mm}
-  @top-right{content:"Formação em IA Aplicada a Negócios · Módulo 1";font:500 7.5pt Inter;color:#8A94A3;vertical-align:bottom;padding-bottom:4mm}
+  @top-left{content:"Formação em IA Aplicada a Negócios";font:600 7.5pt Inter;color:#8A94A3;text-transform:uppercase;letter-spacing:.6pt;vertical-align:bottom;padding-bottom:4mm}
+  @top-right{content:"Módulo 1 · Fundamentos e IA no escritório";font:500 7.5pt Inter;color:#8A94A3;vertical-align:bottom;padding-bottom:4mm}
   @bottom-right{content:counter(page);font:800 9pt Inter;color:#fff;background:var(--teal);width:10mm;height:6mm;text-align:center;margin-top:6mm}
   @bottom-left{content:"© Jair Gabriel Pimenta de Souza";font:500 7pt Inter;color:#A3ACB8;margin-top:6mm}}
 @page capa{margin:0;@top-left{content:none}@top-right{content:none}@bottom-right{content:none;background:none}@bottom-left{content:none}}
@@ -9,7 +9,7 @@
 @page:blank{@top-left{content:none}@top-right{content:none}}
 html{font-family:Inter,sans-serif;font-size:10pt;color:#1E2835;line-height:1.55}
 body{margin:0}
-.runcap{display:block;height:0;overflow:hidden;font-size:1px;color:transparent;string-set:cap content(text)}
+.runcap{position:absolute;left:-9999px;string-set:cap content(text)}
 p{margin:0 0 3.2mm;text-align:left;orphans:3;widows:3}
 strong{color:var(--navy)}
 a{color:var(--teal);text-decoration:none}
