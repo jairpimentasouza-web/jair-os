@@ -96,10 +96,10 @@
   "AP2-4",
   "AP2-5",
   "AP2-PDF",
-  "A51"
+  "A51",
+  "A52"
  ],
  "fila": [
-  "A52",
   "A53",
   "A54",
   "A55",
@@ -265,9 +265,9 @@
  ],
  "em_producao": null,
  "ultima_entrega": {
-  "id": "A51",
-  "titulo": "Tabela bem estruturada",
-  "qa": "98.6%",
+  "id": "A52",
+  "titulo": "Limpeza e padronização de dados",
+  "qa": "95.0%",
   "data": "2026-12-01"
  },
  "drive_pendente": [],
