@@ -103,10 +103,10 @@
   "A55",
   "A56",
   "A57",
-  "A58"
+  "A58",
+  "A59"
  ],
  "fila": [
-  "A59",
   "A60",
   "A61",
   "A62",
@@ -265,9 +265,9 @@
  ],
  "em_producao": null,
  "ultima_entrega": {
-  "id": "A58",
-  "titulo": "Conciliação de planilhas",
-  "qa": "97.6%",
+  "id": "A59",
+  "titulo": "Fluxo de caixa simples",
+  "qa": "97.8%",
   "data": "2026-12-01"
  },
  "drive_pendente": [],
