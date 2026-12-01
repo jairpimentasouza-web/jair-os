@@ -94,10 +94,10 @@
   "AP2-2",
   "AP2-3",
   "AP2-4",
-  "AP2-5"
+  "AP2-5",
+  "AP2-PDF"
  ],
  "fila": [
-  "AP2-PDF",
   "A51",
   "A52",
   "A53",
@@ -265,9 +265,10 @@
  ],
  "em_producao": null,
  "ultima_entrega": {
-  "id": "AP2-5",
-  "titulo": "Apostila M2 · Cap. 5 Diagnóstico de IA para um negócio real",
-  "qa": "contas conferidas em Python",
+  "id": "AP2-PDF",
+  "titulo": "Apostila do Módulo 2 em PDF (88 p.)",
+  "qa": "miniaturas conferidas; títulos e horas alinhados ao Plano do Curso",
+  "drive": "1pvjaKgc8IbNdZKf09W07WruW9FKAliga",
   "data": "2026-12-01"
  },
  "drive_pendente": [],
@@ -282,7 +283,5 @@
  "pendencias_jair": [
   "Trilha Claude (C1–C5/B1–B6): regravar com a interface REAL do claude.ai (conta só do curso, Chrome do curso no Asus, scripts em C:\\Users\\HOME1\\JairOS\\gravacao_claude). Aguardando o Jair criar/entrar na conta na janela aberta."
  ],
- "notas_tecnicas": [
-  "AP2-PDF: o cap. 4 do Módulo 2 usa blocos de código ``` — no build do módulo 2, adicionar 'fenced_code' em EXT e estilo para pre/code."
- ]
+ "notas_tecnicas": []
 }
