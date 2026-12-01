@@ -101,10 +101,10 @@
   "A53",
   "A54",
   "A55",
-  "A56"
+  "A56",
+  "A57"
  ],
  "fila": [
-  "A57",
   "A58",
   "A59",
   "A60",
@@ -265,9 +265,9 @@
  ],
  "em_producao": null,
  "ultima_entrega": {
-  "id": "A56",
-  "titulo": "Tabela dinâmica",
-  "qa": "99.1%",
+  "id": "A57",
+  "titulo": "Análise de dados com assistente de IA",
+  "qa": "99.4%",
   "data": "2026-12-01"
  },
  "drive_pendente": [],
