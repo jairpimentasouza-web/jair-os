@@ -280,7 +280,7 @@
   "I,V,S": "B*nus*Marketing*"
  },
  "pendencias_jair": [
-  "Trilha Claude (C1–C5/B1–B6): regravar com a interface REAL do claude.ai (conta só do curso, Chrome do curso no Asus, scripts em C:\\Users\\HOME1\\JairOS\\gravacao_claude). Aguardando o Jair criar/entrar na conta na janela aberta."
+  "PADRÃO NOVO (pedido do Jair em 30/11): aulas que apresentam IAs (Claude, ChatGPT, Gemini, Grok, Copilot, Perplexity) devem ser GRAVAÇÃO DE TELA REAL da interface, com cursor, cliques e narração explicando cada funcionalidade (referência: vídeo do Jair de 35 s navegando no claude.ai). Regravar trilhas B/C, G, M, P, X. Requisito: Jair entrar com contas do curso no Chrome do curso no Asus (perfil C:\\Users\\HOME1\\JairOS\\gravacao_claude\\perfil; janela aberta com as 6 páginas de login). Pipeline: Playwright no Asus grava (recordVideo + cursor visível) seguindo roteiro com marcas de tempo; narração Kokoro e legendas no container; montagem com ffmpeg no Asus."
  ],
  "notas_tecnicas": [
   "Apostila M2: Aula 58 ajustada (chave data-valor) após o PDF; regerar e reenviar o PDF do Módulo 2 ao fim das aulas do módulo."
