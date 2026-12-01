@@ -112,10 +112,10 @@
   "A64",
   "A65",
   "A66",
-  "A67"
+  "A67",
+  "A68"
  ],
  "fila": [
-  "A68",
   "A69",
   "A70",
   "A71",
@@ -265,9 +265,9 @@
  ],
  "em_producao": null,
  "ultima_entrega": {
-  "id": "A67",
-  "titulo": "Filtros e comparações",
-  "qa": "99.5%",
+  "id": "A68",
+  "titulo": "Metas e semáforos",
+  "qa": "98.0%",
   "data": "2026-12-01"
  },
  "drive_pendente": [],
