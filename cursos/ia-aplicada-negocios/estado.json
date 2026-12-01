@@ -113,10 +113,10 @@
   "A65",
   "A66",
   "A67",
-  "A68"
+  "A68",
+  "A69"
  ],
  "fila": [
-  "A69",
   "A70",
   "A71",
   "A72",
@@ -265,9 +265,9 @@
  ],
  "em_producao": null,
  "ultima_entrega": {
-  "id": "A68",
-  "titulo": "Metas e semáforos",
-  "qa": "98.0%",
+  "id": "A69",
+  "titulo": "Atualização automática",
+  "qa": "99.6%",
   "data": "2026-12-01"
  },
  "drive_pendente": [],
