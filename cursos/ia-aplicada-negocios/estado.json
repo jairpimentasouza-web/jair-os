@@ -114,10 +114,10 @@
   "A66",
   "A67",
   "A68",
-  "A69"
+  "A69",
+  "A70"
  ],
  "fila": [
-  "A70",
   "A71",
   "A72",
   "A73",
@@ -265,9 +265,9 @@
  ],
  "em_producao": null,
  "ultima_entrega": {
-  "id": "A69",
-  "titulo": "Atualização automática",
-  "qa": "99.6%",
+  "id": "A70",
+  "titulo": "Painel de 1 página (entrega)",
+  "qa": "99.1%",
   "data": "2026-12-01"
  },
  "drive_pendente": [],
