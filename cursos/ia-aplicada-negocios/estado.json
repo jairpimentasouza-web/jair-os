@@ -283,6 +283,7 @@
   "PADRÃO NOVO (pedido do Jair em 30/11): aulas que apresentam IAs (Claude, ChatGPT, Gemini, Grok, Copilot, Perplexity) devem ser GRAVAÇÃO DE TELA REAL da interface, com cursor, cliques e narração explicando cada funcionalidade (referência: vídeo do Jair de 35 s navegando no claude.ai). Regravar trilhas B/C, G, M, P, X. Requisito: Jair entrar com contas do curso no Chrome do curso no Asus (perfil C:\\Users\\HOME1\\JairOS\\gravacao_claude\\perfil; janela aberta com as 6 páginas de login). Pipeline: Playwright no Asus grava (recordVideo + cursor visível) seguindo roteiro com marcas de tempo; narração Kokoro e legendas no container; montagem com ffmpeg no Asus."
  ],
  "notas_tecnicas": [
-  "Apostila M2: Aula 58 ajustada (chave data-valor) após o PDF; regerar e reenviar o PDF do Módulo 2 ao fim das aulas do módulo."
+  "Apostila M2: Aula 58 ajustada (chave data-valor) após o PDF; regerar e reenviar o PDF do Módulo 2 ao fim das aulas do módulo.",
+  "Gravação real (01/12): sonda feita. Sem login funcionam ChatGPT, Gemini, Grok e Perplexity (gravar como convidado). Claude e Copilot exigem conta. Cadastro do Claude iniciado com jairpimenta.souza+cursoia@gmail.com via controle.js (Asus, comandos em cmd.txt, log em log.txt); o clique em 'Continuar com e-mail' deu timeout e a foto travou — retomar: reiniciar controle.js, usar 'tecla Enter' no campo de e-mail, ler o código no Gmail e digitá-lo. Scripts: gravar.js (roteiro JSON com marcas de tempo), sondar.js, comum.js (cursor visível, 1920x1080)."
  ]
 }
