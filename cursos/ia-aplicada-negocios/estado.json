@@ -117,10 +117,10 @@
   "A69",
   "A70",
   "A71",
-  "A72"
+  "A72",
+  "A73"
  ],
  "fila": [
-  "A73",
   "A74",
   "A75",
   "A76",
@@ -265,9 +265,9 @@
  ],
  "em_producao": null,
  "ultima_entrega": {
-  "id": "A72",
-  "titulo": "Calendário editorial",
-  "qa": "98.5%",
+  "id": "A73",
+  "titulo": "Textos e legendas com IA",
+  "qa": "99.7%",
   "data": "2026-12-01"
  },
  "drive_pendente": [],
