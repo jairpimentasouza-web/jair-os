@@ -115,10 +115,10 @@
   "A67",
   "A68",
   "A69",
-  "A70"
+  "A70",
+  "A71"
  ],
  "fila": [
-  "A71",
   "A72",
   "A73",
   "A74",
@@ -265,9 +265,9 @@
  ],
  "em_producao": null,
  "ultima_entrega": {
-  "id": "A70",
-  "titulo": "Painel de 1 página (entrega)",
-  "qa": "99.1%",
+  "id": "A71",
+  "titulo": "Público e persona do bairro",
+  "qa": "99.2%",
   "data": "2026-12-01"
  },
  "drive_pendente": [],
