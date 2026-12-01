@@ -80,6 +80,11 @@ ol.n li:before{content:counter(c);position:absolute;left:0;top:-2px;width:62px;h
 .capa .t{position:absolute;left:120px;top:260px;font-size:120px;font-weight:800;letter-spacing:-2px}
 .capa .s{position:absolute;left:120px;right:200px;top:420px;font-size:64px;font-weight:600;line-height:1.2}
 .capa .line{position:absolute;left:0;right:0;top:700px;height:12px;background:#E76F51}
+.tb{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 6px 24px rgba(20,33,61,.08)}
+.tb th{background:#14213D;color:#fff;font-weight:700;text-align:left;padding:16px 22px}
+.tb td{padding:12px 22px;border-top:1px solid #E3E8EE;font-weight:500}
+.tb tr.mk td{background:#FDE3DA;color:#B5431F;font-weight:700}
+.tb tr.ok td{background:#DDF3E4;color:#1F7A3A;font-weight:700}
 .capa .r{position:absolute;left:120px;top:740px;font-size:32px;color:#C9D3DD}
 """
 def e(t): return html.escape(t)
@@ -149,6 +154,17 @@ def corpo(c, s):
             li = "".join(f'<li style="margin-bottom:22px">{e(x)}</li>' for x in xs)
             return f'<div class="card{vis(st, s)}" style="background:{bg}"><h3 style="font-size:46px;font-weight:800;color:{cor};margin-bottom:28px">{tt}</h3><ul class="l" style="font-size:38px">{li}</ul></div>'
         return h + f'<div class="body"><div class="grid">{col(c.get("titulos", ["✔ Faz bem", "✘ Faz mal"])[0], c["bem"], *(("#B5431F", "#FDEEE9") if c.get("inverter") else ("#1F7A3A", "#EEF8F1")), 0)}{col(c.get("titulos", ["✔ Faz bem", "✘ Faz mal"])[1], c["mal"], *(("#1F7A3A", "#EEF8F1") if c.get("inverter") else ("#B5431F", "#FDEEE9")), 1)}</div></div>'
+    if t == "tabela":
+        n = len(c["linhas"]); fs = 34 if n <= 5 else (30 if n <= 7 else 26)
+        th = "".join(f"<th>{e(x)}</th>" for x in c["cabecalho"])
+        mk = c.get("marcar", []); ok = c.get("ok", []); sm = c.get("step_marcar", 1)
+        def cls(i):
+            if i in mk and s >= sm: return ' class="mk"'
+            if i in ok and s >= sm: return ' class="ok"'
+            return ""
+        trs = "".join(f"<tr{cls(i)}>" + "".join(f"<td>{e(str(v))}</td>" for v in row) + "</tr>" for i, row in enumerate(c["linhas"]))
+        nota = f'<div class="nota{vis(c.get("step_nota", 1), s)}" style="font-size:32px">{e(c["nota"])}</div>' if c.get("nota") else ""
+        return h + f'<div class="body" style="top:230px"><table class="tb" style="font-size:{fs}px">{"<tr>" + th + "</tr>"}{trs}</table></div>' + nota
     raise ValueError(t)
 
 def pagina(c, s):
