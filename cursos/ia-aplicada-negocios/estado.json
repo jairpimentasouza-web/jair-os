@@ -91,10 +91,10 @@
   "S1",
   "S2",
   "AP2-1",
-  "AP2-2"
+  "AP2-2",
+  "AP2-3"
  ],
  "fila": [
-  "AP2-3",
   "AP2-4",
   "AP2-5",
   "AP2-PDF",
@@ -265,9 +265,9 @@
  ],
  "em_producao": null,
  "ultima_entrega": {
-  "id": "AP2-2",
-  "titulo": "Apostila M2 · Cap. 2 Indicadores e painéis de gestão",
-  "qa": "contas conferidas em Python",
+  "id": "AP2-3",
+  "titulo": "Apostila M2 · Cap. 3 Marketing digital local com IA",
+  "qa": "contas conferidas; regras do Google e do CapCut conferidas nas fontes oficiais",
   "data": "2026-12-01"
  },
  "drive_pendente": [],
