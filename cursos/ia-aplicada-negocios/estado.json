@@ -118,10 +118,10 @@
   "A70",
   "A71",
   "A72",
-  "A73"
+  "A73",
+  "A74"
  ],
  "fila": [
-  "A74",
   "A75",
   "A76",
   "A77",
@@ -265,9 +265,9 @@
  ],
  "em_producao": null,
  "ultima_entrega": {
-  "id": "A73",
-  "titulo": "Textos e legendas com IA",
-  "qa": "99.7%",
+  "id": "A74",
+  "titulo": "Roteiros de vídeos curtos",
+  "qa": "99.3%",
   "data": "2026-12-01"
  },
  "drive_pendente": [],
