@@ -122,10 +122,10 @@
   "A74",
   "A75",
   "A76",
-  "A77"
+  "A77",
+  "A78"
  ],
  "fila": [
-  "A78",
   "A79",
   "A80",
   "A81",
@@ -265,9 +265,9 @@
  ],
  "em_producao": null,
  "ultima_entrega": {
-  "id": "A77",
-  "titulo": "Google Perfil da Empresa e avaliações",
-  "qa": "99.2%",
+  "id": "A78",
+  "titulo": "Anúncio local de baixo custo",
+  "qa": "96.8%",
   "data": "2026-12-01"
  },
  "drive_pendente": [],
@@ -289,6 +289,7 @@
   "2026-12-01: Asus offline; juntar também A74 (3 partes, 6112567 bytes).",
   "2026-12-01: Asus offline; juntar também A75 (3 partes, 5844169 bytes).",
   "2026-12-01: Asus offline; juntar também A76 (2 partes, 4590281 bytes).",
-  "2026-12-01: Asus offline; juntar também A77 (3 partes, 6171307 bytes)."
+  "2026-12-01: Asus offline; juntar também A77 (3 partes, 6171307 bytes).",
+  "2026-12-01: Asus offline; juntar também A78 (3 partes, 6499528 bytes)."
  ]
 }
