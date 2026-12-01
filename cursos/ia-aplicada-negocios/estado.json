@@ -116,10 +116,10 @@
   "A68",
   "A69",
   "A70",
-  "A71"
+  "A71",
+  "A72"
  ],
  "fila": [
-  "A72",
   "A73",
   "A74",
   "A75",
@@ -265,9 +265,9 @@
  ],
  "em_producao": null,
  "ultima_entrega": {
-  "id": "A71",
-  "titulo": "Público e persona do bairro",
-  "qa": "99.2%",
+  "id": "A72",
+  "titulo": "Calendário editorial",
+  "qa": "98.5%",
   "data": "2026-12-01"
  },
  "drive_pendente": [],
