@@ -102,10 +102,10 @@
   "A54",
   "A55",
   "A56",
-  "A57"
+  "A57",
+  "A58"
  ],
  "fila": [
-  "A58",
   "A59",
   "A60",
   "A61",
@@ -265,9 +265,9 @@
  ],
  "em_producao": null,
  "ultima_entrega": {
-  "id": "A57",
-  "titulo": "Análise de dados com assistente de IA",
-  "qa": "99.4%",
+  "id": "A58",
+  "titulo": "Conciliação de planilhas",
+  "qa": "97.6%",
   "data": "2026-12-01"
  },
  "drive_pendente": [],
