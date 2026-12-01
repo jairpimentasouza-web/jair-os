@@ -98,10 +98,10 @@
   "AP2-PDF",
   "A51",
   "A52",
-  "A53"
+  "A53",
+  "A54"
  ],
  "fila": [
-  "A54",
   "A55",
   "A56",
   "A57",
@@ -265,9 +265,9 @@
  ],
  "em_producao": null,
  "ultima_entrega": {
-  "id": "A53",
-  "titulo": "PROCX e PROCV",
-  "qa": "94.7%",
+  "id": "A54",
+  "titulo": "SE e condições",
+  "qa": "94.4%",
   "data": "2026-12-01"
  },
  "drive_pendente": [],
