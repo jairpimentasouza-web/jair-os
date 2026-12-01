@@ -1,0 +1,23 @@
+AULA = "Aula 70"
+CENAS = [
+ {"tipo": "capa", "kicker": "FORMAÇÃO EM IA APLICADA A NEGÓCIOS", "titulo": "Aula 70", "sub": "Painel de 1 página (entrega)",
+  "rodape": "Prof. Jair Pimenta  ·  Módulo 2  ·  Painéis e indicadores",
+  "steps": ["Olá! Bem-vindo à Aula 70, a entrega do componente de painéis. Hoje você junta indicadores, gráficos, filtros e metas num painel de uma página, que o dono entende em um minuto."]},
+ {"tipo": "lista", "titulo": "A estrutura do painel de 1 página", "numerada": True,
+  "itens": ["Topo: 5 cartões de número, cada um com meta", "Meio: faturamento mês a mês (linhas) e por dentista (barras)", "Base: os 5 procedimentos que mais faturaram", "Filtros: período e dentista", "Rodapé: fonte dos dados e data da última conferência"],
+  "steps": ["O painel tem cinco faixas.", "No topo, cinco cartões de número, cada um com a sua meta: faturamento, ticket médio, faltas com semáforo, ocupação e recompra.",
+            "No meio, o faturamento mês a mês, em linhas, e por dentista, em barras.", "Na base, uma tabela com os cinco procedimentos que mais faturaram.", "Os filtros de período e de dentista.",
+            "E no rodapé, a fonte dos dados e a data da última conferência."]},
+ {"tipo": "chat", "titulo": "A leitura do painel para o dono", "cor": "verde",
+  "pedido": "Com base nestes indicadores de outubro da Clínica Sorriso [faturamento R$ 18.500, +9,5% sobre setembro; faltas 15%; ocupação 50%], escreva para o dono um resumo de no máximo 6 linhas: o que melhorou, o que piorou e uma ação prioritária. Não invente números.",
+  "resposta": "O faturamento cresceu 9,5% sobre setembro. As faltas estão em 15%, no amarelo, e metade da agenda ficou vazia. Ação prioritária: lembrete na véspera para reduzir as faltas a 10% em três meses.",
+  "aviso": "Exemplo ilustrativo. Confira cada número com o painel antes de enviar",
+  "steps": ["O painel vem acompanhado de uma leitura curta para o dono. Peça à inteligência artificial um resumo de até seis linhas: o que melhorou, o que piorou e uma ação prioritária, sem inventar números.",
+            "Confira cada número da resposta com o painel antes de enviar."]},
+ {"tipo": "regra", "titulo": "Entrega do componente", "frase": "Entregue o painel de gestão de um negócio-exemplo ou real, com autorização e sem dados pessoais.",
+  "itens": ["Indicadores com fórmula, fonte e meta", "Planilha ligada a formulário ou rotina de registro", "Painel de 1 página, nota de conferência e leitura para o dono"],
+  "steps": ["A entrega do componente: o painel de gestão de um negócio-exemplo ou real, com autorização e sem dados pessoais.",
+            "Inclua a lista de indicadores, com fórmula, fonte e meta, a planilha ligada a um formulário, o painel de uma página, a nota de conferência e a leitura para o dono. Parabéns: você fechou o componente de painéis!"]},
+ {"tipo": "capa", "kicker": "PRÓXIMO COMPONENTE · MARKETING E CONTEÚDO", "titulo": "Aula 71", "sub": "Público e persona do bairro", "rodape": "Te vejo lá!  ·  Prof. Jair Pimenta",
+  "steps": ["Na próxima aula começa o componente de marketing digital e conteúdo com inteligência artificial, com o público e a persona do bairro. Te vejo lá. Um abraço!"]},
+]
