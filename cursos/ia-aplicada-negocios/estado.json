@@ -111,10 +111,10 @@
   "A63",
   "A64",
   "A65",
-  "A66"
+  "A66",
+  "A67"
  ],
  "fila": [
-  "A67",
   "A68",
   "A69",
   "A70",
@@ -265,9 +265,9 @@
  ],
  "em_producao": null,
  "ultima_entrega": {
-  "id": "A66",
-  "titulo": "Conectando o painel à planilha",
-  "qa": "100%",
+  "id": "A67",
+  "titulo": "Filtros e comparações",
+  "qa": "99.5%",
   "data": "2026-12-01"
  },
  "drive_pendente": [],
