@@ -100,10 +100,10 @@
   "A52",
   "A53",
   "A54",
-  "A55"
+  "A55",
+  "A56"
  ],
  "fila": [
-  "A56",
   "A57",
   "A58",
   "A59",
@@ -265,9 +265,9 @@
  ],
  "em_producao": null,
  "ultima_entrega": {
-  "id": "A55",
-  "titulo": "SOMASES e CONT.SES",
-  "qa": "96.6%",
+  "id": "A56",
+  "titulo": "Tabela dinâmica",
+  "qa": "99.1%",
   "data": "2026-12-01"
  },
  "drive_pendente": [],
