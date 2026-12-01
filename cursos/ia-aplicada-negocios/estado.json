@@ -105,10 +105,10 @@
   "A57",
   "A58",
   "A59",
-  "A60"
+  "A60",
+  "A61"
  ],
  "fila": [
-  "A61",
   "A62",
   "A63",
   "A64",
@@ -265,8 +265,8 @@
  ],
  "em_producao": null,
  "ultima_entrega": {
-  "id": "A60",
-  "titulo": "Relatório mensal da clínica-exemplo (entrega)",
+  "id": "A61",
+  "titulo": "O que medir num pequeno negócio",
   "qa": "99.7%",
   "data": "2026-12-01"
  },
