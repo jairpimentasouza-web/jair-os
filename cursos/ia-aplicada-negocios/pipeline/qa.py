@@ -9,6 +9,7 @@ hyp = " ".join(s.text for s in segs)
 def norm(t):
     t = unicodedata.normalize("NFKD", t.lower()); t = "".join(ch for ch in t if not unicodedata.combining(ch))
     t = re.sub(r"chatgpt", "chat gpt", t)
+    t = re.sub(r"\bproc ?([xv])\b", r"proc\1", t)
     from num2words import num2words
     t = re.sub(r"e-?mail", "e mail", t)
     t = re.sub(r"r\$ ?(\d+),(\d\d)", lambda m: f"{m.group(1)} reais e {int(m.group(2))} centavos", t)
