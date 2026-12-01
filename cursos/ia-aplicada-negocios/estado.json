@@ -92,10 +92,10 @@
   "S2",
   "AP2-1",
   "AP2-2",
-  "AP2-3"
+  "AP2-3",
+  "AP2-4"
  ],
  "fila": [
-  "AP2-4",
   "AP2-5",
   "AP2-PDF",
   "A51",
@@ -265,9 +265,9 @@
  ],
  "em_producao": null,
  "ultima_entrega": {
-  "id": "AP2-3",
-  "titulo": "Apostila M2 · Cap. 3 Marketing digital local com IA",
-  "qa": "contas conferidas; regras do Google e do CapCut conferidas nas fontes oficiais",
+  "id": "AP2-4",
+  "titulo": "Apostila M2 · Cap. 4 Lógica de programação com Python",
+  "qa": "todos os códigos executados e saídas conferidas",
   "data": "2026-12-01"
  },
  "drive_pendente": [],
@@ -281,5 +281,8 @@
  },
  "pendencias_jair": [
   "Trilha Claude (C1–C5/B1–B6): regravar com a interface REAL do claude.ai (conta só do curso, Chrome do curso no Asus, scripts em C:\\Users\\HOME1\\JairOS\\gravacao_claude). Aguardando o Jair criar/entrar na conta na janela aberta."
+ ],
+ "notas_tecnicas": [
+  "AP2-PDF: o cap. 4 do Módulo 2 usa blocos de código ``` — no build do módulo 2, adicionar 'fenced_code' em EXT e estilo para pre/code."
  ]
 }
