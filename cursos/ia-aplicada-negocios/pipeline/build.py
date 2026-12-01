@@ -155,7 +155,7 @@ def corpo(c, s):
             return f'<div class="card{vis(st, s)}" style="background:{bg}"><h3 style="font-size:46px;font-weight:800;color:{cor};margin-bottom:28px">{tt}</h3><ul class="l" style="font-size:38px">{li}</ul></div>'
         return h + f'<div class="body"><div class="grid">{col(c.get("titulos", ["✔ Faz bem", "✘ Faz mal"])[0], c["bem"], *(("#B5431F", "#FDEEE9") if c.get("inverter") else ("#1F7A3A", "#EEF8F1")), 0)}{col(c.get("titulos", ["✔ Faz bem", "✘ Faz mal"])[1], c["mal"], *(("#1F7A3A", "#EEF8F1") if c.get("inverter") else ("#B5431F", "#FDEEE9")), 1)}</div></div>'
     if t == "tabela":
-        n = len(c["linhas"]); fs = 34 if n <= 5 else (30 if n <= 7 else 26)
+        n = len(c["linhas"]); fs = 34 if n <= 5 else (31 if n <= 8 else 26)
         th = "".join(f"<th>{e(x)}</th>" for x in c["cabecalho"])
         mk = c.get("marcar", []); ok = c.get("ok", []); sm = c.get("step_marcar", 1)
         def cls(i):
