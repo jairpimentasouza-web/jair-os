@@ -10,6 +10,8 @@ def norm(t):
     t = unicodedata.normalize("NFKD", t.lower()); t = "".join(ch for ch in t if not unicodedata.combining(ch))
     t = re.sub(r"chatgpt", "chat gpt", t)
     t = re.sub(r"\bproc ?([xv])\b", r"proc\1", t)
+    t = re.sub(r"\b(t[ií]quete|ticat|tiquet)\b", "ticket", t)
+    t = re.sub(r"\b(duz|trez|quatroc|quinh|seisc|setec|oitoc|novec)entas\b", r"\1entos", t)
     t = re.sub(r"\b[sc][eé]s\b", "ses", t)
     t = re.sub(r"\bsoma ses\b", "somases", t)
     t = re.sub(r"\bconte? (ponto )?ses\b", "cont ponto ses", t)
