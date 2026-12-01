@@ -108,10 +108,10 @@
   "A60",
   "A61",
   "A62",
-  "A63"
+  "A63",
+  "A64"
  ],
  "fila": [
-  "A64",
   "A65",
   "A66",
   "A67",
@@ -265,9 +265,9 @@
  ],
  "em_producao": null,
  "ultima_entrega": {
-  "id": "A63",
-  "titulo": "Faltas e ocupação de agenda",
-  "qa": "98.9%",
+  "id": "A64",
+  "titulo": "Escolhendo o gráfico certo",
+  "qa": "97.6%",
   "data": "2026-12-01"
  },
  "drive_pendente": [],
