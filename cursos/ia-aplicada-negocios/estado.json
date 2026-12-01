@@ -93,10 +93,10 @@
   "AP2-1",
   "AP2-2",
   "AP2-3",
-  "AP2-4"
+  "AP2-4",
+  "AP2-5"
  ],
  "fila": [
-  "AP2-5",
   "AP2-PDF",
   "A51",
   "A52",
@@ -265,9 +265,9 @@
  ],
  "em_producao": null,
  "ultima_entrega": {
-  "id": "AP2-4",
-  "titulo": "Apostila M2 · Cap. 4 Lógica de programação com Python",
-  "qa": "todos os códigos executados e saídas conferidas",
+  "id": "AP2-5",
+  "titulo": "Apostila M2 · Cap. 5 Diagnóstico de IA para um negócio real",
+  "qa": "contas conferidas em Python",
   "data": "2026-12-01"
  },
  "drive_pendente": [],
