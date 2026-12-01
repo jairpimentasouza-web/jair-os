@@ -95,10 +95,10 @@
   "AP2-3",
   "AP2-4",
   "AP2-5",
-  "AP2-PDF"
+  "AP2-PDF",
+  "A51"
  ],
  "fila": [
-  "A51",
   "A52",
   "A53",
   "A54",
@@ -265,10 +265,9 @@
  ],
  "em_producao": null,
  "ultima_entrega": {
-  "id": "AP2-PDF",
-  "titulo": "Apostila do Módulo 2 em PDF (88 p.)",
-  "qa": "miniaturas conferidas; títulos e horas alinhados ao Plano do Curso",
-  "drive": "1pvjaKgc8IbNdZKf09W07WruW9FKAliga",
+  "id": "A51",
+  "titulo": "Tabela bem estruturada",
+  "qa": "98.6%",
   "data": "2026-12-01"
  },
  "drive_pendente": [],
