@@ -2,7 +2,7 @@ AULA = "Aula 54"
 CENAS = [
  {"tipo": "capa", "kicker": "FORMAÇÃO EM IA APLICADA A NEGÓCIOS", "titulo": "Aula 54", "sub": "SE e condições",
   "rodape": "Prof. Jair Pimenta  ·  Módulo 2  ·  Planilhas e análise de dados",
-  "steps": ["Olá! Bem-vindo à Aula 54. Hoje a planilha começa a tomar decisões sozinha, com a função SE e as condições E e OU."]},
+  "steps": ["Olá! Bem-vindo à Aula 54. Hoje a planilha começa a tomar decisões sozinha, com a função SE e as condições E, e OU."]},
  {"tipo": "definicao", "titulo": "A função SE",
   "definicao": "=SE(teste; valor se verdadeiro; valor se falso)",
   "itens": ["Teste: uma pergunta de sim ou não", "Se a resposta for sim, mostra o primeiro valor", "Se for não, mostra o segundo"],
