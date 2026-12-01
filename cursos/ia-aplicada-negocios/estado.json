@@ -109,10 +109,10 @@
   "A61",
   "A62",
   "A63",
-  "A64"
+  "A64",
+  "A65"
  ],
  "fila": [
-  "A65",
   "A66",
   "A67",
   "A68",
@@ -265,9 +265,9 @@
  ],
  "em_producao": null,
  "ultima_entrega": {
-  "id": "A64",
-  "titulo": "Escolhendo o gráfico certo",
-  "qa": "97.6%",
+  "id": "A65",
+  "titulo": "Looker Studio: primeiro painel",
+  "qa": "98.4%",
   "data": "2026-12-01"
  },
  "drive_pendente": [],
