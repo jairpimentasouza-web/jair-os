@@ -110,10 +110,10 @@
   "A62",
   "A63",
   "A64",
-  "A65"
+  "A65",
+  "A66"
  ],
  "fila": [
-  "A66",
   "A67",
   "A68",
   "A69",
@@ -265,9 +265,9 @@
  ],
  "em_producao": null,
  "ultima_entrega": {
-  "id": "A65",
-  "titulo": "Looker Studio: primeiro painel",
-  "qa": "98.4%",
+  "id": "A66",
+  "titulo": "Conectando o painel à planilha",
+  "qa": "100%",
   "data": "2026-12-01"
  },
  "drive_pendente": [],
