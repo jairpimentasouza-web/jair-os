@@ -120,10 +120,10 @@
   "A72",
   "A73",
   "A74",
-  "A75"
+  "A75",
+  "A76"
  ],
  "fila": [
-  "A76",
   "A77",
   "A78",
   "A79",
@@ -265,9 +265,9 @@
  ],
  "em_producao": null,
  "ultima_entrega": {
-  "id": "A75",
-  "titulo": "Imagens com IA e Canva",
-  "qa": "97.7%",
+  "id": "A76",
+  "titulo": "Edição de vídeo curto com CapCut",
+  "qa": "98.7%",
   "data": "2026-12-01"
  },
  "drive_pendente": [],
@@ -287,6 +287,7 @@
   "Gravação real (01/12): sonda feita. Sem login funcionam ChatGPT, Gemini, Grok e Perplexity (gravar como convidado). Claude e Copilot exigem conta. Cadastro do Claude iniciado com jairpimenta.souza+cursoia@gmail.com via controle.js (Asus, comandos em cmd.txt, log em log.txt); o clique em 'Continuar com e-mail' deu timeout e a foto travou — retomar: reiniciar controle.js, usar 'tecla Enter' no campo de e-mail, ler o código no Gmail e digitá-lo. Scripts: gravar.js (roteiro JSON com marcas de tempo), sondar.js, comum.js (cursor visível, 1920x1080).",
   "2026-12-01: Asus offline; juntar no Asus as partes no Drive de A73 (3 partes, 6254690 bytes) e confirmar A72 (2 partes, 5714826).",
   "2026-12-01: Asus offline; juntar também A74 (3 partes, 6112567 bytes).",
-  "2026-12-01: Asus offline; juntar também A75 (3 partes, 5844169 bytes)."
+  "2026-12-01: Asus offline; juntar também A75 (3 partes, 5844169 bytes).",
+  "2026-12-01: Asus offline; juntar também A76 (2 partes, 4590281 bytes)."
  ]
 }

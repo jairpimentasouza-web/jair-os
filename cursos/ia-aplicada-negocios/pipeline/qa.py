@@ -11,6 +11,7 @@ def norm(t):
     t = re.sub(r"chatgpt", "chat gpt", t)
     t = re.sub(r"\bproc ?([xv])\b", r"proc\1", t)
     t = re.sub(r"\b(k[eê]nva|kenva|canvas?)\b", "canva", t)
+    t = re.sub(r"\bcap ?c[aâ]t\b", "capcut", t)
     t = re.sub(r"\b(t[ií]quete|ticat|tiquet)\b", "ticket", t)
     t = re.sub(r"\b(duz|trez|quatroc|quinh|seisc|setec|oitoc|novec)entas\b", r"\1entos", t)
     t = re.sub(r"\b[sc][eé]s\b", "ses", t)
