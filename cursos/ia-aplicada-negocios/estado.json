@@ -124,10 +124,10 @@
   "A76",
   "A77",
   "A78",
-  "A79"
+  "A79",
+  "A80"
  ],
  "fila": [
-  "A80",
   "A81",
   "A82",
   "A83",
@@ -265,10 +265,10 @@
  ],
  "em_producao": null,
  "ultima_entrega": {
-  "id": "A79",
-  "titulo": "Direitos de imagem e de marca",
-  "qa": "97.9%",
-  "data": "2026-12-01"
+  "id": "A80",
+  "titulo": "Calendário de 30 dias (entrega)",
+  "qa": "96.7%",
+  "data": "2026-12-02"
  },
  "drive_pendente": [],
  "drive_pastas": {
@@ -291,6 +291,7 @@
   "2026-12-01: Asus offline; juntar também A76 (2 partes, 4590281 bytes).",
   "2026-12-01: Asus offline; juntar também A77 (3 partes, 6171307 bytes).",
   "2026-12-01: Asus offline; juntar também A78 (3 partes, 6499528 bytes).",
-  "2026-12-01: Asus offline; juntar também A79 (2 partes, 5420486 bytes)."
+  "2026-12-01: Asus offline; juntar também A79 (2 partes, 5420486 bytes).",
+  "2026-12-02: Asus offline; juntar também A80 (3 partes, 6405429 bytes)."
  ]
 }
