@@ -14,6 +14,8 @@ def norm(t):
     t = re.sub(r"\bcap ?c[aâ]t\b", "capcut", t)
     t = re.sub(r"\br\$ ?([\d.,]+)", r"\1 reais", t)
     t = re.sub(r"\bse nao\b", "senao", t)
+    t = re.sub(r"\b(ritarn|retorn|return|riturn|reton)\b", "return", t)
+    t = re.sub(r"\b(raund|round|rawnd)\b", "round", t)
     t = re.sub(r"\b(fore|four|fur)\b", "for", t)
     t = re.sub(r"\b(wile|uaile|uaiou|wale|uail|whale|wail)\b", "while", t)
     t = re.sub(r"\b(elf|eleif)\b", "elif", t)
