@@ -14,6 +14,7 @@ def norm(t):
     t = re.sub(r"\bcap ?c[aâ]t\b", "capcut", t)
     t = re.sub(r"\br\$ ?([\d.,]+)", r"\1 reais", t)
     t = re.sub(r"\bse nao\b", "senao", t)
+    t = re.sub(r"\b(acert|assert|asert|a cert)\b", "assert", t)
     t = re.sub(r"\b(djeison|jason|jaison|dieison|jeison)\b", "json", t)
     t = re.sub(r"\b(damps|dumps|dumbs)\b", "dumps", t)
     t = re.sub(r"\b(louds|loads|lods)\b", "loads", t)
