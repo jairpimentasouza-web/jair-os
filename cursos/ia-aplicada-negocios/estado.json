@@ -128,10 +128,10 @@
     "A80",
     "A81",
     "A82",
-    "A83"
+    "A83",
+    "A84"
   ],
   "fila": [
-    "A84",
     "A85",
     "A86",
     "A87",
@@ -265,9 +265,9 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A83",
-    "titulo": "Variáveis e tipos",
-    "qa": "97.4%",
+    "id": "A84",
+    "titulo": "Decisões com if",
+    "qa": "97.1%",
     "data": "2026-12-05"
   },
   "drive_pendente": [],
@@ -296,6 +296,7 @@
     "A81: junção Asus pendente (2 partes, 5513932 bytes) — Asus offline",
     "A82: junção Asus pendente (2 partes, 4622862 bytes) — Asus offline",
     "Pipeline: novo tipo de cena \"codigo\" (codigo, saida, rot_saida, nota, step_saida, step_nota) para aulas de Python",
-    "A83: junção Asus pendente (2 partes, 5752296 bytes) — Asus offline"
+    "A83: junção Asus pendente (2 partes, 5752296 bytes) — Asus offline",
+    "A84: junção Asus pendente (2 partes, 5341271 bytes) — Asus offline"
   ]
 }
