@@ -132,10 +132,10 @@
     "A84",
     "A85",
     "A86",
-    "A87"
+    "A87",
+    "A88"
   ],
   "fila": [
-    "A88",
     "A89",
     "A90",
     "A91",
@@ -265,9 +265,9 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A87",
-    "titulo": "Listas e dicionários",
-    "qa": "98.9%",
+    "id": "A88",
+    "titulo": "Lendo planilhas e CSV",
+    "qa": "96.0%",
     "data": "2026-12-05"
   },
   "drive_pendente": [],
@@ -300,6 +300,7 @@
     "A84: junção Asus pendente (2 partes, 5341271 bytes) — Asus offline",
     "A85: junção Asus pendente (2 partes, 5478233 bytes) — Asus offline",
     "A86: junção Asus pendente (3 partes, 5850379 bytes) — Asus offline",
-    "A87: junção Asus pendente (2 partes, 4884613 bytes) — Asus offline"
+    "A87: junção Asus pendente (2 partes, 4884613 bytes) — Asus offline",
+    "A88: junção Asus pendente (3 partes, 6093427 bytes) — Asus offline"
   ]
 }
