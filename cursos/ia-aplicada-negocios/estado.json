@@ -135,10 +135,10 @@
     "A87",
     "A88",
     "A89",
-    "A90"
+    "A90",
+    "A91"
   ],
   "fila": [
-    "A91",
     "A92",
     "A93",
     "A94",
@@ -265,9 +265,9 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A90",
-    "titulo": "JSON: a língua das integrações",
-    "qa": "98.0%",
+    "id": "A91",
+    "titulo": "Pedindo código à IA do jeito certo",
+    "qa": "96.8%",
     "data": "2026-12-05"
   },
   "drive_pendente": [],
@@ -304,6 +304,7 @@
     "A88: junção Asus pendente (3 partes, 6093427 bytes) — Asus offline",
     "A89: junção Asus pendente (2 partes, 5661400 bytes) — Asus offline",
     "Apostila M2 cap4 (Aula 89): soma corrigida para round(df[\"valor\"].sum(), 2) — sem round imprime 1298.6999999999998; regenerar PDF do Módulo 2",
-    "A90: junção Asus pendente (2 partes, 4920207 bytes) — Asus offline"
+    "A90: junção Asus pendente (2 partes, 4920207 bytes) — Asus offline",
+    "A91: junção Asus pendente (2 partes, 5221731 bytes)"
   ]
 }
