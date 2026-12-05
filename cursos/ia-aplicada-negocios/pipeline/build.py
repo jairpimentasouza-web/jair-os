@@ -15,7 +15,7 @@ PAUSA_FRASE, PAUSA_STEP, PAUSA_CENA = 0.28, 0.45, 0.55
 TAG = f"{mod.AULA}  ·  Formação em IA Aplicada a Negócios"
 
 # ---------- pronúncia (a legenda mantém a grafia correta) ----------
-FALA = [(r"\bIA\b", "I.A."), (r"\bWhatsApp\b", "uótsap"), (r"\bTI\b", "tê í"), (r"\bPython\b", "Páiton"), (r"\bColab\b", "Côlab"),
+FALA = [(r"\bIA\b", "I.A."), (r"\bWhatsApp\b", "uótsap"), (r"\bTI\b", "tê í"), (r"\bPython\b", "Páiton"), (r"\bColab\b", "Côlab"), (r"\bprint\b", "prínt"),
         (r"\bChatGPT\b", "tchat gê pê tê"), (r"\bFree\b", "Frí"), (r"\bLooker Studio\b", "Lúker Stúdio"), (r"\bData Studio\b", "Dêita Stúdio"), (r"\b[Tt]icket\b", "tíquete"), (r"\bSOMASES\b", "Soma Sés"), (r"\bCONT\.SES\b", "Cont ponto Sés"), (r"\bSES\b", "Sés"), (r"\bPROCX\b", "Próc Xis"), (r"\bPROCV\b", "Próc Vê"), (r"\bNotebook\b", "Nôutbuk"), (r"\bElevenLabs\b", "Iléven Lébs"), (r"\bpodcast\b", "pódquest"), (r"\bHeyGen\b", "Rêi Djén"), (r"\bCapCut\b", "Kép Kât"), (r"\breel\b", "ríl"), (r"\bAleph\b", "Álef"), (r"\bGen\b", "Djén"), (r"\bGemini Omni\b", "Djêmini Ómni"), (r"\bOmni\b", "Ómni"), (r"\bDeepMind\b", "Dípmáind"), (r"\bFlow\b", "Flôu"), (r"\bVeo\b", "Vêo"), (r"\breels\b", "ríls"), (r"\bAPI\b", "á pê í"), (r"\bSora\b", "Sóra"), (r"\bRunway\b", "Rânuei"),  (r"\bAdobe Stock\b", "Adôubi Stók"), (r"\bAdobe\b", "Adôubi"), (r"\bFirefly\b", "Fáierflai"), (r"\bMidjourney\b", "Midijórni"), (r"\bIdeogram\b", "Idiogram"), (r"\bMagic Studio\b", "Méjic Stúdio"), (r"\bMagic Design\b", "Méjic Dizáin"), (r"\bMagic Write\b", "Méjic Ráite"), (r"\bAdobe Firefly\b", "Adôubi Fáierflai"), (r"\bstory\b", "stóri"), (r"\bC2PA\b", "cê dois pê á"), (r"\bNano Banana\b", "Nânou Banâna"), (r"\bSynthID\b", "Sínti ai dí"), (r"\bInstagram\b", "Ínstagram"), (r"\bDeepfakes\b", "dípfeiks"), (r"\b[Dd]eepfake\b", "dípfeik"), (r"\bCNPJ\b", "cê ene pê jota"), (r"\bLGPD\b", "éle gê pê dê"), (r"\bANPD\b", "á ene pê dê"), (r"\bCPF\b", "cê pê éfe"), (r"draw\.io", "dróu ponto ió"), (r"\bMiro\b", "Míro"), (r"\bCanva\b", "Kênva"), (r"\bmarkup\b", "márcap"), (r"\bPix\b", "Píx"), (r"\bNotebookLM\b", "Nôutbuk éle ême"), (r"\bOneDrive\b", "Uân Dráive"), (r"\bDrive\b", "Dráive"), (r"\bSuperGrok\b", "Súper Grók"), (r"\bTwitter\b", "Tuíter"), (r"\bxAI\b", "écs êi ai"), (r"\bGrok\b", "Grók"), (r"\bMax\b", "Méks"), (r"\bPersonal\b", "Pérsonal"), (r"\bFamily\b", "Fémili"), (r"\bPerplexity\b", "Perpléksiti"), (r"\bOffice\b", "Ófis"), (r"copilot\.microsoft\.com", "côpailót ponto máicrosoft ponto com"), (r"\bWord\b", "Uórd"), (r"\bExcel\b", "Écsel"), (r"\bOutlook\b", "Áutluk"), (r"\bHotmail\b", "Rótmeil"), (r"\bPowerPoint\b", "Páuer Póint"), (r"\bCopilot\b", "Côpailót"), (r"\bMicrosoft\b", "Máicrosoft"), (r"\bWindows\b", "Uíndous"), (r"\bEdge\b", "Édj"), (r"\bAI\b", "êi ai"), (r"\bOne\b", "Uân"), (r"\bPlay\b", "Plêi"), (r"gemini\.google\.com", "djêmini ponto gúgol ponto com"), (r"\bGemini\b", "Djêmini"), (r"\bGems\b", "Djéms"), (r"\bGoogle\b", "Gúgol"), (r"\bGmail\b", "Djimêil"), (r"\bAndroid\b", "Andróid"), (r"\bWorkspace\b", "Uôrkspeis"), (r"\bBusiness\b", "Bíznes"), (r"\bPlus\b", "Plâs"), (r"\bGo\b", "Gôu"), (r"chatgpt\.com/pricing", "tchat gê pê tê ponto com barra práicin"), (r"\bGPTs\b", "gê pê tês"), (r"\bGPT\b", "gê pê tê"), (r"\bOpenAI\b", "Ópen êi ai"), (r"chatgpt\.com", "tchat gê pê tê ponto com"), (r"\bfew-shot\b", "fiu xót"), (r"\bTeam\b", "Tím"), (r"\bEnterprise\b", "Énterpraiz"), (r"\bpricing\b", "práicin"), (r"\bPremium\b", "Prímium"), (r"\bUltra\b", "Últra"), (r"\bBAIRRO\b", "Bairro"), (r"R\$ ?(\d+)", r"\1 reais")]
 def fala(t):
     for a, b in FALA: t = re.sub(a, b, t)
@@ -69,6 +69,11 @@ ol.n li:before{content:counter(c);position:absolute;left:0;top:-2px;width:62px;h
 .bub{border-radius:22px;padding:24px 32px;font-size:33px;line-height:1.38;max-width:1350px}
 .me{align-self:flex-end;background:#D7F5DD} .ai{align-self:flex-start;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.06)}
 .me.long{font-size:27px}
+.cod{background:#1E2430;color:#E6EDF3;border-radius:22px;padding:40px 48px;font:500 40px/1.5 "DejaVu Sans Mono",monospace;white-space:pre;margin-bottom:36px}
+.cod .pr{color:#7EE787}
+.saida{background:#fff;border-left:10px solid #0F8B8D;border-radius:14px;padding:28px 40px;font:500 38px/1.45 "DejaVu Sans Mono",monospace;white-space:pre;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.saida .who{font-family:sans-serif}
+.cnota{font-size:34px;font-weight:600;margin-top:34px;color:#B5431F}
 .aviso{font-size:30px;font-weight:700;padding:14px 26px;border-radius:12px;align-self:flex-start}
 .aviso.laranja{background:#FDE3DA;color:#B5431F} .aviso.verde{background:#DDF3E4;color:#1F7A3A}
 .lt{display:grid;grid-template-columns:1fr 1fr 1fr;gap:36px}
@@ -146,6 +151,10 @@ def corpo(c, s):
                     f'<div class="me bub{long}"><div class="who">Você</div>{e(c["pedido"])}</div>'
                     f'<div class="ai bub{vis(1, s)}"><div class="who">Assistente de IA · exemplo de resposta gerada por IA</div>{e(c["resposta"])}</div>'
                     f'<div class="aviso {c["cor"]}{vis(1, s)}">{e(c["aviso"])}</div></div></div>')
+    if t == "codigo":
+        sd = f'<div class="saida{vis(c.get("step_saida", 1), s)}"><div class="who">{e(c.get("rot_saida", "Resultado"))}</div>{e(c["saida"])}</div>' if c.get("saida") else ""
+        nt = f'<div class="cnota{vis(c.get("step_nota", 2), s)}">{e(c["nota"])}</div>' if c.get("nota") else ""
+        return h + f'<div class="body"><div class="cod">{e(c["codigo"])}</div>{sd}{nt}</div>'
     if t == "bairro":
         cells = "".join(f'<div class="let{vis(1 if i < 3 else 2, s)}"><div class="L">{e(L)}</div><div><div class="w">{e(w)}</div><div class="q">{e(q)}</div></div></div>' for i, (L, w, q) in enumerate(c["letras"]))
         return h + f'<div class="body" style="top:270px"><div class="lt">{cells}</div></div>'

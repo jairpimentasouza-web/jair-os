@@ -126,10 +126,10 @@
     "A78",
     "A79",
     "A80",
-    "A81"
+    "A81",
+    "A82"
   ],
   "fila": [
-    "A82",
     "A83",
     "A84",
     "A85",
@@ -265,9 +265,9 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A81",
-    "titulo": "Por que quem não programa deve ler código",
-    "qa": "99.2%",
+    "id": "A82",
+    "titulo": "Google Colab: primeiro programa",
+    "qa": "98.8%",
     "data": "2026-12-05"
   },
   "drive_pendente": [],
@@ -293,6 +293,8 @@
     "2026-12-01: Asus offline; juntar também A78 (3 partes, 6499528 bytes).",
     "2026-12-01: Asus offline; juntar também A79 (2 partes, 5420486 bytes).",
     "2026-12-02: Asus offline; juntar também A80 (3 partes, 6405429 bytes).",
-    "A81: junção Asus pendente (2 partes, 5513932 bytes) — Asus offline"
+    "A81: junção Asus pendente (2 partes, 5513932 bytes) — Asus offline",
+    "A82: junção Asus pendente (2 partes, 4622862 bytes) — Asus offline",
+    "Pipeline: novo tipo de cena \"codigo\" (codigo, saida, rot_saida, nota, step_saida, step_nota) para aulas de Python"
   ]
 }
