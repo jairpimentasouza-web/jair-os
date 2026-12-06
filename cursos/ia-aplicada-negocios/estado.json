@@ -143,10 +143,10 @@
   "A95",
   "A96",
   "A97",
-  "A98"
+  "A98",
+  "A99"
  ],
  "fila": [
-  "A99",
   "A100",
   "AP3-1",
   "AP3-2",
@@ -265,9 +265,9 @@
  ],
  "em_producao": null,
  "ultima_entrega": {
-  "id": "A98",
-  "titulo": "Riscos e LGPD no diagnóstico",
-  "qa": "99.5%"
+  "id": "A99",
+  "titulo": "Escrevendo o Diagnóstico de IA",
+  "qa": "97.2%"
  },
  "drive_pendente": [],
  "drive_pastas": {
@@ -314,6 +314,7 @@
   "A95 (06/12): 3 partes no _transferencia (7727136 bytes); Asus offline — junção pendente junto com A93/A94: juntar_videos.ps1 A95 3 7727136 \"M*dulo 2*\" \"A95 - Mapeando os processos do negocio real\". C1 em tela real publicado em 'Bônus - Assistentes de IA na prática' (versão slides em _versoes_antigas). Atenção: padrão 'B*nus - Assistentes*' não casou no PowerShell; usar '*Assistentes de IA*'.",
   "A96 (06/12): 3 partes no _transferencia (7419534 bytes); Asus offline — junção pendente: juntar_videos.ps1 A96 3 7419534 \"M*dulo 2*\" \"A96 - Matriz impacto x esforco\".",
   "A97 (06/12): 3 partes no _transferencia (7014047 bytes); Asus offline — junção pendente: juntar_videos.ps1 A97 3 7014047 \"M*dulo 2*\" \"A97 - Estimando horas e dinheiro economizados\".",
-  "A98 (06/12): 3 partes no _transferencia (7498584 bytes); Asus offline — junção pendente: juntar_videos.ps1 A98 3 7498584 \"M*dulo 2*\" \"A98 - Riscos e LGPD no diagnostico\"."
+  "A98 (06/12): 3 partes no _transferencia (7498584 bytes); Asus offline — junção pendente: juntar_videos.ps1 A98 3 7498584 \"M*dulo 2*\" \"A98 - Riscos e LGPD no diagnostico\".",
+  "A99 (06/12): 3 partes no _transferencia (7264049 bytes); Asus offline — junção pendente: juntar_videos.ps1 A99 3 7264049 \"M*dulo 2*\" \"A99 - Escrevendo o Diagnostico de IA\"."
  ]
 }
