@@ -4,7 +4,7 @@
 **Formação em IA Aplicada a Negócios — Módulo 2: Dados e marketing com IA**
 
 Autor: **Jair Gabriel Pimenta de Souza** (Prof. Jair Pimenta)
-Versão 1.0 — dezembro de 2026
+Versão 1.1 — dezembro de 2026
 Carga horária do módulo: 300 horas · 50 aulas
 Certificação: Assistente de Marketing e Dados com IA
 

@@ -150,10 +150,10 @@
     "AP3-2",
     "AP3-3",
     "AP3-4",
-    "AP3-5"
+    "AP3-5",
+    "AP3-PDF"
   ],
   "fila": [
-    "AP3-PDF",
     "A101",
     "A102",
     "A103",
@@ -265,9 +265,9 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "AP3-5",
-    "titulo": "Apostila Módulo 3 — Capítulo 5: Projeto II, protótipo para o negócio real (Aulas 144–150)",
-    "qa": "contas conferidas em Python"
+    "id": "AP3-PDF",
+    "titulo": "Apostila do Módulo 3 em PDF (114 páginas) + Módulo 2 v1.1 regenerado",
+    "qa": "miniaturas conferidas; cabeçalho e capa do Módulo 3; termos da Meta (seção 4.7) conferidos na página oficial"
   },
   "drive_pendente": [],
   "drive_pastas": {
@@ -284,7 +284,6 @@
     "Máscara v3 (06/12, Asus mascara.json + comum.js): troca nome por \"Conta do curso\"; borra foto, avatares, histórico e projetos (Claude, ChatGPT, Gemini, Grok), cards de artefatos do Claude; ESCONDE sugestões personalizadas da home do ChatGPT e tooltips (um tooltip de sugestão mostrou tema pessoal — gravação apagada). Elementos borrados ficam sem ponteiro. Conferido em prints: nada pessoal visível. Copilot: não está logado (tela 'Entre no Copilot') — Jair precisa entrar no perfil do curso. Grok: recusados e-mails de marketing e cookies opcionais. As gravações criam conversas reais no histórico do Jair (ex.: 'Legenda vestidos linho', 'Escrever resposta para remarcar'); podem ser apagadas depois."
   ],
   "notas_tecnicas": [
-    "Apostila M2: Aula 58 ajustada (chave data-valor) após o PDF; regerar e reenviar o PDF do Módulo 2 ao fim das aulas do módulo.",
     "Gravação real (01/12): sonda feita. Sem login funcionam ChatGPT, Gemini, Grok e Perplexity (gravar como convidado). Claude e Copilot exigem conta. Cadastro do Claude iniciado com jairpimenta.souza+cursoia@gmail.com via controle.js (Asus, comandos em cmd.txt, log em log.txt); o clique em 'Continuar com e-mail' deu timeout e a foto travou — retomar: reiniciar controle.js, usar 'tecla Enter' no campo de e-mail, ler o código no Gmail e digitá-lo. Scripts: gravar.js (roteiro JSON com marcas de tempo), sondar.js, comum.js (cursor visível, 1920x1080).",
     "2026-12-01: Asus offline; juntar no Asus as partes no Drive de A73 (3 partes, 6254690 bytes) e confirmar A72 (2 partes, 5714826).",
     "2026-12-01: Asus offline; juntar também A74 (3 partes, 6112567 bytes).",
@@ -304,7 +303,6 @@
     "A87: junção Asus pendente (2 partes, 4884613 bytes) — Asus offline",
     "A88: junção Asus pendente (3 partes, 6093427 bytes) — Asus offline",
     "A89: junção Asus pendente (2 partes, 5661400 bytes) — Asus offline",
-    "Apostila M2 cap4 (Aula 89): soma corrigida para round(df[\"valor\"].sum(), 2) — sem round imprime 1298.6999999999998; regenerar PDF do Módulo 2",
     "A90: junção Asus pendente (2 partes, 4920207 bytes) — Asus offline",
     "A91: junção Asus pendente (2 partes, 5221731 bytes)",
     "A92: junção Asus pendente (2 partes, 5633384 bytes)",
@@ -316,6 +314,7 @@
     "A97 (06/12): 3 partes no _transferencia (7014047 bytes); Asus offline — junção pendente: juntar_videos.ps1 A97 3 7014047 \"M*dulo 2*\" \"A97 - Estimando horas e dinheiro economizados\".",
     "A98 (06/12): 3 partes no _transferencia (7498584 bytes); Asus offline — junção pendente: juntar_videos.ps1 A98 3 7498584 \"M*dulo 2*\" \"A98 - Riscos e LGPD no diagnostico\".",
     "A99 (06/12): 3 partes no _transferencia (7264049 bytes); Asus offline — junção pendente: juntar_videos.ps1 A99 3 7264049 \"M*dulo 2*\" \"A99 - Escrevendo o Diagnostico de IA\".",
-    "A100: partes A100.part00-02 no Drive (7229812 bytes); Asus offline — juntar depois: juntar_videos.ps1 A100 3 7229812 \"M*dulo 2*\" \"A100 - Apresentacao ao dono e fechamento do Modulo 2\""
+    "A100: partes A100.part00-02 no Drive (7229812 bytes); Asus offline — juntar depois: juntar_videos.ps1 A100 3 7229812 \"M*dulo 2*\" \"A100 - Apresentacao ao dono e fechamento do Modulo 2\"",
+    "Apostila M2 v1.1 (Aulas 58 e 89 corrigidas) regenerada e enviada ao Drive em 06/12; v1.0 movida para a lixeira. Apostila M3 v1.0 no Drive (01 — Apostila)."
   ]
 }
