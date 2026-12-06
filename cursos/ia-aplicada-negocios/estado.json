@@ -152,10 +152,10 @@
     "AP3-4",
     "AP3-5",
     "AP3-PDF",
-    "A101"
+    "A101",
+    "A102"
   ],
   "fila": [
-    "A102",
     "A103",
     "A104",
     "A105",
@@ -265,9 +265,9 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A101",
-    "titulo": "O que é automação e onde ela paga",
-    "qa": "97.8%"
+    "id": "A102",
+    "titulo": "Gatilhos, ações e condições",
+    "qa": "98.4%"
   },
   "drive_pendente": [
     "A93",
@@ -278,7 +278,8 @@
     "A98",
     "A99",
     "A100",
-    "A101"
+    "A101",
+    "A102"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -326,6 +327,7 @@
     "A99 (06/12): 3 partes no _transferencia (7264049 bytes); Asus offline — junção pendente: juntar_videos.ps1 A99 3 7264049 \"M*dulo 2*\" \"A99 - Escrevendo o Diagnostico de IA\".",
     "A100: partes A100.part00-02 no Drive (7229812 bytes); Asus offline — juntar depois: juntar_videos.ps1 A100 3 7229812 \"M*dulo 2*\" \"A100 - Apresentacao ao dono e fechamento do Modulo 2\"",
     "Apostila M2 v1.1 (Aulas 58 e 89 corrigidas) regenerada e enviada ao Drive em 06/12; v1.0 movida para a lixeira. Apostila M3 v1.0 no Drive (01 — Apostila).",
-    "A101: partes A101.part00-02 no Drive (7956656 bytes); Asus offline — juntar: juntar_videos.ps1 A101 3 7956656 \"M*dulo 3*\" \"A101 - O que e automacao e onde ela paga\""
+    "A101: partes A101.part00-02 no Drive (7956656 bytes); Asus offline — juntar: juntar_videos.ps1 A101 3 7956656 \"M*dulo 3*\" \"A101 - O que e automacao e onde ela paga\"",
+    "A102: partes A102.part00-02 no Drive (7193915 bytes); Asus offline — juntar: juntar_videos.ps1 A102 3 7193915 \"M*dulo 3*\" \"A102 - Gatilhos, acoes e condicoes\""
   ]
 }
