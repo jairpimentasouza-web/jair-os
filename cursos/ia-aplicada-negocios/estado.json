@@ -153,10 +153,10 @@
     "AP3-5",
     "AP3-PDF",
     "A101",
-    "A102"
+    "A102",
+    "A103"
   ],
   "fila": [
-    "A103",
     "A104",
     "A105",
     "A106",
@@ -265,9 +265,9 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A102",
-    "titulo": "Gatilhos, ações e condições",
-    "qa": "98.4%"
+    "id": "A103",
+    "titulo": "Primeiros passos no n8n",
+    "qa": "96.2%"
   },
   "drive_pendente": [
     "A93",
@@ -279,7 +279,8 @@
     "A99",
     "A100",
     "A101",
-    "A102"
+    "A102",
+    "A103"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -328,6 +329,7 @@
     "A100: partes A100.part00-02 no Drive (7229812 bytes); Asus offline — juntar depois: juntar_videos.ps1 A100 3 7229812 \"M*dulo 2*\" \"A100 - Apresentacao ao dono e fechamento do Modulo 2\"",
     "Apostila M2 v1.1 (Aulas 58 e 89 corrigidas) regenerada e enviada ao Drive em 06/12; v1.0 movida para a lixeira. Apostila M3 v1.0 no Drive (01 — Apostila).",
     "A101: partes A101.part00-02 no Drive (7956656 bytes); Asus offline — juntar: juntar_videos.ps1 A101 3 7956656 \"M*dulo 3*\" \"A101 - O que e automacao e onde ela paga\"",
-    "A102: partes A102.part00-02 no Drive (7193915 bytes); Asus offline — juntar: juntar_videos.ps1 A102 3 7193915 \"M*dulo 3*\" \"A102 - Gatilhos, acoes e condicoes\""
+    "A102: partes A102.part00-02 no Drive (7193915 bytes); Asus offline — juntar: juntar_videos.ps1 A102 3 7193915 \"M*dulo 3*\" \"A102 - Gatilhos, acoes e condicoes\"",
+    "A103: partes A103.part00-02 no Drive (6938571 bytes); Asus offline — juntar: juntar_videos.ps1 A103 3 6938571 \"M*dulo 3*\" \"A103 - Primeiros passos no n8n\""
   ]
 }
