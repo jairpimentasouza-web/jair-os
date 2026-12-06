@@ -148,10 +148,10 @@
     "A100",
     "AP3-1",
     "AP3-2",
-    "AP3-3"
+    "AP3-3",
+    "AP3-4"
   ],
   "fila": [
-    "AP3-4",
     "AP3-5",
     "AP3-PDF",
     "A101",
@@ -265,9 +265,9 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "AP3-3",
-    "titulo": "Apostila Módulo 3 — Capítulo 3: Assistentes de atendimento para WhatsApp e canais digitais (Aulas 121–133)",
-    "qa": "contas conferidas em Python; preços/categorias da Meta, recursos do WhatsApp Business e Typebot conferidos nas páginas oficiais (dez/2026)"
+    "id": "AP3-4",
+    "titulo": "Apostila Módulo 3 — Capítulo 4: Bases de conhecimento (Aulas 134–143)",
+    "qa": "contas conferidas em Python; nós do n8n, limites do NotebookLM e projetos Claude/ChatGPT conferidos nas páginas oficiais (dez/2026)"
   },
   "drive_pendente": [],
   "drive_pastas": {
