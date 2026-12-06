@@ -71,7 +71,7 @@
    "acoes": [
     {
      "digitar": "Sou dona da Loja Bella Moda, de roupas femininas. Escreva uma legenda curta para o Instagram anunciando a coleção nova de vestidos de linho, com chamada para o WhatsApp.",
-     "em": "css=[contenteditable=\"true\"]:visible, textarea:visible"
+     "em": "css=#prompt-textarea:visible, form [contenteditable=\"true\"]:visible"
     }
    ],
    "segura": 1.0,
@@ -108,7 +108,7 @@
    "acoes": [
     {
      "digitar": "Agora faça 3 versões mais curtas, cada uma com no máximo 2 emojis.",
-     "em": "css=[contenteditable=\"true\"]:visible, textarea:visible"
+     "em": "css=#prompt-textarea:visible, form [contenteditable=\"true\"]:visible"
     }
    ],
    "segura": 6.1,
@@ -145,7 +145,7 @@
    "acoes": [
     {
      "digitar": "Escreva uma resposta curta e educada para um paciente da Clínica Sorriso que pediu, pelo WhatsApp, para remarcar a consulta. Não invente horários.",
-     "em": "css=[contenteditable=\"true\"]:visible, textarea:visible"
+     "em": "css=#prompt-textarea:visible, form [contenteditable=\"true\"]:visible"
     }
    ],
    "segura": 2.0,

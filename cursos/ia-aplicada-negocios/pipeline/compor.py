@@ -16,6 +16,17 @@ def run(cmd):
     r = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace")
     if r.returncode: log.write("ERRO " + " ".join(cmd)[:300] + "\n" + r.stderr[-1500:] + "\n"); log.flush(); raise SystemExit(1)
 ENC = ["-c:v", "libx264", "-preset", "medium", "-crf", "14", "-pix_fmt", "yuv420p", "-r", "30"]
+
+def parado_desde(src, ini, v):
+    """Instante (relativo a ini) em que a tela parou de mudar até o fim do trecho, ou None.
+    Usado quando a IA demora a responder: corta a espera parada em vez de acelerar demais."""
+    r = subprocess.run(["ffmpeg", "-ss", f"{ini:.3f}", "-t", f"{v:.3f}", "-i", src, "-vf", "scale=480:-1,freezedetect=n=0.002:d=1.5",
+                        "-an", "-f", "null", "-"], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace")
+    ult, fim_ult = None, None
+    for ln in r.stderr.splitlines():
+        if "freeze_start:" in ln: ult, fim_ult = float(ln.split("freeze_start:")[1].split()[0]), None
+        elif "freeze_end:" in ln: fim_ult = float(ln.split("freeze_end:")[1].split()[0])
+    return ult if ult is not None and fim_ult is None else None
 selo = os.path.exists("selo.png")
 NARR = "narracao.flac" if os.path.exists("narracao.flac") else "narracao.wav"
 
@@ -41,6 +52,9 @@ for ci, c in enumerate(P["cenas"]):
         for i, p in enumerate(c["passos"]):
             m = M["marcas"][p]; v = max(m["fim"] - m["ini"], 0.2)
             ln = dr[i] + (D_SCENE if i == n - 1 else 0.0)
+            if v > 1.6 * ln:  # espera longa: corta o trecho final parado (mantém 1 s do resultado pronto)
+                pz = parado_desde(src, m["ini"], v)
+                if pz is not None and pz + 1.0 < v: log.write(f"cena {ci} passo {p}: parado desde {pz:.1f}s de {v:.1f}s\n"); v = max(pz + 1.0, 0.5)
             if v > ln: f = f"setpts=PTS*{ln / v:.5f}"
             else: f = f"tpad=stop_mode=clone:stop_duration={ln - v + 0.2:.3f}"
             log.write(f"cena {ci} passo {p}: gravacao {v:.1f}s narracao {ln:.1f}s fator {v / ln:.2f}\n")
