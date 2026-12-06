@@ -178,6 +178,11 @@ def corpo(c, s):
     raise ValueError(t)
 
 def pagina(c, s):
+    if c["tipo"] == "tela":  # prévia apenas: no vídeo final entra a gravação real da interface
+        return (f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body style="background:#14213D;color:#fff">'
+                f'<div style="position:absolute;left:110px;top:120px;font-size:30px;color:#9FD9DA;font-weight:700">GRAVAÇÃO REAL · {e(c["site"])} · passo {c["passos"][s]}</div>'
+                f'<div style="position:absolute;left:110px;top:190px;right:110px;font-size:58px;font-weight:800">{e(c["titulo"])}</div>'
+                f'<div style="position:absolute;left:110px;top:330px;right:110px;font-size:36px;line-height:1.45;color:#DDE3EA">{e(c["steps"][s])}</div></body></html>')
     cls = "capa" if c["tipo"] == "capa" else ""
     return f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body class="{cls}">{corpo(c, s)}</body></html>'
 
@@ -236,6 +241,18 @@ ASS = ("[Script Info]\nScriptType: v4.00+\nPlayResX: 1920\nPlayResY: 1080\nWrapS
 with open(f"{OUT}/legenda.ass", "w", encoding="utf-8") as f:
     f.write(ASS)
     for a, b, x in subs: f.write(f"Dialogue: 0,{ts_ass(a)},{ts_ass(b)},L,,0,0,0,,{x}\n")
+
+# ---------- aula com gravação real de tela: a montagem final roda no Asus (compor.py) ----------
+if any(c["tipo"] == "tela" for c in mod.CENAS):
+    plano = {"aula": mod.AULA, "D_STEP": D_STEP, "D_SCENE": D_SCENE, "selo": getattr(mod, "SELO", ""), "cenas": []}
+    for ci, c in enumerate(mod.CENAS):
+        if c["tipo"] == "tela":
+            plano["cenas"].append({"tipo": "tela", "gravacao": c["gravacao"], "passos": c["passos"], "durs": durs[ci]})
+        else:
+            plano["cenas"].append({"tipo": "slides", "imgs": [os.path.basename(x) for x in imgs[ci]], "durs": durs[ci]})
+    json.dump(plano, open(f"{OUT}/plano.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("PLANO", round(sum(sum(d) for d in durs) + D_SCENE, 1), "s")
+    sys.exit(0)
 
 # ---------- 4) vídeo ----------
 def run(cmd): subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)

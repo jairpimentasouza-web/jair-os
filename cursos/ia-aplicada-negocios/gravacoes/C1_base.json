@@ -1,0 +1,132 @@
+{
+ "id": "C1",
+ "url": "https://chatgpt.com/",
+ "perfil": "perfil_conv",
+ "passos": [
+  {
+   "acoes": [
+    {
+     "mover": [
+      760,
+      420
+     ]
+    }
+   ]
+  },
+  {
+   "acoes": [
+    {
+     "passar": "Cadastre-se grátis"
+    },
+    {
+     "passar": "role=button|Entrar"
+    }
+   ]
+  },
+  {
+   "acoes": [
+    {
+     "passar": "Novo chat"
+    },
+    {
+     "passar": "Imagens"
+    },
+    {
+     "passar": "Pesquisa aprofundada"
+    },
+    {
+     "mover": [
+      760,
+      420
+     ]
+    }
+   ]
+  },
+  {
+   "acoes": [
+    {
+     "digitar": "Sou dona da Loja Bella Moda, de roupas femininas. Escreva uma legenda curta para o Instagram anunciando a coleção nova de vestidos de linho, com chamada para o WhatsApp.",
+     "em": "css=[contenteditable=\"true\"]:visible, textarea:visible"
+    }
+   ]
+  },
+  {
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar": 2
+    },
+    {
+     "esperar_parar": 60
+    }
+   ]
+  },
+  {
+   "acoes": [
+    {
+     "mover": [
+      700,
+      380
+     ]
+    }
+   ]
+  },
+  {
+   "acoes": [
+    {
+     "digitar": "Agora faça 3 versões mais curtas, cada uma com no máximo 2 emojis.",
+     "em": "css=[contenteditable=\"true\"]:visible, textarea:visible"
+    }
+   ]
+  },
+  {
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar": 2
+    },
+    {
+     "esperar_parar": 60
+    }
+   ]
+  },
+  {
+   "acoes": [
+    {
+     "clicar": "Novo chat"
+    },
+    {
+     "esperar": 4.5
+    },
+    {
+     "clicar": "role=button|Limpar chat"
+    }
+   ]
+  },
+  {
+   "acoes": [
+    {
+     "digitar": "Escreva uma resposta curta e educada para um paciente da Clínica Sorriso que pediu, pelo WhatsApp, para remarcar a consulta. Não invente horários.",
+     "em": "css=[contenteditable=\"true\"]:visible, textarea:visible"
+    }
+   ]
+  },
+  {
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar": 2
+    },
+    {
+     "esperar_parar": 60
+    }
+   ]
+  }
+ ]
+}
