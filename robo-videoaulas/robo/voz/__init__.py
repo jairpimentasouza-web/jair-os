@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import os
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 import numpy as np
@@ -45,6 +45,7 @@ class NarracaoCena:
     mapa: list[int]
     marcas: dict[str, int]
     exato: bool
+    pausas: list[tuple[float, float, str]] = field(default_factory=list)
 
     def tempo_marca(self, nome: str) -> float:
         i = self.marcas[nome]
@@ -109,6 +110,7 @@ def narrar(roteiro: Roteiro, pasta: Path, cenas: list[str] | None = None, refina
             mapa=fala.mapa,
             marcas=fala.marcas,
             exato=sint.exato,
+            pausas=sint.pausas,
         )
         meta.write_text(json.dumps(asdict(n), ensure_ascii=False, indent=1))
         resultado[cena.id] = n
@@ -171,7 +173,7 @@ def refinar_com_whisper(s: Sintese, fala: Fala) -> Sintese:
             tempos[i] = (tempos[i - 1][1], max(tempos[i - 1][1], tempos[i][1]))
     taxa = casados / max(len(a), 1)
     print(f"     alinhamento whisper: {taxa:.0%} das palavras casadas")
-    return Sintese(audio=s.audio, tempos=tempos, provedor=s.provedor, exato=taxa >= 0.8)
+    return Sintese(audio=s.audio, tempos=tempos, provedor=s.provedor, exato=taxa >= 0.8, pausas=s.pausas)
 
 
 __all__ = ["NarracaoCena", "narrar", "provedor", "TAXA", "decodificar", "ErroVoz"]

@@ -60,7 +60,7 @@ def preparar_cena(
         d.pop("ate", None)
         d["tIn"] = tempo(el.em, 0.25 + 0.15 * i)
         d["tOut"] = tempo(el.ate)
-        for chave in ("itens", "linhas", "destacar", "formas", "pontos", "funcoes", "poses", "baloes"):
+        for chave in ("itens", "linhas", "destacar", "formas", "pontos", "funcoes", "poses", "baloes", "dados"):
             itens = d.get(chave)
             if not isinstance(itens, list):
                 continue
@@ -80,6 +80,8 @@ def preparar_cena(
             d["revelar_tIn"] = tempo(d.pop("revelar_em"))
         if "iniciar_em" in d:
             d["iniciar_tIn"] = tempo(d.pop("iniciar_em"))
+        if "pergunta_em" in d:
+            d["pergunta_tIn"] = tempo(d.pop("pergunta_em"))
         if isinstance(d.get("ponto_movel"), dict) and "em" in d["ponto_movel"]:
             pm = dict(d["ponto_movel"])
             pm["tIn"] = tempo(pm.pop("em"))
@@ -138,6 +140,7 @@ def preparar_cena(
         "legendas": v.legendas,
         "legenda": legenda,
         "fala": fala,
+        "pausas": [{"a": round(cab + a, 3), "d": d, "tipo": tp} for a, d, tp in narr.pausas],
         "elementos": elementos,
         "barra_progresso": True,
     }

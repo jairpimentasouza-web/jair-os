@@ -15,7 +15,10 @@ publico: 1ª série do Ensino Médio
 voz:
   provedor: kokoro | elevenlabs | openai | gemini
   voz: pm_alex            # kokoro: pm_alex, pm_santa, pf_dora · elevenlabs: voice_id · openai: onyx, ash… · gemini: Charon…
-  velocidade: 1.0
+  velocidade: 0.9            # 0.85–0.95 = aula calma; 1.0 = ritmo normal
+  pausa_entre_frases: 0.7    # respiro natural entre frases (s)
+  pausa_pergunta: 1.2        # respiro depois de pergunta (s)
+  pausa_dois_pontos: 0.6     # respiro depois de ":" (s)
   estilo: "professor animado"   # direção de interpretação (openai/gemini; tag de áudio no ElevenLabs v3+)
   modelo: null            # opcional (ex.: eleven_multilingual_v2, eleven_v3, gpt-4o-mini-tts)
 
@@ -52,7 +55,22 @@ cenas: [...]
 - Escreva **como se fala**. O robô ainda converte números, unidades e símbolos ("9,8 m/s²" → "nove vírgula oito metros por segundo ao quadrado"), mas a legenda mostra o texto original.
 - **Marcas de sincronia** `[[nome]]` antes da palavra em que algo deve acontecer na tela: `A força [[f]]F é igual…`. Cada marca é única dentro da cena.
 - **Números** vêm de `variaveis`: `{{a}}`, `{{F/m}}`, `{{v:.1f}}`. Formato brasileiro automático (vírgula decimal).
-- Cenas curtas: 10–35 s de fala. Ritmo bom: 140–170 palavras/min.
+- **Pausas** nos momentos-chave: `[[pausa]]` (1 s) ou `[[pausa:0.5]]`, `[[pausa:2]]`. Use depois de perguntas, antes de um resultado,
+  entre os passos de uma resolução. O motor de voz fecha a frase ali e insere silêncio de verdade (a legenda e a boca do personagem param).
+- **Tempo para pensar**: `[[pensar:5]]` = 5 s de silêncio com contagem regressiva na tela ("Sua vez! Pause o vídeo e tente resolver").
+  Use em todo quiz (entre a pergunta e a revelação) e no fim de todo enunciado de exercício. O QA avisa se um quiz não tiver.
+- Fala calma e natural: frases curtas, tom de conversa, sem exclamação a cada frase.
+- Cenas curtas: 10–40 s de fala. Ritmo de aula calma: 115–160 palavras/min (as pausas não contam).
+
+### Exercícios de aplicação (padrão)
+
+Para cada exercício, duas cenas:
+
+1. **Enunciado** — elemento `enunciado` e narração que termina em `[[pensar:5]]`.
+2. **Resolução** — `passos` com notas `"1 · dados"`, `"2 · equação"`, `"3 · substituir"`, `"4 · resposta"`, uma `[[pausa]]` entre
+   os passos, e a narração explicando *por que* cada passo (qual grandeza procuramos, qual equação serve).
+
+Faça pelo menos 3, em dificuldade crescente (ex.: achar `a`; achar `F`; resultante com atrito). Veja `exemplos/segunda-lei-newton.yaml`.
 
 ## Cena
 
@@ -97,7 +115,8 @@ Texto aceita `**negrito**` (cor de destaque), `==marca-texto==` e `$latex$`.
 | `experimento` | `modelo`, `parametros`, `iniciar_em`, `camera_lenta`, `repetir`, `painel` | simulação física exata (veja abaixo) |
 | `personagem` | `personagem`, `pose`, `expressao`, `poses: [{em, pose, expressao}]`, `baloes: [{em, texto, dur}]`, `espelhar`, `fala` | bonequinho que fala (boca sincronizada com a voz) e gesticula |
 | `destaque` | `valor`, `rotulo`, `contar` | número grande com contagem animada |
-| `quiz` | `pergunta`, `alternativas`, `correta` (`A`…), `revelar_em` | pergunta com cronômetro e revelação |
+| `quiz` | `pergunta`, `alternativas`, `correta` (`A`…), `revelar_em` | pergunta com cronômetro e revelação (ponha `[[pensar:5]]` antes da marca de revelação) |
+| `enunciado` | `texto`, `dados: [texto ou {texto, em}]`, `pergunta`, `pergunta_em`, `rotulo` | cartão de exercício: dados em chips que entram um a um e a pergunta em destaque |
 | `imagem` | `arquivo` ou `gerar: {prompt, provedor}`, `moldura` (`celular`, `notebook`), `legenda`, `rolar: {de, ate, em, dur}` | foto/print/ilustração; IA só para imagens decorativas |
 | `video` | `arquivo`, `moldura`, `inicio` | trecho de vídeo (b-roll de outra IA, gravação de tela) |
 | `codigo` | `codigo`, `velocidade` | código digitado ao vivo |

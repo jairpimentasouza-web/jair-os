@@ -101,19 +101,21 @@ def avaliar(video: Path, roteiro: Roteiro, narr: dict[str, NarracaoCena], duraco
     if pretos and not secoes:
         rel.avisos.append(f"trechos escuros longos em {', '.join(f'{x:.1f}s' for x in pretos)}")
 
-    # ritmo da fala por cena (pt-BR didático confortável: ~130–175 palavras/min)
+    # ritmo da fala por cena, sem contar as pausas pedidas no roteiro
+    # (aula calma em pt-BR: ~115–160 palavras/min)
     total_palavras, total_fala = 0, 0.0
     for c in roteiro.cenas:
         n = narr[c.id]
         if not n.tempos:
             continue
         fala = n.tempos[-1][1] - n.tempos[0][0]
+        fala -= sum(d for a, d, _ in getattr(n, "pausas", []) if n.tempos[0][0] <= a < n.tempos[-1][1])
         ppm = len(n.palavras) / max(fala, 0.1) * 60
         total_palavras += len(n.palavras)
         total_fala += fala
-        if ppm > 195:
-            rel.avisos.append(f"cena {c.id}: fala rápida ({ppm:.0f} palavras/min) — considere velocidade menor ou texto mais curto")
-        if ppm < 110 and len(n.palavras) > 12:
+        if ppm > 175:
+            rel.avisos.append(f"cena {c.id}: fala rápida ({ppm:.0f} palavras/min) — reduza voz.velocidade, encurte o texto ou ponha [[pausa]]")
+        if ppm < 95 and len(n.palavras) > 12:
             rel.avisos.append(f"cena {c.id}: fala lenta ({ppm:.0f} palavras/min)")
         if not n.exato:
             rel.medidas.setdefault("cenas_com_tempo_estimado", []).append(c.id)
@@ -123,6 +125,10 @@ def avaliar(video: Path, roteiro: Roteiro, narr: dict[str, NarracaoCena], duraco
             rel.avisos.append(f"cena {c.id} sem nenhum elemento visual")
     if total_fala:
         rel.medidas["palavras_por_minuto"] = round(total_palavras / total_fala * 60)
+    pensar = [(c.id, d) for c in roteiro.cenas for _, d, tp in narr[c.id].pausas if tp == "pensar"]
+    rel.medidas["tempos_para_pensar"] = len(pensar)
+    if any(e.tipo == "quiz" for c in roteiro.cenas for e in c.elementos) and not pensar:
+        rel.avisos.append("há quiz sem [[pensar]]: dê ao aluno alguns segundos para responder")
     if "cenas_com_tempo_estimado" in rel.medidas:
         rel.avisos.append("tempos por palavra estimados (voz sem alinhamento nativo); instale faster-whisper (refinamento automático) ou use ElevenLabs para sincronia exata")
 

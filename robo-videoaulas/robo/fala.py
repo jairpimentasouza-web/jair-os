@@ -11,7 +11,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
-from robo.roteiro import MARCA_RE
+from robo.roteiro import MARCA_RE, PAUSA_RE
 
 # ---------------------------------------------------------------- números ---
 _UNID = "zero um dois três quatro cinco seis sete oito nove dez onze doze treze quatorze quinze dezesseis dezessete dezoito dezenove".split()
@@ -173,6 +173,7 @@ class Fala:
     mapa: list[int] = field(default_factory=list)  # palavra falada → token exibido
     marcas: dict[str, int] = field(default_factory=dict)  # marca → índice da palavra falada
     frases: list[tuple[int, int]] = field(default_factory=list)  # [ini, fim) em palavras faladas
+    pausas: dict[int, tuple[float, str]] = field(default_factory=dict)  # antes da palavra i: (segundos, "pausa"|"pensar")
 
     @property
     def texto(self) -> str:
@@ -229,15 +230,29 @@ def _tokenizar(texto: str) -> list[str]:
     return texto.split()
 
 
+_DIVISOR_RE = re.compile(f"({MARCA_RE.pattern}|{PAUSA_RE.pattern})")
+
+
 def preparar(narracao: str, pronuncia: dict[str, str] | None = None) -> Fala:
     pronuncia = pronuncia or {}
     f = Fala()
     marca_pendente: list[str] = []
-    pedacos = MARCA_RE.split(narracao)
-    # split com grupo: [texto, marca, texto, marca, ...]
-    for i, pedaco in enumerate(pedacos):
-        if i % 2 == 1:
-            marca_pendente.append(pedaco)
+    pos = 0
+    trechos: list[tuple[str, str]] = []  # (tipo, conteúdo)
+    for m in _DIVISOR_RE.finditer(narracao):
+        trechos.append(("texto", narracao[pos : m.start()]))
+        trechos.append(("marca", m.group(0)))
+        pos = m.end()
+    trechos.append(("texto", narracao[pos:]))
+
+    for tipo, pedaco in trechos:
+        if tipo == "marca":
+            if mp := PAUSA_RE.fullmatch(pedaco):
+                dur = float((mp.group(2) or ("5" if mp.group(1) == "pensar" else "1")).replace(",", "."))
+                antiga = f.pausas.get(len(f.palavras), (0.0, "pausa"))
+                f.pausas[len(f.palavras)] = (antiga[0] + dur, "pensar" if "pensar" in (mp.group(1), antiga[1]) else "pausa")
+            else:
+                marca_pendente.append(MARCA_RE.fullmatch(pedaco).group(1))
             continue
         tokens = _tokenizar(pedaco)
         anterior_num: str | None = None
@@ -268,11 +283,11 @@ def preparar(narracao: str, pronuncia: dict[str, str] | None = None) -> Fala:
     for nome in marca_pendente:  # marca no fim da narração
         f.marcas[nome] = len(f.palavras)
 
-    # frases: corta após . ! ? … (e ':' seguido de maiúscula) — boa prosódia por trecho
+    # frases: corta após . ! ? … e também onde houver pausa explícita
     ini = 0
     for j, p in enumerate(f.palavras):
         fim_frase = p.endswith((".", "!", "?", "…")) or p.endswith(('."', '!"', '?"'))
-        if fim_frase or j == len(f.palavras) - 1:
+        if fim_frase or (j + 1) in f.pausas or j == len(f.palavras) - 1:
             f.frases.append((ini, j + 1))
             ini = j + 1
     return f

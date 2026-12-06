@@ -62,3 +62,37 @@ def test_exemplo_valido():
     r, v = carregar(Path(__file__).parent.parent / "exemplos" / "segunda-lei-newton.yaml")
     assert v["a"] == 3 and v["v"] == 12
     assert "{{" not in r.model_dump_json()
+
+
+def test_pausas_e_tempo_para_pensar():
+    from robo.fala import preparar
+
+    f = preparar("[[pausa]] Olá [[a]]turma. Qual é a resposta? [[pensar:5]] É quatro. [[pausa:1,5]]")
+    assert f.pausas[0] == (1.0, "pausa")
+    assert f.pausas[len(f.palavras)] == (1.5, "pausa")
+    assert (5.0, "pensar") in f.pausas.values()
+    assert "a" in f.marcas and "pausa" not in f.marcas and "pensar" not in f.marcas
+    # a frase quebra exatamente na pausa
+    assert any(b in f.pausas for _, b in f.frases)
+
+
+def test_sintese_insere_silencio_das_pausas():
+    import numpy as np
+
+    from robo.fala import preparar
+    from robo.roteiro import Voz
+    from robo.voz.base import TAXA, Provedor
+
+    class Falso(Provedor):
+        nome = "falso"
+
+        def _frase(self, texto):
+            return np.full(int(0.5 * TAXA), 0.3, dtype=np.float32)
+
+    f = preparar("Primeira frase. Qual é? [[pensar:5]] Resposta.")
+    s = Falso(Voz(provedor="kokoro")).sintetizar(f)
+    assert len(s.pausas) == 1 and s.pausas[0][1] == 5.0 and s.pausas[0][2] == "pensar"
+    ini = s.pausas[0][0]
+    # nenhuma palavra é falada durante o tempo para pensar
+    assert all(not (ini + 0.01 < a < ini + 4.99) for a, _ in s.tempos)
+    assert s.duracao > 5.0 + 3 * 0.5

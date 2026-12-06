@@ -143,3 +143,20 @@ svg text { font-family: Inter, sans-serif; }
 #marca img { height: 58px; }
 #veu { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
 #progresso { position: absolute; left: 0; bottom: 0; height: 6px; background: var(--destaque); opacity: .85; }
+
+/* ---------- exercício: enunciado ---------- */
+.enunciado { width: 100%; max-width: 1560px; background: var(--cartao); border: 2px solid var(--borda); border-radius: 30px; padding: 46px 56px; box-shadow: var(--sombra); }
+.enunciado .rotulo { display: inline-block; font-size: 24px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--secundaria); margin-bottom: 18px; }
+.enunciado .texto { font-size: 44px; font-weight: 600; line-height: 1.32; }
+.enunciado .dados { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 30px; }
+.enunciado .dado { font-size: 38px; font-weight: 700; padding: 12px 26px; border-radius: 16px; background: rgba(255,255,255,.1); border: 2px solid var(--borda); }
+.enunciado .pergunta { margin-top: 30px; font-size: 46px; font-weight: 800; color: var(--destaque); }
+.tema-ceja .enunciado .pergunta { color: #B6F27A; }
+
+/* ---------- tempo para pensar ---------- */
+.pensar { position: absolute; left: 50%; bottom: 40px; display: flex; align-items: center; gap: 26px; padding: 18px 40px 18px 22px;
+  border-radius: 999px; background: rgba(8, 14, 30, .82); color: var(--destaque); box-shadow: var(--sombra); opacity: 0; z-index: 20; }
+.tema-ceja .pensar { color: #B6F27A; background: rgba(0, 30, 14, .85); }
+.pensar .msg { display: flex; flex-direction: column; color: #fff; }
+.pensar .msg b { font-size: 36px; font-weight: 800; }
+.pensar .msg span { font-size: 28px; font-weight: 600; opacity: .85; }

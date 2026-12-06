@@ -47,12 +47,15 @@
   function rico(txt) {
     if (txt == null) return "";
     let s = String(txt).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    // número e unidade nunca se separam na quebra de linha ("30 N", "2,5 m/s²") — só fora das fórmulas
+    s = s.split("$").map((parte, i) => i % 2 ? parte : parte.replace(/(\d) (?=[A-Za-zµΩ°%])/g, "$1\u00a0")).join("$");
     s = s.replace(/\$([^$]+)\$/g, (_, tex) => katexStr(tex.replace(/&lt;/g, "<").replace(/&amp;/g, "&"), false));
     s = s.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/==([^=]+)==/g, "<mark>$1</mark>");
     return s;
   }
   function katexStr(tex, display = true) {
     tex = tex.replace(/\\destaque\{([a-zA-Z0-9_-]+)\}/g, "\\htmlClass{dst dst-$1}");
+    tex = tex.replace(/(\d),(\d)/g, "$1{,}$2"); // vírgula decimal sem espaço extra
     try {
       return katex.renderToString(tex, { displayMode: display, throwOnError: false, trust: true, strict: false });
     } catch (e) { return `<span style="color:#f55">${tex}</span>`; }
@@ -325,6 +328,29 @@
     };
   };
 
+  // enunciado de exercício: rótulo, texto, dados que entram um a um e a pergunta em destaque
+  FAB.enunciado = e => {
+    const box = el("div", "enunciado");
+    if (e.rotulo) box.appendChild(el("div", "rotulo", rico(e.rotulo)));
+    box.appendChild(el("div", "texto", rico(e.texto)));
+    const chips = el("div", "dados");
+    const nos = (e.dados || []).map(d => {
+      const n = el("div", "dado", rico(typeof d === "string" ? d : d.texto));
+      chips.appendChild(n);
+      return { n, tIn: typeof d === "object" && d.tIn != null ? d.tIn : null };
+    });
+    if (nos.length) box.appendChild(chips);
+    const perg = e.pergunta ? el("div", "pergunta", rico(e.pergunta)) : null;
+    if (perg) box.appendChild(perg);
+    return {
+      no: box,
+      render: t => {
+        nos.forEach((d, i) => aplicar(d.n, t, d.tIn != null ? d.tIn : e.tIn + .5 + i * .35, null, "pop", .45));
+        if (perg) aplicar(perg, t, e.pergunta_tIn != null ? e.pergunta_tIn : e.tIn + .6 + nos.length * .35, null, "subir", .5);
+      },
+    };
+  };
+
   function midia(e) {
     if (/\.(mp4|webm|mov)$/i.test(e.src || "")) {
       const v = el("video");
@@ -435,6 +461,30 @@
     if (idx >= 0) caixa.querySelectorAll(".w").forEach((s, j) => s.classList.toggle("ativa", t >= blocos[idx][j].a && t < blocos[idx][j].b + .08));
   }
 
+  // ------------------------------------------------------------ tempo para pensar
+  // [[pensar:5]] na narração vira silêncio + este aviso com contagem regressiva
+  const pensares = (C.pausas || []).filter(p => p.tipo === "pensar").map(p => {
+    const box = el("div", "pensar");
+    const rel = svg("svg", { width: 96, height: 96, viewBox: "0 0 96 96" });
+    svg("circle", { cx: 48, cy: 48, r: 40, fill: "none", stroke: "rgba(255,255,255,.2)", "stroke-width": 9 }, rel);
+    const arco = svg("circle", { cx: 48, cy: 48, r: 40, fill: "none", stroke: "currentColor", "stroke-width": 9, "stroke-linecap": "round", transform: "rotate(-90 48 48)", "stroke-dasharray": 251.3 }, rel);
+    const num = svg("text", { x: 48, y: 60, "text-anchor": "middle", "font-size": 36, "font-weight": 800, fill: "currentColor" }, rel);
+    box.appendChild(rel);
+    box.appendChild(el("div", "msg", `<b>${C.pensar_titulo || "Sua vez!"}</b><span>${C.pensar_texto || "Pause o vídeo e tente resolver"}</span>`));
+    palco.appendChild(box);
+    return { box, arco, num, a: p.a, d: p.d };
+  });
+  function pensarRender(t) {
+    pensares.forEach(p => {
+      const ent = E.out(prog(t, p.a, .35)), sai = prog(t, p.a + p.d - .25, .3);
+      const vis = t >= p.a && t < p.a + p.d + .1 ? ent * (1 - sai) : 0;
+      p.box.style.opacity = vis;
+      p.box.style.transform = `translate(-50%, ${(1 - ent) * 30}px)`;
+      p.arco.setAttribute("stroke-dashoffset", 251.3 * prog(t, p.a, p.d));
+      p.num.textContent = Math.max(1, Math.ceil(p.a + p.d - t));
+    });
+  }
+
   // ------------------------------------------------------------ véu / progresso
   const veu = el("div"); veu.id = "veu"; palco.appendChild(veu);
   let barra = null;
@@ -449,6 +499,7 @@
       if (o.render) o.render(t, p);
     }
     legendaRender(t);
+    pensarRender(t);
     // entrada/saída: véu escuro nas seções, saída suave no fim da cena
     let v = 0;
     if (L === "secao") v = Math.max(v, 1 - prog(t, 0, .5));

@@ -5,7 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import subprocess
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import numpy as np
@@ -22,6 +22,7 @@ class Sintese:
     tempos: list[tuple[float, float]]  # (início, fim) de cada palavra falada, em segundos
     provedor: str
     exato: bool  # True quando os tempos vieram do próprio motor (ElevenLabs) ou do Whisper
+    pausas: list[tuple[float, float, str]] = field(default_factory=list)  # (início, duração, tipo)
 
     @property
     def duracao(self) -> float:
@@ -42,30 +43,84 @@ class Provedor:
         """O que muda o áudio — entra na chave do cache."""
         return {"p": self.nome, **self.cfg.model_dump()}
 
-    def sintetizar(self, fala: Fala, antes: str = "", depois: str = "") -> Sintese:
-        raise NotImplementedError
+    # Motores frase a frase implementam _frase(); motores com tempos nativos
+    # (ElevenLabs) implementam _bloco() e recebem trechos maiores, cortados
+    # só nas pausas explícitas, para manter a entonação contínua.
+    por_bloco = False
 
-    # --- auxiliar para motores sem tempos por palavra: frase a frase -------
     def _frase(self, texto: str) -> np.ndarray:
         raise NotImplementedError
 
-    def sintetizar_por_frase(self, fala: Fala) -> Sintese:
-        pedacos: list[np.ndarray] = []
+    def _bloco(self, texto: str, palavras: list[str], antes: str, depois: str) -> tuple[np.ndarray, list[tuple[float, float]]]:
+        raise NotImplementedError
+
+    def _respiro(self, palavra_anterior: str, i: int) -> float:
+        """Pausa natural entre frases, maior depois de pergunta e de dois-pontos, com leve variação."""
+        if palavra_anterior.endswith(("?", '?"')):
+            base = self.cfg.pausa_pergunta
+        elif palavra_anterior.endswith(":"):
+            base = self.cfg.pausa_dois_pontos
+        else:
+            base = self.cfg.pausa_entre_frases
+        variacao = ((i * 7919) % 13 - 6) / 60  # ±10%, determinística
+        return max(0.0, base * (1 + variacao))
+
+    def sintetizar(self, fala: Fala, antes: str = "", depois: str = "") -> Sintese:
+        partes: list[np.ndarray] = []
         tempos: list[tuple[float, float]] = []
-        pausa = np.zeros(int(self.cfg.pausa_entre_frases * TAXA), dtype=np.float32)
+        pausas: list[tuple[float, float, str]] = []
         t = 0.0
-        for i, (a, b) in enumerate(fala.frases):
-            bruto = self._frase(fala.texto_frase(i))
-            audio, (ini, fim) = aparar_silencio(bruto)
-            pedacos.append(audio)
-            dur = len(audio) / TAXA
-            tempos.extend(distribuir(fala.palavras[a:b], t + ini, t + fim))
-            t += dur
-            if i < len(fala.frases) - 1:
-                pedacos.append(pausa)
-                t += len(pausa) / TAXA
-        audio = np.concatenate(pedacos) if pedacos else np.zeros(1, dtype=np.float32)
-        return Sintese(audio=audio, tempos=tempos, provedor=self.nome, exato=False)
+
+        def silencio(seg: float) -> None:
+            nonlocal t
+            if seg > 0:
+                partes.append(np.zeros(int(round(seg * TAXA)), dtype=np.float32))
+                t += round(seg * TAXA) / TAXA
+
+        # agrupa frases: no modo bloco, só as pausas explícitas cortam o trecho
+        grupos: list[list[tuple[int, int]]] = []
+        for a, b in fala.frases:
+            if grupos and (not self.por_bloco or a in fala.pausas):
+                grupos.append([(a, b)])
+            elif grupos:
+                grupos[-1].append((a, b))
+            else:
+                grupos.append([(a, b)])
+
+        for gi, grupo in enumerate(grupos):
+            a, b = grupo[0][0], grupo[-1][1]
+            if a in fala.pausas:
+                dur, tipo = fala.pausas[a]
+                if a > 0:  # respiro natural + a pausa pedida
+                    silencio(self._respiro(fala.palavras[a - 1], gi) * 0.5)
+                pausas.append((round(t, 3), dur, tipo))
+                silencio(dur)
+            elif gi > 0:
+                silencio(self._respiro(fala.palavras[a - 1], gi))
+            if self.por_bloco:
+                texto = " ".join(fala.palavras[a:b])
+                ant = " ".join(fala.palavras[max(0, a - 60):a]) or antes
+                dep = " ".join(fala.palavras[b:b + 60]) or depois
+                audio, rel = self._bloco(texto, fala.palavras[a:b], ant, dep)
+                _, (ini, fim) = aparar_silencio(audio)
+                corte = max(0, int((ini - 0.05) * TAXA))  # tira silêncio inicial que o motor coloca
+                audio = audio[corte: int((fim + 0.12) * TAXA)]
+                desloc = corte / TAXA
+                tempos.extend((t + x - desloc, t + y - desloc) for x, y in rel)
+            else:
+                audio = self._frase(fala.texto_frase(fala.frases.index((a, b))))
+                audio, (ini, fim) = aparar_silencio(audio)
+                corte = max(0, int((ini - 0.04) * TAXA))
+                audio = audio[corte: int((fim + 0.10) * TAXA)]
+                tempos.extend(distribuir(fala.palavras[a:b], t + ini - corte / TAXA, t + fim - corte / TAXA))
+            partes.append(audio.astype(np.float32))
+            t += len(audio) / TAXA
+        fim_pausa = fala.pausas.get(len(fala.palavras))
+        if fim_pausa:
+            pausas.append((round(t + 0.3, 3), fim_pausa[0], fim_pausa[1]))
+            silencio(0.3 + fim_pausa[0])
+        audio = np.concatenate(partes) if partes else np.zeros(1, dtype=np.float32)
+        return Sintese(audio=audio, tempos=tempos, provedor=self.nome, exato=self.por_bloco, pausas=pausas)
 
 
 # ------------------------------------------------------------- utilidades ---

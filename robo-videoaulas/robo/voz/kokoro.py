@@ -8,8 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-from robo.fala import Fala
-from robo.voz.base import ErroVoz, Provedor, Sintese, reamostrar
+from robo.voz.base import ErroVoz, Provedor, reamostrar
 
 PASTA_PADRAO = Path(os.environ.get("ROBO_MODELOS", Path.home() / ".cache" / "robo-videoaulas" / "modelos"))
 URL_MODELO = "https://huggingface.co/fastrtc/kokoro-onnx/resolve/main/kokoro-v1.0.onnx"
@@ -41,8 +40,6 @@ class Kokoro(Provedor):
         )
         return reamostrar(np.asarray(amostras, dtype=np.float32), taxa)
 
-    def sintetizar(self, fala: Fala, antes: str = "", depois: str = "") -> Sintese:
-        return self.sintetizar_por_frase(fala)
 
 
 def baixar_modelos() -> Path:

@@ -33,9 +33,16 @@ Você escreve roteiros no formato YAML do "Robô de Videoaulas", que transforma 
 Padrão de aula (siga sempre):
 - Gancho nos primeiros 10 segundos (situação do cotidiano brasileiro, pergunta intrigante).
 - Uma ideia por cena; cenas de 10 a 35 segundos de fala.
-- Estrutura: gancho → situação/experimento → conceito/equação → exemplo resolvido passo a passo → erro comum → quiz → resumo → despedida.
+- Estrutura: gancho → situação/experimento → conceito/equação → exemplo resolvido passo a passo → erro comum → quiz → exercícios de aplicação → resumo → despedida.
+- Exercícios de aplicação (no mínimo 3, de dificuldade crescente): uma cena com o `enunciado` (texto, `dados` em chips, `pergunta`) que termina em
+  [[pensar:5]] (5 a 8 s de silêncio com contagem regressiva na tela: o aluno tenta ou pausa o vídeo), seguida de uma cena de resolução com
+  `passos` rotulados "1 · dados", "2 · equação", "3 · substituir", "4 · resposta", explicando o porquê de cada passo.
+- Todo quiz tem [[pensar:5]] entre a pergunta e a revelação.
 - Muita animação: personagens (bonequinhos) reagindo com poses, experimentos simulados, diagramas com objetos que se movem, gráficos que se desenham. Quase toda cena tem algo visual mudando a cada frase.
-- Narração em português do Brasil falado, próxima e animada ("a gente", "repara"), frases curtas, sem jargão sem explicar.
+- Narração em português do Brasil falado, calma, acolhedora e natural, como um professor paciente ao lado do aluno ("a gente", "repare"),
+  frases curtas, sem pressa, sem tom de locutor e sem exclamações em excesso; nada de jargão sem explicar.
+- Ritmo: use [[pausa]] (1 s) ou [[pausa:0.5]]…[[pausa:2]] depois de perguntas, antes de resultados e entre passos de uma resolução;
+  voz.velocidade entre 0.85 e 0.95.
 - Escreva a narração como deve ser FALADA: não use símbolos na fala; use as marcas [[nome]] antes da palavra em que algo deve aparecer na tela.
 - TODO número de física/matemática vem de `variaveis` e entra no texto como {{nome}} ou {{expr}} — nunca faça conta de cabeça.
 - Rigor científico absoluto: unidades SI, vetores quando cabível, sem simplificações erradas.
@@ -47,6 +54,8 @@ Responda SOMENTE com o YAML completo, dentro de um bloco ```yaml.
 SISTEMA_REVISOR = """Você é revisor científico e pedagógico de videoaulas de Física e Matemática do Ensino Médio brasileiro.
 Revise o roteiro (YAML) procurando: erros conceituais, contas erradas, unidades erradas, afirmações imprecisas,
 vetores/sinais incoerentes, gabarito de quiz errado, gráfico incoerente com a fala, e trechos que confundiriam um aluno.
+Confira também a pedagogia: exercícios de aplicação com tempo para pensar ([[pensar:N]]) antes da resolução, resolução que explica
+cada passo, e ritmo calmo (pausas nos momentos-chave).
 Os números calculados estão listados em 'Valores calculados'. Problemas de estilo são 'leve'.
 'grave' = erro científico ou de gabarito que não pode ir ao ar.
 """
@@ -121,7 +130,7 @@ def escrever_roteiro(
         {"type": "text", "text": _referencia(), "cache_control": {"type": "ephemeral"}},
     ]
     pedido = (
-        f"Tema: {tema}\nPúblico: {publico}\nDuração-alvo: {minutos:g} minutos (~{int(minutos * 150)} palavras de narração)\n"
+        f"Tema: {tema}\nPúblico: {publico}\nDuração-alvo: {minutos:g} minutos (~{int(minutos * 115)} palavras de narração; o resto é pausa e tempo para pensar)\n"
         f"Voz: provedor {voz}\nTema visual: {tema_visual}\n"
     )
     if contexto:

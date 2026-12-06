@@ -9,7 +9,6 @@
 from __future__ import annotations
 
 import argparse
-import json
 import sys
 from pathlib import Path
 
@@ -19,15 +18,29 @@ def _validar(args) -> int:
     from robo.roteiro import carregar
 
     r, valores = carregar(args.roteiro)
-    palavras = sum(len(preparar(c.narracao, r.pronuncia).palavras) for c in r.cenas)
+    falas = {c.id: preparar(c.narracao, r.pronuncia) for c in r.cenas}
+    palavras = sum(len(f.palavras) for f in falas.values())
+    pausas = [p for f in falas.values() for p in f.pausas.values()]
+    pensar = [d for d, tp in pausas if tp == "pensar"]
+    ritmo = 135 * r.voz.velocidade  # aula calma
+    minutos = palavras / ritmo + sum(d for d, _ in pausas) / 60
     print(f"✅ roteiro válido: {r.titulo}")
-    print(f"   {len(r.cenas)} cenas · {palavras} palavras faladas · ~{palavras / 150:.1f} min de narração (a 150 palavras/min)")
+    print(f"   {len(r.cenas)} cenas · {palavras} palavras faladas · ~{minutos:.1f} min com pausas "
+          f"({len(pausas)} pausas, {len(pensar)} tempos para pensar)")
     print(f"   voz: {r.voz.provedor} {r.voz.voz or ''} · visual: {r.visual.largura}x{r.visual.altura} @{r.visual.fps}fps, tema {r.visual.tema}")
     if valores:
         print("   variáveis: " + ", ".join(f"{k}={v:g}" for k, v in valores.items()))
     if args.fala:
         for c in r.cenas:
-            print(f"\n[{c.id}] {preparar(c.narracao, r.pronuncia).texto}")
+            f = falas[c.id]
+            partes = []
+            for i, w in enumerate(f.palavras + [""]):
+                if i in f.pausas:
+                    d, tp = f.pausas[i]
+                    partes.append(f"⏳{d:g}s" if tp == "pensar" else f"⏸{d:g}s")
+                if w:
+                    partes.append(w)
+            print(f"\n[{c.id}] " + " ".join(partes))
     return 0
 
 

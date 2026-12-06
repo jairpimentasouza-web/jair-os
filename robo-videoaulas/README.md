@@ -24,6 +24,9 @@ tema ──► ROTEIRISTA (Claude) ──► REVISOR CIENTÍFICO (Claude) ──
   gênero: "2 h" → "duas horas") e dicionário de pronúncia — a legenda continua mostrando o texto escrito.
 - **Sincronia exata**: cada animação entra na palavra marcada com `[[marca]]`. Com ElevenLabs os tempos
   vêm do próprio motor de voz; nos demais, estimativa por frase ou `--refinar` com faster-whisper.
+- **Fala calma e natural**: respiros entre frases (maiores depois de pergunta), `[[pausa]]` nos momentos-chave e
+  `[[pensar:5]]` — silêncio com contagem regressiva na tela para o aluno tentar resolver ou pausar o vídeo.
+- **Exercícios de aplicação**: cartão de `enunciado` + resolução em 4 passos (dados → equação → substituir → resposta).
 - **Personagens** (professor, professora, aluna, aluno, cientista ou personalizado) com boca sincronizada
   à narração, piscadas, respiração, 9 poses, expressões e balões de fala.
 - **Experimentos**: carrinho (MRU/MUV com força), queda livre, lançamento oblíquo, pêndulo (RK4), massa-mola,

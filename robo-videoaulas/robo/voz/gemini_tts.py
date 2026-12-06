@@ -12,8 +12,7 @@ import os
 import numpy as np
 import requests
 
-from robo.fala import Fala
-from robo.voz.base import ErroVoz, Provedor, Sintese, decodificar
+from robo.voz.base import ErroVoz, Provedor, decodificar
 
 MODELO_PADRAO = os.environ.get("ROBO_GEMINI_TTS_MODELO", "gemini-3.8-flash-tts")
 
@@ -25,7 +24,7 @@ class GeminiTTS(Provedor):
         chave = os.environ.get("GEMINI_API_KEY")
         if not chave:
             raise ErroVoz("defina GEMINI_API_KEY para usar a voz do Gemini")
-        estilo = self.cfg.estilo or "Fale como um professor brasileiro animado e didático"
+        estilo = self.cfg.estilo or "Fale devagar, com calma e naturalidade, como um professor brasileiro paciente explicando a um aluno"
         modelo = self.cfg.modelo or MODELO_PADRAO
         r = requests.post(
             f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent",
@@ -44,5 +43,3 @@ class GeminiTTS(Provedor):
         parte = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
         return decodificar(base64.b64decode(parte["data"]), formato="s16le", taxa_entrada=24_000)
 
-    def sintetizar(self, fala: Fala, antes: str = "", depois: str = "") -> Sintese:
-        return self.sintetizar_por_frase(fala)

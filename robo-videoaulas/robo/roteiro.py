@@ -17,7 +17,9 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 
 from robo.calculo import avaliar_variaveis, substituir_variaveis
 
-MARCA_RE = re.compile(r"\[\[([a-zA-Z0-9_\-]+)\]\]")
+MARCA_RE = re.compile(r"\[\[(?!pausa\b|pensar\b)([a-zA-Z0-9_\-]+)\]\]")
+# pausas: [[pausa]] (1 s), [[pausa:2.5]], [[pensar:5]] (silêncio + contagem regressiva na tela)
+PAUSA_RE = re.compile(r"\[\[(pausa|pensar)(?::\s*(\d+(?:[.,]\d+)?))?\]\]")
 
 TIPOS_ELEMENTO = {
     "titulo": {"texto"},
@@ -34,6 +36,7 @@ TIPOS_ELEMENTO = {
     "codigo": {"codigo"},
     "personagem": set(),
     "experimento": {"modelo"},
+    "enunciado": {"texto"},
 }
 
 
@@ -50,7 +53,9 @@ class Voz(BaseModel):
     estabilidade: float | None = None
     similaridade: float | None = None
     exagero: float | None = Field(default=None, description="'style' da ElevenLabs, 0–1")
-    pausa_entre_frases: float = 0.18
+    pausa_entre_frases: float = Field(default=0.5, description="respiro entre frases (s)")
+    pausa_pergunta: float = Field(default=0.9, description="respiro depois de uma pergunta (s)")
+    pausa_dois_pontos: float = Field(default=0.6, description="respiro depois de ':' (s)")
 
 
 class Visual(BaseModel):
@@ -167,14 +172,15 @@ def _refs_de_marca(el: Elemento) -> list[str]:
         if isinstance(v, str):
             refs.append(v)
     # sub-itens com marca própria (topicos, passos, destaques de fórmula, formas, revelar)
-    for chave in ("itens", "linhas", "destacar", "formas", "pontos", "funcoes", "poses", "baloes", "eventos"):
+    for chave in ("itens", "linhas", "destacar", "formas", "pontos", "funcoes", "poses", "baloes", "eventos", "dados"):
         for item in el.extra(chave, []) or []:
             if isinstance(item, dict):
                 for k in ("em", "ate"):
                     if isinstance(item.get(k), str):
                         refs.append(item[k])
-    if isinstance(el.extra("revelar_em"), str):
-        refs.append(el.extra("revelar_em"))
+    for chave in ("revelar_em", "iniciar_em", "pergunta_em"):
+        if isinstance(el.extra(chave), str):
+            refs.append(el.extra(chave))
     return refs
 
 

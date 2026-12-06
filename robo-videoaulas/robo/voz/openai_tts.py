@@ -10,12 +10,13 @@ import os
 import numpy as np
 import requests
 
-from robo.fala import Fala
-from robo.voz.base import ErroVoz, Provedor, Sintese, decodificar
+from robo.voz.base import ErroVoz, Provedor, decodificar
 
 ESTILO_PADRAO = (
-    "Professor brasileiro de física, carismático e claro, sotaque neutro do Brasil. "
-    "Ritmo de aula gravada: enfatize termos-chave, faça micro-pausas antes de resultados."
+    "Professor brasileiro de física, calmo, acolhedor e claro, sotaque neutro do Brasil. "
+    "Fale devagar e com tranquilidade, como quem explica para um aluno adulto ao lado: "
+    "entonação natural de conversa, sem pressa e sem tom de locutor, pequenas pausas "
+    "antes de resultados e depois de perguntas, ênfase suave nos termos-chave."
 )
 
 
@@ -43,5 +44,3 @@ class OpenAITTS(Provedor):
             raise ErroVoz(f"OpenAI TTS {r.status_code}: {r.text[:400]}")
         return decodificar(r.content)
 
-    def sintetizar(self, fala: Fala, antes: str = "", depois: str = "") -> Sintese:
-        return self.sintetizar_por_frase(fala)
