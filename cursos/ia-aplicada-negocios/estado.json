@@ -138,10 +138,10 @@
   "A90",
   "A91",
   "A92",
-  "A93"
+  "A93",
+  "A94"
  ],
  "fila": [
-  "A94",
   "A95",
   "A96",
   "A97",
@@ -265,9 +265,9 @@
  ],
  "em_producao": null,
  "ultima_entrega": {
-  "id": "A93",
-  "titulo": "Script de resumo de vendas (entrega)",
-  "qa": "97.8%"
+  "id": "A94",
+  "titulo": "Como entrevistar o dono do negócio",
+  "qa": "99.4%"
  },
  "drive_pendente": [],
  "drive_pastas": {
@@ -307,6 +307,7 @@
   "A91: junção Asus pendente (2 partes, 5221731 bytes)",
   "A92: junção Asus pendente (2 partes, 5633384 bytes)",
   "A93: partes no _transferencia (3 partes, 6736114 bytes); juntar no Asus na pasta do Módulo 2 como \"A93 - Script de resumo de vendas (entrega)\".",
-  "Gravação real de tela (trilhas de IA): pipeline/build.py tem a cena \"tela\" (gera plano.json); pipeline/roteiro.py ajusta os tempos da gravação à narração; pipeline/compor.py monta no Asus (compor_aula.ps1). Captura: gravacao_claude/gravar3.js (screencast CDP 1080p). C1 (ChatGPT, convidado) em teste; depois C2-C5, G, X, P (convidado) e B, M (conta)."
+  "Gravação real de tela (trilhas de IA): pipeline/build.py tem a cena \"tela\" (gera plano.json); pipeline/roteiro.py ajusta os tempos da gravação à narração; pipeline/compor.py monta no Asus (compor_aula.ps1). Captura: gravacao_claude/gravar3.js (screencast CDP 1080p). C1 (ChatGPT, convidado) em teste; depois C2-C5, G, X, P (convidado) e B, M (conta).",
+  "A94: partes no _transferencia (3 partes, 6626852 bytes); juntar no Asus na pasta do Módulo 2 como \"A94 - Como entrevistar o dono do negocio\"."
  ]
 }
