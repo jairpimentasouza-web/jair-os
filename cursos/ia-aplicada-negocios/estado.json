@@ -146,10 +146,10 @@
     "A98",
     "A99",
     "A100",
-    "AP3-1"
+    "AP3-1",
+    "AP3-2"
   ],
   "fila": [
-    "AP3-2",
     "AP3-3",
     "AP3-4",
     "AP3-5",
@@ -265,9 +265,9 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "AP3-1",
-    "titulo": "Apostila Módulo 3 — Capítulo 1: Automação de processos sem código (Aulas 101–113)",
-    "qa": "contas conferidas em Python; contagem de uso de n8n/Make/Zapier conferida nos sites oficiais (dez/2026)"
+    "id": "AP3-2",
+    "titulo": "Apostila Módulo 3 — Capítulo 2: APIs, integrações e webhooks (Aulas 114–120)",
+    "qa": "contas conferidas em Python; ViaCEP e BrasilAPI testadas ao vivo; formato da API Messages conforme docs oficiais"
   },
   "drive_pendente": [],
   "drive_pastas": {
