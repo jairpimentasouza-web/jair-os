@@ -145,10 +145,10 @@
     "A97",
     "A98",
     "A99",
-    "A100"
+    "A100",
+    "AP3-1"
   ],
   "fila": [
-    "AP3-1",
     "AP3-2",
     "AP3-3",
     "AP3-4",
@@ -265,9 +265,9 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A100",
-    "titulo": "Apresentação ao dono e fechamento do Módulo 2 (entrega)",
-    "qa": "98.7%"
+    "id": "AP3-1",
+    "titulo": "Apostila Módulo 3 — Capítulo 1: Automação de processos sem código (Aulas 101–113)",
+    "qa": "contas conferidas em Python; contagem de uso de n8n/Make/Zapier conferida nos sites oficiais (dez/2026)"
   },
   "drive_pendente": [],
   "drive_pastas": {
