@@ -139,10 +139,10 @@
   "A91",
   "A92",
   "A93",
-  "A94"
+  "A94",
+  "A95"
  ],
  "fila": [
-  "A95",
   "A96",
   "A97",
   "A98",
@@ -265,9 +265,9 @@
  ],
  "em_producao": null,
  "ultima_entrega": {
-  "id": "A94",
-  "titulo": "Como entrevistar o dono do negócio",
-  "qa": "99.4%"
+  "id": "A95",
+  "titulo": "Mapeando os processos do negócio real",
+  "qa": "99.0%"
  },
  "drive_pendente": [],
  "drive_pastas": {
@@ -310,6 +310,7 @@
   "A92: junção Asus pendente (2 partes, 5633384 bytes)",
   "A93: partes no _transferencia (3 partes, 6736114 bytes); juntar no Asus na pasta do Módulo 2 como \"A93 - Script de resumo de vendas (entrega)\".",
   "Gravação real de tela (trilhas de IA): pipeline/build.py tem a cena \"tela\" (gera plano.json); pipeline/roteiro.py ajusta os tempos da gravação à narração; pipeline/compor.py monta no Asus (compor_aula.ps1). Captura: gravacao_claude/gravar3.js (screencast CDP 1080p). C1 (ChatGPT, convidado) em teste; depois C2-C5, G, X, P (convidado) e B, M (conta).",
-  "A94: partes no _transferencia (3 partes, 6626852 bytes); juntar no Asus na pasta do Módulo 2 como \"A94 - Como entrevistar o dono do negocio\"."
+  "A94: partes no _transferencia (3 partes, 6626852 bytes); juntar no Asus na pasta do Módulo 2 como \"A94 - Como entrevistar o dono do negocio\".",
+  "A95 (06/12): 3 partes no _transferencia (7727136 bytes); Asus offline — junção pendente junto com A93/A94: juntar_videos.ps1 A95 3 7727136 \"M*dulo 2*\" \"A95 - Mapeando os processos do negocio real\". C1 em tela real publicado em 'Bônus - Assistentes de IA na prática' (versão slides em _versoes_antigas). Atenção: padrão 'B*nus - Assistentes*' não casou no PowerShell; usar '*Assistentes de IA*'."
  ]
 }
