@@ -151,10 +151,10 @@
     "AP3-3",
     "AP3-4",
     "AP3-5",
-    "AP3-PDF"
+    "AP3-PDF",
+    "A101"
   ],
   "fila": [
-    "A101",
     "A102",
     "A103",
     "A104",
@@ -265,11 +265,21 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "AP3-PDF",
-    "titulo": "Apostila do Módulo 3 em PDF (114 páginas) + Módulo 2 v1.1 regenerado",
-    "qa": "miniaturas conferidas; cabeçalho e capa do Módulo 3; termos da Meta (seção 4.7) conferidos na página oficial"
+    "id": "A101",
+    "titulo": "O que é automação e onde ela paga",
+    "qa": "97.8%"
   },
-  "drive_pendente": [],
+  "drive_pendente": [
+    "A93",
+    "A94",
+    "A95",
+    "A96",
+    "A97",
+    "A98",
+    "A99",
+    "A100",
+    "A101"
+  ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
     "A51-A100": "M*dulo 2*",
@@ -315,6 +325,7 @@
     "A98 (06/12): 3 partes no _transferencia (7498584 bytes); Asus offline — junção pendente: juntar_videos.ps1 A98 3 7498584 \"M*dulo 2*\" \"A98 - Riscos e LGPD no diagnostico\".",
     "A99 (06/12): 3 partes no _transferencia (7264049 bytes); Asus offline — junção pendente: juntar_videos.ps1 A99 3 7264049 \"M*dulo 2*\" \"A99 - Escrevendo o Diagnostico de IA\".",
     "A100: partes A100.part00-02 no Drive (7229812 bytes); Asus offline — juntar depois: juntar_videos.ps1 A100 3 7229812 \"M*dulo 2*\" \"A100 - Apresentacao ao dono e fechamento do Modulo 2\"",
-    "Apostila M2 v1.1 (Aulas 58 e 89 corrigidas) regenerada e enviada ao Drive em 06/12; v1.0 movida para a lixeira. Apostila M3 v1.0 no Drive (01 — Apostila)."
+    "Apostila M2 v1.1 (Aulas 58 e 89 corrigidas) regenerada e enviada ao Drive em 06/12; v1.0 movida para a lixeira. Apostila M3 v1.0 no Drive (01 — Apostila).",
+    "A101: partes A101.part00-02 no Drive (7956656 bytes); Asus offline — juntar: juntar_videos.ps1 A101 3 7956656 \"M*dulo 3*\" \"A101 - O que e automacao e onde ela paga\""
   ]
 }
