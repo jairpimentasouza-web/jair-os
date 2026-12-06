@@ -1,0 +1,201 @@
+# Exemplo completo: mostra todos os recursos do robô numa aula curta.
+# Produzir:  python -m robo produzir exemplos/segunda-lei-newton.yaml
+titulo: Segunda Lei de Newton
+subtitulo: Força, massa e aceleração
+autor: Prof. Jair Pimenta
+disciplina: Física
+publico: 1ª série do Ensino Médio
+
+voz:
+  provedor: kokoro        # troque por elevenlabs (voz clonada do Jair) para a versão final
+  voz: pm_alex
+  velocidade: 1.05
+
+visual:
+  tema: escuro
+  cor_destaque: "#FFB020"
+  cor_secundaria: "#4FD1C5"
+  marca: Prof. Jair Pimenta
+  legendas: true
+
+pronuncia:
+  Newton: Níuton
+
+# Números da aula: calculados pelo robô, nunca digitados à mão na narração.
+variaveis:
+  m: 2          # kg
+  F: 6          # N
+  a: F / m      # m/s²
+  t: 4          # s
+  v: a * t      # m/s
+  d: a * t**2 / 2
+
+cenas:
+  - id: abertura
+    layout: titulo
+    titulo: Segunda Lei de Newton
+    subtitulo: Por que as coisas aceleram?
+    narracao: >
+      Fala, pessoal! Hoje a gente vai descobrir por que algumas coisas aceleram fácil,
+      e outras parecem não sair do lugar.
+
+  - id: pergunta
+    layout: dividido
+    selo: Situação
+    titulo: Empurrar é igual para tudo?
+    subtitulo: Mesma força, massas diferentes
+    narracao: >
+      Imagina a cena. [[empurra]]Você empurra um carrinho de supermercado vazio, e ele dispara.
+      [[cheio]]Agora, com o carrinho lotado, a mesma força quase não faz efeito. [[pergunta]]O que mudou?
+    elementos:
+      - tipo: personagem
+        personagem: aluna
+        area: esquerda
+        altura: 620
+        em: empurra
+        poses:
+          - { em: empurra, pose: explicando }
+          - { em: cheio, pose: pensando, expressao: pensativo }
+          - { em: pergunta, pose: cintura, expressao: surpreso }
+        baloes:
+          - { em: pergunta, texto: "O que mudou? 🤔", dur: 3 }
+      - tipo: diagrama
+        area: direita
+        largura: 800
+        vista: [160, 100]
+        formas:
+          - { tipo: texto, x: 80, y: 6, texto: "vazio", tamanho: 6, em: empurra }
+          - { tipo: chao, y: 40 }
+          - { tipo: objeto, nome: carrinho, x: 22, y: 33, escala: 1.5, em: empurra, movimento: { para: [135, 33], em: empurra, dur: 1.8, suave: out } }
+          - { tipo: texto, x: 80, y: 56, texto: "lotado", tamanho: 6, em: cheio, cor: "#FF5C6C" }
+          - { tipo: chao, y: 92, em: cheio }
+          - { tipo: objeto, nome: caixa, x: 22, y: 71, escala: 0.9, em: cheio, movimento: { para: [44, 71], em: cheio, dur: 2.2, suave: out } }
+          - { tipo: objeto, nome: carrinho, x: 22, y: 85, escala: 1.5, em: cheio, movimento: { para: [44, 85], em: cheio, dur: 2.2, suave: out } }
+
+  - id: secao-lei
+    layout: secao
+    titulo: A lei
+    subtitulo: A resposta cabe numa equação
+    narracao: >
+      E a resposta cabe numa equação curtinha.
+
+  - id: formula
+    titulo: Força resultante
+    selo: Segunda Lei
+    narracao: >
+      A segunda lei de Newton diz que a força resultante, [[f]]F, é igual à massa, [[m]]m,
+      vezes a aceleração, [[a]]a. [[ler]]Quanto maior a massa, mais força é preciso para produzir a mesma aceleração.
+    elementos:
+      - tipo: formula
+        latex: '\destaque{F}{\vec{F}_{R}} = \destaque{m}{m} \cdot \destaque{a}{\vec{a}}'
+        rotulo: Princípio fundamental da dinâmica
+        destacar:
+          - { nome: F, em: f, ate: m, cor: "#FF5C6C" }
+          - { nome: m, em: m, ate: a, cor: "#4FD1C5" }
+          - { nome: a, em: a, ate: ler, cor: "#FFB020" }
+      - tipo: texto
+        estilo: corpo
+        em: ler
+        texto: "Mais **massa** → mais força para a **mesma aceleração**"
+
+  - id: experimento
+    layout: cheio
+    selo: Experimento
+    titulo: Carrinho com força constante
+    narracao: >
+      Vamos testar. Um carrinho de {{m}} quilos recebe uma força constante de {{F}} newtons.
+      [[solta]]Repare nas marcas: a cada intervalo de tempo, o carrinho anda uma distância maior.
+      [[vel]]A seta amarela é a velocidade, e ela cresce sem parar. Isso é aceleração!
+    elementos:
+      - tipo: experimento
+        modelo: carrinho
+        em: 0
+        iniciar_em: solta
+        largura: 1700
+        altura: 640
+        parametros:
+          massa: m
+          forca: F
+          v0: 0
+          tempo: t
+          escala_vetor: 30
+          escala_forca: 8
+
+  - id: conta
+    titulo: Calculando a aceleração
+    selo: Exemplo resolvido
+    narracao: >
+      Agora a conta. [[p1]]A força resultante é {{F}} newtons e a massa é {{m}} quilos.
+      [[p2]]Isolando a aceleração, a é F dividido por m. [[p3]]Substituindo, {{F}} dividido por {{m}}.
+      [[p4]]A aceleração é de {{a}} metros por segundo ao quadrado.
+    elementos:
+      - tipo: passos
+        linhas:
+          - { latex: 'F_R = {{F}}\,\text{N} \qquad m = {{m}}\,\text{kg}', em: p1, nota: dados }
+          - { latex: 'a = \dfrac{F_R}{m}', em: p2, nota: isolando }
+          - { latex: 'a = \dfrac{ {{F}} }{ {{m}} }', em: p3, nota: substituindo }
+          - { latex: 'a = {{a}}\,\text{m/s}^2', em: p4, final: true }
+      - tipo: personagem
+        personagem: professor
+        area: direita
+        altura: 560
+        poses:
+          - { em: p2, pose: apontando }
+          - { em: p4, pose: comemorando }
+
+  - id: grafico
+    layout: dividido
+    selo: Gráfico
+    titulo: A velocidade cresce em linha reta
+    subtitulo: v = a · t
+    narracao: >
+      No gráfico da velocidade pelo tempo, [[reta]]a aceleração constante vira uma reta.
+      [[ponto]]Depois de {{t}} segundos, o carrinho já está a {{v}} metros por segundo.
+    elementos:
+      - tipo: grafico
+        area: esquerda
+        largura: 900
+        altura: 640
+        x: [0, 5]
+        y: [0, 16]
+        eixo_x: t (s)
+        eixo_y: v (m/s)
+        funcoes:
+          - { expr: "a * x", rotulo: "v = {{a}}·t", em: reta, dur: 2 }
+        ponto_movel: { em: ponto, de: 0, ate: 4, dur: 2.4, formato: "{y} m/s", casas: 0 }
+
+  - id: quiz
+    titulo: Desafio rápido
+    selo: Quiz
+    narracao: >
+      Desafio! [[q]]Se a gente dobrar a massa e mantiver a mesma força, o que acontece com a aceleração?
+      Pensa aí... [[r]]Isso mesmo: a aceleração cai pela metade.
+    elementos:
+      - tipo: quiz
+        em: q
+        pergunta: "Massa dobra, força igual. A aceleração…"
+        alternativas: ["dobra", "cai pela metade", "fica igual", "zera"]
+        correta: B
+        revelar_em: r
+
+  - id: resumo
+    titulo: Para levar
+    selo: Resumo
+    narracao: >
+      Resumindo. [[r1]]Força resultante produz aceleração. [[r2]]Mais massa, menos aceleração para a mesma força.
+      [[r3]]E tudo isso numa só equação: F igual a m vezes a. [[tchau]]Até a próxima aula!
+    elementos:
+      - tipo: topicos
+        area: esquerda
+        marcador: check
+        itens:
+          - { texto: "Força resultante → **aceleração**", em: r1 }
+          - { texto: "Mais massa → **menos** aceleração", em: r2 }
+          - { texto: "$F_R = m \\cdot a$", em: r3 }
+      - tipo: personagem
+        personagem: professor
+        area: direita
+        altura: 600
+        poses:
+          - { em: r1, pose: explicando }
+          - { em: tchau, pose: acenando }

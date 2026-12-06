@@ -1,0 +1,4 @@
+node_modules/
+saida/
+__pycache__/
+*.pyc

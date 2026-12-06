@@ -1,0 +1,89 @@
+// Renderizador quadro a quadro: abre cada cena no Chromium, chama
+// window.__render(t) para cada quadro e envia as imagens ao ffmpeg.
+//
+// uso: node render.mjs trabalhos.json
+//   trabalhos.json = { workers, trabalhos: [{ html, saida, duracao, fps, largura, altura, quadros?: [t...] }] }
+//   - com "quadros": salva PNGs (prévia) em saida_%02d.png em vez de vídeo.
+import { spawn } from "node:child_process";
+import { readFileSync, existsSync } from "node:fs";
+import { createRequire } from "node:module";
+import { pathToFileURL } from "node:url";
+
+const require = createRequire(import.meta.url);
+const { chromium } = require("playwright");
+
+const cfg = JSON.parse(readFileSync(process.argv[2], "utf8"));
+
+async function abrirNavegador() {
+  const args = ["--disable-web-security", "--allow-file-access-from-files", "--font-render-hinting=none", "--force-color-profile=srgb", "--hide-scrollbars"];
+  try {
+    return await chromium.launch({ args });
+  } catch (e) {
+    for (const caminho of [process.env.ROBO_CHROMIUM, "/opt/pw-browsers/chromium"]) {
+      if (caminho && existsSync(caminho)) {
+        try { return await chromium.launch({ args, executablePath: caminho }); } catch {}
+      }
+    }
+    // último recurso: Chrome instalado no sistema (macOS/Windows)
+    return await chromium.launch({ args, channel: "chrome" });
+  }
+}
+
+function ffmpegPara(saida, fps, largura, altura, qualidade) {
+  const crf = String(qualidade ?? 18);
+  const p = spawn("ffmpeg", [
+    "-v", "error", "-y",
+    "-f", "image2pipe", "-framerate", String(fps), "-c:v", "mjpeg", "-i", "pipe:0",
+    "-vf", `scale=${largura}:${altura}:flags=lanczos,format=yuv420p`,
+    "-c:v", "libx264", "-preset", process.env.ROBO_PRESET || "medium", "-crf", crf,
+    "-tune", "animation", "-movflags", "+faststart", "-r", String(fps), saida,
+  ], { stdio: ["pipe", "inherit", "inherit"] });
+  const fim = new Promise((res, rej) => p.on("close", c => (c === 0 ? res() : rej(new Error("ffmpeg saiu com " + c)))));
+  return { p, fim };
+}
+
+async function renderizar(navegador, tr) {
+  const pagina = await navegador.newPage({ viewport: { width: tr.largura, height: tr.altura }, deviceScaleFactor: 1 });
+  const erros = [];
+  pagina.on("pageerror", e => erros.push(String(e)));
+  pagina.on("console", m => { if (m.type() === "error") erros.push(m.text()); });
+  await pagina.goto(pathToFileURL(tr.html).href, { waitUntil: "load" });
+  await pagina.evaluate(() => window.__pronto);
+  if (erros.length) throw new Error(`erro na cena ${tr.html}:\n` + erros.join("\n"));
+
+  if (tr.quadros) {
+    for (let i = 0; i < tr.quadros.length; i++) {
+      await pagina.evaluate(t => window.__render(t), tr.quadros[i]);
+      await pagina.screenshot({ path: `${tr.saida}_${String(i).padStart(2, "0")}.png`, type: "png" });
+    }
+    await pagina.close();
+    return;
+  }
+  const total = Math.max(1, Math.round(tr.duracao * tr.fps));
+  const { p, fim } = ffmpegPara(tr.saida, tr.fps, tr.largura, tr.altura, tr.qualidade);
+  const t0 = Date.now();
+  for (let i = 0; i < total; i++) {
+    await pagina.evaluate(t => window.__render(t), i / tr.fps);
+    const img = await pagina.screenshot({ type: "jpeg", quality: 92 });
+    if (!p.stdin.write(img)) await new Promise(r => p.stdin.once("drain", r));
+    if (erros.length) throw new Error(`erro na cena ${tr.html} (t=${(i / tr.fps).toFixed(2)}):\n` + erros.join("\n"));
+  }
+  p.stdin.end();
+  await fim;
+  await pagina.close();
+  const seg = (Date.now() - t0) / 1000;
+  console.log(`  🎞️  ${tr.nome || tr.saida}: ${total} quadros em ${seg.toFixed(1)} s (${(total / seg).toFixed(1)} q/s)`);
+}
+
+const navegador = await abrirNavegador();
+const fila = [...cfg.trabalhos];
+const workers = Math.max(1, Math.min(cfg.workers || 2, fila.length));
+let falhou = null;
+await Promise.all(Array.from({ length: workers }, async () => {
+  while (fila.length && !falhou) {
+    const tr = fila.shift();
+    try { await renderizar(navegador, tr); } catch (e) { falhou = e; }
+  }
+}));
+await navegador.close();
+if (falhou) { console.error(String(falhou.stack || falhou)); process.exit(1); }
