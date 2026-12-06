@@ -124,6 +124,9 @@
     },
     {
      "esperar_parar": 60
+    },
+    {
+     "rolar": 500
     }
    ],
    "segura": 1.5,
