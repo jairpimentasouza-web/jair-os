@@ -247,7 +247,10 @@ if any(c["tipo"] == "tela" for c in mod.CENAS):
     plano = {"aula": mod.AULA, "D_STEP": D_STEP, "D_SCENE": D_SCENE, "selo": getattr(mod, "SELO", ""), "cenas": []}
     for ci, c in enumerate(mod.CENAS):
         if c["tipo"] == "tela":
-            plano["cenas"].append({"tipo": "tela", "gravacao": c["gravacao"], "passos": c["passos"], "durs": durs[ci]})
+            mold = f"moldura{ci:02d}.png"
+            subprocess.run(["/usr/local/bin/python3", os.path.join(os.path.dirname(os.path.abspath(__file__)), "moldura.py"), f"{OUT}/{mold}",
+                            c.get("chip", getattr(mod, "CHIP", "INTERFACE REAL")), c["titulo"]], check=True)
+            plano["cenas"].append({"tipo": "tela", "gravacao": c["gravacao"], "passos": c["passos"], "durs": durs[ci], "moldura": mold})
         else:
             plano["cenas"].append({"tipo": "slides", "imgs": [os.path.basename(x) for x in imgs[ci]], "durs": durs[ci]})
     json.dump(plano, open(f"{OUT}/plano.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)

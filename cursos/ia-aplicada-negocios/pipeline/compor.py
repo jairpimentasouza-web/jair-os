@@ -48,7 +48,10 @@ for ci, c in enumerate(P["cenas"]):
             run(["ffmpeg", "-y", "-ss", f"{m['ini']:.3f}", "-t", f"{v:.3f}", "-i", src, "-vf", f"{f},fps=30,format=yuv420p", "-t", f"{ln:.3f}", "-an", *ENC, o])
             partes.append(o)
         open(f"t{ci:02d}.txt", "w").write("".join(f"file '{x}'\n" for x in partes))
-        if selo:
+        if c.get("moldura"):  # padrão do curso: gravação dentro da janela arredondada, sobre o fundo com chip e título
+            run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", f"t{ci:02d}.txt", "-i", c["moldura"],
+                 "-filter_complex", "[0:v]scale=1536:864:flags=lanczos,pad=1920:1080:192:104:black[r];[r][1:v]overlay=0:0,format=yuv420p[v]", "-map", "[v]", *ENC, out])
+        elif selo:
             run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", f"t{ci:02d}.txt", "-i", "selo.png",
                  "-filter_complex", "[0:v][1:v]overlay=0:0,format=yuv420p[v]", "-map", "[v]", *ENC, out])
         else:

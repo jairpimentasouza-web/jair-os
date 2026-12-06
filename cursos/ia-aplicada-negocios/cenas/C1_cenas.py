@@ -1,5 +1,5 @@
 AULA = "Bônus C1"
-SELO = "Interface real · chatgpt.com · gravado em dez/2026"
+CHIP = "CHATGPT · INTERFACE REAL"
 CENAS = [
  {"tipo": "capa", "kicker": "TRILHA BÔNUS · CHATGPT NA PRÁTICA", "titulo": "Bônus C1", "sub": "O que é o ChatGPT e o que ele faz bem",
   "rodape": "Prof. Jair Pimenta  ·  Formação em IA Aplicada a Negócios",

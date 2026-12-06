@@ -6,6 +6,10 @@
   {
    "acoes": [
     {
+     "garantir": "Novo chat",
+     "via": "xy=27,26"
+    },
+    {
      "mover": [
       760,
       420
