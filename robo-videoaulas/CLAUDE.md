@@ -5,6 +5,12 @@ e revisa roteiros, dispara a produção no Mac do Jair pelo **Desktop Commander*
 visualmente e corrige até passar no QA. Navegador (Claude in Chrome / Opera) entra quando uma IA ou
 plataforma só existe na web.
 
+## Padrão aprovado (obrigatório)
+
+Toda aula segue **`docs/PADRAO-APROVADO.md`** — aprovado pelo Jair em 06/12/2026 (fala calma com pausas,
+`[[pensar:5]]` no quiz e nos exercícios, 3 exercícios de aplicação com enunciado + resolução em 4 passos,
+muita animação com personagens). Use `exemplos/segunda-lei-newton.yaml` como molde.
+
 ## Fluxo padrão de uma aula
 
 1. **Contexto** — `jair_os_contexto` e `jair_os_resolver_modo` (padrão editorial do Jair). Buscar

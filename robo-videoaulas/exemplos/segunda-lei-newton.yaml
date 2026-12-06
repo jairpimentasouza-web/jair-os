@@ -281,7 +281,8 @@ cenas:
     elementos:
       - tipo: passos
         linhas:
-          - { latex: 'm = {{e2_m}}\,\text{kg} \qquad a = {{e2_a}}\,\text{m/s}^2', em: p1, nota: "1 · dados" }
+          - { latex: 'm = {{e2_m}}\,\text{kg}', em: p1, nota: "1 · dados" }
+          - { latex: 'a = {{e2_a}}\,\text{m/s}^2', em: p1 }
           - { latex: 'F_R = m \cdot a', em: p2, nota: "2 · equação" }
           - { latex: 'F_R = {{e2_m}} \cdot {{e2_a}}', em: p3, nota: "3 · substituir" }
           - { latex: 'F_R = {{e2_F}}\,\text{N}', em: p4, final: true, nota: "4 · resposta" }

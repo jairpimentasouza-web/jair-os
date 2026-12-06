@@ -84,8 +84,12 @@ def _cliente():
 
 def _referencia() -> str:
     doc = (RAIZ / "docs" / "ROTEIRO.md").read_text(encoding="utf-8")
+    padrao = (RAIZ / "docs" / "PADRAO-APROVADO.md").read_text(encoding="utf-8")
     exemplo = (RAIZ / "exemplos" / "segunda-lei-newton.yaml").read_text(encoding="utf-8")
-    return f"# Referência do formato\n\n{doc}\n\n# Exemplo completo de roteiro aprovado\n\n```yaml\n{exemplo}\n```"
+    return (
+        f"# Padrão de aula aprovado pelo professor (siga sempre)\n\n{padrao}\n\n"
+        f"# Referência do formato\n\n{doc}\n\n# Exemplo completo de roteiro aprovado\n\n```yaml\n{exemplo}\n```"
+    )
 
 
 def _texto(msg) -> str:
