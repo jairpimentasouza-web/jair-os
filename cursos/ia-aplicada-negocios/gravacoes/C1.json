@@ -1,7 +1,7 @@
 {
  "id": "C1",
  "url": "https://chatgpt.com/",
- "perfil": "perfil_conv",
+ "perfil": "perfil",
  "passos": [
   {
    "acoes": [
@@ -16,20 +16,8 @@
      ]
     }
    ],
-   "segura": 10.6,
-   "narracao_s": 11.1
-  },
-  {
-   "acoes": [
-    {
-     "passar": "Cadastre-se grátis"
-    },
-    {
-     "passar": "role=button|Entrar"
-    }
-   ],
-   "segura": 9.6,
-   "narracao_s": 13.2
+   "segura": 12.0,
+   "narracao_s": 12.5
   },
   {
    "acoes": [
@@ -37,10 +25,37 @@
      "passar": "Novo chat"
     },
     {
-     "passar": "Imagens"
+     "mover": [
+      270,
+      26
+     ]
     },
     {
-     "passar": "Pesquisa aprofundada"
+     "passar": "Projetos"
+    },
+    {
+     "mover": [
+      150,
+      470
+     ]
+    }
+   ],
+   "segura": 8.8,
+   "narracao_s": 13.4
+  },
+  {
+   "acoes": [
+    {
+     "mover": [
+      453,
+      360
+     ]
+    },
+    {
+     "mover": [
+      1035,
+      360
+     ]
     },
     {
      "mover": [
@@ -49,8 +64,8 @@
      ]
     }
    ],
-   "segura": 7.5,
-   "narracao_s": 12.9
+   "segura": 11.8,
+   "narracao_s": 13.3
   },
   {
    "acoes": [
@@ -120,14 +135,11 @@
      "clicar": "Novo chat"
     },
     {
-     "esperar": 4.5
-    },
-    {
-     "clicar": "role=button|Limpar chat"
+     "esperar": 3
     }
    ],
-   "segura": 10.4,
-   "narracao_s": 14.0
+   "segura": 6.1,
+   "narracao_s": 10.9
   },
   {
    "acoes": [

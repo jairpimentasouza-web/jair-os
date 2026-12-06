@@ -1,7 +1,7 @@
 {
  "id": "C1",
  "url": "https://chatgpt.com/",
- "perfil": "perfil_conv",
+ "perfil": "perfil",
  "passos": [
   {
    "acoes": [
@@ -20,23 +20,38 @@
   {
    "acoes": [
     {
-     "passar": "Cadastre-se grátis"
+     "passar": "Novo chat"
     },
     {
-     "passar": "role=button|Entrar"
+     "mover": [
+      270,
+      26
+     ]
+    },
+    {
+     "passar": "Projetos"
+    },
+    {
+     "mover": [
+      150,
+      470
+     ]
     }
    ]
   },
   {
    "acoes": [
     {
-     "passar": "Novo chat"
+     "mover": [
+      453,
+      360
+     ]
     },
     {
-     "passar": "Imagens"
-    },
-    {
-     "passar": "Pesquisa aprofundada"
+     "mover": [
+      1035,
+      360
+     ]
     },
     {
      "mover": [
@@ -104,10 +119,7 @@
      "clicar": "Novo chat"
     },
     {
-     "esperar": 4.5
-    },
-    {
-     "clicar": "role=button|Limpar chat"
+     "esperar": 3
     }
    ]
   },
