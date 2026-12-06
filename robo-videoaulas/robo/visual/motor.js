@@ -101,8 +101,8 @@
   const bolhas = [0, 1, 2].map(i => {
     const b = el("div", "bolha");
     b.style.width = b.style.height = [900, 700, 800][i] + "px";
-    b.style.background = [C.cor_destaque, C.cor_secundaria, "#7C5CFF"][i];
-    if (C.tema === "ceja") b.style.background = ["#1FA35B", "#0E7A42", "#2BC46D"][i];
+    const cor = (C.tema === "ceja" ? ["#1FA35B", "#0E7A42", "#2BC46D"] : [C.cor_destaque, C.cor_secundaria, "#7C5CFF"])[i];
+    b.style.background = `radial-gradient(closest-side, ${cor} 0%, color-mix(in srgb, ${cor} 45%, transparent) 45%, transparent 100%)`;
     fundo.appendChild(b);
     return b;
   });

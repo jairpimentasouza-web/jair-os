@@ -109,7 +109,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("-o", "--saida")
     p.add_argument("--rascunho", action="store_true", help="meia resolução e 15 fps (rápido)")
     p.add_argument("--cenas", help="renderiza só estas cenas (ids separados por vírgula)")
-    p.add_argument("--refinar", action="store_true", help="alinha palavra a palavra com faster-whisper")
+    p.add_argument("--refinar", action=argparse.BooleanOptionalAction, default=None,
+                   help="alinha palavra a palavra com faster-whisper (automático se instalado)")
     p.add_argument("--workers", type=int)
     p.set_defaults(f=_produzir)
 
@@ -123,7 +124,7 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("narrar", help="só gera a narração (para ouvir antes de renderizar)")
     p.add_argument("roteiro")
     p.add_argument("-o", "--saida")
-    p.add_argument("--refinar", action="store_true")
+    p.add_argument("--refinar", action=argparse.BooleanOptionalAction, default=None)
     p.set_defaults(f=_narrar)
 
     p = sub.add_parser("novo", help="escreve um roteiro com o Claude a partir de um tema")

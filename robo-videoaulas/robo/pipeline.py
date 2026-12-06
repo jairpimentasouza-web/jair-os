@@ -33,7 +33,7 @@ def produzir(
     saida: str | Path | None = None,
     rascunho: bool = False,
     so_cenas: list[str] | None = None,
-    refinar: bool = False,
+    refinar: bool | None = None,
     workers: int | None = None,
 ) -> dict:
     inicio = time.time()

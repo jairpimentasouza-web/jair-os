@@ -124,7 +124,7 @@ def avaliar(video: Path, roteiro: Roteiro, narr: dict[str, NarracaoCena], duraco
     if total_fala:
         rel.medidas["palavras_por_minuto"] = round(total_palavras / total_fala * 60)
     if "cenas_com_tempo_estimado" in rel.medidas:
-        rel.avisos.append("tempos por palavra estimados (voz sem alinhamento nativo); use --refinar (faster-whisper) ou ElevenLabs para sincronia exata")
+        rel.avisos.append("tempos por palavra estimados (voz sem alinhamento nativo); instale faster-whisper (refinamento automático) ou use ElevenLabs para sincronia exata")
 
     contato = folha_de_contato(video, pasta / "folha_de_contato.jpg")
     rel.medidas["folha_de_contato"] = str(contato)

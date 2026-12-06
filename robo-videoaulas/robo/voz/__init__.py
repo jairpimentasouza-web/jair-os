@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
@@ -63,8 +64,13 @@ class NarracaoCena:
         return [{"t": self.exibicao[i], "a": round(a, 3), "b": round(b, 3)} for i, (a, b) in sorted(saida.items())]
 
 
-def narrar(roteiro: Roteiro, pasta: Path, cenas: list[str] | None = None, refinar: bool = False) -> dict[str, NarracaoCena]:
+def narrar(roteiro: Roteiro, pasta: Path, cenas: list[str] | None = None, refinar: bool | None = None) -> dict[str, NarracaoCena]:
+    """refinar=None: alinha com faster-whisper automaticamente se ele estiver instalado."""
     prov = provedor(roteiro.voz)
+    if refinar is None:
+        import importlib.util
+
+        refinar = prov.nome != "elevenlabs" and importlib.util.find_spec("faster_whisper") is not None
     pasta_audio = pasta / "audio"
     pasta_audio.mkdir(parents=True, exist_ok=True)
     falas = {c.id: preparar(c.narracao, roteiro.pronuncia) for c in roteiro.cenas}
@@ -119,6 +125,9 @@ def _checar(s: Sintese, fala: Fala, cena: str) -> None:
         raise ErroVoz(f"cena {cena}: áudio em silêncio")
 
 
+_WHISPER = None
+
+
 def refinar_com_whisper(s: Sintese, fala: Fala) -> Sintese:
     """Ajusta os tempos estimados usando faster-whisper (se instalado)."""
     try:
@@ -128,13 +137,21 @@ def refinar_com_whisper(s: Sintese, fala: Fala) -> Sintese:
         return s
     import difflib
     import re
-    import tempfile
+    import subprocess
 
-    modelo = WhisperModel("small", compute_type="int8")
-    with tempfile.NamedTemporaryFile(suffix=".wav") as tmp:
-        salvar_wav(Path(tmp.name), s.audio)
-        segs, _ = modelo.transcribe(tmp.name, language="pt", word_timestamps=True)
-        ouvidas = [(w.word, w.start, w.end) for seg in segs for w in (seg.words or [])]
+    global _WHISPER
+    if _WHISPER is None:
+        _WHISPER = WhisperModel(os.environ.get("ROBO_WHISPER", "small"), compute_type="int8")
+    # entrega o áudio já em 16 kHz (evita depender do decodificador interno do faster-whisper)
+    a16 = np.frombuffer(
+        subprocess.run(
+            ["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(TAXA), "-ac", "1", "-i", "pipe:0", "-ar", "16000", "-f", "f32le", "pipe:1"],
+            input=s.audio.astype(np.float32).tobytes(), capture_output=True, check=True,
+        ).stdout,
+        dtype=np.float32,
+    )
+    segs, _ = _WHISPER.transcribe(a16, language="pt", word_timestamps=True, initial_prompt=" ".join(fala.palavras)[:400])
+    ouvidas = [(w.word, w.start, w.end) for seg in segs for w in (seg.words or [])]
 
     def norm(x: str) -> str:
         return re.sub(r"[^\wà-ú]", "", x.lower())
@@ -142,11 +159,19 @@ def refinar_com_whisper(s: Sintese, fala: Fala) -> Sintese:
     a = [norm(p) for p in fala.palavras]
     b = [norm(w) for w, _, _ in ouvidas]
     tempos = list(s.tempos)
+    casados = 0
     for bloco in difflib.SequenceMatcher(a=a, b=b, autojunk=False).get_matching_blocks():
         for k in range(bloco.size):
             _, ini, fim = ouvidas[bloco.b + k]
             tempos[bloco.a + k] = (ini, fim)
-    return Sintese(audio=s.audio, tempos=tempos, provedor=s.provedor, exato=True)
+            casados += 1
+    # garante ordem crescente (palavras não casadas mantêm a estimativa, presas entre vizinhas)
+    for i in range(1, len(tempos)):
+        if tempos[i][0] < tempos[i - 1][0]:
+            tempos[i] = (tempos[i - 1][1], max(tempos[i - 1][1], tempos[i][1]))
+    taxa = casados / max(len(a), 1)
+    print(f"     alinhamento whisper: {taxa:.0%} das palavras casadas")
+    return Sintese(audio=s.audio, tempos=tempos, provedor=s.provedor, exato=taxa >= 0.8)
 
 
 __all__ = ["NarracaoCena", "narrar", "provedor", "TAXA", "decodificar", "ErroVoz"]

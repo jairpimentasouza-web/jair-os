@@ -5,6 +5,6 @@ requests>=2.31
 kokoro-onnx>=0.4
 soundfile>=0.12
 anthropic>=0.70
-# opcionais:
-# faster-whisper   # --refinar: alinhamento palavra a palavra para vozes sem timestamps
+faster-whisper>=1.1   # alinhamento palavra a palavra (sincronia exata com Kokoro/OpenAI/Gemini)
+# opcional:
 # manim            # cenas com layout: manim
