@@ -91,7 +91,7 @@ Depois de publicar, abra o site e recarregue uma vez (o service worker novo assu
 
 ## 4. Riscos que continuam abertos
 
-1. **Plano gratuito do Firestore.** A sincronização incremental resolve o consumo do Jair OS, mas o próprio app lê todas as coleções ao abrir. Com o cache persistente ativado (V5) isso caiu muito, porém o caminho seguro é **ativar o plano Blaze com alerta de orçamento de R$ 5** — no seu volume o custo esperado é zero e o sistema nunca mais sai do ar por cota.
+1. **Plano gratuito do Firestore.** Decisão: continuar no gratuito, dividindo o trabalho entre Firebase e Supabase (ver [`docs/plano-gratuito-firebase-supabase.md`](../docs/plano-gratuito-firebase-supabase.md)). A sincronização incremental derruba o consumo de ~49 mil para ~2,5 mil leituras/dia; o app ao abrir lê as coleções, mas fica bem abaixo das 50 mil. Um vigia de hora em hora (`jair_os.free_tier_guard`) abre alerta no Jair OS se a cota do Firestore ou o espaço do Supabase chegarem perto do limite.
 2. **Regras de segurança do Firestore não estão versionadas.** Não consegui lê-las daqui. Exporte (`firebase firestore:rules:get` ou Console → Firestore → Regras) para `profgestor/firestore.rules`; vale revisar se o portal da família só lê o próprio aluno.
 3. **Séries recorrentes**: aulas novas ganham `serieId`, mas ainda não há "editar todas as próximas da série".
 4. **Mensagens ao responsável** continuam manuais (abrem o WhatsApp para você enviar), por decisão de segurança.
@@ -101,7 +101,7 @@ Depois de publicar, abra o site e recarregue uma vez (o service worker novo assu
 ## 5. Roteiro — do ProfGestor ao Jair OS como centro de tudo
 
 **Fase 1 — Estabilizar (agora)**
-- Publicar a V5; ativar Blaze com alerta; versionar `firestore.rules`.
+- Publicar a V5; acompanhar os alertas de cota gratuita; versionar `firestore.rules`.
 - Limpar dados pelo painel *Saúde* e zerar o "a receber" que já foi pago.
 
 **Fase 2 — Integrar (próximas semanas)**
