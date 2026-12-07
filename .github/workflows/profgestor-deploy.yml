@@ -1,0 +1,46 @@
+name: ProfGestor — checar e publicar no Firebase Hosting
+
+on:
+  push:
+    branches: [main]
+    paths: ['profgestor/**', '.github/workflows/profgestor-deploy.yml']
+  pull_request:
+    paths: ['profgestor/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  checks: write
+  pull-requests: write
+
+jobs:
+  checar-e-publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Sintaxe e testes
+        run: |
+          node --input-type=module --check < profgestor/public/src/app.js
+          for f in v4.js v4-features.js pix.js; do node --check profgestor/public/src/$f; done
+          node --check profgestor/public/sw.js
+          node profgestor/tests/pix.test.js
+          python3 -c "import json;json.load(open('profgestor/firebase.json'));json.load(open('profgestor/public/manifest.webmanifest'))"
+      - name: Verificar credencial do Firebase
+        id: cred
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_GESTAO_AULAS_JAIR }}
+        run: |
+          if [ -n "$SA" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"; else echo "::notice::Segredo FIREBASE_SERVICE_ACCOUNT_GESTAO_AULAS_JAIR ausente — publicação pulada."; fi
+      # PR: canal de pré-visualização pr-N (expira em 7 dias). main: produção.
+      # Somente o Hosting é publicado: regras do Firestore e demais recursos do projeto não são tocados.
+      - name: Publicar
+        if: steps.cred.outputs.ok == 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_GESTAO_AULAS_JAIR }}
+          projectId: gestao-aulas-jair
+          entryPoint: profgestor
+          channelId: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || 'live' }}

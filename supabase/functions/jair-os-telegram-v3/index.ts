@@ -1,10 +1,10 @@
 // ProfGestor (Firebase, projeto gestao-aulas-jair) <-> Jair OS.
 // Lê e grava no Firestore como o proprietário (sessão Firebase guardada no cofre), respeitando as regras do app.
-// Espelha alunos e aulas em jair_os.pg_alunos / jair_os.pg_aulas para o Telegram, agenda e finanças.
+// Espelha alunos, aulas e despesas em jair_os.pg_* para o Telegram, agenda e finanças.
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import postgres from "npm:postgres@3.4.5";
 
-const VERSION = "1.1.0"; // slug reaproveitado: jair-os-telegram-v3 (aposentado) — limite de funções do plano
+const VERSION = "1.2.1"; // slug reaproveitado: jair-os-telegram-v3 (aposentado) — limite de funções do plano
 const API_KEY = "AIzaSyBA6M3uG6oqFmS8NEzoltlEqVwMnmXv13M"; // chave pública do app web (init.json)
 const PROJECT = "gestao-aulas-jair";
 const FS = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents`;
@@ -94,33 +94,83 @@ async function upsertAula(id: string, f: any) {
     where pg_aulas.raw is distinct from excluded.raw or pg_aulas.deleted`;
 }
 
-async function sync() {
+async function upsertAluno(id: string, f: any) {
+  await sql`insert into jair_os.pg_alunos(id, nome, materia, tel, raw, deleted, synced_at) values(${id}, ${String(f.nome || "").trim()}, ${f.materia || null}, ${f.tel || null}, ${sql.json(f)}, false, now())
+    on conflict (id) do update set nome=excluded.nome, materia=excluded.materia, tel=excluded.tel, raw=excluded.raw, deleted=false, synced_at=now()
+    where pg_alunos.raw is distinct from excluded.raw or pg_alunos.deleted`;
+}
+async function upsertDespesa(id: string, f: any) {
+  const dt = String(f.data || "").slice(0, 10);
+  await sql`insert into jair_os.pg_despesas(id, data, valor, tipo, descricao, raw, deleted, synced_at)
+    values(${id}, ${/^\d{4}-\d{2}-\d{2}$/.test(dt) ? dt : null}::date, ${f.valor == null ? null : Number(f.valor)}, ${f.tipo || "saida"}, ${f.descricao || null}, ${sql.json(f)}, false, now())
+    on conflict (id) do update set data=excluded.data, valor=excluded.valor, tipo=excluded.tipo, descricao=excluded.descricao, raw=excluded.raw, deleted=false, synced_at=now()
+    where pg_despesas.raw is distinct from excluded.raw or pg_despesas.deleted`;
+}
+const UPSERT: Record<string, (id: string, f: any) => Promise<void>> = { alunos: upsertAluno, aulas: upsertAula, despesas: upsertDespesa };
+const COLS = ["alunos", "aulas", "despesas"] as const;
+
+// O plano gratuito do Firebase dá 50 mil leituras/dia. Reler as três coleções inteiras a cada 10 min
+// (~430 docs × 144) estourava a cota toda madrugada e derrubava o próprio app (HTTP 429).
+// Agora: a cada execução, só os documentos com updatedAt mais novo que a última sincronização bem-sucedida
+// (1 leitura por consulta vazia); a cada 6 h, uma reconciliação completa, que também detecta exclusões.
+const FULL_EVERY_MS = 6 * 3600_000;
+const OVERLAP_MS = 20 * 60_000; // margem para relógio do aparelho e gravações concorrentes
+
+async function changedSince(col: string, since: string) {
+  const j = await fs(`:runQuery`, { method: "POST", body: JSON.stringify({ structuredQuery: {
+    from: [{ collectionId: col }],
+    where: { fieldFilter: { field: { fieldPath: "updatedAt" }, op: "GREATER_THAN", value: { stringValue: since } } },
+  } }) });
+  return (Array.isArray(j) ? j : []).map((r: any) => r.document).filter(Boolean);
+}
+
+async function fullSync() {
+  const [alunos, aulas, despesas] = await Promise.all(COLS.map((c) => listAll(c)));
+  const all: Record<string, any[]> = { alunos, aulas, despesas };
+  for (const c of COLS) for (const d of all[c]) await UPSERT[c](docId(d.name), fields(d));
+  const ids = (c: string) => all[c].map((d) => docId(d.name));
+  const gd = await sql`update jair_os.pg_despesas set deleted=true where not deleted and not (id = any(${ids("despesas")}::text[])) returning id`;
+  const ga = await sql`update jair_os.pg_alunos set deleted=true where not deleted and not (id = any(${ids("alunos")}::text[])) returning id`;
+  const gl = await sql`update jair_os.pg_aulas set deleted=true where not deleted and not (id = any(${ids("aulas")}::text[])) returning id`;
+  return { mode: "full", alunos: alunos.length, aulas: aulas.length, despesas: despesas.length, alunos_removidos: ga.length, aulas_removidas: gl.length, despesas_removidas: gd.length };
+}
+
+async function incrementalSync(sinceDate: Date) {
+  const since = localIso(new Date(sinceDate.getTime() - OVERLAP_MS));
+  const counts: Record<string, any> = { mode: "incremental", since };
+  for (const c of COLS) {
+    const docs = await changedSince(c, since);
+    for (const d of docs) await UPSERT[c](docId(d.name), fields(d));
+    counts[c] = docs.length;
+  }
+  return counts;
+}
+
+async function sync(forceFull = false) {
+  const [last] = await sql`select
+      (select max(started_at) from jair_os.pg_sync_runs where ok) as last_ok,
+      (select max(started_at) from jair_os.pg_sync_runs where ok and coalesce(counts->>'mode','full')='full') as last_full`;
+  const now = Date.now();
+  const lastOk = last?.last_ok ? new Date(last.last_ok) : null;
+  const lastFull = last?.last_full ? new Date(last.last_full) : null;
+  const wantFull = forceFull || !lastOk || !lastFull || now - lastFull.getTime() > FULL_EVERY_MS || now - lastOk.getTime() > FULL_EVERY_MS;
   const [run] = await sql`insert into jair_os.pg_sync_runs default values returning id`;
   try {
-    const [alunos, aulas, despesas] = await Promise.all([listAll("alunos"), listAll("aulas"), listAll("despesas")]);
-    for (const d of alunos) {
-      const f = fields(d), id = docId(d.name);
-      await sql`insert into jair_os.pg_alunos(id, nome, materia, tel, raw, deleted, synced_at) values(${id}, ${String(f.nome || "").trim()}, ${f.materia || null}, ${f.tel || null}, ${sql.json(f)}, false, now())
-        on conflict (id) do update set nome=excluded.nome, materia=excluded.materia, tel=excluded.tel, raw=excluded.raw, deleted=false, synced_at=now()`;
+    let counts: Record<string, any>;
+    if (wantFull) counts = await fullSync();
+    else {
+      try { counts = await incrementalSync(lastOk!); }
+      catch (e) {
+        const msg = e instanceof Error ? e.message : String(e);
+        if (/firestore_429/.test(msg)) throw e; // sem cota: não adianta tentar a leitura completa
+        console.warn("profgestor-sync: incremental falhou, usando leitura completa", msg);
+        counts = { ...(await fullSync()), fallback: msg.slice(0, 160) };
+      }
     }
-    for (const d of aulas) await upsertAula(docId(d.name), fields(d));
-    for (const d of despesas) {
-      const f = fields(d), id = docId(d.name), dt = String(f.data || "").slice(0, 10);
-      await sql`insert into jair_os.pg_despesas(id, data, valor, tipo, descricao, raw, deleted, synced_at)
-        values(${id}, ${/^\d{4}-\d{2}-\d{2}$/.test(dt) ? dt : null}::date, ${f.valor == null ? null : Number(f.valor)}, ${f.tipo || "saida"}, ${f.descricao || null}, ${sql.json(f)}, false, now())
-        on conflict (id) do update set data=excluded.data, valor=excluded.valor, tipo=excluded.tipo, descricao=excluded.descricao, raw=excluded.raw, deleted=false, synced_at=now()
-        where pg_despesas.raw is distinct from excluded.raw or pg_despesas.deleted`;
-    }
-    const idd = despesas.map((d) => docId(d.name));
-    const gd = await sql`update jair_os.pg_despesas set deleted=true where not deleted and not (id = any(${idd}::text[])) returning id`;
-    const ida = alunos.map((d) => docId(d.name)), idl = aulas.map((d) => docId(d.name));
-    const ga = await sql`update jair_os.pg_alunos set deleted=true where not deleted and not (id = any(${ida}::text[])) returning id`;
-    const gl = await sql`update jair_os.pg_aulas set deleted=true where not deleted and not (id = any(${idl}::text[])) returning id`;
-    const counts = { alunos: alunos.length, aulas: aulas.length, despesas: despesas.length, alunos_removidos: ga.length, aulas_removidas: gl.length, despesas_removidas: gd.length };
     await sql`update jair_os.pg_sync_runs set finished_at=now(), ok=true, counts=${sql.json(counts)} where id=${run.id}`;
     return { ok: true, ...counts };
   } catch (e) {
-    await sql`update jair_os.pg_sync_runs set finished_at=now(), ok=false, error=${String(e instanceof Error ? e.message : e).slice(0, 500)} where id=${run.id}`;
+    await sql`update jair_os.pg_sync_runs set finished_at=now(), ok=false, error=${String(e instanceof Error ? e.message : e).slice(0, 500)}, counts=${sql.json({ mode: wantFull ? "full" : "incremental" })} where id=${run.id}`;
     throw e;
   }
 }
@@ -170,7 +220,7 @@ Deno.serve(async (req) => {
     }
     await auth(req);
     switch (a.op) {
-      case "sync": return out(await sync());
+      case "sync": return out(await sync(a.full === true));
       case "patch_aula": return out({ ok: true, aula: await patchAula(String(a.id), a.patch || {}) });
       case "create_aula": return out({ ok: true, aula: await createAula(a.aula || {}) });
       case "delete_aula": return out(await deleteAula(String(a.id)));
@@ -193,6 +243,7 @@ Deno.serve(async (req) => {
   } catch (e) {
     const status = e instanceof HttpError ? e.status : 500;
     console.error("profgestor-sync", e);
-    return out({ ok: false, error: e instanceof Error ? e.message : String(e) }, status);
+    // só mensagens controladas (HttpError) voltam ao cliente; o resto fica no log
+    return out({ ok: false, error: e instanceof HttpError ? e.message : "erro_interno" }, status);
   }
 });
