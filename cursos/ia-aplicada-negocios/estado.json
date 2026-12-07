@@ -156,10 +156,10 @@
     "A102",
     "A103",
     "A104",
-    "A105"
+    "A105",
+    "A106"
   ],
   "fila": [
-    "A106",
     "A107",
     "A108",
     "A109",
@@ -264,11 +264,7 @@
     "KIT2"
   ],
   "em_producao": null,
-  "ultima_entrega": {
-    "id": "A105",
-    "titulo": "Formulário, planilha e resposta automática",
-    "qa": "98.4%"
-  },
+  "ultima_entrega": "A106 - E-mails automáticos (2026-12-07 02:02 UTC, QA 95,3%)",
   "drive_pendente": [
     "A93",
     "A94",
@@ -282,7 +278,8 @@
     "A102",
     "A103",
     "A104",
-    "A105"
+    "A105",
+    "A106"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -334,6 +331,7 @@
     "A102: partes A102.part00-02 no Drive (7193915 bytes); Asus offline — juntar: juntar_videos.ps1 A102 3 7193915 \"M*dulo 3*\" \"A102 - Gatilhos, acoes e condicoes\"",
     "A103: partes A103.part00-02 no Drive (6938571 bytes); Asus offline — juntar: juntar_videos.ps1 A103 3 6938571 \"M*dulo 3*\" \"A103 - Primeiros passos no n8n\"",
     "A104: partes A104.part00-02 no Drive (6763887 bytes); Asus offline — juntar: juntar_videos.ps1 A104 3 6763887 \"M*dulo 3*\" \"A104 - Make e Zapier quando usar cada um\"",
-    "A105: partes A105.part00-02 no Drive (6185778 bytes); Asus offline — juntar: juntar_videos.ps1 A105 3 6185778 \"M*dulo 3*\" \"A105 - Formulario, planilha e resposta automatica\""
+    "A105: partes A105.part00-02 no Drive (6185778 bytes); Asus offline — juntar: juntar_videos.ps1 A105 3 6185778 \"M*dulo 3*\" \"A105 - Formulario, planilha e resposta automatica\"",
+    "A106: juntar no Asus com juntar_videos.ps1 A106 3 6599862 'M*dulo 3*' 'A106 - E-mails automaticos'"
   ]
 }
