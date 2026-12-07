@@ -1,10 +1,20 @@
 {
-  "name": "ProfGestor V4",
+  "name": "ProfGestor · Aulas particulares",
   "short_name": "ProfGestor",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#f5f7fb",
   "theme_color": "#0b1f4d",
   "lang": "pt-BR",
-  "description": "Gestão completa para professores particulares: agenda, alunos, financeiro, pedagógico, CRM e portal familiar."
+  "description": "Agenda, alunos, cobrança, pós-aula, CRM e portal da família para aulas particulares.",
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Nova aula", "url": "./?acao=nova-aula" },
+    { "name": "A receber", "url": "./?acao=receber" }
+  ]
 }

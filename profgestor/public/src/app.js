@@ -1,8 +1,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
-        import { getFirestore, collection, addDoc, getDocs, updateDoc, deleteDoc, doc, query, where, orderBy, onSnapshot } 
+        import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, getFirestore, terminate, clearIndexedDbPersistence, collection, addDoc, getDocs, updateDoc, deleteDoc, doc, query, where, orderBy, onSnapshot, writeBatch, increment } 
         from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
         import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, signOut } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js";
-        import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-functions.js";
         import { getDoc, runTransaction } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
 
         const firebaseConfig = {
@@ -16,9 +15,11 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebas
         };
 
         const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
+        // Cache local persistente: ao reabrir o app, só os documentos alterados contam na cota diária do Firestore.
+        let db;
+        try { db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) }); }
+        catch(error) { console.warn('Cache persistente indisponível; usando memória.', error); db = getFirestore(app); }
         const auth = getAuth(app);
-        const functions = getFunctions(app);
         let usuarioAtual = null;
         let perfilAtual = null;
         let cadastroEmAndamento = false;
@@ -150,7 +151,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebas
         }
 
         function openCommandPalette() {
-            const modal = new bootstrap.Modal(document.getElementById('modalComandos'));
+            const modal = bootstrap.Modal.getOrCreateInstance(document.getElementById('modalComandos'));
             modal.show();
         }
 
@@ -189,7 +190,8 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebas
                 const activeTag = document.activeElement?.tagName;
                 const typing = ['INPUT', 'TEXTAREA', 'SELECT'].includes(activeTag);
                 if((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); openCommandPalette(); }
-                if(!typing && event.key.toLowerCase() === 'n') { event.preventDefault(); window.abrirNovaAulaHoje(); }
+                const modalAberto = !!document.querySelector('.modal.show, .confirm-overlay');
+                if(!typing && !document.activeElement?.isContentEditable && !modalAberto && !event.ctrlKey && !event.metaKey && !event.altKey && usuarioAtual && event.key.toLowerCase() === 'n') { event.preventDefault(); window.abrirNovaAulaHoje(); }
             });
         }
 
@@ -255,7 +257,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebas
         function preencherModalConfig() {
             const cfg = getConfig();
             const m = (id, key) => { const el = document.getElementById(id); if(el) el.value = cfg[key] || ''; };
-            m('cfgEscola','escola'); m('cfgProfessor','professor'); m('cfgWhats','whatsapp'); m('cfgEmail','email'); m('cfgPix','pix'); m('cfgMsg','msg'); m('cfgGoogleClientId','googleClientId'); m('cfgGoogleCalendarId','googleCalendarId');
+            m('cfgEscola','escola'); m('cfgProfessor','professor'); m('cfgWhats','whatsapp'); m('cfgEmail','email'); m('cfgPix','pix'); m('cfgMsg','msg'); m('cfgGoogleClientId','googleClientId'); m('cfgGoogleCalendarId','googleCalendarId'); m('cfgCidade','cidade');
             const autoRefresh = document.getElementById('cfgGoogleAutoRefresh');
             if(autoRefresh) autoRefresh.value = String(cfg.googleAutoRefreshMin ?? 5);
             const autoSync = document.getElementById('cfgGoogleAutoSync');
@@ -277,13 +279,49 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebas
             cfg.googleAutoSync = !!document.getElementById('cfgGoogleAutoSync')?.checked;
             cfg.googleBlockExternal = !!document.getElementById('cfgGoogleBlockExternal')?.checked;
             cfg.googleAutoRefreshMin = Math.max(0, Number(document.getElementById('cfgGoogleAutoRefresh')?.value || 0));
+            cfg.cidade = (document.getElementById('cfgCidade')?.value || '').trim();
             setConfig(cfg);
+            salvarPreferenciasRemotas();
             googleTokenClient = null;
             updateGoogleCalendarStatus();
             configureGoogleAutoRefresh();
             if(calendar) renderCalendario();
             try { bootstrap.Modal.getInstance(document.getElementById('modalConfig')).hide(); } catch(e) {}
             showToast('Configurações salvas!', 'success');
+        }
+
+        const PREFS_TS_KEY = 'gestaoAulas_prefsUpdatedAt_v1';
+        let salvarPrefsTimer = null;
+        function salvarPreferenciasRemotas() {
+            if(!usuarioAtual || !perfilAtual || ['aluno','responsavel'].includes(perfilAtual.role)) return;
+            clearTimeout(salvarPrefsTimer);
+            salvarPrefsTimer = setTimeout(async () => {
+                const preferencias = { config: getConfig(), horariosPresos, updatedAt: nowLocalISO() };
+                try {
+                    await updateDoc(doc(db, 'usuarios', usuarioAtual.uid), { preferencias });
+                    localStorage.setItem(PREFS_TS_KEY, preferencias.updatedAt);
+                    perfilAtual.preferencias = preferencias;
+                } catch(error) { console.warn('Preferências salvas somente neste aparelho.', error); }
+            }, 400);
+        }
+        function carregarPreferenciasRemotas() {
+            try {
+                const remoto = perfilAtual?.preferencias;
+                const localTs = localStorage.getItem(PREFS_TS_KEY) || '';
+                if(remoto?.updatedAt && remoto.updatedAt > localTs) {
+                    if(remoto.config && typeof remoto.config === 'object') setConfig({ ...getConfig(), ...remoto.config });
+                    if(Array.isArray(remoto.horariosPresos)) {
+                        localStorage.setItem(HORARIOS_PRESOS_KEY, JSON.stringify(remoto.horariosPresos));
+                        horariosPresos = carregarHorariosPresos();
+                        renderHorariosPresosLista();
+                    }
+                    localStorage.setItem(PREFS_TS_KEY, remoto.updatedAt);
+                    updateGoogleCalendarStatus(); configureGoogleAutoRefresh();
+                    if(calendar) renderCalendario();
+                } else if(!remoto?.updatedAt && (localStorage.getItem(CONFIG_KEY) || horariosPresos.length)) {
+                    salvarPreferenciasRemotas();
+                }
+            } catch(error) { console.warn('Não foi possível aplicar as preferências da conta.', error); }
         }
 
         function initConfigBindings() {
@@ -294,7 +332,10 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebas
         // ============================
         // INIT
         // ============================
+        let aplicacaoIniciada = false;
         async function iniciarAplicacao() {
+            if(aplicacaoIniciada) { document.getElementById('loading').style.display = 'none'; return; }
+            aplicacaoIniciada = true;
             initPremiumInteractions();
             initConfigBindings();
             initRecurrenceBindings();
@@ -309,6 +350,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebas
             // onSnapshot é contínuo; aguarde seus primeiros retornos, mas não mantenha a tela bloqueada em caso de rede indisponível.
             await Promise.race([initialDataReady, new Promise(resolve => setTimeout(resolve, 8000))]);
             document.getElementById('loading').style.display = 'none';
+            carregarPreferenciasRemotas();
         }
 
         function showLoginMessage(message) {
@@ -320,7 +362,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebas
             const configRef = doc(db, 'sistema', 'configuracao');
             await runTransaction(db, async transaction => {
                 const config = await transaction.get(configRef);
-                if(config.exists) throw new Error('A primeira conta já foi criada.');
+                if(config.exists()) throw new Error('A primeira conta já foi criada.');
                 transaction.set(profileRef, { email: user.email.toLowerCase(), nome, role: 'admin', ativo: true, organizationId: 'org_jair', createdAt: nowLocalISO(), updatedAt: nowLocalISO() });
                 transaction.set(configRef, { adminUid: user.uid, initializedAt: nowLocalISO() });
             });
@@ -349,7 +391,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebas
             const profileRef = doc(db, 'usuarios', user.uid);
             await runTransaction(db, async transaction => {
                 const convite = await transaction.get(inviteRef);
-                if(!convite.exists || convite.data().ativo !== true) throw new Error('Este e-mail ainda não foi liberado pelo professor.');
+                if(!convite.exists() || convite.data().ativo !== true) throw new Error('Este e-mail ainda não foi liberado pelo professor.');
                 const dados = convite.data();
                 if(!['aluno','responsavel'].includes(dados.role) || !dados.alunoId) throw new Error('Convite inválido.');
                 transaction.set(profileRef, { email, nome, role: dados.role, alunoId: dados.alunoId, organizationId: dados.organizationId || 'org_jair', ativo: true, createdAt: nowLocalISO(), updatedAt: nowLocalISO() });
@@ -365,7 +407,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebas
             }
             try {
                 const profile = await getDoc(doc(db, 'usuarios', user.uid));
-                if(!profile.exists || profile.data().ativo === false) {
+                if(!profile.exists() || profile.data().ativo === false) {
                     if(cadastroEmAndamento) return;
                     await signOut(auth); showLoginMessage('Sua conta ainda não possui permissão de acesso.'); return;
                 }
@@ -430,7 +472,11 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebas
             document.getElementById('authToggle').addEventListener('click', () => { if(authPersona !== 'familia') return; modoCadastro = !modoCadastro; atualizarModoAuth(); });
             atualizarModoAuth(); onAuthStateChanged(auth, handleAuthState);
         }
-        window.sairDoSistema = () => signOut(auth);
+        window.sairDoSistema = async () => {
+            try { await signOut(auth); } catch(error) { console.error(error); }
+            try { await terminate(db); await clearIndexedDbPersistence(db); } catch(error) { console.warn('Cache local não pôde ser limpo.', error); }
+            location.reload();
+        };
         let authBootstrapStarted = false;
         function bootAuthUi() {
             if(authBootstrapStarted) return;
@@ -446,7 +492,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebas
         else queueMicrotask(bootAuthUi);
         setTimeout(() => {
             const loading = document.getElementById('loading');
-            if(loading && getComputedStyle(loading).display !== 'none') {
+            if(loading && getComputedStyle(loading).display !== 'none' && !usuarioAtual && !auth.currentUser) {
                 loading.style.display = 'none';
                 setAuthGate(true);
             }
@@ -455,7 +501,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebas
         async function iniciarPortalFamilia(perfil, user) {
             const alunoId = perfil.alunoId;
             const alunoSnap = await getDoc(doc(db, 'alunos', alunoId));
-            if(!alunoSnap.exists) throw new Error('Aluno vinculado não encontrado.');
+            if(!alunoSnap.exists()) throw new Error('Aluno vinculado não encontrado.');
             const aluno = { id: alunoSnap.id, ...alunoSnap.data() };
             const [aulasSnap, pacotesSnap, reqSnap, materiaisSnap] = await Promise.all([
                 getDocs(query(collection(db, 'aulas'), where('alunoId', '==', alunoId), where('organizationId','==',currentOrgId()))),
@@ -489,7 +535,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebas
             document.getElementById('familyAgenda').innerHTML = lessonHtml(aulas.slice().reverse().slice(0,20));
             const registros = aulas.filter(a => a.conteudo || a.tarefa || a.proximaAcao).slice().reverse().slice(0,10);
             document.getElementById('familyProgress').innerHTML = registros.length ? registros.map(a => `<div class="family-list-item"><strong>${escapeHtml(formatData(String(a.start||'').split('T')[0]))}</strong>${a.conteudo?`<div><b>Conteúdo:</b> ${escapeHtml(a.conteudo)}</div>`:''}${a.tarefa?`<div><b>Tarefa:</b> ${escapeHtml(a.tarefa)}</div>`:''}${a.proximaAcao?`<div><b>Próximo passo:</b> ${escapeHtml(a.proximaAcao)}</div>`:''}</div>`).join('') : '<p class="text-muted mb-0">Ainda não há registros pedagógicos publicados.</p>';
-            document.getElementById('familyMaterials').innerHTML = materiais.length ? materiais.map(m => `<div class="family-list-item"><strong>${escapeHtml(m.titulo||m.nome||'Material')}</strong>${m.descricao?`<div class="small text-muted">${escapeHtml(m.descricao)}</div>`:''}${m.url?`<a class="btn btn-sm btn-outline-primary mt-2" target="_blank" rel="noopener" href="${escapeHtml(m.url)}">Abrir material</a>`:''}</div>`).join('') : '<p class="text-muted mb-0">Nenhum material publicado.</p>';
+            document.getElementById('familyMaterials').innerHTML = materiais.length ? materiais.map(m => `<div class="family-list-item"><strong>${escapeHtml(m.titulo||m.nome||'Material')}</strong>${m.descricao?`<div class="small text-muted">${escapeHtml(m.descricao)}</div>`:''}${/^https?:\/\//i.test(String(m.url||''))?`<a class="btn btn-sm btn-outline-primary mt-2" target="_blank" rel="noopener noreferrer" href="${escapeHtml(m.url)}">Abrir material</a>`:''}</div>`).join('') : '<p class="text-muted mb-0">Nenhum material publicado.</p>';
             const tarefas = aulas.filter(a=>String(a.tarefa||'').trim()).slice().reverse();
             document.getElementById('familyTasks').innerHTML = tarefas.length ? tarefas.slice(0,20).map(a=>`<div class="family-list-item"><strong>${escapeHtml(formatData(String(a.start||'').split('T')[0]))}</strong><div>${escapeHtml(a.tarefa)}</div></div>`).join('') : '<p class="text-muted mb-0">Nenhuma tarefa pendente.</p>';
             document.getElementById('familyFinanceMetrics').innerHTML = `<div class="family-card"><div class="small text-muted">Pago</div><strong class="h4 text-success">${formatMoney(totalPago)}</strong></div><div class="family-card"><div class="small text-muted">Pendente</div><strong class="h4 text-warning">${formatMoney(totalPendente)}</strong></div><div class="family-card"><div class="small text-muted">Aulas pendentes</div><strong class="h4">${pendentes.length}</strong></div>`;
@@ -508,7 +554,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebas
             const aulaId = document.getElementById('familyRequestLesson').value;
             const tipo = document.getElementById('familyRequestType').value;
             const mensagem = document.getElementById('familyRequestMessage').value.trim();
-            if(!aulaId) { alert('Selecione uma aula.'); return; }
+            if(!aulaId) { showToast('Selecione uma aula.', 'warning'); return; }
             await addDoc(collection(db,'solicitacoes'), { organizationId: currentOrgId(), alunoId:perfilAtual.alunoId, alunoNome:window._familyAlunoNome || 'Aluno', aulaId, tipo, mensagem, status:'pendente', criadoPorUid:usuarioAtual.uid, createdAt:nowLocalISO() });
             document.getElementById('familyRequestMessage').value='';
             await iniciarPortalFamilia(perfilAtual, usuarioAtual);
@@ -839,7 +885,8 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebas
                         googleCalendarHtmlLink: null,
                         googleCalendarSyncAt: nowLocalISO(),
                         googleCalendarSyncStatus: 'cancelada',
-                        googleCalendarSyncError: null
+                        googleCalendarSyncError: null,
+                        updatedAt: nowLocalISO()
                     });
                     return { synced: true, deleted: true };
                 }
@@ -857,7 +904,8 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebas
                     googleCalendarHtmlLink: result.htmlLink || null,
                     googleCalendarSyncAt: nowLocalISO(),
                     googleCalendarSyncStatus: 'sincronizado',
-                    googleCalendarSyncError: null
+                    googleCalendarSyncError: null,
+                    updatedAt: nowLocalISO()
                 });
                 googleLastError = '';
                 return { synced: true, eventId: result.id };
@@ -867,7 +915,8 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebas
                     await updateDoc(docRef, {
                         googleCalendarSyncAt: nowLocalISO(),
                         googleCalendarSyncStatus: 'erro',
-                        googleCalendarSyncError: String(error?.message || error).slice(0, 240)
+                        googleCalendarSyncError: String(error?.message || error).slice(0, 240),
+                        updatedAt: nowLocalISO()
                     });
                 } catch(markError) {
                     console.warn('Não foi possível registrar o erro de sincronização.', markError);
@@ -1068,15 +1117,21 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebas
         // ============================
         // DATA LOADING
         // ============================
+        let emitirDadosTimer = null;
+        function emitirDados() {
+            clearTimeout(emitirDadosTimer);
+            emitirDadosTimer = setTimeout(() => window.dispatchEvent(new CustomEvent('pg:dados')), 60);
+        }
+
         function initOperationalCollections() {
             onSnapshot(query(collection(db, 'pacotes'), where('organizationId','==',currentOrgId())), snap => {
-                pacotes = snap.docs.map(d => ({ id: d.id, ...d.data() })); renderPacotes();
+                pacotes = snap.docs.map(d => ({ id: d.id, ...d.data() })); renderPacotes(); emitirDados();
             }, error => { console.error('Falha ao carregar pacotes:', error); });
             onSnapshot(query(collection(db, 'solicitacoes'), where('organizationId','==',currentOrgId())), snap => {
-                solicitacoes = snap.docs.map(d => ({ id: d.id, ...d.data() })); renderDashboard();
+                solicitacoes = snap.docs.map(d => ({ id: d.id, ...d.data() })); renderDashboard(); emitirDados();
             }, error => { console.error('Falha ao carregar solicitações:', error); });
             onSnapshot(query(collection(db, 'leads'), where('organizationId','==',currentOrgId())), snap => {
-                leads = snap.docs.map(d => ({ id:d.id, ...d.data() })); window.renderCRM?.();
+                leads = snap.docs.map(d => ({ id:d.id, ...d.data() })); emitirDados();
             }, error => { console.error('Falha ao carregar CRM:', error); });
         }
 
@@ -1088,6 +1143,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebas
                 document.getElementById('badgeAlunos').textContent = alunos.length;
                 renderDashboard();
                 markInitialDataLoaded('alunos');
+                emitirDados();
             }, (error) => {
                 console.error('Falha ao carregar alunos:', error);
                 showToast('Não foi possível carregar os alunos. Verifique a conexão e as permissões.', 'error', 6000);
@@ -1101,6 +1157,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebas
                 renderDashboard();
                 renderPedagogico();
                 markInitialDataLoaded('aulas');
+                emitirDados();
             }, (error) => {
                 console.error('Falha ao carregar aulas:', error);
                 showToast('Não foi possível carregar as aulas. Verifique a conexão e as permissões.', 'error', 6000);
@@ -1112,6 +1169,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebas
                 renderFinanceiro();
                 renderDashboard();
                 markInitialDataLoaded('despesas');
+                emitirDados();
             }, (error) => {
                 console.error('Falha ao carregar despesas:', error);
                 showToast('Não foi possível carregar as despesas. Verifique a conexão e as permissões.', 'error', 6000);
@@ -1142,9 +1200,9 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebas
             const mesKey = `${now.getFullYear()}-${pad2(now.getMonth()+1)}`;
             
             // Stats
-            document.getElementById('dashAlunos').textContent = alunos.length;
+            document.getElementById('dashAlunos').textContent = alunos.filter(alunoAtivo).length;
             
-            const aulasMes = eventos.filter(e => (e.start || '').startsWith(mesKey));
+            const aulasMes = eventos.filter(e => (e.start || '').startsWith(mesKey) && (e.statusAula || 'agendada') !== 'cancelada');
             document.getElementById('dashAulasMes').textContent = aulasMes.length;
             const realizadas = aulasMes.filter(e => e.statusAula === 'realizada').length;
             document.getElementById('dashAulasRealizadas').textContent = realizadas > 0 ? `${realizadas} realizadas` : '';
@@ -1208,6 +1266,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebas
                 }).join('');
             }
             renderGoogleCalendarOperations();
+            window.pgRenderDashboard?.();
         }
 
         // ============================
@@ -1218,6 +1277,8 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebas
             const nome = document.getElementById('alunoNome').value.trim();
             const telInput = document.getElementById('alunoTel').value;
             const materia = document.getElementById('alunoMateria').value.trim();
+            const valorAulaRaw = document.getElementById('alunoValor')?.value ?? '';
+            const valorAula = valorAulaRaw === '' ? null : Number(valorAulaRaw);
 
             let telDigits = String(telInput || '').replace(/\D/g,'');
             if(telDigits.startsWith('55')) telDigits = telDigits.slice(2);
@@ -1227,7 +1288,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebas
             }
 
             try {
-                await addDoc(collection(db, "alunos"), { nome, tel: telDigits, materia, organizationId: currentOrgId(), createdAt: nowLocalISO(), updatedAt: nowLocalISO() });
+                await addDoc(collection(db, "alunos"), { nome, tel: telDigits, materia, valorAula: Number.isFinite(valorAula) ? valorAula : null, ativo: true, organizationId: currentOrgId(), createdAt: nowLocalISO(), updatedAt: nowLocalISO() });
                 document.getElementById('formAluno').reset();
                 showToast(`${nome} cadastrado com sucesso!`, 'success');
             } catch (err) {
@@ -1235,6 +1296,20 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebas
                 showToast('Erro ao salvar aluno.', 'error');
             }
         });
+
+        const DIAS_ATIVO = 60;
+        function alunoAtivo(aluno) {
+            if(!aluno || aluno.ativo === false) return false;
+            const limite = Date.now() - DIAS_ATIVO * 86400000;
+            if(aluno.createdAt && (parseLocalISO(aluno.createdAt)?.getTime() || 0) >= limite) return true;
+            return eventos.some(evento => evento.alunoId === aluno.id && (evento.statusAula || 'agendada') !== 'cancelada' && (parseLocalISO(evento.start)?.getTime() || 0) >= limite);
+        }
+        // Aulas que já aconteceram e não foram pagas (o que de fato está "a receber")
+        function aulasEmAberto(alunoId = '') {
+            const agora = new Date();
+            return eventos.filter(evento => (!alunoId || evento.alunoId === alunoId) && evento.status !== 'pago' && (evento.statusAula || 'agendada') !== 'cancelada' && (parseLocalISO(evento.start) || agora) < agora)
+                .sort((a,b) => (parseLocalISO(a.start)||0) - (parseLocalISO(b.start)||0));
+        }
 
         function getAvatarColor(name) {
             const colors = ['#3b5bdb','#12b886','#f59f00','#fa5252','#7950f2','#15aabf','#e64980','#82c91e','#fd7e14','#845ef7'];
@@ -1258,10 +1333,16 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebas
             const tbody = document.getElementById('tabelaAlunos');
             const busca = normalizeSearch(document.getElementById('buscaAluno')?.value || '');
             
+            const situacao = document.getElementById('filtroSituacaoAluno')?.value || 'ativos';
             const filtered = alunos.filter(a => {
+                const ativo = alunoAtivo(a);
+                if(situacao === 'ativos' && !ativo) return false;
+                if(situacao === 'inativos' && ativo) return false;
                 if (!busca) return true;
                 return normalizeSearch(a.nome).includes(busca) || normalizeSearch(a.materia).includes(busca);
             });
+            const contador = document.getElementById('alunosContagem');
+            if(contador) contador.textContent = `${alunos.filter(alunoAtivo).length} ativos · ${alunos.length} no total`;
 
             if (filtered.length === 0) {
                 tbody.innerHTML = `<tr><td colspan="5"><div class="empty-state"><i class="fas fa-users"></i><p>${busca ? 'Nenhum aluno encontrado' : 'Nenhum aluno cadastrado'}</p></div></td></tr>`;
@@ -1279,11 +1360,11 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebas
                     <td>
                         <div class="d-flex align-items-center gap-2">
                             <span class="avatar-sm" style="background:${color}">${escapeHtml(initials)}</span>
-                            <span style="font-weight:600">${escapeHtml(aluno.nome)}</span>
+                            <a href="#" class="aluno-link" onclick="abrirAluno360('${aluno.id}');return false" title="Abrir ficha 360°">${escapeHtml(aluno.nome)}</a>${alunoAtivo(aluno) ? '' : ' <span class="badge bg-light text-muted">inativo</span>'}${aluno.valorAula ? `<div class="small text-muted">${formatMoney(aluno.valorAula)}/aula</div>` : ''}
                         </div>
                     </td>
                     <td>
-                        <a href="https://wa.me/55${telDisplay}" target="_blank" style="color:var(--success);text-decoration:none;font-weight:500">
+                        <a href="https://wa.me/55${telDisplay}" target="_blank" rel="noopener noreferrer" style="color:var(--success);text-decoration:none;font-weight:500">
                             <i class="fab fa-whatsapp me-1"></i>${formatWhatsApp(telDisplay)}
                         </a>
                     </td>
@@ -1304,7 +1385,10 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebas
             document.getElementById('editAlunoNome').value = aluno.nome || '';
             document.getElementById('editAlunoTel').value = aluno.tel || '';
             document.getElementById('editAlunoMateria').value = aluno.materia || '';
-            new bootstrap.Modal(document.getElementById('modalEditAluno')).show();
+            const valorEl = document.getElementById('editAlunoValor'); if(valorEl) valorEl.value = aluno.valorAula ?? '';
+            const respEl = document.getElementById('editAlunoResponsavel'); if(respEl) respEl.value = aluno.responsavel || '';
+            const ativoEl = document.getElementById('editAlunoAtivo'); if(ativoEl) ativoEl.checked = aluno.ativo !== false;
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('modalEditAluno')).show();
         }
 
         window.salvarEdicaoAluno = async () => {
@@ -1318,11 +1402,21 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebas
             if(tel.length < 10 || tel.length > 11) { showToast('WhatsApp inválido.', 'error'); return; }
 
             try {
-                await updateDoc(doc(db, "alunos", id), { nome, tel, materia });
-                // Update aulas que referenciam este aluno
-                const aulasDoAluno = eventos.filter(e => e.alunoId === id);
-                for (const aula of aulasDoAluno) {
-                    await updateDoc(doc(db, "aulas", aula.id), { alunoNome: nome, title: `${nome} (${materia})` });
+                const valorAulaRaw = document.getElementById('editAlunoValor')?.value ?? '';
+                const valorAula = valorAulaRaw === '' ? null : Number(valorAulaRaw);
+                if(valorAula !== null && (!Number.isFinite(valorAula) || valorAula < 0)) { showToast('Valor por aula inválido.', 'error'); return; }
+                const responsavel = (document.getElementById('editAlunoResponsavel')?.value || '').trim();
+                const ativo = document.getElementById('editAlunoAtivo') ? !!document.getElementById('editAlunoAtivo').checked : true;
+                const agora = nowLocalISO();
+                const aulasDoAluno = eventos.filter(e => e.alunoId === id && (e.alunoNome !== nome || e.title !== `${nome} (${materia})`));
+                // Lotes de até 450 gravações (limite do Firestore: 500 por lote)
+                const grupos = [[]];
+                aulasDoAluno.forEach(aula => { if(grupos[grupos.length-1].length >= 450) grupos.push([]); grupos[grupos.length-1].push(aula); });
+                for(let i = 0; i < grupos.length; i++) {
+                    const batch = writeBatch(db);
+                    if(i === 0) batch.update(doc(db, "alunos", id), { nome, tel, materia, valorAula, responsavel, ativo, updatedAt: agora });
+                    grupos[i].forEach(aula => batch.update(doc(db, "aulas", aula.id), { alunoNome: nome, title: `${nome} (${materia})`, updatedAt: agora }));
+                    await batch.commit();
                 }
                 bootstrap.Modal.getInstance(document.getElementById('modalEditAluno')).hide();
                 showToast(`${nome} atualizado!`, 'success');
@@ -1397,6 +1491,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebas
             try {
                 localStorage.setItem(HORARIOS_PRESOS_KEY, JSON.stringify(normalizados));
                 horariosPresos = normalizados;
+                salvarPreferenciasRemotas();
                 renderHorariosPresosLista();
                 updateGoogleCalendarStatus();
                 if(calendar) renderCalendario();
@@ -1718,7 +1813,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebas
         }
 
         window.abrirModalEvento = (eventObj, start = null, end = null) => {
-            const modal = new bootstrap.Modal(document.getElementById('modalEvento'));
+            const modal = bootstrap.Modal.getOrCreateInstance(document.getElementById('modalEvento'));
             const form = document.getElementById('formEvento');
             form.reset();
             
@@ -1861,6 +1956,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebas
                         if(recurrenceDates.length > 120) { showToast('Limite a recorrência a no máximo 120 aulas.', 'warning'); return; }
 
                         const duracao = endDate.getTime() - startDate.getTime();
+                        const serieId = `serie_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
                         const existentes = new Set(eventos
                             .filter(e => e.alunoId === alunoId)
                             .map(e => String(e.start || '').slice(0,16)));
@@ -1881,6 +1977,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebas
                                 end: toLocalISO(occurrenceEnd),
                                 pagoEm: null,
                                 status: 'pendente',
+                                serieId,
                                 createdAt: nowLocalISO(),
                                 updatedAt: nowLocalISO()
                             };
@@ -2150,6 +2247,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebas
             if(filtrada.length === 0) {
                 tbody.innerHTML = `<tr><td colspan="7"><div class="empty-state"><i class="fas fa-receipt"></i><p>Nenhuma movimentação encontrada</p></div></td></tr>`;
             } else {
+                const linhas = [];
                 filtrada.forEach(item => {
                     const isEntrada = item.tipo === 'entrada';
                     const corValor = isEntrada ? 'color:var(--success)' : 'color:var(--danger)';
@@ -2161,7 +2259,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebas
                         if(aluno?.tel) {
                             let telDigits = aluno.tel.replace(/\D/g,'');
                             if(telDigits.startsWith('55')) telDigits = telDigits.slice(2);
-                            const msg = `Olá ${aluno.nome}!\n\nLembrete de pagamento da aula de ${aluno.materia}.\n\nObrigado!`;
+                            const msg = mensagemParaAluno(aluno, 'pendencia');
                             btnZap = `<a href="https://wa.me/55${telDigits}?text=${encodeURIComponent(msg)}" target="_blank" class="btn btn-icon btn-ghost" title="WhatsApp"><i class="fab fa-whatsapp" style="color:var(--success)"></i></a>`;
                         }
                     }
@@ -2187,7 +2285,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebas
                         : `<span class="badge-status ${item.status}">${item.status}</span>`;
                     const tipoLabel = isEntrada ? '<span style="color:var(--success);font-weight:600;font-size:0.78rem"><i class="fas fa-arrow-down me-1"></i>Entrada</span>' : '<span style="color:var(--danger);font-weight:600;font-size:0.78rem"><i class="fas fa-arrow-up me-1"></i>Saída</span>';
 
-                    tbody.innerHTML += `<tr>
+                    linhas.push(`<tr>
                         <td style="white-space:nowrap">${formatData(item.data)}</td>
                         <td style="font-weight:500">${escapeHtml(item.desc)}</td>
                         <td>${tipoLabel}</td>
@@ -2195,8 +2293,9 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebas
                         <td>${badgeSit}</td>
                         <td>${badgePag}</td>
                         <td class="text-end" style="white-space:nowrap">${btnPix}${btnPagamento}${btnRecibo}${btnZap}${btnDelete}</td>
-                    </tr>`;
+                    </tr>`);
                 });
+                tbody.innerHTML = linhas.join('');
             }
 
             const saldo = totalRecebido - totalSaida;
@@ -2583,7 +2682,8 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebas
             map.forEach(({el, first}) => {
                 if(!el) return;
                 const current = el.value;
-                el.innerHTML = first + alunos.map(a => `<option value="${escapeHtml(a.id)}">${escapeHtml(a.nome)}</option>`).join('');
+                const ordenados = alunos.slice().sort((a, b) => (alunoAtivo(b) - alunoAtivo(a)) || String(a.nome||'').localeCompare(String(b.nome||''), 'pt-BR'));
+                el.innerHTML = first + ordenados.map(a => `<option value="${escapeHtml(a.id)}">${escapeHtml(a.nome)}${alunoAtivo(a) ? '' : ' (inativo)'}</option>`).join('');
                 if(Array.from(el.options).some(option => option.value === current)) el.value = current;
             });
             renderPedagogicoAulas();
@@ -2648,38 +2748,82 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebas
             }).join('');
         }
 
+        // Fechamento da aula (pós-aula) — usado pela Central Pedagógica e pela Sala da Aula.
+        // Presença, conteúdo, crédito de pacote e (opcional) pagamento gravados num único lote atômico.
+        async function registrarPosAula(aulaId, entrada = {}) {
+            const aula = eventos.find(evento => evento.id === aulaId);
+            if(!aula) throw new Error('Aula não encontrada.');
+            const presenca = ['presente','falta_justificada','falta_cobrada'].includes(entrada.presenca) ? entrada.presenca : 'presente';
+            const agora = nowLocalISO();
+            const dados = {
+                presenca,
+                progresso: entrada.progresso || 'boa',
+                conteudo: String(entrada.conteudo || '').trim(),
+                tarefa: String(entrada.tarefa || '').trim(),
+                proximaAcao: String(entrada.proximaAcao || '').trim(),
+                registradoEm: agora,
+                updatedAt: agora,
+                // falta justificada não é cobrada: sai do "a receber" (cancelada); falta cobrada continua devida
+                statusAula: presenca === 'presente' ? 'realizada' : (presenca === 'falta_justificada' ? 'cancelada' : 'faltou'),
+                cobrancaFalta: presenca === 'falta_cobrada'
+            };
+            if(entrada.pago && presenca !== 'falta_justificada') {
+                dados.status = 'pago';
+                dados.pagoEm = aula.pagoEm || agora;
+                dados.forma = entrada.forma || (aula.forma && aula.forma !== '-' ? aula.forma : 'pix');
+            }
+            const batch = writeBatch(db);
+            let credito = 0;
+            if(presenca === 'presente' && !aula.creditoConsumidoPacoteId) {
+                const pacote = pacotes.find(item => item.alunoId === aula.alunoId && pacoteValido(item));
+                if(pacote) {
+                    dados.creditoConsumidoPacoteId = pacote.id;
+                    batch.update(doc(db, 'pacotes', pacote.id), { creditosUsados: increment(1), updatedAt: agora });
+                    credito = 1;
+                }
+            } else if(presenca !== 'presente' && aula.creditoConsumidoPacoteId) {
+                if(pacotes.some(item => item.id === aula.creditoConsumidoPacoteId)) {
+                    batch.update(doc(db, 'pacotes', aula.creditoConsumidoPacoteId), { creditosUsados: increment(-1), updatedAt: agora });
+                    credito = -1;
+                }
+                dados.creditoConsumidoPacoteId = null;
+            }
+            batch.update(doc(db, 'aulas', aulaId), dados);
+            await batch.commit();
+            return { credito };
+        }
+
         window.salvarRegistroPedagogico = async () => {
             const form = document.getElementById('formPedagogico');
             if(!form.reportValidity()) return;
             const aulaId = document.getElementById('pedAula').value;
-            const aula = eventos.find(evento => evento.id === aulaId);
-            if(!aula) { showToast('Selecione uma aula válida.', 'warning'); return; }
-            const presenca = document.getElementById('pedPresenca').value;
-            const dados = {
-                presenca,
-                progresso: document.getElementById('pedProgresso').value,
-                conteudo: document.getElementById('pedConteudo').value.trim(),
-                tarefa: document.getElementById('pedTarefa').value.trim(),
-                proximaAcao: document.getElementById('pedProxima').value.trim(),
-                registradoEm: nowLocalISO(),
-                updatedAt: nowLocalISO(),
-                statusAula: presenca === 'presente' ? 'realizada' : 'faltou',
-                cobrancaFalta: presenca === 'falta_cobrada'
-            };
+            if(!eventos.some(evento => evento.id === aulaId)) { showToast('Selecione uma aula válida.', 'warning'); return; }
             try {
-                const pacoteAtivo = pacotes.find(pacote => pacote.alunoId === aula.alunoId && pacote.status === 'ativo' && Number(pacote.creditosUsados || 0) < Number(pacote.creditosTotal || 0) && (!pacote.validade || pacote.validade >= ymdLocal(new Date())));
-                if(presenca === 'presente' && !aula.creditoConsumidoPacoteId && pacoteAtivo) {
-                    dados.creditoConsumidoPacoteId = pacoteAtivo.id;
-                    await updateDoc(doc(db, 'pacotes', pacoteAtivo.id), { creditosUsados: Number(pacoteAtivo.creditosUsados || 0) + 1, updatedAt: nowLocalISO() });
-                }
-                await updateDoc(doc(db, 'aulas', aulaId), dados);
+                const { credito } = await registrarPosAula(aulaId, {
+                    presenca: document.getElementById('pedPresenca').value,
+                    progresso: document.getElementById('pedProgresso').value,
+                    conteudo: document.getElementById('pedConteudo').value,
+                    tarefa: document.getElementById('pedTarefa').value,
+                    proximaAcao: document.getElementById('pedProxima').value
+                });
                 form.reset();
-                showToast(pacoteAtivo && presenca === 'presente' ? 'Acompanhamento salvo e 1 crédito consumido.' : 'Acompanhamento pedagógico salvo.', 'success');
+                showToast(credito > 0 ? 'Acompanhamento salvo e 1 crédito consumido.' : credito < 0 ? 'Acompanhamento salvo e 1 crédito estornado.' : 'Acompanhamento pedagógico salvo.', 'success');
             } catch(error) {
                 console.error(error);
                 showToast('Não foi possível salvar o acompanhamento.', 'error', 5000);
             }
         };
+
+        // Ao escolher uma aula já registrada, traz o registro para edição (antes o formulário vinha vazio e sobrescrevia tudo)
+        document.getElementById('pedAula')?.addEventListener('change', () => {
+            const aula = eventos.find(evento => evento.id === document.getElementById('pedAula').value);
+            if(!aula) return;
+            const set = (id, value) => { const el = document.getElementById(id); if(el && value !== undefined && value !== null && value !== '') el.value = value; };
+            set('pedPresenca', aula.presenca); set('pedProgresso', aula.progresso);
+            document.getElementById('pedConteudo').value = aula.conteudo || '';
+            document.getElementById('pedTarefa').value = aula.tarefa || '';
+            document.getElementById('pedProxima').value = aula.proximaAcao || '';
+        });
 
         function pacoteSaldo(pacote) { return Math.max(0, Number(pacote.creditosTotal || 0) - Number(pacote.creditosUsados || 0)); }
         function pacoteValido(pacote) { return pacote.status === 'ativo' && (!pacote.validade || pacote.validade >= ymdLocal(new Date())) && pacoteSaldo(pacote) > 0; }
@@ -2714,8 +2858,9 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebas
         window.ajustarCredito = async (id, delta) => {
             const pacote = pacotes.find(item => item.id === id);
             if(!pacote) return;
-            const usado = Math.max(0, Math.min(Number(pacote.creditosTotal || 0), Number(pacote.creditosUsados || 0) - delta));
-            try { await updateDoc(doc(db, 'pacotes', id), { creditosUsados: usado, updatedAt: nowLocalISO() }); showToast(delta < 0 ? 'Crédito consumido.' : 'Crédito estornado.', 'success'); }
+            const usados = Number(pacote.creditosUsados || 0), total = Number(pacote.creditosTotal || 0);
+            if((delta < 0 && usados >= total) || (delta > 0 && usados <= 0)) return;
+            try { await updateDoc(doc(db, 'pacotes', id), { creditosUsados: increment(-delta), updatedAt: nowLocalISO() }); showToast(delta < 0 ? 'Crédito consumido.' : 'Crédito estornado.', 'success'); }
             catch(error) { console.error(error); showToast('Não foi possível ajustar o crédito.', 'error'); }
         };
 
@@ -2748,8 +2893,11 @@ ${cfg.professor}`;
                 return `Olá! Segue o resumo da última aula de ${aluno.nome}.\n\nConteúdo: ${ultima?.conteudo || 'ainda não registrado'}\nTarefa: ${ultima?.tarefa || 'sem tarefa registrada'}\nPróximo passo: ${ultima?.proximaAcao || 'a definir'}\n\n${cfg.professor}`;
             }
             if(modelo === 'pendencia') {
-                const pendente = eventos.filter(evento => evento.alunoId === aluno.id && evento.status !== 'pago' && (evento.statusAula || 'agendada') !== 'cancelada').reduce((s, evento) => s + Number(evento.valor || 0), 0);
-                return `Olá! Identificamos ${formatMoney(pendente)} em aulas pendentes de ${aluno.nome}. Se precisar de detalhes, estou à disposição.\n\n${cfg.professor}`;
+                const devidas = aulasEmAberto(aluno.id);
+                if(!devidas.length) return `Olá! As aulas de ${aluno.nome} estão todas quitadas. Obrigado!\n\n${cfg.professor}`;
+                const total = devidas.reduce((s, evento) => s + Number(evento.valor || 0), 0);
+                const itens = devidas.map(evento => `• ${formatData(String(evento.start).split('T')[0])} às ${isoToHHMM(evento.start)} — ${formatMoney(evento.valor)}`).join('\n');
+                return `Olá! Tudo bem? Segue o resumo das aulas de ${aluno.nome} em aberto:\n\n${itens}\n\nTotal: ${formatMoney(total)}${cfg.pix ? `\nChave Pix: ${cfg.pix}` : ''}\n\nQualquer dúvida, estou à disposição!\n${cfg.professor}`;
             }
             if(modelo === 'agenda') {
                 const agenda = eventos.filter(evento => evento.alunoId === aluno.id && parseLocalISO(evento.start) >= new Date() && (evento.statusAula || 'agendada') !== 'cancelada').sort((a,b) => (parseLocalISO(a.start)||0) - (parseLocalISO(b.start)||0)).slice(0,4).map(evento => `• ${formatData(String(evento.start).split('T')[0])}, ${isoToHHMM(evento.start)}`).join('\n');
@@ -2780,23 +2928,50 @@ ${cfg.professor}`;
             popup.document.close();
         };
 
-        window.gerarPixParaAula = async (aulaId) => {
-            if(!usuarioAtual) { showToast('Faça login para gerar uma cobrança.', 'warning'); return; }
-            try {
-                const criarPix = httpsCallable(functions, 'criarCobrancaPix');
-                const result = await criarPix({ aulaIds: [aulaId] });
-                const data = result.data;
-                document.getElementById('pixValor').textContent = `Valor da cobrança: ${formatMoney(data.total)}`;
-                document.getElementById('pixCopiaCola').value = data.qrCode || '';
-                const image = document.getElementById('pixQrImage');
-                if(data.qrCodeBase64) { image.src = `data:image/png;base64,${data.qrCodeBase64}`; image.style.display = 'inline-block'; } else { image.removeAttribute('src'); image.style.display = 'none'; }
-                const link = document.getElementById('pixLink');
-                if(data.ticketUrl) { link.href = data.ticketUrl; link.style.display = 'block'; } else { link.removeAttribute('href'); link.style.display = 'none'; }
-                new bootstrap.Modal(document.getElementById('modalPix')).show();
-            } catch(error) {
-                console.error(error);
-                showToast('Não foi possível gerar o Pix. Confirme se as funções seguras já foram publicadas.', 'error', 6000);
+        // Pix copia e cola + QR Code gerados no próprio aparelho (BR Code estático do Banco Central).
+        // Substitui a chamada à Cloud Function "criarCobrancaPix", que nunca foi publicada (respondia 404).
+        function abrirCobrancaPix(aulasSelecionadas, aluno) {
+            const cfg = getConfig();
+            if(!cfg.pix) {
+                showToast('Cadastre sua chave Pix em Configurações para gerar cobranças.', 'warning', 6000);
+                bootstrap.Modal.getOrCreateInstance(document.getElementById('modalConfig')).show();
+                return;
             }
+            if(!window.PixBR) { showToast('O gerador de Pix não carregou. Recarregue a página.', 'error'); return; }
+            const total = aulasSelecionadas.reduce((soma, aula) => soma + Number(aula.valor || 0), 0);
+            if(!(total > 0)) { showToast('Não há valor a cobrar.', 'info'); return; }
+            const primeiroNome = String(aluno?.nome || aulasSelecionadas[0]?.alunoNome || '').split(/\s+/)[0];
+            const payload = window.PixBR.payload({
+                chave: cfg.pix, nome: cfg.professor, cidade: cfg.cidade || 'Rio de Janeiro', valor: total,
+                txid: `AULA${ymdLocal(new Date()).replace(/-/g, '')}${primeiroNome}`, descricao: `Aulas ${primeiroNome}`
+            });
+            const tipo = window.PixBR.chave(cfg.pix).tipo;
+            document.getElementById('pixValor').textContent = `${aulasSelecionadas.length} aula(s) · ${formatMoney(total)} · chave ${tipo}${primeiroNome ? ` · ${primeiroNome}` : ''}`;
+            document.getElementById('pixCopiaCola').value = payload;
+            const image = document.getElementById('pixQrImage');
+            try {
+                const qr = window.qrcode(0, 'M'); qr.addData(payload); qr.make();
+                image.src = qr.createDataURL(5, 8); image.style.display = 'inline-block';
+            } catch(error) { console.warn('QR Code indisponível', error); image.removeAttribute('src'); image.style.display = 'none'; }
+            const link = document.getElementById('pixLink');
+            const tel = String(aluno?.tel || '').replace(/\D/g, '');
+            if(tel) {
+                const texto = `${mensagemParaAluno(aluno, 'pendencia')}\n\nPix copia e cola:\n${payload}`;
+                link.href = `https://wa.me/55${tel}?text=${encodeURIComponent(texto)}`;
+                link.innerHTML = '<i class="fab fa-whatsapp me-1"></i>Enviar cobrança pelo WhatsApp';
+                link.style.display = 'block';
+            } else { link.removeAttribute('href'); link.style.display = 'none'; }
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('modalPix')).show();
+        }
+        window.gerarPixParaAula = (aulaId) => {
+            const aula = eventos.find(item => item.id === aulaId);
+            if(!aula) return;
+            abrirCobrancaPix([aula], alunos.find(item => item.id === aula.alunoId));
+        };
+        window.gerarPixParaAluno = (alunoId) => {
+            const devidas = aulasEmAberto(alunoId);
+            if(!devidas.length) { showToast('Este aluno não tem aulas em aberto.', 'info'); return; }
+            abrirCobrancaPix(devidas, alunos.find(item => item.id === alunoId));
         };
         window.copiarPix = async () => {
             const code = document.getElementById('pixCopiaCola').value;
@@ -2831,6 +3006,62 @@ ${cfg.professor}`;
         window.v4UpdateLesson = async (id, patch) => updateDoc(doc(db,'aulas',id), { ...patch, organizationId:currentOrgId(), updatedAt:nowLocalISO() });
         window.v4OpenLesson = (id) => { const a=eventos.find(x=>x.id===id); if(!a) return; const ev={id:a.id,start:parseLocalISO(a.start),end:parseLocalISO(a.end),extendedProps:{...a}}; window.abrirModalEvento?.(ev); };
         window.v4GoPedagogico = (id) => { const a=eventos.find(x=>x.id===id); window.showSection?.('pedagogico'); setTimeout(()=>{ const aluno=document.getElementById('pedAlunoFiltro'); if(aluno&&a){ aluno.value=a.alunoId; aluno.dispatchEvent(new Event('change')); } const aula=document.getElementById('pedAula'); if(aula){ aula.value=id; aula.dispatchEvent(new Event('change')); } },120); };
+        // ============================
+        // API interna para as telas V4 (Sala da Aula, CRM, Ficha 360, cobrança, saúde dos dados)
+        // ============================
+        async function gravarEmLotes(itens, aplicar) {
+            for(let i = 0; i < itens.length; i += 450) {
+                const batch = writeBatch(db);
+                itens.slice(i, i + 450).forEach(item => aplicar(batch, item));
+                await batch.commit();
+            }
+        }
+        async function atualizarAulas(ids, patch) {
+            const agora = nowLocalISO();
+            await gravarEmLotes(ids, (batch, id) => batch.update(doc(db, 'aulas', id), { ...patch, updatedAt: agora }));
+        }
+        async function pagarAulas(ids, forma = 'pix') {
+            const agora = new Date(), agoraIso = nowLocalISO();
+            const alvo = eventos.filter(aula => ids.includes(aula.id) && aula.status !== 'pago');
+            await gravarEmLotes(alvo, (batch, aula) => {
+                const patch = { status: 'pago', pagoEm: agoraIso, forma, updatedAt: agoraIso };
+                if((aula.statusAula || 'agendada') === 'agendada' && (parseLocalISO(aula.start) || agora) < agora) patch.statusAula = 'realizada';
+                batch.update(doc(db, 'aulas', aula.id), patch);
+            });
+            return alvo.length;
+        }
+        async function cancelarAulas(ids) {
+            const alvo = eventos.filter(aula => ids.includes(aula.id));
+            await atualizarAulas(alvo.map(aula => aula.id), { statusAula: 'cancelada' });
+            let googleRemovidos = 0, googlePendentes = 0;
+            for(const aula of alvo.filter(item => item.googleCalendarEventId)) {
+                if(!hasValidGoogleToken()) { googlePendentes++; continue; }
+                try { await syncAulaToGoogle({ ...aula, statusAula: 'cancelada' }); googleRemovidos++; } catch(error) { console.error(error); googlePendentes++; }
+            }
+            return { canceladas: alvo.length, googleRemovidos, googlePendentes };
+        }
+        async function criarAluno({ nome, tel = '', materia = '', valorAula = null, responsavel = '', origemLeadId = '' }) {
+            nome = String(nome || '').trim();
+            if(!nome) throw new Error('Informe o nome do aluno.');
+            let digits = String(tel || '').replace(/\D/g, ''); if(digits.startsWith('55') && digits.length > 11) digits = digits.slice(2);
+            const agora = nowLocalISO();
+            const ref = await addDoc(collection(db, 'alunos'), { nome, tel: digits, materia: String(materia || '').trim(), valorAula: Number.isFinite(Number(valorAula)) && valorAula !== null && valorAula !== '' ? Number(valorAula) : null, responsavel, ativo: true, ...(origemLeadId ? { origemLeadId } : {}), organizationId: currentOrgId(), createdAt: agora, updatedAt: agora });
+            return ref.id;
+        }
+        async function atualizarAluno(id, patch) { await updateDoc(doc(db, 'alunos', id), { ...patch, updatedAt: nowLocalISO() }); }
+        async function vincularAulas(ids, alunoId) {
+            // o aluno pode ter acabado de ser criado e ainda não ter chegado pelo onSnapshot
+            let aluno = alunos.find(item => item.id === alunoId);
+            if(!aluno) { const snap = await getDoc(doc(db, 'alunos', alunoId)); if(snap.exists()) aluno = { id: snap.id, ...snap.data() }; }
+            if(!aluno) throw new Error('Aluno não encontrado.');
+            await atualizarAulas(ids, { alunoId, alunoNome: aluno.nome, title: `${aluno.nome} (${aluno.materia || ''})` });
+        }
+        window.__pg = {
+            registrarPosAula, pagarAulas, atualizarAulas, cancelarAulas, criarAluno, atualizarAluno, vincularAulas, aulasEmAberto, alunoAtivo,
+            mensagemParaAluno, getConfig, showToast, showConfirm, formatMoney, formatData, isoToHHMM, parseLocalISO, ymdLocal, toLocalISO, nowLocalISO, escapeHtml, normalizeSearch,
+            pacoteSaldo, pacoteValido, abrirConfig: () => bootstrap.Modal.getOrCreateInstance(document.getElementById('modalConfig')).show()
+        };
+
         window.__gestaoV4 = { getState: () => ({ alunos:[...alunos], eventos:[...eventos], despesas:[...despesas], pacotes:[...pacotes], solicitacoes:[...solicitacoes], leads:[...leads], perfil:perfilAtual, usuario:usuarioAtual, organizationId:currentOrgId() }) };
         window.renderCalendario = renderCalendario;
         window.renderFinanceiro = renderFinanceiro;

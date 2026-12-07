@@ -10,9 +10,12 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
     <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js'></script>
     
-    <link rel="stylesheet" href="assets/app.css">
-    <link rel="stylesheet" href="assets/v4.css">
+    <link rel="stylesheet" href="assets/app.css?v=5">
+    <link rel="stylesheet" href="assets/v4.css?v=5">
     <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icons/icon-192.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="theme-color" content="#0b1f4d">
 </head>
 <body>
@@ -117,6 +120,8 @@
  <div class="v4-kpi"><span>Resultado do mês</span><strong id="v4NetMonth">R$ 0</strong><small>recebido − despesas</small></div>
  <div class="v4-kpi"><span>Relatórios pendentes</span><strong id="v4ReportsPending">0</strong><small>pós-aula</small></div>
 </div>
+<div id="pgHoje" class="mb-3"></div>
+<div id="pgSaude" class="mb-3"></div>
                     <div class="row g-3 mb-4">
                         <div class="col-6 col-lg-3">
                             <div class="stat-card blue">
@@ -189,7 +194,7 @@
                         <div class="col-lg-5">
                             <div class="panel">
                                 <div class="panel-header">
-                                    <span class="panel-title"><i class="fas fa-exclamation-triangle me-2 text-warning"></i>Pagamentos Pendentes</span>
+                                    <span class="panel-title"><i class="fas fa-hand-holding-dollar me-2 text-warning"></i>A receber (aulas já dadas)</span><span class="filter-count" id="dashReceberTotal"></span>
                                 </div>
                                 <div class="panel-body p-0">
                                     <div id="dashPendentes" class="p-3">
@@ -282,7 +287,7 @@
                         </div>
                         <div class="panel-body">
                             <form id="formAluno" class="row g-2 align-items-end">
-                                <div class="col-md-4">
+                                <div class="col-md-3">
                                     <label class="form-label">Nome Completo</label>
                                     <input type="text" class="form-control" id="alunoNome" placeholder="Ex.: Maria Silva" required>
                                 </div>
@@ -290,9 +295,13 @@
                                     <label class="form-label">WhatsApp</label>
                                     <input type="text" class="form-control" id="alunoTel" placeholder="DDD + Número" required>
                                 </div>
-                                <div class="col-md-3">
+                                <div class="col-md-2">
                                     <label class="form-label">Matéria</label>
                                     <input type="text" class="form-control" id="alunoMateria" placeholder="Ex.: Matemática">
+                                </div>
+                                <div class="col-md-2">
+                                    <label class="form-label" for="alunoValor">Valor/aula</label>
+                                    <input type="number" min="0" step="0.01" class="form-control" id="alunoValor" placeholder="Ex.: 90">
                                 </div>
                                 <div class="col-md-2 d-grid">
                                     <button type="submit" class="btn btn-primary"><i class="fas fa-plus me-1"></i>Salvar</button>
@@ -305,6 +314,8 @@
                         <div class="panel-header">
                             <span class="panel-title"><i class="fas fa-users me-2"></i>Lista de Alunos</span>
                             <div class="d-flex gap-2">
+                                <span class="filter-count align-self-center" id="alunosContagem"></span>
+                                <select id="filtroSituacaoAluno" class="form-select form-select-sm" style="width:auto" onchange="renderAlunos()" aria-label="Situação dos alunos"><option value="ativos">Ativos</option><option value="inativos">Inativos</option><option value="todos">Todos</option></select>
                                 <input type="text" class="form-control form-control-sm" id="buscaAluno" placeholder="Buscar aluno..." style="max-width:220px;" oninput="renderAlunos()">
                             </div>
                         </div>
@@ -852,6 +863,11 @@
                     <div class="mb-3"><label class="form-label">Nome Completo</label><input type="text" id="editAlunoNome" class="form-control" required></div>
                     <div class="mb-3"><label class="form-label">WhatsApp</label><input type="text" id="editAlunoTel" class="form-control" required></div>
                     <div class="mb-3"><label class="form-label">Matéria</label><input type="text" id="editAlunoMateria" class="form-control"></div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6"><label class="form-label" for="editAlunoValor">Valor por aula (R$)</label><input type="number" min="0" step="0.01" id="editAlunoValor" class="form-control" placeholder="Usa o da última aula"></div>
+                        <div class="col-6"><label class="form-label" for="editAlunoResponsavel">Responsável</label><input type="text" id="editAlunoResponsavel" class="form-control" placeholder="Nome do responsável"></div>
+                    </div>
+                    <div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="editAlunoAtivo" checked><label class="form-check-label" for="editAlunoAtivo">Aluno ativo (desmarque para arquivar)</label></div>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Cancelar</button>
@@ -902,14 +918,17 @@
                 </div>
                 <div class="modal-body">
                     <form id="formConfig">
-                        <p class="text-muted" style="font-size:0.82rem">Essas informações aparecem nos PDFs gerados.</p>
+                        <p class="text-muted" style="font-size:0.82rem">Essas informações aparecem nos PDFs e nas cobranças, e ficam salvas na sua conta (valem em todos os aparelhos).</p>
                         <div class="mb-3"><label class="form-label">Nome/Marca</label><input type="text" id="cfgEscola" class="form-control" placeholder="Ex.: Aulas Particulares - Prof. Jair"></div>
                         <div class="mb-3"><label class="form-label">Professor</label><input type="text" id="cfgProfessor" class="form-control" placeholder="Ex.: Jair Pimenta"></div>
                         <div class="row g-2 mb-3">
                             <div class="col-md-6"><label class="form-label">WhatsApp</label><input type="text" id="cfgWhats" class="form-control" placeholder="21999998888"></div>
                             <div class="col-md-6"><label class="form-label">E-mail</label><input type="email" id="cfgEmail" class="form-control" placeholder="voce@email.com"></div>
                         </div>
-                        <div class="mb-3"><label class="form-label">Chave Pix</label><input type="text" id="cfgPix" class="form-control" placeholder="CPF, e-mail ou aleatória"></div>
+                        <div class="row g-2 mb-3">
+                            <div class="col-md-8"><label class="form-label" for="cfgPix">Chave Pix</label><input type="text" id="cfgPix" class="form-control" placeholder="CPF, e-mail, aleatória ou +55DDDNÚMERO"><div class="form-text">Gera o Pix copia e cola e o QR Code das cobranças. Telefone: use +55 e DDD.</div></div>
+                            <div class="col-md-4"><label class="form-label" for="cfgCidade">Cidade (Pix)</label><input type="text" id="cfgCidade" class="form-control" placeholder="Rio de Janeiro"></div>
+                        </div>
                         <div class="mb-3"><label class="form-label">Mensagem rodapé</label><textarea id="cfgMsg" class="form-control" rows="3" placeholder="Qualquer dúvida, estou à disposição."></textarea></div>
                         <div class="form-section-title mt-4">Google Calendar</div>
                         <div class="mb-3">
@@ -958,11 +977,16 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
     <script src="https://accounts.google.com/gsi/client" async defer></script>
 
-    <script type="module" src="src/app.js"></script>
-    <script src="src/v4.js"></script>
-    <script src="src/v4-features.js"></script>
+    <script src="src/pix.js?v=5"></script>
+    <script type="module" src="src/app.js?v=5"></script>
+    <script src="src/v4.js?v=5"></script>
+    <script src="src/v4-features.js?v=5"></script>
+    <script>
+      if('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(e => console.warn('SW', e)));
+    </script>
 </body>
 </html>
 
