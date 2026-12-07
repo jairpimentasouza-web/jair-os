@@ -154,10 +154,10 @@
     "AP3-PDF",
     "A101",
     "A102",
-    "A103"
+    "A103",
+    "A104"
   ],
   "fila": [
-    "A104",
     "A105",
     "A106",
     "A107",
@@ -265,9 +265,9 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A103",
-    "titulo": "Primeiros passos no n8n",
-    "qa": "96.2%"
+    "id": "A104",
+    "titulo": "Make e Zapier: quando usar cada um",
+    "qa": "97.4%"
   },
   "drive_pendente": [
     "A93",
@@ -280,7 +280,8 @@
     "A100",
     "A101",
     "A102",
-    "A103"
+    "A103",
+    "A104"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -330,6 +331,7 @@
     "Apostila M2 v1.1 (Aulas 58 e 89 corrigidas) regenerada e enviada ao Drive em 06/12; v1.0 movida para a lixeira. Apostila M3 v1.0 no Drive (01 — Apostila).",
     "A101: partes A101.part00-02 no Drive (7956656 bytes); Asus offline — juntar: juntar_videos.ps1 A101 3 7956656 \"M*dulo 3*\" \"A101 - O que e automacao e onde ela paga\"",
     "A102: partes A102.part00-02 no Drive (7193915 bytes); Asus offline — juntar: juntar_videos.ps1 A102 3 7193915 \"M*dulo 3*\" \"A102 - Gatilhos, acoes e condicoes\"",
-    "A103: partes A103.part00-02 no Drive (6938571 bytes); Asus offline — juntar: juntar_videos.ps1 A103 3 6938571 \"M*dulo 3*\" \"A103 - Primeiros passos no n8n\""
+    "A103: partes A103.part00-02 no Drive (6938571 bytes); Asus offline — juntar: juntar_videos.ps1 A103 3 6938571 \"M*dulo 3*\" \"A103 - Primeiros passos no n8n\"",
+    "A104: partes A104.part00-02 no Drive (6763887 bytes); Asus offline — juntar: juntar_videos.ps1 A104 3 6763887 \"M*dulo 3*\" \"A104 - Make e Zapier quando usar cada um\""
   ]
 }
