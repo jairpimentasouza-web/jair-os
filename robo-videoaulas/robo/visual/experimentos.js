@@ -9,10 +9,10 @@
   const FAB = window.ROBO_FABRICAS = window.ROBO_FABRICAS || {};
   const R = () => window.ROBO;
 
-  function painel(svgRoot, x, y, linhas, corT) {
+  function painel(svgRoot, x, y, linhas, corT, largura = 300) {
     const { svg } = R();
     const g = svg("g", { transform: `translate(${x} ${y})` }, svgRoot);
-    const fundo = svg("rect", { x: 0, y: 0, width: 300, height: 30 + linhas * 46, rx: 18, fill: "rgba(0,0,0,.35)", stroke: "rgba(255,255,255,.15)" }, g);
+    const fundo = svg("rect", { x: 0, y: 0, width: largura, height: 30 + linhas * 46, rx: 18, fill: "rgba(0,0,0,.35)", stroke: "rgba(255,255,255,.15)" }, g);
     const textos = Array.from({ length: linhas }, (_, i) => svg("text", { x: 22, y: 50 + i * 46, "font-size": 32, "font-weight": 700, fill: corT, "font-variant-numeric": "tabular-nums" }, g));
     return { g, fundo, textos };
   }
@@ -77,6 +77,61 @@
       if (p.mostrar_v !== false && Math.abs(v) > 1e-6) { seta(g, X(x), yp - 110, X(x) + v * ev, yp - 110, C.cor_destaque); rotulo(g, X(x) + v * ev + 34, yp - 100, "v", C.cor_destaque, 34, "start"); }
       if (p.forca != null) { seta(g, X(x) - 80 - Math.abs(p.forca) * (p.escala_forca || 10), yp - 30, X(x) - 75, yp - 30, "#FF5C6C", 9); rotulo(g, X(x) - 90 - Math.abs(p.forca) * (p.escala_forca || 10), yp - 50, "F", "#FF5C6C", 34); }
       return [`t = ${fmt(ts, 2)} s`, `x = ${fmt(x, 2)} m`, `v = ${fmt(v, 2)} m/s`].concat(p.a ? [`a = ${fmt(p.a, 2)} m/s²`] : []);
+    },
+  };
+
+  // Quantidade de movimento: corpos em MRU, cada um na sua faixa, com os vetores v e p = m·v.
+  // parametros: { tempo, comprimento (m), escala_p (px por kg·m/s), escala_v (px por m/s),
+  //               corpos: [{ massa, v, objeto, rotulo, cor, escala, x0 }] }
+  MODELOS.momento = {
+    // geometria dos objetos (unidades locais): base = onde encosta no chão, topo = ponto mais alto
+    GEO: { bola_futebol: [8, 8], bola: [8, 8], bola_tenis: [7, 7], esfera: [8, 8], caminhao: [8.5, 20], carrinho: [8.2, 14], carro: [7.5, 17], bloco: [10, 10], caixa: [9, 9] },
+    preparar(p) {
+      p.tempo = p.tempo ?? 3;
+      p.corpos = (p.corpos || []).map((c, i) => ({ objeto: "carrinho", escala: 6, rotulo: "corpo " + (i + 1), ...c }));
+      const maxDesloc = Math.max(1, ...p.corpos.map(c => Math.abs(c.v) * p.tempo));
+      p.comprimento = p.comprimento ?? Math.ceil(maxDesloc * 1.25);
+      p.mostrar_p = p.mostrar_p ?? true;  // false: mostra só v (exercício — não entrega a resposta)
+      const grand = c => Math.abs(p.mostrar_p ? c.massa * c.v : c.v);
+      const gmax = Math.max(1e-9, ...p.corpos.map(grand));
+      p.escala_seta = p.escala_seta ?? 420 / gmax;
+    },
+    painel_largura: p => 120 + 19 * Math.max(...p.corpos.map(c => (c.rotulo || "").length + String(Math.round(Math.abs(p.mostrar_p ? c.massa * c.v : c.v))).length + 2)),
+    duracao: p => p.tempo,
+    desenhar(ctx, p, ts) {
+      const { svg } = R();
+      const fmt = (x, k) => R().fmt(x, k).replace("-", "−");
+      const { g, PW, PH, corT, C } = ctx;
+      const m0 = 120, m1 = PW - 120;
+      const esc = (m1 - m0) / p.comprimento;
+      const n = p.corpos.length;
+      const topo = 150, faixa = (PH - topo) / n;
+      const linhas = [];
+      p.corpos.forEach((c, i) => {
+        const k = c.escala || 6;
+        const [base, alto] = this.GEO[c.objeto] || [8, 10];
+        const chao = topo + faixa * (i + 1) - 64;        // linha do chão desta faixa
+        const yc = chao - base * k;                       // centro do objeto
+        const x0 = c.x0 ?? (c.v >= 0 ? p.comprimento * .08 : p.comprimento * .92);
+        const X = x => m0 + x * esc;
+        svg("rect", { x: m0 - 30, y: chao - 2, width: m1 - m0 + 60, height: 8, rx: 4, fill: "rgba(255,255,255,.18)" }, g);
+        const x = x0 + c.v * ts;
+        const gc = svg("g", { transform: `translate(${X(x)} ${yc}) scale(${c.v < 0 ? -k : k} ${k})` }, g);
+        gc.innerHTML = (window.ROBO_OBJETOS[c.objeto] || window.ROBO_OBJETOS.bloco)(c.cor);
+        const pv = c.massa * c.v;
+        const valor = p.mostrar_p ? pv : c.v;
+        const cor = p.mostrar_p ? C.cor_secundaria : C.cor_destaque;
+        const sinal = Math.sign(valor) || 1;
+        const comp = Math.abs(valor) * p.escala_seta;
+        const yA = yc - alto * k - 26;
+        if (comp >= 2) seta(g, X(x), yA, X(x) + sinal * comp, yA, cor, 11);
+        else svg("circle", { cx: X(x), cy: yA, r: 6, fill: cor }, g);
+        const txt = p.mostrar_p ? `p = ${fmt(pv)} kg·m/s` : `v = ${fmt(Math.abs(c.v))} m/s`;
+        rotulo(g, X(x) + sinal * (comp + 18), yA + 11, txt, cor, 30, sinal > 0 ? "start" : "end");
+        rotulo(g, X(x), chao + 40, `${c.rotulo} · ${fmt(c.massa)} kg`, corT, 26);
+        linhas.push(p.mostrar_p ? `${c.rotulo}: p = ${fmt(pv)}` : `${c.rotulo}: v = ${fmt(c.v)} m/s`);
+      });
+      return linhas;
     },
   };
 
@@ -276,7 +331,8 @@
     const corT = getComputedStyle(document.body).getPropertyValue("--texto").trim() || "#fff";
     const camada = svg("g", {}, s);
     const nLinhas = 4;
-    const pn = e.painel === false ? null : painel(s, PW - 320, 10, nLinhas, corT);
+    const larguraPainel = e.painel_largura || (modelo.painel_largura ? modelo.painel_largura(p) : 300);
+    const pn = e.painel === false ? null : painel(s, PW - larguraPainel - 20, 10, nLinhas, corT, larguraPainel);
     const lenta = e.camera_lenta || 1; // >1 acelera, <1 câmera lenta
     const inicioSim = () => e.iniciar_tIn != null ? e.iniciar_tIn : e.tIn + .6;
     return {

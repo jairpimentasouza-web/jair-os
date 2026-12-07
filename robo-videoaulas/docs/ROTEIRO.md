@@ -148,5 +148,7 @@ termometro, balanca, foguete, predio, arvore, nuvem, raio, chama, gota, atomo, r
 | `pendulo` | `L`, `theta0` (graus), `g`, `tempo` (integração RK4) |
 | `mola` | `k`, `m`, `A`, `tempo` |
 | `plano_inclinado` | `angulo`, `mu`, `massa`, `comprimento`, `g`, `componentes`, `vetores` |
+| `momento` | `corpos: [{massa, v, objeto, rotulo, cor, escala, x0}]`, `tempo`, `comprimento`, `mostrar_p` (false = só a velocidade, para não entregar a resposta num exercício), `escala_seta` | corpos em MRU, cada um na sua faixa, com a seta de $\vec p = m\vec v$ (v negativa = para a esquerda) |
 
-Parâmetros podem ser nomes de variáveis (`massa: m`). O painel mostra t, posição e velocidade ao vivo.
+Parâmetros podem ser nomes de variáveis (`massa: m`), inclusive dentro de `corpos`. O painel mostra os valores ao vivo
+(`painel: false` esconde; `painel_largura` ajusta). Objetos novos na biblioteca: `caminhao`, `bola_futebol`, `skate`.

@@ -98,7 +98,16 @@ def preparar_cena(
         if el.tipo == "experimento" and isinstance(d.get("parametros"), dict):
             from robo.calculo import avaliar
 
-            d["parametros"] = {k: (avaliar(v, valores) if isinstance(v, str) and k not in ("cor", "objeto") else v) for k, v in d["parametros"].items()}
+            texto = ("cor", "objeto", "rotulo")
+
+            def calc(k, v):
+                if isinstance(v, str) and k not in texto:
+                    return avaliar(v, valores)
+                if isinstance(v, list):
+                    return [{kk: calc(kk, vv) for kk, vv in it.items()} if isinstance(it, dict) else calc(k, it) for it in v]
+                return v
+
+            d["parametros"] = {k: calc(k, v) for k, v in d["parametros"].items()}
         if el.tipo in ("imagem", "video"):
             if d.get("gerar") and not d.get("arquivo"):
                 from robo.imagens import gerar_imagem

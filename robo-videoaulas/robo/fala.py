@@ -104,6 +104,9 @@ def numero_falado(txt: str, fem: bool = False) -> str:
 # ------------------------------------------------------------------ unidades
 # (singular, plural, feminino?)
 UNIDADES: dict[str, tuple[str, str, bool]] = {
+    "kg·m/s": ("quilograma metro por segundo", "quilogramas metro por segundo", False),
+    "kg.m/s": ("quilograma metro por segundo", "quilogramas metro por segundo", False),
+    "N·s": ("newton segundo", "newtons segundo", False),
     "m/s²": ("metro por segundo ao quadrado", "metros por segundo ao quadrado", False),
     "m/s2": ("metro por segundo ao quadrado", "metros por segundo ao quadrado", False),
     "m/s": ("metro por segundo", "metros por segundo", False),
