@@ -161,10 +161,10 @@
     "A107",
     "A110",
     "A111",
-    "A112"
+    "A112",
+    "A113"
   ],
   "fila": [
-    "A113",
     "A114",
     "A115",
     "A116",
@@ -262,12 +262,13 @@
     "KIT2"
   ],
   "em_producao": null,
-  "ultima_entrega": "A112 - Custos e limites das automações (2026-12-07 13:03 UTC, QA 99,1%)",
+  "ultima_entrega": "A113 - 3 automações documentadas (entrega) (2026-12-07 14:03 UTC, QA 98,6%)",
   "drive_pendente": [
     "A107",
     "A110",
     "A111",
-    "A112"
+    "A112",
+    "A113"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -328,7 +329,8 @@
     "07/12: A108 e A109 (IA no fluxo) movidas para fila_tela (Asus offline; exigem tela real).",
     "A110: juntar no Asus com juntar_videos.ps1 A110 3 7382241 'M*dulo 3*' 'A110 - Tratamento de erros'",
     "A111: juntar no Asus com juntar_videos.ps1 A111 3 7354301 'M*dulo 3*' 'A111 - Rotinas diarias agendadas'",
-    "A112: juntar no Asus com juntar_videos.ps1 A112 3 7967352 'M*dulo 3*' 'A112 - Custos e limites das automacoes'"
+    "A112: juntar no Asus com juntar_videos.ps1 A112 3 7967352 'M*dulo 3*' 'A112 - Custos e limites das automacoes'",
+    "A113: juntar no Asus com juntar_videos.ps1 A113 3 7675790 'M*dulo 3*' 'A113 - 3 automacoes documentadas (entrega)'"
   ],
   "fila_tela": [
     "B1",
