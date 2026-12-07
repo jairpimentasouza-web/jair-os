@@ -158,12 +158,10 @@
     "A104",
     "A105",
     "A106",
-    "A107"
+    "A107",
+    "A110"
   ],
   "fila": [
-    "A108",
-    "A109",
-    "A110",
     "A111",
     "A112",
     "A113",
@@ -264,9 +262,10 @@
     "KIT2"
   ],
   "em_producao": null,
-  "ultima_entrega": "A107 - Agenda e lembretes (2026-12-07 10:03 UTC, QA 97,6%)",
+  "ultima_entrega": "A110 - Tratamento de erros (2026-12-07 11:02 UTC, QA 98,0%)",
   "drive_pendente": [
-    "A107"
+    "A107",
+    "A110"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -323,7 +322,9 @@
     "A106: juntar no Asus com juntar_videos.ps1 A106 3 6599862 'M*dulo 3*' 'A106 - E-mails automaticos'",
     "07/12: junção em lote A93–A106 concluída no Asus (nenhuma parte restante em _transferencia); drive_pendente zerado.",
     "A107: juntar no Asus com juntar_videos.ps1 A107 3 6981200 'M*dulo 3*' 'A107 - Agenda e lembretes'",
-    "07/12: B1 (Claude, tela real) iniciado com o Asus online: sonda_b1.js ok (máscara: nome trocado, 0 vazamentos de texto); Asus desligou antes da gravação. Atenção na gravação do Claude: home mostra \"Artefatos recentes\" e histórico com títulos pessoais — conferir o borrado nos prints (b1_s1.png) antes de gravar."
+    "07/12: B1 (Claude, tela real) iniciado com o Asus online: sonda_b1.js ok (máscara: nome trocado, 0 vazamentos de texto); Asus desligou antes da gravação. Atenção na gravação do Claude: home mostra \"Artefatos recentes\" e histórico com títulos pessoais — conferir o borrado nos prints (b1_s1.png) antes de gravar.",
+    "07/12: A108 e A109 (IA no fluxo) movidas para fila_tela (Asus offline; exigem tela real).",
+    "A110: juntar no Asus com juntar_videos.ps1 A110 3 7382241 'M*dulo 3*' 'A110 - Tratamento de erros'"
   ],
   "fila_tela": [
     "B1",
@@ -413,7 +414,9 @@
     "A97",
     "A98",
     "A99",
-    "A106"
+    "A106",
+    "A108",
+    "A109"
   ],
   "regra_tela_real": "07/12/2026 (Jair): todo vídeo com IA é gravação de tela real navegando na plataforma (padrão C1), obrigatório. fila_tela = regravações (trilhas de IA + aulas A que tinham IA simulada em slide) e itens novos com IA; só anda com o Asus online. Ver ROTINA.md seção 1A."
 }
