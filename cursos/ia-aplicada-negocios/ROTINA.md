@@ -7,17 +7,26 @@ Autoria de tudo: Jair Gabriel Pimenta de Souza. Nunca citar o CEJA nos materiais
 1. Trava: se `pgrep -f build.py` achar processo → responder "produção em andamento" e parar.
 2. `bash cursos/ia-aplicada-negocios/setup.sh`.
 3. Se `estado.json → drive_pendente` tiver itens e o Asus estiver online → enviá-los ao Drive (passo D) antes do item novo.
-4. Ler o primeiro item de `estado.json → fila`. Fila vazia → avisar "curso concluído" e desativar a tarefa agendada (update_trigger enabled=false).
+4. **Escolha do item.** Asus online → primeiro item de `estado.json → fila_tela` (vídeos com IA a gravar/regravar em tela real, seção 1A). Asus offline ou `fila_tela` vazia → primeiro item de `estado.json → fila`; se esse item for um vídeo com IA (seção 1A), NÃO fazê-lo em slides: movê-lo para o fim de `fila_tela`, registrar e passar ao próximo item de `fila`. As duas filas vazias → avisar "curso concluído" e desativar a tarefa agendada (update_trigger enabled=false).
 
 ## 1. Itens de vídeo (A01–A200, B, C, G, M, P, X, I, V, S)
 Fonte: A = capítulo da apostila do módulo em `apostila/` (Módulo 1: `apostila/conteudo/`; Módulos 2–4: `apostila/moduloN/conteudo/`) e título em `mapa_videoaulas.csv`; B = `trilha_bonus_claude.md`; C, G, M, P, X, I, V, S = `trilhas_ferramentas.md` (pesquisar planos, preços e recursos nos sites oficiais na hora; o que não for confirmado não entra).
-1. Escrever `cenas/<id>_cenas.py` (AULA = "Aula 07" ou "Bônus C1" etc.): 7 a 10 cenas, 3 a 5 min — capa → conteúdo → prática/desafio → capa "Próxima aula" com o título do próximo item da fila. Tipos: capa, lista, regra, numeros, barras, definicao, cards3 (rotulos), modulos, ciclo, grande, chat, bairro, barras2 (titulos). Fatos só da fonte; respostas de IA em slides de chat são exemplos rotulados; telas de ferramentas = "simulação ilustrativa".
+1. Escrever `cenas/<id>_cenas.py` (AULA = "Aula 07" ou "Bônus C1" etc.): 7 a 10 cenas, 3 a 5 min — capa → conteúdo → prática/desafio → capa "Próxima aula" com o título do próximo item da fila. Tipos: capa, lista, regra, numeros, barras, definicao, cards3 (rotulos), modulos, ciclo, grande, bairro, barras2 (titulos), tela. Fatos só da fonte. **Proibido** simular IA em slide (tipo chat, print falso ou "simulação ilustrativa"): todo momento em que uma IA aparece funcionando é cena `tela` com gravação real (seção 1A).
 2. Prévia: `cd pipeline && PYTHONPATH=../cenas PREVIEW=1 /tmp/claude-0/ttsenv/bin/python build.py <id>_cenas /tmp/claude-0/out/<id>`; olhar uma folha de miniaturas; corrigir sobreposição, rótulo errado ou texto cortado.
 3. Produção: mesmo comando sem PREVIEW, em segundo plano.
 4. Auditoria: `qa.py` (mesmo PYTHONPATH) na `narracao.wav` → exigir ≥ 93%; `ffprobe` 1920×1080 com áudio. Falhou → corrigir e refazer.
 5. Entrega no app: SendUserFile do `final_legendado.mp4` com legenda "<id> — título · duração · 1080p, narração e legendas".
 6. Passo D (Drive via Asus).
 7. Registro: mover o item para `concluidas`, `ultima_entrega`, commit de cenas + estado e push no branch de trabalho.
+
+## 1A. Gravação de tela real — OBRIGATÓRIA em todo vídeo com IA
+Regra do Jair (07/12/2026): todo vídeo em que uma IA aparece funcionando é feito navegando e gravando a tela real da plataforma, no padrão do Bônus C1 (ChatGPT): interface real, funcionalidades reais, cursor visível, janela arredondada sobre fundo em degradê, chip + título no topo, legenda embaixo.
+- **Vale para:** trilhas B, C, G, X, M, P, I, V, S inteiras (a aula é a tela, com slides só na abertura, nos conceitos e no fechamento) e qualquer aula A que demonstre uma IA (pedido, resposta, imagem, vídeo, voz, recurso de IA dentro de outra ferramenta): a demonstração vira cena `tela`, o restante pode seguir em slides.
+- **Qual IA:** a que a aula ensina; nas aulas A sem IA definida, alternar Claude e ChatGPT. Cada `tela` tem `gravacao` (id do roteiro), `passos`, `site` e o `CHIP` do módulo (ex.: "CLAUDE · INTERFACE REAL").
+- **Fluxo:** (1) cenas com `tela` → `build.py` gera slides, narração, legendas e `plano.json`; (2) roteiro `gravacoes/<id>_base.json` (ações: garantir, passar, mover, clicar, digitar em, tecla, esperar, esperar_parar, rolar) → `pipeline/roteiro.py` ajusta o tempo de cada passo à narração → `gravacoes/<id>.json`; (3) enviar ao Asus e gravar com `gravacao_claude\gravar3.js` (screencast CDP 1080p, perfil do curso, `mascara.json` + `comum.js` aplicados); (4) **revisar os quadros** da gravação antes de compor (folha de miniaturas a cada ~3 s); (5) compor no Asus com `compor.py` (`compor_aula.ps1`); (6) QA de narração ≥ 93%, ffprobe, entrega, Drive e registro como na seção 1.
+- **Privacidade (inegociável):** só o perfil do curso no Asus (`C:\Users\HOME1\JairOS\gravacao_claude\perfil`), nunca o navegador do dia a dia (Chrome/Opera do Jair). A máscara troca nome/e-mail por "Conta do curso" e borra foto, iniciais, histórico, projetos, artefatos e sugestões personalizadas. Nunca gravar em modo convidado onde aparecer convite de login. Senhas: só o Jair digita. Qualquer quadro com dado pessoal → apagar a gravação inteira (mp4, quadros, prints) e regravar. Exemplos de negócio são fictícios e rotulados; nada de rostos ou vozes reais (V4/S1: só a interface, sem gerar avatar ou clone de pessoa real).
+- **Conta exigida e não logada** (ex.: Copilot) ou recurso pago indisponível → item fica em `fila_tela` e entra em `pendencias_jair`; seguir com o próximo.
+- **Regravação de um vídeo já entregue:** a versão antiga em slides vai para `_versoes_antigas` no Drive; a nova entra com o mesmo nome na pasta do módulo. No CSV, coluna final "Gravado (tela real)".
 
 ## D. Envio ao Drive via Asus
 - Dividir: `split -b 2900000 -d -a 2 final_legendado.mp4 <scratchpad>/transf/<id>.part` (as partes precisam estar no scratchpad).
