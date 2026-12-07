@@ -165,11 +165,10 @@
     "A113",
     "A114",
     "A115",
-    "A116"
+    "A116",
+    "A117"
   ],
   "fila": [
-    "A117",
-    "A118",
     "A119",
     "A120",
     "A121",
@@ -262,7 +261,7 @@
     "KIT2"
   ],
   "em_producao": null,
-  "ultima_entrega": "A116 - Chaves de acesso: onde guardar (2026-12-07 18:02 UTC, QA 96,8%)",
+  "ultima_entrega": "A117 - Webhooks (2026-12-07 20:01 UTC, QA 95,4%)",
   "drive_pendente": [
     "A107",
     "A110",
@@ -271,7 +270,8 @@
     "A113",
     "A114",
     "A115",
-    "A116"
+    "A116",
+    "A117"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -337,7 +337,8 @@
     "A114: juntar no Asus com juntar_videos.ps1 A114 3 6310747 'M*dulo 3*' 'A114 - O que e uma API'",
     "A115: juntar no Asus com juntar_videos.ps1 A115 3 7920675 'M*dulo 3*' 'A115 - Requisicoes, JSON e codigos de resposta'",
     "A116: juntar no Asus com juntar_videos.ps1 A116 3 6467918 'M*dulo 3*' 'A116 - Chaves de acesso onde guardar'",
-    "07/12 17h: Asus online, mas a escrita no Asus (lote de junção A107–A115 e gravação B1) pediu aprovação e ficou sem resposta; seguido com A116 em slides. Retomar B1 e junções quando o Jair aprovar as ações no Asus."
+    "07/12 17h: Asus online, mas a escrita no Asus (lote de junção A107–A115 e gravação B1) pediu aprovação e ficou sem resposta; seguido com A116 em slides. Retomar B1 e junções quando o Jair aprovar as ações no Asus.",
+    "A117: juntar no Asus com juntar_videos.ps1 A117 3 6485647 'M*dulo 3*' 'A117 - Webhooks'. A118 (Chamando uma IA por API) movida para fila_tela."
   ],
   "fila_tela": [
     "B1",
@@ -429,7 +430,8 @@
     "A99",
     "A106",
     "A108",
-    "A109"
+    "A109",
+    "A118"
   ],
   "regra_tela_real": "07/12/2026 (Jair): todo vídeo com IA é gravação de tela real navegando na plataforma (padrão C1), obrigatório. fila_tela = regravações (trilhas de IA + aulas A que tinham IA simulada em slide) e itens novos com IA; só anda com o Asus online. Ver ROTINA.md seção 1A."
 }
