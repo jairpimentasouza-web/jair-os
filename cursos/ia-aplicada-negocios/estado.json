@@ -167,11 +167,10 @@
     "A115",
     "A116",
     "A117",
-    "A119"
+    "A119",
+    "A121"
   ],
   "fila": [
-    "A120",
-    "A121",
     "A122",
     "A123",
     "A124",
@@ -262,10 +261,10 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A119",
-    "titulo": "Limites, custos e cotas",
-    "duracao": "2:25",
-    "qa": "94,4%",
+    "id": "A121",
+    "titulo": "Atendimento no WhatsApp: as regras do jogo",
+    "duracao": "2:31",
+    "qa": "97,3%",
     "data": "2026-12-07"
   },
   "drive_pendente": [
@@ -278,7 +277,8 @@
     "A115",
     "A116",
     "A117",
-    "A119"
+    "A119",
+    "A121"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -438,10 +438,13 @@
     "A106",
     "A108",
     "A109",
-    "A118"
+    "A118",
+    "A120"
   ],
   "regra_tela_real": "07/12/2026 (Jair): todo vídeo com IA é gravação de tela real navegando na plataforma (padrão C1), obrigatório. fila_tela = regravações (trilhas de IA + aulas A que tinham IA simulada em slide) e itens novos com IA; só anda com o Asus online. Ver ROTINA.md seção 1A.",
   "notas": [
-    "A119: juntar no Asus com juntar_videos.ps1 A119 3 6954727 'M*dulo 3*' 'A119 - Limites, custos e cotas'"
+    "A119: juntar no Asus com juntar_videos.ps1 A119 3 6954727 'M*dulo 3*' 'A119 - Limites, custos e cotas'",
+    "A120 (com IA) movida para fila_tela: Asus sem aprovação de acesso em execução automática",
+    "A121: juntar no Asus com juntar_videos.ps1 A121 3 7431892 'M*dulo 3*' 'A121 - Atendimento no WhatsApp, as regras do jogo'"
   ]
 }
