@@ -4,7 +4,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import postgres from "npm:postgres@3.4.5";
 
-const VERSION = "1.2.0"; // slug reaproveitado: jair-os-telegram-v3 (aposentado) — limite de funções do plano
+const VERSION = "1.2.1"; // slug reaproveitado: jair-os-telegram-v3 (aposentado) — limite de funções do plano
 const API_KEY = "AIzaSyBA6M3uG6oqFmS8NEzoltlEqVwMnmXv13M"; // chave pública do app web (init.json)
 const PROJECT = "gestao-aulas-jair";
 const FS = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents`;
@@ -243,6 +243,7 @@ Deno.serve(async (req) => {
   } catch (e) {
     const status = e instanceof HttpError ? e.status : 500;
     console.error("profgestor-sync", e);
-    return out({ ok: false, error: e instanceof Error ? e.message : String(e) }, status);
+    // só mensagens controladas (HttpError) voltam ao cliente; o resto fica no log
+    return out({ ok: false, error: e instanceof HttpError ? e.message : "erro_interno" }, status);
   }
 });

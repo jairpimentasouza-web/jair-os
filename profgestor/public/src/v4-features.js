@@ -27,7 +27,7 @@
   const wa = (t, text) => `https://wa.me/55${tel(t)}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
   const initials = (n = '') => n.split(/\s+/).filter(Boolean).slice(0, 2).map((x) => x[0]).join('').toUpperCase() || 'AL';
   const toast = (m, t = 'info', d) => (P()?.showToast ? P().showToast(m, t, d) : console.log(m));
-  const confirmar = (titulo, msg, ok, tipo = 'warning') => (P()?.showConfirm ? P().showConfirm(titulo, msg, ok, tipo) : window.confirm(msg.replace(/<[^>]+>/g, '')) && ok());
+  const confirmar = (titulo, msg, ok, tipo = 'warning') => (P()?.showConfirm ? P().showConfirm(titulo, msg, ok, tipo) : window.confirm(new DOMParser().parseFromString(String(msg), 'text/html').body.textContent || '') && ok());
   const precisaFechar = (a, agora = new Date()) => {
     const fim = parse(a.end) || parse(a.start);
     return fim && fim < agora && ativa(a) && (sit(a) === 'agendada' || ((sit(a) === 'realizada' || sit(a) === 'faltou') && !String(a.conteudo || '').trim() && !a.presenca));
