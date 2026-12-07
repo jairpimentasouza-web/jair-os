@@ -73,26 +73,28 @@ Testes automatizados: `tests/pix.test.js` (BR Code validado com o exemplo do Ban
 
 ---
 
-## 3. Publicação — o que falta você fazer
+## 3. Publicação
 
 | Peça | Situação |
 |------|----------|
-| Sincronização Firestore → Jair OS (Supabase) | **Já publicada** (v1.2.0). Confirmação automática após a cota zerar. |
-| App web (Firebase Hosting) | **Ainda não publicado.** O código está no branch `claude/practical-keller-07tp6c`. |
+| Sincronização Firestore → Jair OS (Supabase) | **Publicada** (v1.2.1). |
+| App web (Firebase Hosting) | **Publicado em 07/12/2026** (V5, PR #13). Verificado no navegador: bibliotecas com SRI, service worker ativo, sem erros. |
+| Regras do Firestore | **Versionadas** em `profgestor/firestore.rules` (cópia exata das regras em produção, de 07/09/2026). |
+| Plano gratuito (Supabase) | Migrações em `supabase/migrations/` aplicadas. |
 
-Para publicar o app, escolha um:
+Próximas publicações:
 
-- **Automático (recomendado):** no Firebase Console → Configurações do projeto → Contas de serviço → gerar chave; no GitHub → *Settings → Secrets → Actions* crie `FIREBASE_SERVICE_ACCOUNT_GESTAO_AULAS_JAIR` com o JSON. Daí em diante, todo merge em `main` que mexa em `profgestor/` roda os testes e publica; PRs ganham uma URL de pré-visualização.
-- **Manual:** com o Firebase CLI logado, dentro de `profgestor/`: `firebase deploy --only hosting`.
+- **Automático:** no GitHub → *Settings → Secrets and variables → Actions*, crie `FIREBASE_SERVICE_ACCOUNT_GESTAO_AULAS_JAIR` com o JSON da conta de serviço. Daí em diante, todo merge em `main` que mexa em `profgestor/` roda os testes e publica; PRs ganham uma URL de pré-visualização.
+- **Manual:** dentro de `profgestor/`, `firebase deploy --only hosting` (ou `--only firestore:rules` para as regras).
 
-Depois de publicar, abra o site e recarregue uma vez (o service worker novo assume na segunda carga).
+Quem já usa o app no celular recebe a versão nova ao recarregar (o service worker novo assume na segunda carga).
 
 ---
 
 ## 4. Riscos que continuam abertos
 
 1. **Plano gratuito do Firestore.** Decisão: continuar no gratuito, dividindo o trabalho entre Firebase e Supabase (ver [`docs/plano-gratuito-firebase-supabase.md`](../docs/plano-gratuito-firebase-supabase.md)). A sincronização incremental derruba o consumo de ~49 mil para ~2,5 mil leituras/dia; o app ao abrir lê as coleções, mas fica bem abaixo das 50 mil. Um vigia de hora em hora (`jair_os.free_tier_guard`) abre alerta no Jair OS se a cota do Firestore ou o espaço do Supabase chegarem perto do limite.
-2. **Regras de segurança do Firestore não estão versionadas.** Não consegui lê-las daqui. Exporte (`firebase firestore:rules:get` ou Console → Firestore → Regras) para `profgestor/firestore.rules`; vale revisar se o portal da família só lê o próprio aluno.
+2. **Regras de segurança do Firestore** — agora versionadas e revisadas: negação por padrão, escrita só de professor/admin, família lê apenas o próprio aluno (materiais só se publicados). Ponto de atenção: a criação do primeiro admin só é segura enquanto `sistema/configuracao` existir; não apague esse documento.
 3. **Séries recorrentes**: aulas novas ganham `serieId`, mas ainda não há "editar todas as próximas da série".
 4. **Mensagens ao responsável** continuam manuais (abrem o WhatsApp para você enviar), por decisão de segurança.
 
@@ -101,7 +103,7 @@ Depois de publicar, abra o site e recarregue uma vez (o service worker novo assu
 ## 5. Roteiro — do ProfGestor ao Jair OS como centro de tudo
 
 **Fase 1 — Estabilizar (agora)**
-- Publicar a V5; acompanhar os alertas de cota gratuita; versionar `firestore.rules`.
+- ~~Publicar a V5~~ (feito); ~~versionar `firestore.rules`~~ (feito); acompanhar os alertas de cota gratuita.
 - Limpar dados pelo painel *Saúde* e zerar o "a receber" que já foi pago.
 
 **Fase 2 — Integrar (próximas semanas)**
