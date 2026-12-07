@@ -160,10 +160,10 @@
     "A106",
     "A107",
     "A110",
-    "A111"
+    "A111",
+    "A112"
   ],
   "fila": [
-    "A112",
     "A113",
     "A114",
     "A115",
@@ -262,11 +262,12 @@
     "KIT2"
   ],
   "em_producao": null,
-  "ultima_entrega": "A111 - Rotinas diárias agendadas (2026-12-07 12:02 UTC, QA 99,0%)",
+  "ultima_entrega": "A112 - Custos e limites das automações (2026-12-07 13:03 UTC, QA 99,1%)",
   "drive_pendente": [
     "A107",
     "A110",
-    "A111"
+    "A111",
+    "A112"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -326,7 +327,8 @@
     "07/12: B1 (Claude, tela real) iniciado com o Asus online: sonda_b1.js ok (máscara: nome trocado, 0 vazamentos de texto); Asus desligou antes da gravação. Atenção na gravação do Claude: home mostra \"Artefatos recentes\" e histórico com títulos pessoais — conferir o borrado nos prints (b1_s1.png) antes de gravar.",
     "07/12: A108 e A109 (IA no fluxo) movidas para fila_tela (Asus offline; exigem tela real).",
     "A110: juntar no Asus com juntar_videos.ps1 A110 3 7382241 'M*dulo 3*' 'A110 - Tratamento de erros'",
-    "A111: juntar no Asus com juntar_videos.ps1 A111 3 7354301 'M*dulo 3*' 'A111 - Rotinas diarias agendadas'"
+    "A111: juntar no Asus com juntar_videos.ps1 A111 3 7354301 'M*dulo 3*' 'A111 - Rotinas diarias agendadas'",
+    "A112: juntar no Asus com juntar_videos.ps1 A112 3 7967352 'M*dulo 3*' 'A112 - Custos e limites das automacoes'"
   ],
   "fila_tela": [
     "B1",
