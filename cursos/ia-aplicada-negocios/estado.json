@@ -162,10 +162,10 @@
     "A110",
     "A111",
     "A112",
-    "A113"
+    "A113",
+    "A114"
   ],
   "fila": [
-    "A114",
     "A115",
     "A116",
     "A117",
@@ -262,13 +262,14 @@
     "KIT2"
   ],
   "em_producao": null,
-  "ultima_entrega": "A113 - 3 automações documentadas (entrega) (2026-12-07 14:03 UTC, QA 98,6%)",
+  "ultima_entrega": "A114 - O que é uma API (2026-12-07 15:02 UTC, QA 94,9%)",
   "drive_pendente": [
     "A107",
     "A110",
     "A111",
     "A112",
-    "A113"
+    "A113",
+    "A114"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -330,7 +331,8 @@
     "A110: juntar no Asus com juntar_videos.ps1 A110 3 7382241 'M*dulo 3*' 'A110 - Tratamento de erros'",
     "A111: juntar no Asus com juntar_videos.ps1 A111 3 7354301 'M*dulo 3*' 'A111 - Rotinas diarias agendadas'",
     "A112: juntar no Asus com juntar_videos.ps1 A112 3 7967352 'M*dulo 3*' 'A112 - Custos e limites das automacoes'",
-    "A113: juntar no Asus com juntar_videos.ps1 A113 3 7675790 'M*dulo 3*' 'A113 - 3 automacoes documentadas (entrega)'"
+    "A113: juntar no Asus com juntar_videos.ps1 A113 3 7675790 'M*dulo 3*' 'A113 - 3 automacoes documentadas (entrega)'",
+    "A114: juntar no Asus com juntar_videos.ps1 A114 3 6310747 'M*dulo 3*' 'A114 - O que e uma API'"
   ],
   "fila_tela": [
     "B1",
