@@ -157,10 +157,10 @@
     "A103",
     "A104",
     "A105",
-    "A106"
+    "A106",
+    "A107"
   ],
   "fila": [
-    "A107",
     "A108",
     "A109",
     "A110",
@@ -264,22 +264,9 @@
     "KIT2"
   ],
   "em_producao": null,
-  "ultima_entrega": "A106 - E-mails automáticos (2026-12-07 02:02 UTC, QA 95,3%)",
+  "ultima_entrega": "A107 - Agenda e lembretes (2026-12-07 10:03 UTC, QA 97,6%)",
   "drive_pendente": [
-    "A93",
-    "A94",
-    "A95",
-    "A96",
-    "A97",
-    "A98",
-    "A99",
-    "A100",
-    "A101",
-    "A102",
-    "A103",
-    "A104",
-    "A105",
-    "A106"
+    "A107"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -333,7 +320,10 @@
     "A103: partes A103.part00-02 no Drive (6938571 bytes); Asus offline — juntar: juntar_videos.ps1 A103 3 6938571 \"M*dulo 3*\" \"A103 - Primeiros passos no n8n\"",
     "A104: partes A104.part00-02 no Drive (6763887 bytes); Asus offline — juntar: juntar_videos.ps1 A104 3 6763887 \"M*dulo 3*\" \"A104 - Make e Zapier quando usar cada um\"",
     "A105: partes A105.part00-02 no Drive (6185778 bytes); Asus offline — juntar: juntar_videos.ps1 A105 3 6185778 \"M*dulo 3*\" \"A105 - Formulario, planilha e resposta automatica\"",
-    "A106: juntar no Asus com juntar_videos.ps1 A106 3 6599862 'M*dulo 3*' 'A106 - E-mails automaticos'"
+    "A106: juntar no Asus com juntar_videos.ps1 A106 3 6599862 'M*dulo 3*' 'A106 - E-mails automaticos'",
+    "07/12: junção em lote A93–A106 concluída no Asus (nenhuma parte restante em _transferencia); drive_pendente zerado.",
+    "A107: juntar no Asus com juntar_videos.ps1 A107 3 6981200 'M*dulo 3*' 'A107 - Agenda e lembretes'",
+    "07/12: B1 (Claude, tela real) iniciado com o Asus online: sonda_b1.js ok (máscara: nome trocado, 0 vazamentos de texto); Asus desligou antes da gravação. Atenção na gravação do Claude: home mostra \"Artefatos recentes\" e histórico com títulos pessoais — conferir o borrado nos prints (b1_s1.png) antes de gravar."
   ],
   "fila_tela": [
     "B1",
