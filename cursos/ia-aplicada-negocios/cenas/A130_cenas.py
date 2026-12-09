@@ -1,0 +1,27 @@
+AULA = "Aula 130"
+_R = "Prof. Jair Pimenta  ·  Módulo 3  ·  Assistentes para WhatsApp e canais digitais"
+CENAS = [
+ {"tipo": "capa", "kicker": "FORMAÇÃO EM IA APLICADA A NEGÓCIOS", "titulo": "Aula 130", "sub": "Instagram Direct e site", "rodape": _R,
+  "steps": ["Olá! Bem-vindo à Aula 130. Hoje você leva o mesmo assistente para o site e para o Instagram, mantendo um só roteiro para vários canais."]},
+ {"tipo": "tabela", "titulo": "Três canais, um assistente", "cabecalho": ["Canal", "Como publicar", "Cuidados"],
+  "linhas": [["Site", "código do Typebot na página: balão, janela ou incorporado", "avise que é assistente; link de privacidade"],
+             ["Instagram Direct", "ferramentas de mensagens da Meta; conta profissional ligada a uma página", "janela de resposta parecida com a do WhatsApp"],
+             ["WhatsApp", "API oficial (Aula 123)", "modelos aprovados fora da janela"]],
+  "nota": "Regras do Instagram: confira na documentação oficial da Meta.", "step_nota": 1,
+  "steps": ["Veja os três canais. No site, o Typebot gera um código para colar na página, em formato de balão, janela ou incorporado. Avise que é um assistente virtual, e tenha um link de privacidade.",
+            "No Instagram Direct, a conexão é pelas ferramentas de mensagens da Meta, com uma conta profissional ligada a uma página. Muitas plataformas de atendimento fazem essa conexão, e as regras de janela de resposta são parecidas com as do WhatsApp. Confira a documentação oficial da Meta. E, no WhatsApp, a API oficial da Aula 123, com modelos aprovados fora da janela."]},
+ {"tipo": "regra", "titulo": "Um roteiro, vários canais", "frase": "Uma planilha de pedidos com a coluna Canal.",
+  "itens": ["Um único roteiro e uma única planilha", "Coluna Canal: WhatsApp, Site, Instagram", "Compare de onde vêm os clientes sem refazer o assistente"],
+  "steps": ["A dica: mantenha um único roteiro, e uma única planilha de pedidos, com uma coluna canal: WhatsApp, site ou Instagram.",
+            "Assim, você compara de onde vêm os clientes, sem refazer o assistente."]},
+ {"tipo": "regra", "titulo": "Pratique", "frase": "Publique numa página de teste e converse pelo celular.",
+  "itens": ["Crie uma página gratuita, por exemplo no Google Sites", "Cole o código do assistente do Typebot", "Abra no celular e converse"],
+  "steps": ["Para praticar, publique o assistente do Typebot numa página de teste, por exemplo, um site gratuito do Google Sites.",
+            "Depois, abra a página no celular, e converse com o assistente."]},
+ {"tipo": "regra", "titulo": "Desafio aplicado", "frase": "Qual canal traz mais mensagens?",
+  "itens": ["Pergunte ao dono do negócio real", "Compare WhatsApp, Instagram e site", "Priorize o canal que mais traz mensagens"],
+  "steps": ["O desafio: pergunte ao dono do seu negócio real por qual canal chegam mais mensagens.",
+            "E priorize esse canal."]},
+ {"tipo": "capa", "kicker": "PRÓXIMA AULA", "titulo": "Aula 131", "sub": "Métricas de atendimento", "rodape": "Te vejo lá!  ·  Prof. Jair Pimenta",
+  "steps": ["Na próxima aula: as métricas de atendimento. Te vejo lá. Um abraço!"]},
+]

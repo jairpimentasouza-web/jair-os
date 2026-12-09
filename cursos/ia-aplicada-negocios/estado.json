@@ -174,10 +174,10 @@
     "A125",
     "A126",
     "A128",
-    "A129"
+    "A129",
+    "A130"
   ],
   "fila": [
-    "A130",
     "A131",
     "A132",
     "A133",
@@ -259,10 +259,10 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A129",
-    "titulo": "Agendamento e confirmação automáticos",
-    "duracao": "2:01",
-    "qa": "98,3%",
+    "id": "A130",
+    "titulo": "Instagram Direct e site",
+    "duracao": "1:32",
+    "qa": "97,7%",
     "data": "2026-12-09"
   },
   "drive_pendente": [
@@ -282,7 +282,8 @@
     "A125",
     "A126",
     "A128",
-    "A129"
+    "A129",
+    "A130"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -460,6 +461,7 @@
     "A126: juntar no Asus com juntar_videos.ps1 A126 3 7251710 'M*dulo 3*' 'A126 - Typebot, primeiro assistente'",
     "A127 (IA conectada ao Typebot) movida para fila_tela",
     "A128: juntar no Asus com juntar_videos.ps1 A128 2 5670363 'M*dulo 3*' 'A128 - Passando a conversa para um humano'",
-    "A129: juntar no Asus com juntar_videos.ps1 A129 3 5802100 'M*dulo 3*' 'A129 - Agendamento e confirmacao automaticos'"
+    "A129: juntar no Asus com juntar_videos.ps1 A129 3 5802100 'M*dulo 3*' 'A129 - Agendamento e confirmacao automaticos'",
+    "A130: juntar no Asus com juntar_videos.ps1 A130 2 4711867 'M*dulo 3*' 'A130 - Instagram Direct e site'"
   ]
 }
