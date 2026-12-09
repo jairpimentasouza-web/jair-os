@@ -173,10 +173,10 @@
     "A124",
     "A125",
     "A126",
-    "A128"
+    "A128",
+    "A129"
   ],
   "fila": [
-    "A129",
     "A130",
     "A131",
     "A132",
@@ -259,10 +259,10 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A128",
-    "titulo": "Passando a conversa para um humano",
-    "duracao": "1:56",
-    "qa": "98,5%",
+    "id": "A129",
+    "titulo": "Agendamento e confirmação automáticos",
+    "duracao": "2:01",
+    "qa": "98,3%",
     "data": "2026-12-09"
   },
   "drive_pendente": [
@@ -281,7 +281,8 @@
     "A124",
     "A125",
     "A126",
-    "A128"
+    "A128",
+    "A129"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -458,6 +459,7 @@
     "A125: conceitual, sem demonstração de IA (slides permitidos pela seção 1A); juntar no Asus com juntar_videos.ps1 A125 2 5685837 'M*dulo 3*' 'A125 - Menus ou respostas livres com IA'",
     "A126: juntar no Asus com juntar_videos.ps1 A126 3 7251710 'M*dulo 3*' 'A126 - Typebot, primeiro assistente'",
     "A127 (IA conectada ao Typebot) movida para fila_tela",
-    "A128: juntar no Asus com juntar_videos.ps1 A128 2 5670363 'M*dulo 3*' 'A128 - Passando a conversa para um humano'"
+    "A128: juntar no Asus com juntar_videos.ps1 A128 2 5670363 'M*dulo 3*' 'A128 - Passando a conversa para um humano'",
+    "A129: juntar no Asus com juntar_videos.ps1 A129 3 5802100 'M*dulo 3*' 'A129 - Agendamento e confirmacao automaticos'"
   ]
 }
