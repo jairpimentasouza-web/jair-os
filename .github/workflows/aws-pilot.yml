@@ -1,0 +1,175 @@
+# Executor do piloto AWS do Jair OS (IROS). Credenciais AWS temporarias via OIDC: nenhuma chave guardada.
+# - Operacoes pagas (provision/test/bedrock) so partem de um job do IROS ja aprovado (claim no worker).
+# - inventory (somente leitura) e teardown (reduz custo) tambem podem ser disparados manualmente.
+# - A cada 30 min: reivindica job aprovado do IROS e roda o vigia (o reaper Lambda na AWS e a garantia
+#   principal de encerramento; este vigia e a segunda linha e independe desta conversa).
+# Requer (feito pelo dono): stack 00-bootstrap implantada e variavel de repositorio AWS_PILOT_ACCOUNT_ID.
+name: aws-pilot
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        type: choice
+        options: [inventory, teardown, provision, test, bedrock]
+        default: inventory
+      run_id: {description: "id curto da execucao (a-z0-9, 2-10)", required: true, default: h1}
+      ttl_hours: {description: "vida maxima (h) - provision", required: false, default: "4"}
+      vpc_cidr: {required: false, default: 10.231.0.0/16}
+      acm_cert_arn: {description: "opcional: certificado ACM do seu dominio", required: false, default: ""}
+  schedule:
+    - cron: '11,41 * * * *'
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: aws-pilot-${{ github.event.inputs.run_id || 'agendado' }}
+  cancel-in-progress: false
+env:
+  AWS_REGION: ${{ vars.AWS_PILOT_REGION || 'us-east-1' }}
+  ACCOUNT: ${{ vars.AWS_PILOT_ACCOUNT_ID }}
+
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      op: ${{ steps.r.outputs.op }}
+      run_id: ${{ steps.r.outputs.run_id }}
+      ttl_hours: ${{ steps.r.outputs.ttl_hours }}
+      vpc_cidr: ${{ steps.r.outputs.vpc_cidr }}
+      acm_cert_arn: ${{ steps.r.outputs.acm_cert_arn }}
+      job_id: ${{ steps.r.outputs.job_id }}
+      claim_id: ${{ steps.r.outputs.claim_id }}
+      configured: ${{ steps.r.outputs.configured }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with: {sparse-checkout: aws-pilot/executor}
+      - id: r
+        shell: bash
+        env:
+          IN_OP: ${{ github.event.inputs.operation }}
+          IN_RUN: ${{ github.event.inputs.run_id }}
+          IN_TTL: ${{ github.event.inputs.ttl_hours }}
+          IN_CIDR: ${{ github.event.inputs.vpc_cidr }}
+          IN_ACM: ${{ github.event.inputs.acm_cert_arn }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$ACCOUNT" =~ ^[0-9]{12}$ ]]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::AWS_PILOT_ACCOUNT_ID ausente: bootstrap ainda nao vinculado. Nada a fazer."
+            exit 0
+          fi
+          echo "configured=true" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" = workflow_dispatch ]; then
+            case "$IN_OP" in
+              inventory|teardown) ;;
+              *) echo "::error::$IN_OP e paga: dispare pelo Jair OS (action-bus -> aprovacao). Execucao manual recusada."; exit 1 ;;
+            esac
+            [[ "$IN_RUN" =~ ^[a-z0-9]{2,10}$ ]] || { echo "::error::run_id invalido"; exit 1; }
+            { echo "op=$IN_OP"; echo "run_id=$IN_RUN"; echo "ttl_hours=$IN_TTL"; echo "vpc_cidr=$IN_CIDR"; echo "acm_cert_arn=$IN_ACM"; } >> "$GITHUB_OUTPUT"
+          else
+            python3 aws-pilot/executor/iros.py claim | tee -a "$GITHUB_OUTPUT"
+          fi
+
+  watchdog:
+    needs: resolve
+    if: github.event_name == 'schedule' && needs.resolve.outputs.configured == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with: {sparse-checkout: aws-pilot}
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e  # v6.3.2
+        with:
+          role-to-assume: arn:aws:iam::${{ env.ACCOUNT }}:role/jairos-pilot-gha-inventory
+          aws-region: ${{ env.AWS_REGION }}
+          role-session-name: jairos-watchdog-${{ github.run_id }}
+      - id: w
+        run: |
+          OUT=$RUNNER_TEMP/evid bash aws-pilot/executor/gha.sh watchdog
+          python3 -c 'import json,sys;r=json.load(open(sys.argv[1]));print("precisa=" + ("true" if r["vencidas"] else "false"))' $RUNNER_TEMP/evid/watchdog.json >> "$GITHUB_OUTPUT"
+      - if: steps.w.outputs.precisa == 'true'
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e  # v6.3.2
+        with:
+          role-to-assume: arn:aws:iam::${{ env.ACCOUNT }}:role/jairos-pilot-gha-teardown
+          aws-region: ${{ env.AWS_REGION }}
+          role-session-name: jairos-watchdog-reap-${{ github.run_id }}
+      - if: steps.w.outputs.precisa == 'true'
+        run: aws lambda invoke --function-name jairos-pilot-reaper --payload '{}' --cli-binary-format raw-in-base64-out $RUNNER_TEMP/reaper.json && cat $RUNNER_TEMP/reaper.json
+      - if: always()
+        run: python3 aws-pilot/executor/iros.py watchdog $RUNNER_TEMP/evid/watchdog.json || true
+
+  inventory:
+    needs: resolve
+    if: needs.resolve.outputs.op == 'inventory'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e  # v6.3.2
+        with:
+          role-to-assume: arn:aws:iam::${{ env.ACCOUNT }}:role/jairos-pilot-gha-inventory
+          aws-region: ${{ env.AWS_REGION }}
+          role-session-name: jairos-inventory-${{ github.run_id }}
+      - id: x
+        env: {RUN_ID: "${{ needs.resolve.outputs.run_id }}", VPC_CIDR: "${{ needs.resolve.outputs.vpc_cidr }}"}
+        run: OUT=$RUNNER_TEMP/evid bash aws-pilot/executor/gha.sh inventory
+      - if: always()
+        env: {JOB_ID: "${{ needs.resolve.outputs.job_id }}", CLAIM_ID: "${{ needs.resolve.outputs.claim_id }}", STATUS: "${{ steps.x.outcome }}"}
+        run: python3 aws-pilot/executor/iros.py complete $RUNNER_TEMP/evid/inventory.json
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with: {name: "aws-pilot-inventory-${{ github.run_id }}", path: "${{ runner.temp }}/evid", retention-days: 30}
+
+  deploy:
+    needs: resolve
+    if: contains(fromJSON('["provision","test","bedrock"]'), needs.resolve.outputs.op)
+    runs-on: ubuntu-latest
+    environment: aws-pilot-deploy
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e  # v6.3.2
+        with:
+          role-to-assume: arn:aws:iam::${{ env.ACCOUNT }}:role/jairos-pilot-gha-deploy
+          aws-region: ${{ env.AWS_REGION }}
+          role-session-name: jairos-${{ needs.resolve.outputs.op }}-${{ github.run_id }}
+          role-duration-seconds: 3600
+      - id: x
+        env:
+          RUN_ID: ${{ needs.resolve.outputs.run_id }}
+          TTL_HOURS: ${{ needs.resolve.outputs.ttl_hours }}
+          VPC_CIDR: ${{ needs.resolve.outputs.vpc_cidr }}
+          ACM_CERT_ARN: ${{ needs.resolve.outputs.acm_cert_arn }}
+          GIT_SHA: ${{ github.sha }}
+        run: OUT=$RUNNER_TEMP/evid bash aws-pilot/executor/gha.sh "${{ needs.resolve.outputs.op }}"
+      - if: always()
+        env: {JOB_ID: "${{ needs.resolve.outputs.job_id }}", CLAIM_ID: "${{ needs.resolve.outputs.claim_id }}", STATUS: "${{ steps.x.outcome }}"}
+        run: python3 aws-pilot/executor/iros.py complete "$RUNNER_TEMP/evid/${{ needs.resolve.outputs.op }}.json"
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with: {name: "aws-pilot-${{ needs.resolve.outputs.op }}-${{ github.run_id }}", path: "${{ runner.temp }}/evid", retention-days: 30}
+
+  teardown:
+    needs: resolve
+    if: needs.resolve.outputs.op == 'teardown'
+    runs-on: ubuntu-latest
+    environment: aws-pilot-teardown
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e  # v6.3.2
+        with:
+          role-to-assume: arn:aws:iam::${{ env.ACCOUNT }}:role/jairos-pilot-gha-teardown
+          aws-region: ${{ env.AWS_REGION }}
+          role-session-name: jairos-teardown-${{ github.run_id }}
+          role-duration-seconds: 3600
+      - id: x
+        env: {RUN_ID: "${{ needs.resolve.outputs.run_id }}", GIT_SHA: "${{ github.sha }}"}
+        run: OUT=$RUNNER_TEMP/evid bash aws-pilot/executor/gha.sh teardown
+      - if: always()
+        env: {JOB_ID: "${{ needs.resolve.outputs.job_id }}", CLAIM_ID: "${{ needs.resolve.outputs.claim_id }}", STATUS: "${{ steps.x.outcome }}"}
+        run: python3 aws-pilot/executor/iros.py complete $RUNNER_TEMP/evid/teardown.json
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with: {name: "aws-pilot-teardown-${{ github.run_id }}", path: "${{ runner.temp }}/evid", retention-days: 30}

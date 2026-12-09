@@ -170,6 +170,14 @@ fase_deploy_app() {
     --set enableBackendSecurityGroup=false --set replicaCount=1 \
     --set resources.requests.cpu=50m --set resources.requests.memory=96Mi >&2
 
+  # Segredo de origem: sem um novo, reaproveita o do Ingress atual (o CloudFront ja o envia).
+  if [ -z "${ORIGIN_SECRET:-}" ] && [ -z "${ACM_CERT_ARN:-}" ]; then
+    ORIGIN_SECRET="$(kubectl -n "$NS" get ingress jairos-pilot -o json 2>/dev/null | python3 -c 'import json,sys
+try:
+  a=json.load(sys.stdin)["metadata"]["annotations"]["alb.ingress.kubernetes.io/conditions.jairos-pilot"]
+  print(json.loads(a)[0]["httpHeaderConfig"]["values"][0])
+except Exception: pass')"
+  fi
   local geradores=deterministico
   [ "${BEDROCK_ENABLED:-false}" = "true" ] && geradores="deterministico,bedrock"
   local anterior; anterior="$(kubectl -n "$NS" get deploy jairos-pilot -o jsonpath='{.metadata.annotations.jairos\.dev/image-digest}' 2>/dev/null || true)"
@@ -219,7 +227,7 @@ r["ok"] = all(r["criterios"].values())
 json.dump(r, open(sys.argv[1], "w"), ensure_ascii=False, indent=2)
 print(json.dumps(r["criterios"]))
 PY
-  publicar deploy "$EVID/deploy.json"
+  publicar deploy-app "$EVID/deploy.json"
   python3 -c 'import json,sys;sys.exit(0 if json.load(open(sys.argv[1]))["ok"] else 1)' "$EVID/deploy.json"
 }
 
@@ -296,7 +304,28 @@ PY
   python3 -c 'import json,sys;sys.exit(0 if json.load(open(sys.argv[1]))["ok"] else 1)' "$EVID/teardown-k8s.json"
 }
 
+# ------------------------------------------------------------------------------------------
+fase_bedrock() {  # UMA requisicao paga, so dentro da janela de excecao (permissao IAM ligada so agora)
+  ferramentas
+  no_pod '/v1/aulas/resumo?gerador=bedrock' > "$TRAB/bedrock.json"
+  python3 - "$TRAB/bedrock.json" "$EVID/bedrock.json" <<'PY'
+import json, sys
+b = json.load(open(sys.argv[1])); g = b.get("gerado_por", {})
+r = {"fase": "bedrock", "gerado_por": g, "texto": b.get("texto"), "contagens": b.get("contagens"),
+     "enviado_ao_gerador": b.get("enviado_ao_gerador"), "numeros_preservados": b.get("numeros_preservados"),
+     "fallback": b.get("fallback"), "request_id": g.get("request_id"), "tokens": g.get("tokens")}
+r["criterios"] = {"gerador_bedrock": g.get("tipo") == "bedrock", "request_id_real": bool(g.get("request_id")) and not str(g.get("request_id")).startswith("det-"),
+                  "tokens_registrados": (g.get("tokens") or {}).get("saida", 0) > 0, "numeros_preservados": b.get("numeros_preservados") is True,
+                  "saida_limitada": (g.get("tokens") or {}).get("saida", 999) <= 120}
+r["ok"] = all(r["criterios"].values())
+json.dump(r, open(sys.argv[2], "w"), ensure_ascii=False, indent=2); print(json.dumps(r["criterios"]))
+PY
+  publicar bedrock "$EVID/bedrock.json"
+  python3 -c 'import json,sys;sys.exit(0 if json.load(open(sys.argv[1]))["ok"] else 1)' "$EVID/bedrock.json"
+}
+
 case "$PHASE" in
+  bedrock) fase_bedrock ;;
   inventory) fase_inventory ;;
   deploy-app) fase_deploy_app ;;
   tests) fase_tests ;;
