@@ -179,11 +179,10 @@
     "A131",
     "A132",
     "A134",
-    "A135"
+    "A135",
+    "A137"
   ],
   "fila": [
-    "A136",
-    "A137",
     "A138",
     "A139",
     "A140",
@@ -258,10 +257,10 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A135",
-    "titulo": "RAG sem jargão",
-    "duracao": "1:58",
-    "qa": "95,0%",
+    "id": "A137",
+    "titulo": "Dividindo em trechos",
+    "duracao": "2:10",
+    "qa": "99,3%",
     "data": "2026-12-09"
   },
   "drive_pendente": [
@@ -286,7 +285,8 @@
     "A131",
     "A132",
     "A134",
-    "A135"
+    "A135",
+    "A137"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -450,7 +450,8 @@
     "A120",
     "A122",
     "A127",
-    "A133"
+    "A133",
+    "A136"
   ],
   "regra_tela_real": "07/12/2026 (Jair): todo vídeo com IA é gravação de tela real navegando na plataforma (padrão C1), obrigatório. fila_tela = regravações (trilhas de IA + aulas A que tinham IA simulada em slide) e itens novos com IA; só anda com o Asus online. Ver ROTINA.md seção 1A.",
   "notas": [
@@ -471,6 +472,8 @@
     "A132: juntar no Asus com juntar_videos.ps1 A132 3 6014388 'M*dulo 3*' 'A132 - Testando com 30 conversas'",
     "A133 (entrega com prompt de revisão por IA) movida para fila_tela",
     "A134: juntar no Asus com juntar_videos.ps1 A134 3 7586235 'M*dulo 3*' 'A134 - Por que a IA precisa dos seus documentos'",
-    "A135: juntar no Asus com juntar_videos.ps1 A135 3 6131130 'M*dulo 3*' 'A135 - RAG sem jargao'"
+    "A135: juntar no Asus com juntar_videos.ps1 A135 3 6131130 'M*dulo 3*' 'A135 - RAG sem jargao'",
+    "A136: movida para fila_tela (prompt regimento→FAQ, demonstração de IA; gravar no Asus).",
+    "A137: juntar no Asus com juntar_videos.ps1 A137 3 6306420 'M*dulo 3*' 'A137 - Dividindo em trechos'"
   ]
 }
