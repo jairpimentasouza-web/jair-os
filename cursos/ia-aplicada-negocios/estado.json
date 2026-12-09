@@ -170,10 +170,10 @@
     "A119",
     "A121",
     "A123",
-    "A124"
+    "A124",
+    "A125"
   ],
   "fila": [
-    "A125",
     "A126",
     "A127",
     "A128",
@@ -260,10 +260,10 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A124",
-    "titulo": "Roteiro de conversa",
-    "duracao": "2:17",
-    "qa": "99,1%",
+    "id": "A125",
+    "titulo": "Menus ou respostas livres com IA",
+    "duracao": "2:02",
+    "qa": "98,2%",
     "data": "2026-12-09"
   },
   "drive_pendente": [
@@ -279,7 +279,8 @@
     "A119",
     "A121",
     "A123",
-    "A124"
+    "A124",
+    "A125"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -451,6 +452,7 @@
     "A122 (prompt de IA para as mensagens) movida para fila_tela",
     "A123: juntar no Asus com juntar_videos.ps1 A123 4 8987516 'M*dulo 3*' 'A123 - API oficial da Meta, como funciona'",
     "A124: juntar no Asus com juntar_videos.ps1 A124 3 6389253 'M*dulo 3*' 'A124 - Roteiro de conversa'",
-    "08/12: 18 disparos acumulados sem execução (worker reiniciando); retomado em 09/12 00:56 UTC com um item"
+    "08/12: 18 disparos acumulados sem execução (worker reiniciando); retomado em 09/12 00:56 UTC com um item",
+    "A125: conceitual, sem demonstração de IA (slides permitidos pela seção 1A); juntar no Asus com juntar_videos.ps1 A125 2 5685837 'M*dulo 3*' 'A125 - Menus ou respostas livres com IA'"
   ]
 }
