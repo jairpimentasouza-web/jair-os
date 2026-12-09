@@ -177,11 +177,10 @@
     "A129",
     "A130",
     "A131",
-    "A132"
+    "A132",
+    "A134"
   ],
   "fila": [
-    "A133",
-    "A134",
     "A135",
     "A136",
     "A137",
@@ -259,10 +258,10 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A132",
-    "titulo": "Testando com 30 conversas",
-    "duracao": "2:02",
-    "qa": "98,6%",
+    "id": "A134",
+    "titulo": "Por que a IA precisa dos seus documentos",
+    "duracao": "2:25",
+    "qa": "99,4%",
     "data": "2026-12-09"
   },
   "drive_pendente": [
@@ -285,7 +284,8 @@
     "A129",
     "A130",
     "A131",
-    "A132"
+    "A132",
+    "A134"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -448,7 +448,8 @@
     "A118",
     "A120",
     "A122",
-    "A127"
+    "A127",
+    "A133"
   ],
   "regra_tela_real": "07/12/2026 (Jair): todo vídeo com IA é gravação de tela real navegando na plataforma (padrão C1), obrigatório. fila_tela = regravações (trilhas de IA + aulas A que tinham IA simulada em slide) e itens novos com IA; só anda com o Asus online. Ver ROTINA.md seção 1A.",
   "notas": [
@@ -466,6 +467,8 @@
     "A129: juntar no Asus com juntar_videos.ps1 A129 3 5802100 'M*dulo 3*' 'A129 - Agendamento e confirmacao automaticos'",
     "A130: juntar no Asus com juntar_videos.ps1 A130 2 4711867 'M*dulo 3*' 'A130 - Instagram Direct e site'",
     "A131: juntar no Asus com juntar_videos.ps1 A131 2 5689293 'M*dulo 3*' 'A131 - Metricas de atendimento'",
-    "A132: juntar no Asus com juntar_videos.ps1 A132 3 6014388 'M*dulo 3*' 'A132 - Testando com 30 conversas'"
+    "A132: juntar no Asus com juntar_videos.ps1 A132 3 6014388 'M*dulo 3*' 'A132 - Testando com 30 conversas'",
+    "A133 (entrega com prompt de revisão por IA) movida para fila_tela",
+    "A134: juntar no Asus com juntar_videos.ps1 A134 3 7586235 'M*dulo 3*' 'A134 - Por que a IA precisa dos seus documentos'"
   ]
 }
