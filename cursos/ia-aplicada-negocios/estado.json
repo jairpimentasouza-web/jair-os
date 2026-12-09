@@ -172,11 +172,10 @@
     "A123",
     "A124",
     "A125",
-    "A126"
+    "A126",
+    "A128"
   ],
   "fila": [
-    "A127",
-    "A128",
     "A129",
     "A130",
     "A131",
@@ -260,10 +259,10 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A126",
-    "titulo": "Typebot: primeiro assistente",
-    "duracao": "2:22",
-    "qa": "96,2%",
+    "id": "A128",
+    "titulo": "Passando a conversa para um humano",
+    "duracao": "1:56",
+    "qa": "98,5%",
     "data": "2026-12-09"
   },
   "drive_pendente": [
@@ -281,7 +280,8 @@
     "A123",
     "A124",
     "A125",
-    "A126"
+    "A126",
+    "A128"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -443,7 +443,8 @@
     "A109",
     "A118",
     "A120",
-    "A122"
+    "A122",
+    "A127"
   ],
   "regra_tela_real": "07/12/2026 (Jair): todo vídeo com IA é gravação de tela real navegando na plataforma (padrão C1), obrigatório. fila_tela = regravações (trilhas de IA + aulas A que tinham IA simulada em slide) e itens novos com IA; só anda com o Asus online. Ver ROTINA.md seção 1A.",
   "notas": [
@@ -455,6 +456,8 @@
     "A124: juntar no Asus com juntar_videos.ps1 A124 3 6389253 'M*dulo 3*' 'A124 - Roteiro de conversa'",
     "08/12: 18 disparos acumulados sem execução (worker reiniciando); retomado em 09/12 00:56 UTC com um item",
     "A125: conceitual, sem demonstração de IA (slides permitidos pela seção 1A); juntar no Asus com juntar_videos.ps1 A125 2 5685837 'M*dulo 3*' 'A125 - Menus ou respostas livres com IA'",
-    "A126: juntar no Asus com juntar_videos.ps1 A126 3 7251710 'M*dulo 3*' 'A126 - Typebot, primeiro assistente'"
+    "A126: juntar no Asus com juntar_videos.ps1 A126 3 7251710 'M*dulo 3*' 'A126 - Typebot, primeiro assistente'",
+    "A127 (IA conectada ao Typebot) movida para fila_tela",
+    "A128: juntar no Asus com juntar_videos.ps1 A128 2 5670363 'M*dulo 3*' 'A128 - Passando a conversa para um humano'"
   ]
 }
