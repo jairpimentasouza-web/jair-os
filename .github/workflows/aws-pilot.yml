@@ -30,6 +30,8 @@ env:
 
 jobs:
   resolve:
+    # Sem conta vinculada o agendamento nao sobe runner nenhum (job pulado); o disparo manual roda e avisa.
+    if: github.event_name == 'workflow_dispatch' || vars.AWS_PILOT_ACCOUNT_ID != ''
     runs-on: ubuntu-latest
     timeout-minutes: 3
     outputs:
