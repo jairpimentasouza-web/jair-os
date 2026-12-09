@@ -175,10 +175,10 @@
     "A126",
     "A128",
     "A129",
-    "A130"
+    "A130",
+    "A131"
   ],
   "fila": [
-    "A131",
     "A132",
     "A133",
     "A134",
@@ -259,10 +259,10 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A130",
-    "titulo": "Instagram Direct e site",
-    "duracao": "1:32",
-    "qa": "97,7%",
+    "id": "A131",
+    "titulo": "Métricas de atendimento",
+    "duracao": "1:50",
+    "qa": "98,8%",
     "data": "2026-12-09"
   },
   "drive_pendente": [
@@ -283,7 +283,8 @@
     "A126",
     "A128",
     "A129",
-    "A130"
+    "A130",
+    "A131"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -462,6 +463,7 @@
     "A127 (IA conectada ao Typebot) movida para fila_tela",
     "A128: juntar no Asus com juntar_videos.ps1 A128 2 5670363 'M*dulo 3*' 'A128 - Passando a conversa para um humano'",
     "A129: juntar no Asus com juntar_videos.ps1 A129 3 5802100 'M*dulo 3*' 'A129 - Agendamento e confirmacao automaticos'",
-    "A130: juntar no Asus com juntar_videos.ps1 A130 2 4711867 'M*dulo 3*' 'A130 - Instagram Direct e site'"
+    "A130: juntar no Asus com juntar_videos.ps1 A130 2 4711867 'M*dulo 3*' 'A130 - Instagram Direct e site'",
+    "A131: juntar no Asus com juntar_videos.ps1 A131 2 5689293 'M*dulo 3*' 'A131 - Metricas de atendimento'"
   ]
 }
