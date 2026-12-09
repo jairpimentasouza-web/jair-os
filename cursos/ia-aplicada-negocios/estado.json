@@ -178,10 +178,10 @@
     "A130",
     "A131",
     "A132",
-    "A134"
+    "A134",
+    "A135"
   ],
   "fila": [
-    "A135",
     "A136",
     "A137",
     "A138",
@@ -258,10 +258,10 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A134",
-    "titulo": "Por que a IA precisa dos seus documentos",
-    "duracao": "2:25",
-    "qa": "99,4%",
+    "id": "A135",
+    "titulo": "RAG sem jargão",
+    "duracao": "1:58",
+    "qa": "95,0%",
     "data": "2026-12-09"
   },
   "drive_pendente": [
@@ -285,7 +285,8 @@
     "A130",
     "A131",
     "A132",
-    "A134"
+    "A134",
+    "A135"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -469,6 +470,7 @@
     "A131: juntar no Asus com juntar_videos.ps1 A131 2 5689293 'M*dulo 3*' 'A131 - Metricas de atendimento'",
     "A132: juntar no Asus com juntar_videos.ps1 A132 3 6014388 'M*dulo 3*' 'A132 - Testando com 30 conversas'",
     "A133 (entrega com prompt de revisão por IA) movida para fila_tela",
-    "A134: juntar no Asus com juntar_videos.ps1 A134 3 7586235 'M*dulo 3*' 'A134 - Por que a IA precisa dos seus documentos'"
+    "A134: juntar no Asus com juntar_videos.ps1 A134 3 7586235 'M*dulo 3*' 'A134 - Por que a IA precisa dos seus documentos'",
+    "A135: juntar no Asus com juntar_videos.ps1 A135 3 6131130 'M*dulo 3*' 'A135 - RAG sem jargao'"
   ]
 }
