@@ -1,0 +1,63 @@
+{
+  "pedido": "Resuma as aulas de hoje",
+  "politica_de_custo": "zero_api (inalterada)",
+  "dados": "3 aulas ficticias em Postgres 16 local (2 concluidas, 1 agendada); nenhum dado real",
+  "onde_rodou": "sandbox desta sessao: imagem OCI amd64 sha256:c7f1b4b9f511b69279bb8c89860c99b16aa761b8e2fed8f545a1abeba1421b2b em Docker, TLS verify-full, usuario pilot_app somente leitura. NAO rodou na AWS.",
+  "resposta_entregue": {
+    "request_id": "e9936030-eb1c-4bcc-9a60-f15455c6911a",
+    "pedido": "Resuma as aulas de hoje",
+    "fonte_dos_numeros": "postgres:pilot.aulas (COUNT no banco)",
+    "contagens": {
+      "data": "2026-12-09",
+      "total": 3,
+      "concluidas": 2,
+      "agendadas": 1,
+      "canceladas": 0
+    },
+    "enviado_ao_gerador": {
+      "data": "2026-12-09",
+      "total": 3,
+      "concluidas": 2,
+      "agendadas": 1,
+      "canceladas": 0
+    },
+    "texto": "Hoje, 09/12/2026, há 3 aulas: 2 concluídas e 1 agendada.",
+    "gerado_por": {
+      "tipo": "deterministico",
+      "modelo": "regra:texto_deterministico@1",
+      "request_id": "det-c170c39b-4d83-41f8-a8ff-9c184486970e",
+      "tokens": {
+        "entrada": 0,
+        "saida": 0
+      },
+      "custo_usd": 0.0
+    },
+    "numeros_preservados": true,
+    "verificacao": "ok",
+    "fallback": null,
+    "pod": "docker-local",
+    "image_digest": "sha256:c7f1b4b9f511b69279bb8c89860c99b16aa761b8e2fed8f545a1abeba1421b2b"
+  },
+  "tentativa_ia_local_via_iros": {
+    "ferramenta": "jair_os_desktop (local_ai_generate)",
+    "tarefa": "20dee273-a25c-465d-86fc-4c906e3d46c8",
+    "dispositivo": "Jair OS Local AI Worker",
+    "modelo": "qwen3:1.7b",
+    "backend": "ollama",
+    "rota": "local",
+    "tokens_saida": 27,
+    "duracao_s": 24.6,
+    "custo_usd": 0,
+    "texto": "Aulas de hoje: 3 total, 2 concluidas, 1 agendadas, 0 canceladas.",
+    "verificacao": "reprovado pelo verificador numeros_preservados: contagem total=3 sem o rotulo 'aulas'",
+    "decisao": "descartado; entregue o texto deterministico (mesmo comportamento do fallback do app)"
+  },
+  "bedrock": {
+    "chamado": false,
+    "motivo": "excecao cost_governor.exception.aws_pilot_bedrock.v1 enabled=false; rota ?gerador=bedrock respondeu 403"
+  },
+  "registro_iros": {
+    "audit_event": "8a905f31-57c6-4062-8f66-07629d11a29f",
+    "execution_id": "e2e7e4f8-b9a0-4f19-9d5d-b88a216df125"
+  }
+}

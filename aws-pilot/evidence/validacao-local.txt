@@ -1,0 +1,50 @@
+
+=== commit
+e1edba14668eff670383ab3829a1fc747be5f883
+  ?? aws-pilot/.gitignore
+  ?? aws-pilot/scripts/estimate_cost.py
+  ?? aws-pilot/scripts/validar_local.sh
+
+=== sintaxe bash (executor)
+  /home/user/jair-os/aws-pilot/executor/gha.sh
+  /home/user/jair-os/aws-pilot/executor/run_phase.sh
+  /home/user/jair-os/aws-pilot/scripts/validar_local.sh
+RESULTADO: OK
+
+=== cfn-lint (3 templates)
+RESULTADO: OK
+
+=== reaper (logica extraida do template, boto3 simulado)
+ok
+test_teto_de_idade_e_tag_invalida (aws-pilot.infra.tests.test_reaper.T.test_teto_de_idade_e_tag_invalida) ... {"t": "2026-12-09T06:57:01.300587+00:00", "forcar_run_id": null, "ativas_no_prazo": [], "restantes": ["jairos-pilot-a1", "jairos-pilot-a2"], "acoes": ["jairos-pilot-a1: delete_stack (idade 9.0h > 8h)", "jairos-pilot-a2: delete_stack (sem jairos:expires-at valida)"]}
+ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.006s
+
+OK
+RESULTADO: OK
+
+=== app: testes unitarios + TLS verify-full contra Postgres local
+----------------------------------------------------------------------
+Ran 31 tests in 0.585s
+
+OK
+RESULTADO: OK
+
+=== render k8s (eks) + kubeconform
+Summary: 8 resources found in 8 files - Valid: 8, Invalid: 0, Errors: 0, Skipped: 0
+RESULTADO: OK
+
+=== render recusa tag sem digest e Ingress sem ACM nem segredo de origem
+RESULTADO: OK
+
+=== worker IROS (deno check)
+RESULTADO: OK
+
+=== workflow YAML
+jobs: resolve, watchdog, inventory, deploy, teardown
+RESULTADO: OK
+
+=== resumo
+falhas: 0
