@@ -2,25 +2,85 @@
   "projeto_supabase": "zfbcvoaxgswjsgbavobp (Jair OS, preservado; nenhum dado de aluno migrado)",
   "lido_em": "2026-12-09T06:57:14Z",
   "politica_de_custo": "cost_governor zero_api (inalterada)",
-  "cloud.bootstrap.prepare.v1": {"enabled": false},
-  "acoes_aws": {
-    "aws.pilot.inventory.read.v1": {"enabled": false, "regra": "aws_pilot_inventory_read low/audit_allow"},
-    "aws.pilot.provision.v1": {"enabled": false, "regra": "aws_pilot_provision high/requires_approval"},
-    "aws.pilot.test.v1": {"enabled": false, "regra": "aws_pilot_test medium/requires_approval"},
-    "aws.pilot.bedrock.invoke.v1": {"enabled": false, "regra": "aws_pilot_bedrock_invoke high/requires_approval"},
-    "aws.pilot.teardown.v1": {"enabled": false, "regra": "aws_pilot_teardown low/audit_allow"}
+  "cloud.bootstrap.prepare.v1": {
+    "enabled": false
   },
-  "worker": {"setting": "iros.aws_pilot.worker.v1", "status": "awaiting_aws_bootstrap", "auth": "github_actions_oidc",
-             "audience": "jair-os-aws-pilot", "workflow_ref_prefix": "jairpimentasouza-web/jair-os/.github/workflows/aws-pilot.yml@refs/heads/main",
-             "edge_function": "jair-os-aws-pilot-worker NAO publicada: limite de funcoes do plano Supabase (PaymentRequiredException)"},
-  "excecao_bedrock": {"setting": "cost_governor.exception.aws_pilot_bedrock.v1", "enabled": false, "max_calls_total": 3,
-                      "max_output_tokens": 120, "max_usd": 0.01, "expires_at": null, "approved_by": null},
-  "capacidade": {"platform_capabilities": "aws_pilot_homologation = planned", "capability_change_registry": "new / pending"},
+  "acoes_aws": {
+    "aws.pilot.inventory.read.v1": {
+      "enabled": false,
+      "regra": "aws_pilot_inventory_read low/audit_allow"
+    },
+    "aws.pilot.provision.v1": {
+      "enabled": false,
+      "regra": "aws_pilot_provision high/requires_approval"
+    },
+    "aws.pilot.test.v1": {
+      "enabled": false,
+      "regra": "aws_pilot_test medium/requires_approval"
+    },
+    "aws.pilot.bedrock.invoke.v1": {
+      "enabled": false,
+      "regra": "aws_pilot_bedrock_invoke high/requires_approval"
+    },
+    "aws.pilot.teardown.v1": {
+      "enabled": false,
+      "regra": "aws_pilot_teardown low/audit_allow"
+    }
+  },
+  "worker": {
+    "setting": "iros.aws_pilot.worker.v1",
+    "status": "awaiting_aws_bootstrap",
+    "auth": "github_actions_oidc",
+    "audience": "jair-os-aws-pilot",
+    "workflow_ref_prefix": "jairpimentasouza-web/jair-os/.github/workflows/aws-pilot.yml@refs/heads/main",
+    "edge_function": "jair-os-aws-pilot-worker NAO publicada: limite de funcoes do plano Supabase (PaymentRequiredException)"
+  },
+  "excecao_bedrock": {
+    "setting": "cost_governor.exception.aws_pilot_bedrock.v1",
+    "enabled": false,
+    "max_calls_total": 3,
+    "max_output_tokens": 120,
+    "max_usd": 0.01,
+    "expires_at": null,
+    "approved_by": null
+  },
+  "capacidade": {
+    "platform_capabilities": "aws_pilot_homologation = planned",
+    "capability_change_registry": "new / approved (2026-12-09T07:05Z, pelo dono)"
+  },
   "action_jobs_aws": 0,
   "auditoria": [
-    {"id": "03cac3a0-b585-4f1c-8b3d-6ec0394fea9d", "event_type": "aws.pilot.capability.registered"},
-    {"id": "4f06ad42-1f2c-4a64-aad1-a0648270f8e4", "event_type": "aws.pilot.worker.deploy_blocked", "severity": "warning"},
-    {"id": "8a905f31-57c6-4062-8f66-07629d11a29f", "event_type": "aws.pilot.summary.local_path"}
+    {
+      "id": "03cac3a0-b585-4f1c-8b3d-6ec0394fea9d",
+      "event_type": "aws.pilot.capability.registered"
+    },
+    {
+      "id": "4f06ad42-1f2c-4a64-aad1-a0648270f8e4",
+      "event_type": "aws.pilot.worker.deploy_blocked",
+      "severity": "warning"
+    },
+    {
+      "id": "8a905f31-57c6-4062-8f66-07629d11a29f",
+      "event_type": "aws.pilot.summary.local_path"
+    },
+    {
+      "id": "1aa7497c-dbaf-4141-9e33-027ab727f572",
+      "event_type": "aws.pilot.local_validation.completed"
+    },
+    {
+      "id": "e0686d18-c2ab-4ddc-8ebd-1451aac704bb",
+      "event_type": "aws.pilot.worker.slot_candidates",
+      "severity": "warning"
+    },
+    {
+      "id": "52501161-5115-4199-9164-0998e2393f98",
+      "event_type": "aws.pilot.main.published"
+    }
   ],
-  "observacao": "Nada foi marcado como concluido por insercao direta; a capacidade continua 'planned' ate um job real passar pelo worker com evidencias."
+  "observacao": "Nada foi marcado como concluido por insercao direta; a capacidade continua 'planned' ate um job real passar pelo worker com evidencias.",
+  "github": {
+    "main": "0750427",
+    "run_validacao": "https://github.com/jairpimentasouza-web/jair-os/actions/runs/48248790633",
+    "environments": "nao criados (API bloqueada pelo proxy da sessao)"
+  }
 }

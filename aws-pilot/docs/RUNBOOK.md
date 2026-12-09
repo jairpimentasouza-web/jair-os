@@ -7,12 +7,16 @@ Não há chave AWS guardada em lugar nenhum. O GitHub recebe credenciais tempor�
 
 | Peça | Estado |
 |---|---|
-| Ações `aws.pilot.*` no `action_registry` | registradas, **todas `enabled=false`** |
+| Código e workflow | em `main` (0750427); disparo manual validado no GitHub (run 48248790633): `resolve` OK, jobs pagos pulados por falta de conta |
+| Mudança `aws_pilot_homologation` | **aprovada** pelo dono (09/12/2026); capacidade segue `planned` até um job real passar com evidência |
+| Ações `aws.pilot.*` no `action_registry` | registradas, **todas `enabled=false`** até os portões abaixo |
 | Políticas | inventário e teardown: `audit_allow`; provisionar, testar e Bedrock: `requires_approval` |
 | Exceção paga do Bedrock | registrada **desabilitada** (no máximo 3 chamadas, 120 tokens e US$ 0,01) |
-| Worker `jair-os-aws-pilot-worker` | código pronto (deno check ok), **não publicado**: o plano Supabase atingiu o limite de funções |
-| Workflow `.github/workflows/aws-pilot.yml` | no branch `claude/gallant-johnson-p39dyt`; só roda depois de ir para `main` |
+| Worker `jair-os-aws-pilot-worker` | código pronto (deno check ok), **não publicado**: limite de funções do plano Supabase. Há 17 funções candidatas a remoção no audit event `aws.pilot.worker.slot_candidates`; atenção, várias "-once" e "smoketest" **estão em uso** |
+| Environments do GitHub | **não criados**: a API é bloqueada pelo proxy da sessão; crie pela interface (passo 2) |
 | Stack bootstrap na AWS | **não criada**: falta a conta de destino |
+
+Portões para habilitar as ações: worker publicado, com `worker_health` ok; bootstrap criado e `AWS_PILOT_ACCOUNT_ID` definido; environments criados.
 
 ## 1. Bootstrap (uma vez, você no console com MFA)
 
@@ -41,12 +45,12 @@ Não há chave AWS guardada em lugar nenhum. O GitHub recebe credenciais tempor�
   - `aws-pilot-inventory`, sem revisor;
   - `aws-pilot-deploy`, **com você como revisor obrigatório** e branch `main`;
   - `aws-pilot-teardown`, sem revisor, para o encerramento nunca ficar travado.
-- Leve o branch para `main`. A confiança OIDC e o agendamento só valem em `main`.
+- (Feito: o código já está em `main`, onde valem a confiança OIDC e o agendamento.)
 
 ## 3. IROS: ligar o worker e a capacidade
 
 1. Libere uma vaga de Edge Function: remova uma função obsoleta que você escolher ou faça upgrade. Depois publique `aws-pilot/iros/edge/jair-os-aws-pilot-worker/index.ts` com `verify_jwt=false`. O worker verifica o JWT OIDC do GitHub por conta própria: emissor, audiência `jair-os-aws-pilot`, repositório, workflow em `main` e recusa de `pull_request`.
-2. Aprove a mudança `aws_pilot_homologation` no `capability_change_registry` e habilite as ações **uma por vez**, começando por `aws.pilot.inventory.read.v1` e `aws.pilot.teardown.v1`.
+2. (Mudança já aprovada.) Habilite as ações **uma por vez**, começando por `aws.pilot.inventory.read.v1` e `aws.pilot.teardown.v1`.
 
 ## 4. Validação gratuita (sem recurso pago)
 
