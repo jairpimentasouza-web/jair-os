@@ -183,10 +183,10 @@
     "A137",
     "A141",
     "A142",
-    "A144"
+    "A144",
+    "A145"
   ],
   "fila": [
-    "A145",
     "A146",
     "A147",
     "A148",
@@ -253,10 +253,10 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A144",
-    "titulo": "Do diagnóstico ao protótipo: escopo mínimo",
-    "duracao": "2:33",
-    "qa": "99,7%",
+    "id": "A145",
+    "titulo": "Critérios de aceite",
+    "duracao": "2:07",
+    "qa": "97,4%",
     "data": "2026-12-09"
   },
   "drive_pendente": [
@@ -285,7 +285,8 @@
     "A137",
     "A141",
     "A142",
-    "A144"
+    "A144",
+    "A145"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -482,6 +483,7 @@
     "A141: juntar no Asus com juntar_videos.ps1 A141 3 7752321 'M*dulo 3*' 'A141 - Perguntas dificeis testando a base'",
     "A142: juntar no Asus com juntar_videos.ps1 A142 3 6293306 'M*dulo 3*' 'A142 - Atualizando a base'",
     "A143 (entrega do assistente do condomínio, com prompt): movida para fila_tela, gravar no Asus.",
-    "A144: juntar no Asus com juntar_videos.ps1 A144 3 7519337 'M*dulo 3*' 'A144 - Do diagnostico ao prototipo escopo minimo'"
+    "A144: juntar no Asus com juntar_videos.ps1 A144 3 7519337 'M*dulo 3*' 'A144 - Do diagnostico ao prototipo escopo minimo'",
+    "A145: juntar no Asus com juntar_videos.ps1 A145 3 6106302 'M*dulo 3*' 'A145 - Criterios de aceite'"
   ]
 }
