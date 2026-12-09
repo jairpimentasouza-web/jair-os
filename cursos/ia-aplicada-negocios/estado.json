@@ -176,10 +176,10 @@
     "A128",
     "A129",
     "A130",
-    "A131"
+    "A131",
+    "A132"
   ],
   "fila": [
-    "A132",
     "A133",
     "A134",
     "A135",
@@ -259,10 +259,10 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A131",
-    "titulo": "Métricas de atendimento",
-    "duracao": "1:50",
-    "qa": "98,8%",
+    "id": "A132",
+    "titulo": "Testando com 30 conversas",
+    "duracao": "2:02",
+    "qa": "98,6%",
     "data": "2026-12-09"
   },
   "drive_pendente": [
@@ -284,7 +284,8 @@
     "A128",
     "A129",
     "A130",
-    "A131"
+    "A131",
+    "A132"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -464,6 +465,7 @@
     "A128: juntar no Asus com juntar_videos.ps1 A128 2 5670363 'M*dulo 3*' 'A128 - Passando a conversa para um humano'",
     "A129: juntar no Asus com juntar_videos.ps1 A129 3 5802100 'M*dulo 3*' 'A129 - Agendamento e confirmacao automaticos'",
     "A130: juntar no Asus com juntar_videos.ps1 A130 2 4711867 'M*dulo 3*' 'A130 - Instagram Direct e site'",
-    "A131: juntar no Asus com juntar_videos.ps1 A131 2 5689293 'M*dulo 3*' 'A131 - Metricas de atendimento'"
+    "A131: juntar no Asus com juntar_videos.ps1 A131 2 5689293 'M*dulo 3*' 'A131 - Metricas de atendimento'",
+    "A132: juntar no Asus com juntar_videos.ps1 A132 3 6014388 'M*dulo 3*' 'A132 - Testando com 30 conversas'"
   ]
 }
