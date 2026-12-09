@@ -181,10 +181,10 @@
     "A134",
     "A135",
     "A137",
-    "A141"
+    "A141",
+    "A142"
   ],
   "fila": [
-    "A142",
     "A143",
     "A144",
     "A145",
@@ -254,10 +254,10 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A141",
-    "titulo": "Perguntas difíceis: testando a base",
-    "duracao": "2:37",
-    "qa": "95,7%",
+    "id": "A142",
+    "titulo": "Atualizando a base",
+    "duracao": "2:06",
+    "qa": "97,0%",
     "data": "2026-12-09"
   },
   "drive_pendente": [
@@ -284,7 +284,8 @@
     "A134",
     "A135",
     "A137",
-    "A141"
+    "A141",
+    "A142"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -477,6 +478,7 @@
     "A136: movida para fila_tela (prompt regimento→FAQ, demonstração de IA; gravar no Asus).",
     "A137: juntar no Asus com juntar_videos.ps1 A137 3 6306420 'M*dulo 3*' 'A137 - Dividindo em trechos'",
     "A138 (prompt de instrução com base), A139 (NotebookLM) e A140 (nós de IA no n8n): movidas para fila_tela, gravar no Asus.",
-    "A141: juntar no Asus com juntar_videos.ps1 A141 3 7752321 'M*dulo 3*' 'A141 - Perguntas dificeis testando a base'"
+    "A141: juntar no Asus com juntar_videos.ps1 A141 3 7752321 'M*dulo 3*' 'A141 - Perguntas dificeis testando a base'",
+    "A142: juntar no Asus com juntar_videos.ps1 A142 3 6293306 'M*dulo 3*' 'A142 - Atualizando a base'"
   ]
 }
