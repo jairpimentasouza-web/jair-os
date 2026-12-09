@@ -182,11 +182,10 @@
     "A135",
     "A137",
     "A141",
-    "A142"
+    "A142",
+    "A144"
   ],
   "fila": [
-    "A143",
-    "A144",
     "A145",
     "A146",
     "A147",
@@ -254,10 +253,10 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A142",
-    "titulo": "Atualizando a base",
-    "duracao": "2:06",
-    "qa": "97,0%",
+    "id": "A144",
+    "titulo": "Do diagnóstico ao protótipo: escopo mínimo",
+    "duracao": "2:33",
+    "qa": "99,7%",
     "data": "2026-12-09"
   },
   "drive_pendente": [
@@ -285,7 +284,8 @@
     "A135",
     "A137",
     "A141",
-    "A142"
+    "A142",
+    "A144"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -453,7 +453,8 @@
     "A136",
     "A138",
     "A139",
-    "A140"
+    "A140",
+    "A143"
   ],
   "regra_tela_real": "07/12/2026 (Jair): todo vídeo com IA é gravação de tela real navegando na plataforma (padrão C1), obrigatório. fila_tela = regravações (trilhas de IA + aulas A que tinham IA simulada em slide) e itens novos com IA; só anda com o Asus online. Ver ROTINA.md seção 1A.",
   "notas": [
@@ -479,6 +480,8 @@
     "A137: juntar no Asus com juntar_videos.ps1 A137 3 6306420 'M*dulo 3*' 'A137 - Dividindo em trechos'",
     "A138 (prompt de instrução com base), A139 (NotebookLM) e A140 (nós de IA no n8n): movidas para fila_tela, gravar no Asus.",
     "A141: juntar no Asus com juntar_videos.ps1 A141 3 7752321 'M*dulo 3*' 'A141 - Perguntas dificeis testando a base'",
-    "A142: juntar no Asus com juntar_videos.ps1 A142 3 6293306 'M*dulo 3*' 'A142 - Atualizando a base'"
+    "A142: juntar no Asus com juntar_videos.ps1 A142 3 6293306 'M*dulo 3*' 'A142 - Atualizando a base'",
+    "A143 (entrega do assistente do condomínio, com prompt): movida para fila_tela, gravar no Asus.",
+    "A144: juntar no Asus com juntar_videos.ps1 A144 3 7519337 'M*dulo 3*' 'A144 - Do diagnostico ao prototipo escopo minimo'"
   ]
 }
