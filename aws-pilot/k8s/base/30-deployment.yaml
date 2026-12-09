@@ -1,0 +1,72 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jairos-pilot
+  namespace: jairos-pilot
+  labels: {app: jairos-pilot, jairos.dev/pilot: aws-homolog}
+  annotations:
+    jairos.dev/image-digest: "${IMAGE_DIGEST}"
+    jairos.dev/run-id: "${RUN_ID}"
+    kubernetes.io/change-cause: "run ${RUN_ID} image ${IMAGE_DIGEST}"
+spec:
+  replicas: 2
+  revisionHistoryLimit: 5          # permite `kubectl rollout undo` para a versão anterior
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  selector:
+    matchLabels: {app: jairos-pilot}
+  template:
+    metadata:
+      labels: {app: jairos-pilot, jairos.dev/pilot: aws-homolog}
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
+        prometheus.io/path: /metrics
+    spec:
+      serviceAccountName: jairos-pilot-app
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 30
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector: {matchLabels: {app: jairos-pilot}}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: app
+          image: "${IMAGE}"
+          imagePullPolicy: ${IMAGE_PULL_POLICY}
+          ports: [{name: http, containerPort: 8080}]
+          envFrom: [{configMapRef: {name: jairos-pilot-config}}]
+          env:
+            - {name: POD_NAME, valueFrom: {fieldRef: {fieldPath: metadata.name}}}
+            - {name: IMAGE_DIGEST, value: "${IMAGE_DIGEST}"}
+${EXTRA_ENV}
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: 500m, memory: 256Mi}
+          startupProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 2
+            failureThreshold: 30
+          readinessProbe:
+            httpGet: {path: /readyz, port: http}
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 2
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 3
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+${EXTRA_VOLUME_MOUNTS}
+${EXTRA_VOLUMES}
