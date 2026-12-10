@@ -4,7 +4,7 @@
 |---|---|
 | `jair-os-telegram-v2` | API do Mini App do Telegram (Escola, Finanças, Tarefas, Listas) e porteiro do chat. Autoteste: `op: selftest`. |
 | `jair-os-telegram-v3` | Sincronização com o ProfGestor (Firebase): espelho de alunos, aulas e despesas, e gravação de aulas. |
-| `jair-os-telegram-v8-bootstrap` | Porta de entrada do webhook do Telegram: voz (transcrição local), RAM e `/pc`; o resto, **inclusive os botões**, segue para a `jair-os-telegram-v8`, que roteia `ja:` → v4 e `jc:` → v2. Diagnóstico: `action: webhook_info`. |
+| `jair-os-telegram-v8-bootstrap` | Porta de entrada do webhook do Telegram: voz (transcrição local), RAM e `/pc`; o resto, **inclusive os botões**, segue para a `jair-os-telegram-v8`, que roteia `ja:` → v4 e `jc:` → v2. Diagnóstico: `action: webhook_info`. **Jarvis** (4.4.0): "Jarvis, …" e botões `jv:` → fila `jarvis_command` → PC do Jarvis (`cerebro/`); ações `jarvis_rotina` e `jarvis_enviar` autenticadas pelo token do dispositivo. |
 | `jair-os-telegram-v4` | Aulas particulares no Telegram + **Central** (`central.ts`): dia unificado, briefings, lembretes, eventos e contas pelo chat, revisão do backlog e autodiagnóstico. Autoteste: `op: central_selftest`. |
 
 Os slugs `-v2/-v3/-v4` foram reaproveitados por causa do limite de funções do plano.

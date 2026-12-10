@@ -172,6 +172,50 @@ Console web com microfone: <http://127.0.0.1:8767>. API: `POST /v1/comando {"tex
 * Ver o que ele não entendeu: `python -m cerebro nao-entendidos` → ensine com `python -m cerebro aprender "frase" "significado"`.
 * Nomes de alunos, escolas e turmas entram no `local.yaml` e passam a enviesar o Whisper automaticamente.
 
+## Jarvis no Telegram (bot do Jair OS)
+
+O Jarvis usa o **bot que o Jair OS já tem**; não há bot novo nem token no PC.
+
+```
+Você no Telegram: "Jarvis, o que eu tenho amanhã?"   (texto ou áudio)
+  → porta de entrada do bot (jair-os-telegram-v8-bootstrap)
+  → fila de computadores do Jair OS (jairo_desktop_tasks, ação jarvis_command)
+  → PC com o Jarvis (pareado como mais um computador) → Cérebro
+  → resposta no chat, com botões ✅ Sim / ✖️ Não quando ele pede confirmação
+```
+
+- Só mensagens que **começam com "Jarvis"** (ou `/jarvis`) vão para ele; o resto do bot continua igual.
+- Áudio funciona: o Jair OS já transcreve no computador; se a fala começa com "Jarvis", segue para cá.
+- Se nenhum PC com o Jarvis deu sinal nos últimos 5 minutos, o bot avisa que ele está desligado.
+- **Rotina:** "o que eu tenho amanhã", "minha agenda de sexta" e "bom dia" leem a visão do dia da Central
+  do Jair OS (Google Agenda, aulas do ProfGestor, tarefas com prazo, contas). O "bom dia" usa o resumo da
+  manhã, que inclui e-mails importantes e Classroom. Por voz ele fala um resumo; no Telegram vem o texto
+  completo. Tarefas e alunos continuam pelo conector do Jair OS (`JOS_MCP_URL`).
+- **Lembretes** criados por voz também chegam no Telegram.
+
+### Ligar (uma vez por PC)
+
+1. Peça um código de pareamento do Jair OS (vale 30 minutos).
+2. No PC do Jarvis: `python -m cerebro telegram parear ABCD-1234`
+   As credenciais do dispositivo ficam em `~/.jos-cerebro/dispositivo_jarvis.json`. **Nunca vão para o Git**
+   (este repositório é público). Para desligar o acesso, revogue o dispositivo no Jair OS.
+3. Pronto: o serviço que já roda o Jarvis (`python -m cerebro servir`, iniciado pelo instalador) passa a
+   atender o Telegram sozinho. Para rodar só o Telegram: `python -m cerebro telegram rodar`.
+
+Conferir: `python -m cerebro telegram status`, `python -m cerebro telegram rotina --amanha`.
+
+### Mandar mensagens ao Jair (função reutilizável)
+
+```python
+from cerebro.telegram import enviar_telegram
+enviar_telegram("Resumo do dia: …")
+enviar_telegram("Posso publicar?", botoes=[("✅ Sim", "sim"), ("✖️ Não", "não")])
+```
+
+Pela linha de comando: `python -m cerebro telegram enviar "texto"`. Usa o dispositivo pareado (a porta de
+entrada envia pelo bot do Jair OS). Fora do Jair OS, aceita `JARVIS_TELEGRAM_TOKEN` + `JARVIS_TELEGRAM_CHAT_ID`
+como variáveis de ambiente. Os botões respondem como se você tivesse digitado "Jarvis, <texto>".
+
 ## O que ele faz (60 habilidades)
 
 | Domínio | Exemplos |

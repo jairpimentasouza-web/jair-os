@@ -24,6 +24,7 @@ from ..texto.basico import dobrar
 from ..texto.numeros import numeros_em, ordinal
 from . import calculo
 from .base import Passo, Plano, PrecisaSlot, ResultadoPasso
+from .rotina import agenda_falada, tarefas_faladas
 
 
 @dataclass
@@ -36,6 +37,11 @@ class Ambiente:
     rng: random.Random = field(default_factory=random.Random)
     relogio: Callable[[], datetime] = datetime.now
     ao_aprender: Optional[Callable[[], None]] = None
+    rotina: Any = None                  # Central do Jair OS (visão do dia); None = sem acesso
+
+    @property
+    def tem_rotina(self) -> bool:
+        return bool(self.rotina is not None and getattr(self.rotina, "configurado", False))
 
     @property
     def agora(self) -> datetime:
@@ -321,7 +327,29 @@ def agenda_consultar(h, hip, fala, amb):
     t = v.extra.get("tempo") if v else None
     if t is None:
         t = tempo_mod.Tempo(inicio=amb.agora, granularidade="dia")
+    deslocamento = (t.inicio.date() - amb.agora.date()).days
+    if amb.tem_rotina and t.granularidade != "semana" and -1 <= deslocamento <= 14:
+        return _plano_rotina(h, amb, deslocamento, "view", t.descrever(amb.agora),
+                             lambda txt, desc: agenda_falada(txt, desc))
     return Plano(h.id, [Passo("desktop", "open_url", {"url": _url_agenda(t)}, "Abrir agenda")], 0, _ack(h, hip, amb))
+
+
+def _plano_rotina(h, amb, deslocamento: int, modo: str, desc: str, falar) -> Plano:
+    """Lê a visão do dia na Central do Jair OS; fala um resumo e guarda o texto completo em ``detalhe``."""
+    dados: Dict[str, Any] = {}
+
+    def buscar(ex):
+        return {"ok": True, "texto": amb.rotina.dia(deslocamento, modo)}
+
+    def resumo(res):
+        txt = str((res[-1].resultado or {}).get("texto") or "") if res and res[-1].ok else ""
+        if not txt:
+            return None
+        dados["detalhe"] = txt
+        return falar(txt, desc)
+    return Plano(h.id, [Passo("funcao", "rotina_do_dia", {"deslocamento": deslocamento, "modo": modo},
+                              "Ler a agenda no Jair OS", buscar)], 0, "Vou conferir sua agenda de %s." % desc,
+                 resumir=resumo, dados=dados)
 
 
 @construtor("agenda_criar")
@@ -671,6 +699,12 @@ def financeiro_registrar(h, hip, fala, amb):
 @construtor("briefing")
 def briefing(h, hip, fala, amb):
     agora = amb.agora
+    if amb.tem_rotina:
+        def falar(txt, _desc):
+            return "%s, %s! Hoje é %s. %s%s" % (saudacao_do_horario(agora), amb.nome_usuario, data_falada(agora),
+                                                agenda_falada(txt, "hoje"), tarefas_faladas(txt))
+        modo = "evening" if agora.hour >= 18 else "morning"
+        return _plano_rotina(h, amb, 0, modo, "hoje", falar)
     passos = [_acao_jos("jair_os_tarefas", {"limite": 25}, "Tarefas abertas"),
               _acao_jos("jair_os_status_operacional", {}, "Status do JOS")]
 

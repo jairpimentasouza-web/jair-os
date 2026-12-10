@@ -55,6 +55,7 @@ class Resposta:
     aguardando: bool = False         # espera resposta (sem palavra de despertar)
     dormir: bool = False
     fala_inicial: str = ""
+    detalhe: str = ""                # texto longo para tela/Telegram (ex.: a visão do dia); não é falado
 
     def json(self) -> Dict[str, Any]:
         return {k: v for k, v in self.__dict__.items()}
@@ -85,7 +86,7 @@ class Sessao:
 class Cerebro:
     def __init__(self, config: Optional[Config] = None, lexico: Optional[Lexico] = None, desktop=None, jos=None,
                  llm: Any = "auto", relogio: Optional[Callable[[], datetime]] = None, semente: Optional[int] = None,
-                 usar_cache: bool = True) -> None:
+                 usar_cache: bool = True, rotina: Any = "auto") -> None:
         self.config = config or Config.carregar()
         cfg = self.config
         self.relogio = relogio or datetime.now
@@ -102,8 +103,11 @@ class Cerebro:
         self.politica = Politica(permitir_r4=cfg.permitir_r4)
         self.auditoria = Auditoria(cfg.arquivo_auditoria)
         self.lembretes = AgendaLembretes(cfg.arquivo_lembretes)
+        if rotina == "auto":
+            rotina = self._rotina_padrao()
+        self.rotina = rotina
         self.amb = Ambiente(self.lexico, self.motor, self.llm, self.lembretes, cfg.nome_usuario, self.rng,
-                            self.relogio, ao_aprender=self._reconstruir_normalizador)
+                            self.relogio, ao_aprender=self._reconstruir_normalizador, rotina=rotina)
         self.sessoes: Dict[str, Sessao] = {}
         self._trava = threading.RLock()  # voz e API podem chamar ao mesmo tempo
         self._log_nao_entendidos = cfg.arquivo_nao_entendidos
@@ -131,6 +135,18 @@ class Cerebro:
         # Sem conector configurado, usa o cliente real mesmo assim: ele responde
         # "conector do JOS não configurado" em vez de fingir que a tarefa foi criada.
         return ClienteJOS(cfg.jos_mcp_url, cfg.jos_mcp_token)
+
+    def _rotina_padrao(self):
+        """Central do Jair OS, se este PC estiver pareado como dispositivo do Jarvis."""
+        if self.config.modo_jos == "simulado":
+            return None
+        try:
+            from .execucao.rotina import RotinaJOS
+            from .telegram.fila import cliente_padrao
+            r = RotinaJOS(cliente_padrao(self.config.pasta))
+            return r if r.configurado else None
+        except Exception:  # noqa: BLE001
+            return None
 
     def _reconstruir_normalizador(self) -> None:
         self.norm.reconstruir()
@@ -494,6 +510,7 @@ class Cerebro:
         r.execucao = [x.json() for x in res]
         r.fala_inicial = plano.fala
         r.dormir = plano.dormir
+        r.detalhe = str(plano.dados.get("detalhe") or "") if isinstance(plano.dados, dict) else ""
         return r
 
     def _resposta(self, falar: str, estado: str, hip: Optional[Hipotese], fala: Fala, hips: List[Hipotese],
