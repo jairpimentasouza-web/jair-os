@@ -4,6 +4,21 @@
 # têm aliases próprios; aqui ficam os erros que atrapalham a frase inteira.
 
 correcoes:
+  # Música (gêneros como o Whisper costuma escrever)
+  pos punk: post punk
+  post pank: post punk
+  poste punk: post punk
+  pos pank: post punk
+  pospunk: post punk
+  postpunk: post punk
+  lo fi: lofi
+  low fi: lofi
+  lou fai: lofi
+  low fai: lofi
+  xu gueize: shoegaze
+  chu gueize: shoegaze
+  nil uei: new wave
+  niu weive: new wave
   # Assistente
   jairo s: jair os
   jairo es: jair os

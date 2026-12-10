@@ -20,11 +20,12 @@ from ..dialogo.respostas import (data_falada, escolher, hora_falada, numero_fala
 from ..nlu.modelo import Habilidade, Hipotese, Valor
 from ..nlu.slots import limpar_livre
 from ..texto import tempo as tempo_mod
-from ..texto.basico import dobrar
+from ..texto.basico import dobrar, restaurar_acentos
 from ..texto.numeros import numeros_em, ordinal
 from . import calculo
 from .base import Passo, Plano, PrecisaSlot, ResultadoPasso
 from .rotina import agenda_falada, tarefas_faladas
+from .email import email_ditado, separar_assunto
 
 
 @dataclass
@@ -42,6 +43,9 @@ class Ambiente:
     @property
     def tem_rotina(self) -> bool:
         return bool(self.rotina is not None and getattr(self.rotina, "configurado", False))
+    email: Any = None                      # ServicoEmail (Gmail SMTP/IMAP) ou None
+    maquina: str = ""                      # este computador: imac | asus
+    encaminhar: Optional[Callable[[str, str], Any]] = None  # (máquina, pedido) → manda o pedido a outro PC
 
     @property
     def agora(self) -> datetime:
@@ -314,6 +318,95 @@ def responder_pergunta(h, hip, fala, amb):
                  "Vou pesquisar isso para você.")
 
 
+# ====================================================================== música
+GENEROS = ["post punk", "punk", "rock", "rock nacional", "indie", "jazz", "blues", "lofi", "mpb", "samba", "bossa nova",
+           "pagode", "funk", "sertanejo", "forro", "rap", "hip hop", "trap", "reggae", "metal", "heavy metal", "grunge",
+           "eletronica", "musica eletronica", "house", "techno", "classica", "musica classica", "gospel", "shoegaze",
+           "new wave", "darkwave", "synthpop", "dream pop", "soul", "rnb", "r&b", "pop", "pop rock", "axe", "choro",
+           "musica ambiente", "ambient", "piano", "instrumental", "trilha sonora", "anos 80", "anos 90", "flashback",
+           "chillout", "chill", "kpop", "jpop", "country", "folk", "musica de meditacao", "ruido branco", "chuva"]
+_MAQUINAS = {"imac": "imac", "mac": "imac", "macintosh": "imac", "computador da sala": "imac",
+             "asus": "asus", "notebook": "asus", "laptop": "asus", "windows": "asus"}
+_RX_MAQUINA = re.compile(r"\s*\b(?:no|na|do|pelo|pela|la no|ali no)\s+(?:meu\s+|o\s+)?(%s)\b" % "|".join(
+    sorted(map(re.escape, _MAQUINAS), key=len, reverse=True)))
+_VOLUMES = [(r"(?:bem baixinho|bem baixo|no minimo|volume minimo|quase sem som)", 10),
+            (r"(?:baixinho|baixo|reduzido|mais baixo|volume baixo|devagarinho|suave|suavezinho)", 20),
+            (r"(?:medio|moderado|normal)", 40), (r"(?:alto|altao|no talo|no maximo|bem alto|volume alto)", 75)]
+_RX_VOLUME = re.compile(r"\s*\b(?:(?:no|com|em|num|a|o)\s+)?(?:(?:o|um)\s+)?(?:volume|som)\s+(?:no\s+|em\s+|a\s+)?(?:(\d{1,3})(?:\s*(?:%|por cento))?|("
+                        + "|".join(v for v, _ in _VOLUMES) + r"))\b|\s*\b(bem baixinho|baixinho|bem baixo|bem alto|no talo)\b")
+_RX_PROPOSITO = re.compile(r"\b(?:para|pra|pro)\s+(dormir|relaxar|estudar|trabalhar|focar|concentrar|ler|malhar|treinar|correr|meditar|cozinhar|limpar a casa|acordar)\b")
+
+
+def maquina_local(cfg_valor: str = "auto") -> str:
+    v = (cfg_valor or "auto").lower()
+    if v != "auto":
+        return v
+    import platform
+    return "imac" if platform.system() == "Darwin" else "asus"
+
+
+def analisar_musica(consulta: str) -> Dict[str, Any]:
+    """"um post punk para dormir no volume baixo no imac" → busca, volume, máquina e se é gênero."""
+    q = " " + re.sub(r"[-_/]+", " ", dobrar(consulta)) + " "
+    maquina = None
+    m = _RX_MAQUINA.search(q)
+    if m:
+        maquina = _MAQUINAS[m.group(1)]
+        q = q[:m.start()] + " " + q[m.end():]
+    volume = None
+    m = _RX_VOLUME.search(q)
+    if m:
+        if m.group(1):
+            volume = max(0, min(100, int(m.group(1))))
+        else:
+            palavra = m.group(2) or m.group(3) or ""
+            volume = next((n for rx, n in _VOLUMES if re.fullmatch(rx, palavra)), 20)
+        q = q[:m.start()] + " " + q[m.end():]
+    q = re.sub(r"\s+(?:e|com|no|na)\s*$", "", re.sub(r"\s+", " ", q).strip())
+    q = re.sub(r"^(?:um|uma|uns|umas|o|a|os|as|algum|alguma|qualquer)\s+", "", q)
+    q = re.sub(r"^(?:som|musica|musicas|cancao|playlist)\s+(?:de|do|da)?\s*", "", q).strip() or q
+    proposito = _RX_PROPOSITO.search(q)
+    nucleo = _RX_PROPOSITO.sub("", q).strip()
+    genero = nucleo in GENEROS or any(nucleo == "%s %s" % (a, g) for g in GENEROS for a in ("um", "uma", "musica", "som"))
+    busca = q
+    if genero or (proposito and len(nucleo.split()) <= 2):
+        busca = "%s playlist%s" % (nucleo or "musica", (" para " + proposito.group(1)) if proposito else "")
+    return {"busca": busca.strip(), "falar": restaurar_acentos(q, consulta), "volume": volume, "maquina": maquina, "genero": bool(genero)}
+
+
+@construtor("youtube_tocar")
+def youtube_tocar(h, hip, fala, amb):
+    bruto = _com_acentos(hip, "musica", fala) or str(_val(hip, "musica", padrao=""))
+    a = analisar_musica(bruto)
+    if not a["busca"]:
+        raise PrecisaSlot("musica", "O que você quer ouvir?", "consulta")
+    aqui = amb.maquina or maquina_local()
+    alvo = a["maquina"]
+    nome_alvo = {"imac": "iMac", "asus": "Asus"}.get(alvo or "", alvo or "")
+    if alvo and alvo != aqui:
+        if amb.encaminhar is None:
+            return Plano(h.id, [], 0, "Daqui do %s eu ainda não alcanço o %s. Peça direto no Jarvis do %s, ou repita sem "
+                                     "dizer o computador que eu toco aqui." % (
+                                         {"imac": "iMac", "asus": "Asus"}.get(aqui, aqui), nome_alvo, nome_alvo),
+                         dados={"dispositivo": alvo, "musica": a})
+
+        def enviar(ex):
+            return amb.encaminhar(alvo, _frase_original(fala))
+        return Plano(h.id, [Passo("funcao", "encaminhar", {"maquina": alvo, "pedido": _frase_original(fala)},
+                                  "Mandar para o " + nome_alvo, enviar)], 1,
+                     "Mandei para o %s: %s%s." % (nome_alvo, a["falar"], " com volume baixo" if (a["volume"] or 100) <= 25 else ""),
+                     dados={"dispositivo": alvo, "musica": a})
+    passos = []
+    if a["volume"] is not None:
+        passos.append(Passo("desktop", "system_volume", {"level": a["volume"]}, "Ajustar o volume"))
+    passos.append(Passo("desktop", "youtube_play", {"query": a["busca"], "session": "jair-personal"}, "Tocar no YouTube"))
+    vol = ""
+    if a["volume"] is not None:
+        vol = " no volume %s" % ("baixinho" if a["volume"] <= 25 else "%d" % a["volume"])
+    fala_ = escolher(["Colocando %s%s.", "Tocando %s no YouTube%s.", "Já vai tocar %s%s."], amb.rng) % (a["falar"], vol)
+    return Plano(h.id, passos, 1 if a["volume"] is not None else 0, fala_, dados={"musica": a})
+
+
 # ====================================================================== google
 def _url_agenda(t: tempo_mod.Tempo) -> str:
     d = t.inicio
@@ -367,24 +460,135 @@ def agenda_criar(h, hip, fala, amb):
     return Plano(h.id, [Passo("desktop", "open_url", {"url": url}, "Abrir evento preenchido")], 1, _ack(h, hip, amb))
 
 
-@construtor("gmail_escrever")
-def gmail_escrever(h, hip, fala, amb):
+def _com_acentos(hip: Hipotese, nome: str, fala) -> str:
+    """Valor de um slot de texto com os acentos e maiúsculas que a pessoa (ou o Whisper) usou."""
+    v = hip.slots.get(nome)
+    if v is None or v.valor in (None, ""):
+        return ""
+    if "original" not in v.extra:
+        original = getattr(fala, "original", "")
+        v.extra["original"] = _trecho_no_original(str(v.valor), original) or restaurar_acentos(str(v.valor), original)
+    return str(v.extra["original"])
+
+
+def _trecho_no_original(trecho: str, original: str) -> str:
+    """Acha o trecho (já normalizado) na frase original e devolve-o com acentos e pontuação."""
+    alvo = re.findall(r"\w+", dobrar(trecho))
+    if not alvo or not original:
+        return ""
+    palavras = [(m.start(), m.end(), dobrar(m.group(0))) for m in re.finditer(r"\w+", original)]
+    n = len(alvo)
+    for i in range(len(palavras) - n, -1, -1):  # o texto livre costuma estar no fim da frase
+        if [p[2] for p in palavras[i:i + n]] == alvo:
+            fim = palavras[i + n - 1][1]
+            m = re.match(r"[.!?…]+", original[fim:])
+            return original[palavras[i][0]:fim + (m.end() if m else 0)].strip()
+    return ""
+
+
+_RX_DOMINIO_DITADO = re.compile(r"^arroba\s+\S+(?:\s+ponto\s+\S+)*\s*(?:(?:dizendo|falando|que|sobre|avisando|"
+                                r"perguntando|pedindo|com o texto|escrito)\b\s*)?", re.I)
+
+
+def _separar_ditado(hip: Hipotese, fala) -> str:
+    """"para rafa | arroba gmail ponto com dizendo X": junta o endereço ao destinatário e devolve só X."""
+    texto = _com_acentos(hip, "texto", fala)
+    m = _RX_DOMINIO_DITADO.match(texto)
     dest = hip.slots.get("destinatario")
-    email = ""
-    nome = ""
+    if not m or dest is None or dest.entidade is not None:
+        return texto
+    endereco = email_ditado("%s %s" % (dest.valor, m.group(0)))
+    if endereco:
+        dest.valor = endereco
+    return texto[m.end():].strip()
+
+
+def _destinatario(hip: Hipotese, fala) -> Dict[str, str]:
+    dest = hip.slots.get("destinatario")
+    nome, email = "", ""
     if dest is not None:
         if dest.entidade is not None:
             email = str(dest.entidade.dados.get("email") or "")
             nome = dest.entidade.nome
         else:
-            m = re.search(r"[\w.+-]+@[\w-]+\.[\w.]+", str(dest.valor))
-            email = m.group(0) if m else ""
-            nome = str(dest.valor)
-    corpo = str(_val(hip, "texto", padrao=""))
-    assunto = corpo[:60] if corpo else ""
-    url = "https://mail.google.com/mail/?view=cm&fs=1&to=%s&su=%s&body=%s" % (quote(email), quote(assunto), quote(corpo))
-    fala_ = "Abri um rascunho para %s no Gmail. Revise e envie." % (nome or email or "o destinatário")
-    return Plano(h.id, [Passo("desktop", "open_url", {"url": url}, "Abrir rascunho do Gmail")], 1, fala_)
+            nome = str(dest.valor or "")
+            email = email_ditado(nome) or (email_ditado(getattr(fala, "original", "")) if "@" in nome else "")
+    ditado = hip.slots.get("destinatario_email")
+    if not email and ditado is not None:
+        email = email_ditado(str(ditado.valor))
+    if not email:
+        email = email_ditado(getattr(fala, "original", "")) or email_ditado(getattr(fala, "texto", ""))
+    if email and (not nome or "@" in nome or "arroba" in nome):
+        nome = email
+    return {"nome": nome, "email": email}
+
+
+@construtor("gmail_escrever")
+def gmail_escrever(h, hip, fala, amb):
+    corpo = _separar_ditado(hip, fala)
+    d = _destinatario(hip, fala)
+    nome, email = d["nome"], d["email"]
+    original = getattr(fala, "original", "")
+    if email and email in original.lower():  # endereço escrito: o texto é o que vem depois dele
+        depois = original[original.lower().index(email) + len(email):]
+        corpo = re.sub(r"^[\s,:;-]*(?:(?:dizendo|falando|que|sobre|avisando|perguntando|pedindo|com o texto|escrito)\b[\s,:]*)?",
+                       "", depois, flags=re.I).strip() or corpo
+    if nome and nome != email and nome == nome.lower():
+        nome = nome.title()
+    partes = separar_assunto(corpo)
+    servico = amb.email
+    if servico is None or not servico.configurado:
+        url = "https://mail.google.com/mail/?view=cm&fs=1&to=%s&su=%s&body=%s" % (
+            quote(email), quote(partes["assunto"]), quote(partes["corpo"]))
+        fala_ = "Abri um rascunho para %s no Gmail. Revise e envie." % (nome or email or "o destinatário")
+        return Plano(h.id, [Passo("desktop", "open_url", {"url": url}, "Abrir rascunho do Gmail")], 1, fala_)
+    # Envio de verdade: precisa de endereço e texto; sempre confirma (R3).
+    if not email:
+        quem = nome or "essa pessoa"
+        raise PrecisaSlot("destinatario_email", "Não tenho o e-mail de %s. Qual é o endereço? Pode ditar, "
+                          "por exemplo: rafa arroba gmail ponto com." % quem, "email")
+    if not partes["corpo"]:
+        raise PrecisaSlot("texto", "O que eu escrevo no e-mail para %s?" % (nome or email))
+    para_falar = nome if nome == email else "%s, %s" % (nome, email)
+
+    def enviar(ex):
+        return servico.enviar(email, partes["assunto"], partes["corpo"])
+
+    confirmacao = 'Vou enviar um e-mail para %s. Assunto: %s. Texto: "%s". Confirma o envio?' % (
+        para_falar, partes["assunto"], partes["corpo"].rstrip(". "))
+    return Plano(h.id, [Passo("funcao", "email_enviar", {"para": email, "assunto": partes["assunto"], "corpo": partes["corpo"]},
+                              "Enviar e-mail", enviar)],
+                 3, "Enviando o e-mail.", confirmacao=confirmacao,
+                 resumir=lambda res: "E-mail enviado para %s." % (nome or email),
+                 dados={"email": {"para": email, "nome": nome, **partes}})
+
+
+@construtor("gmail_ler")
+def gmail_ler(h, hip, fala, amb):
+    servico = amb.email
+    if servico is None or not servico.configurado:
+        return Plano(h.id, [Passo("desktop", "open_url", {"url": "https://mail.google.com/mail/u/0/#search/is%3Aunread+in%3Ainbox"},
+                                  "Abrir e-mails não lidos")], 0, "Abrindo seus e-mails não lidos no Gmail.")
+
+    def ler(ex):
+        return servico.nao_lidos(3)
+
+    def resumo(res):
+        r = res[-1].resultado if res else {}
+        total = int((r or {}).get("total") or 0)
+        if not total:
+            return "Nenhum e-mail novo. Caixa de entrada em dia."
+        itens = (r or {}).get("itens") or []
+        abre = "Você tem %s e-mail%s não lido%s." % (numero_falado(total), "" if total == 1 else "s", "" if total == 1 else "s")
+        frases = []
+        for i in itens[:3]:
+            de = re.sub(r"\s*<.*?>", "", i.get("de") or "alguém").strip()
+            assunto = (i.get("assunto") or "sem assunto").strip()
+            frases.append("%s: %s" % (de, assunto[:80]))
+        rotulo = " O mais recente é de " if len(frases) == 1 else " Os mais recentes: "
+        return abre + rotulo + "; ".join(frases) + "."
+    return Plano(h.id, [Passo("funcao", "email_nao_lidos", {}, "Ler e-mails não lidos", ler)], 0,
+                 "Vou ver seus e-mails.", resumir=resumo)
 
 
 def _turma_id(ex, turma: Valor) -> Dict[str, str]:

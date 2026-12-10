@@ -21,6 +21,7 @@ class SlotDef:
     fonte: str = "captura"          # captura | frase
     livre_se_falhar: bool = False   # entidade não achada vira texto livre
     fonte_alternativa: str = ""     # "frase": usa a frase toda se a captura vier vazia
+    rejeitar: str = ""              # regex: texto livre que casar com ela não serve para este slot
 
     @classmethod
     def de(cls, nome: str, d: Optional[dict]) -> "SlotDef":
@@ -28,7 +29,7 @@ class SlotDef:
         return cls(nome=nome, tipo=str(d.get("tipo", "texto")), obrigatorio=bool(d.get("obrigatorio", False)),
                    pergunta=str(d.get("pergunta", "")), padrao=d.get("padrao"), fonte=str(d.get("fonte", "captura")),
                    livre_se_falhar=bool(d.get("livre_se_falhar", False)),
-                   fonte_alternativa=str(d.get("fonte_alternativa", "")))
+                   fonte_alternativa=str(d.get("fonte_alternativa", "")), rejeitar=str(d.get("rejeitar", "")))
 
 
 @dataclass

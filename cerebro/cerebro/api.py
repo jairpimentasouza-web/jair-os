@@ -1,12 +1,14 @@
 """API HTTP local do Cérebro (FastAPI). Escuta só em 127.0.0.1 por padrão.
 
-    GET  /                 console web (texto + microfone)
+    GET  /                 interface do cérebro (animação, voz, microfone, confirmações)
+    GET  /classico         console web simples (texto + microfone)
     GET  /v1/saude         estado dos executores e do léxico
     GET  /v1/habilidades   catálogo de habilidades
     POST /v1/entender      {"texto"} → hipóteses (não executa)
     POST /v1/comando       {"texto", "sessao"?, "executar"?} → resposta falada + execução
     POST /v1/audio         arquivo de áudio (webm/ogg/wav/m4a) → transcrição + comando
-    WS   /v1/conversa      {"texto"} ↔ respostas; também recebe lembretes
+    POST /v1/falar         {"texto"} → MP3 com a voz neural (a interface toca e anima o cérebro)
+    WS   /v1/conversa      {"texto"} ↔ respostas; também recebe lembretes e o estado do ouvido
 
 Com ``com_telegram`` e o PC pareado ao Jair OS, sobe junto o agente que atende "Jarvis, …" no
 bot do Jair OS e manda os lembretes também para o Telegram.
@@ -22,8 +24,17 @@ from typing import Any, Dict, List, Set
 
 from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, Response
 from pydantic import BaseModel, Field
+
+
+from pathlib import Path
+
+PAGINA_CEREBRO = Path(__file__).resolve().parent / "web" / "cerebro.html"
+
+
+class PedidoFala(BaseModel):
+    texto: str = Field(..., min_length=1, max_length=1500)
 
 
 class PedidoTexto(BaseModel):
@@ -89,13 +100,27 @@ def criar_app(cerebro, com_voz: bool = True, com_ouvido: bool = False, microfone
                 estado["stt"] = TranscritorWhisper(cfg.modelo_stt, computacao=cfg.computacao_stt, termos=cerebro.lexico.hotwords())
             rapido = TranscritorWhisper(cfg.modelo_stt_despertar, computacao=cfg.computacao_stt,
                                         termos=["Jarvis", "Jair"]) if cfg.modelo_stt_despertar else None
-            voz = criar_voz(cfg.voz_tts, cfg.voz_say, cfg.velocidade_fala, cfg.modelo_piper)
+            voz = criar_voz(cfg.voz_tts, cfg.voz_say, cfg.velocidade_fala, cfg.modelo_piper, cfg.voz_neural, cfg.velocidade_neural)
 
             def registro(msg: str) -> None:
                 transmitir({"tipo": "voz", "texto": msg})
 
+            def ao_estado(e: str, nivel=None) -> None:
+                transmitir({"tipo": "cerebro", "estado": e, "nivel": nivel})
+
+            def ao_resposta(t, r) -> None:
+                transmitir({"tipo": "resposta_voz", "transcricao": t.texto, "confianca": round(t.confianca, 3), **r.json()})
+
+            if hasattr(voz, "ao_falar"):
+                def ao_falar(pcm, taxa) -> None:
+                    passo = max(1, int(taxa * 0.05))
+                    niveis = [round(float(abs(pcm[i:i + passo]).mean()) * 6, 3) for i in range(0, len(pcm), passo)]
+                    transmitir({"tipo": "fala", "passo": 0.05, "niveis": niveis[:1200]})
+                voz.ao_falar = ao_falar
+
             a = AssistenteVoz(cerebro, estado["stt"], voz, None, cfg.janela_conversa_s, sessao="voz",
-                              registro=registro, transcritor_rapido=rapido, bips=False)
+                              registro=registro, transcritor_rapido=rapido, bips=False,
+                              ao_estado=ao_estado, ao_resposta=ao_resposta)
             ouvido["assistente"] = a
             ouvido["ativo"] = True
             transmitir({"tipo": "estado", "texto": "Ouvindo. Diga \"Jarvis…\""})
@@ -147,8 +172,26 @@ def criar_app(cerebro, com_voz: bool = True, com_ouvido: bool = False, microfone
         return estado["stt"]
 
     @app.get("/", response_class=HTMLResponse)
+    def pagina_cerebro() -> str:
+        try:
+            return PAGINA_CEREBRO.read_text(encoding="utf-8")
+        except OSError:
+            return CONSOLE
+
+    @app.get("/classico", response_class=HTMLResponse)
     def console() -> str:
         return CONSOLE
+
+    @app.post("/v1/falar")
+    async def falar(p: PedidoFala, _: None = Depends(auth)) -> Response:
+        """Voz neural para a interface; 503 quando não há internet (a página usa a voz do navegador)."""
+        from .voz.tts import gerar_mp3
+        cfg = cerebro.config
+        try:
+            dados = await asyncio.wait_for(gerar_mp3(p.texto, cfg.voz_neural, cfg.velocidade_neural), 10)
+        except Exception as e:  # noqa: BLE001
+            raise HTTPException(503, "voz neural indisponível: %s" % type(e).__name__)
+        return Response(dados, media_type="audio/mpeg", headers={"cache-control": "no-store"})
 
     @app.get("/v1/saude")
     def saude(_: None = Depends(auth)) -> Dict[str, Any]:
@@ -159,6 +202,9 @@ def criar_app(cerebro, com_voz: bool = True, com_ouvido: bool = False, microfone
         ag = telegram.get("agente")
         e["telegram"] = {"ativo": ag is not None, "atendidos": ag.atendidos if ag else 0, "erro": telegram["erro"]}
         e["rotina"] = bool(getattr(cerebro, "rotina", None))
+        e["usuario"] = cerebro.config.nome_usuario
+        e["jos_configurado"] = bool(getattr(cerebro.jos, "configurado", False))
+        e["voz_neural"] = cerebro.config.voz_neural
         return e
 
     @app.get("/v1/habilidades")
