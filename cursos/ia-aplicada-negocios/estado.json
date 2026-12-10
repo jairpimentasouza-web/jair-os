@@ -201,10 +201,10 @@
     "A153",
     "A154",
     "A155",
-    "A157"
+    "A157",
+    "A158"
   ],
   "fila": [
-    "A158",
     "A159",
     "A160",
     "A161",
@@ -251,10 +251,10 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A157",
-    "titulo": "Limites de custo e de ação",
-    "duracao": "2:30",
-    "qa": "93,1%",
+    "id": "A158",
+    "titulo": "Quando não usar agente",
+    "duracao": "2:15",
+    "qa": "98,5%",
     "data": "2026-12-10"
   },
   "drive_pendente": [
@@ -294,7 +294,8 @@
     "A153",
     "A154",
     "A155",
-    "A157"
+    "A157",
+    "A158"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -511,6 +512,7 @@
     "A154: juntar no Asus com juntar_videos.ps1 A154 3 6698483 'M*dulo 4*' 'A154 - Planejamento e verificacao'",
     "A155: juntar no Asus com juntar_videos.ps1 A155 3 6609424 'M*dulo 4*' 'A155 - Aprovacao humana nos pontos de risco'",
     "A156 (Agentes no n8n): demonstração do nó AI Agent no n8n → fila_tela (gravação de tela real no Asus).",
-    "A157: juntar no Asus com juntar_videos.ps1 A157 3 7379023 'M*dulo 4*' 'A157 - Limites de custo e de acao'"
+    "A157: juntar no Asus com juntar_videos.ps1 A157 3 7379023 'M*dulo 4*' 'A157 - Limites de custo e de acao'",
+    "A158: juntar no Asus com juntar_videos.ps1 A158 3 6811208 'M*dulo 4*' 'A158 - Quando nao usar agente'"
   ]
 }
