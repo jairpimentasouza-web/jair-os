@@ -251,7 +251,9 @@ class Motor:
         for h in hips:
             if h.intencao not in melhor or h.confianca > melhor[h.intencao].confianca:
                 melhor[h.intencao] = h
-        return sorted(melhor.values(), key=lambda h: -h.confianca)
+        # Empate: vence a frase que casou com palavras do próprio padrão, não com um nome de entidade
+        # ("bota um som" é música, não o ajuste "Som"; "para a música" é pausar, não o app Música).
+        return sorted(melhor.values(), key=lambda h: (-h.confianca, sum(1 for v in h.slots.values() if v.entidade is not None)))
 
     def _gramatica(self, fala: Fala, contexto: Optional[Contexto], agora: Optional[datetime]) -> List[Hipotese]:
         texto = fala.texto

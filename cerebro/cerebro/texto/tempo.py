@@ -136,7 +136,7 @@ def extrair(texto: str, agora: Optional[datetime] = None) -> Optional[Tempo]:
                      granularidade="minuto", trechos=[(m.start(), m.end())], tem_hora=True, texto=m.group(0))
 
     # Semana
-    m = re.search(r"\b(?:(?:na|a|essa|esta|nessa|nesta)\s+)?(semana que vem|proxima semana|essa semana|esta semana|nessa semana|nesta semana|fim de semana|final de semana)\b", texto)
+    m = re.search(r"\b(?:(?:na|a|essa|esta|nessa|nesta)\s+)?(semana que vem|proxima semana|essa semana|esta semana|nessa semana|nesta semana|dessa semana(?! que vem)|desta semana(?! que vem)|da semana(?! que vem)|fim de semana|final de semana)\b", texto)
     if m:
         alvo = m.group(1)
         if "fim" in alvo or "final" in alvo:

@@ -51,6 +51,8 @@
   padroes:
     - "{v:aumentar} [{art}] [volume|som|audio|musica] [um pouco|um pouquinho|mais|bastante|tudo]"
     - "(volume|som) (mais alto|mais forte|no talo|no maximo|para cima|pra cima)"
+    - "[o|a] [som|volume|musica|audio|isso|video] (esta|ta|tá) (muito|bem|meio|um pouco|tao) (baixo|baixinho|fraco|baixa) [aumenta|sobe|aumenta ai|sobe ai|aumenta isso]"
+    - "(nao|nao to|nao estou|nao da pra|nao consigo) (ouvindo|escutando|ouvir|escutar) [nada|direito|a musica|o som|o video] [aumenta|sobe]"
     - "{v:aumentar} [{art}] (volume|som|audio) [em] {delta:num} [%|porcento|por cento|pontos]"
   exemplos: [aumenta o volume, sobe o som, mais alto, aumenta um pouco, volume mais alto, aumenta o volume em 20]
   slots:
@@ -66,6 +68,7 @@
   padroes:
     - "{v:diminuir} [{art}] [volume|som|audio|musica] [um pouco|um pouquinho|mais|bastante]"
     - "(volume|som) (mais baixo|mais fraco|para baixo|pra baixo|baixinho)"
+    - "[o|a] [som|volume|musica|audio|isso|video] (esta|ta|tá) (muito|bem|meio|um pouco|tao|alto) (alto|alta|forte|altao|demais) [abaixa|baixa|diminui|abaixa ai]"
     - "{v:diminuir} [{art}] (volume|som|audio) [em] {delta:num} [%|porcento|por cento|pontos]"
   exemplos: [abaixa o volume, baixa o som, mais baixo, diminui um pouco, abaixa o volume em 20]
   slots:
@@ -242,7 +245,8 @@
   risco: R0
   padroes:
     - "{v:pausar} [{art}] (musica|video|som|youtube|reproducao|isso|clipe|playlist)"
-    - "(pausa|pause|da pause|da um pause|pausar)"
+    - "(pausa|pause|da pause|da um pause|pausar|pausa ai|segura ai)"
+    - "(para|pare|parar|para de tocar|desliga|desligar|segura|corta) [{art}] (musica|som|video|youtube|clipe|playlist|isso ai)"
   exemplos: [pausa a musica, para o video, pausa, da um pause]
   slots: {}
   acao:
@@ -256,7 +260,7 @@
   descricao: Continuar a música ou vídeo
   risco: R0
   padroes:
-    - "(continua|continue|retoma|retome|despausa|da play|play|volta a tocar|pode continuar|segue tocando|solta) [{art}] [musica|video|som|clipe]"
+    - "(continua|continue|retoma|retome|despausa|da play|play|volta a tocar|pode continuar|segue tocando|solta) [o|a] [musica|video|som|clipe]"
   exemplos: [continua a musica, da play, volta a tocar, despausa o video]
   slots: {}
   acao:

@@ -378,8 +378,12 @@ def analisar_musica(consulta: str) -> Dict[str, Any]:
 def youtube_tocar(h, hip, fala, amb):
     bruto = _com_acentos(hip, "musica", fala) or str(_val(hip, "musica", padrao=""))
     a = analisar_musica(bruto)
-    if not a["busca"]:
-        raise PrecisaSlot("musica", "O que você quer ouvir?", "consulta")
+    generico = re.sub(r"\b(?:para|pra)\s+tocar\b|\b(?:ai|ali|pra mim|para mim|qualquer|alguma|algum|um|uma)\b", "",
+                      dobrar(a["falar"])).strip()
+    if not a["busca"] or generico in ("", "musica", "musicas", "som", "coisa", "algo", "cancao", "playlist", "video",
+                                      "tocar", "ouvir", "escutar", "para tocar", "pra tocar"):
+        raise PrecisaSlot("musica", "O que você quer ouvir? Pode ser um artista, uma música ou um estilo, tipo post-punk.",
+                          "consulta")
     aqui = amb.maquina or maquina_local()
     alvo = a["maquina"]
     nome_alvo = {"imac": "iMac", "asus": "Asus"}.get(alvo or "", alvo or "")
@@ -543,6 +547,8 @@ def gmail_escrever(h, hip, fala, amb):
         fala_ = "Abri um rascunho para %s no Gmail. Revise e envie." % (nome or email or "o destinatário")
         return Plano(h.id, [Passo("desktop", "open_url", {"url": url}, "Abrir rascunho do Gmail")], 1, fala_)
     # Envio de verdade: precisa de endereço e texto; sempre confirma (R3).
+    if not email and not nome:
+        raise PrecisaSlot("destinatario", "Para quem é o e-mail?", "pessoa")
     if not email:
         quem = nome or "essa pessoa"
         raise PrecisaSlot("destinatario_email", "Não tenho o e-mail de %s. Qual é o endereço? Pode ditar, "

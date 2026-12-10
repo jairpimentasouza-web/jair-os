@@ -130,7 +130,7 @@ kbd{font:11px ui-monospace,monospace;border:1px solid var(--borda);border-radius
     <input id="texto" autocomplete="off" placeholder="Fale com o Jarvis ou digite: “manda um e-mail pra coordenação dizendo…”">
     <button id="enviar">Enviar</button>
   </form>
-  <div class="dica">Diga <b>“Jarvis…”</b> · clique no cérebro ou segure <kbd>Espaço</kbd> para falar · arraste para girar</div>
+  <div class="dica">Diga <b>“Jarvis, …”</b> · ou clique no cérebro / aperte <kbd>Espaço</kbd> e fale direto · arraste para girar</div>
 </div>
 
 <script>
@@ -341,15 +341,15 @@ async function falar(texto){
     const url = URL.createObjectURL(await r.blob());
     const el = new Audio(url); audioAtual = el;
     const c = contexto(); const src = c.createMediaElementSource(el); src.connect(analisador); analisador.connect(c.destination);
-    el.onplay = () => { fonteAtiva = true; definirLocal("falando", 60000); };
-    el.onended = el.onpause = () => { fonteAtiva = false; limparLocal("falando"); URL.revokeObjectURL(url); };
+    el.onplay = () => { fonteAtiva = true; definirLocal("falando", 60000); OUVIDO.calar(); };
+    el.onended = el.onpause = () => { fonteAtiva = false; limparLocal("falando"); URL.revokeObjectURL(url); OUVIDO.retomar(); };
     await el.play();
   } catch (e) {
     try {
       const u = new SpeechSynthesisUtterance(texto); u.lang = "pt-BR"; u.rate = 1.05;
       const vs = speechSynthesis.getVoices(); const pref = vs.find(v => /Francisca|Thalita|Antonio/i.test(v.name)) || vs.find(v => /pt-BR/i.test(v.lang) && /Natural|Neural|Online/i.test(v.name)) || vs.find(v => /pt-BR/i.test(v.lang));
       if (pref) u.voice = pref;
-      u.onstart = () => definirLocal("falando", 60000); u.onend = () => limparLocal("falando");
+      u.onstart = () => { definirLocal("falando", 60000); OUVIDO.calar(); }; u.onend = () => { limparLocal("falando"); OUVIDO.retomar(); };
       speechSynthesis.cancel(); speechSynthesis.speak(u);
     } catch (_) {}
   }
@@ -376,7 +376,7 @@ async function iniciarGravacao(){
     if ((falou && silencio >= 900) || performance.now() - ini > 12000 || (!falou && performance.now() - ini > 6000)) pararGravacao(); }, 100);
 }
 function pararGravacao(){ clearInterval(vadTimer); if (gravador && gravador.state === "recording") gravador.stop(); $("#mic").classList.remove("gravando"); }
-function alternarGravacao(){ gravador ? pararGravacao() : iniciarGravacao(); }
+function alternarGravacao(){ if (OUVIDO.ativo) { OUVIDO.escutarAgora(); return; } gravador ? pararGravacao() : iniciarGravacao(); }
 async function enviarGravacao(){
   fonteAtiva = false; fluxo && fluxo.getTracks().forEach(t => t.stop());
   const blob = new Blob(partes, {type: gravador.mimeType || "audio/webm"}); gravador = null;
@@ -393,14 +393,73 @@ async function enviarGravacao(){
   } catch (e) { limparLocal("pensando"); mostrarResposta("Não consegui transcrever: " + e.message); }
 }
 
+/* ============================================================ ouvido do navegador
+   Reconhecimento de fala online do Edge (Microsoft) ou do Chrome (Google): muito mais preciso que o
+   Whisper local e quase não "inventa" frases no ruído. Enquanto ele funciona, o microfone do servidor
+   descansa (batimento em /v1/ouvido). Se falhar (sem internet, sem permissão), o servidor volta a ouvir. */
+const OUVIDO = (() => {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const RX_NOME = /^\s*(?:(?:ei|ok|oi|ô|o|e aí|fala|hey)[\s,]+)?(?:jarvis|jarves|jarvez|jarbas|djarvis|jair os|jairos|jair)\b[\s,.!?]*/i;
+  const o = {ativo: false, conversaAte: 0, direto: false, calado: false, erros: 0, rec: null, batida: null};
+  function batimento(){ fetch("/v1/ouvido", {method:"POST", headers: cab({"content-type":"application/json"}), body: JSON.stringify({pausar_s: 25})}).catch(() => {}); }
+  function liberarServidor(){ fetch("/v1/ouvido", {method:"POST", headers: cab({"content-type":"application/json"}), body: JSON.stringify({pausar_s: 0})}).catch(() => {}); }
+  function desligar(motivo){
+    o.ativo = false; clearInterval(o.batida); liberarServidor();
+    try { o.rec && o.rec.abort(); } catch (_) {}
+    $("#ouvido").textContent = motivo ? "Ouvindo pelo microfone do PC (" + motivo + ")." : "";
+  }
+  function iniciar(){
+    if (!SR || o.rec) return;
+    const r = new SR(); o.rec = r;
+    r.lang = "pt-BR"; r.continuous = true; r.interimResults = true; r.maxAlternatives = 4;
+    r.onstart = () => { o.erros = 0; if (!o.ativo) { o.ativo = true; batimento(); o.batida = setInterval(batimento, 10000); } estadoServ = "dormindo"; atualizarRotulo(); };
+    r.onresult = ev => {
+      for (let i = ev.resultIndex; i < ev.results.length; i++) {
+        const res = ev.results[i], txt = res[0].transcript.trim();
+        if (!res.isFinal) { const quer = o.direto || Date.now() < o.conversaAte || RX_NOME.test(txt); if (quer) { $("#ouvido").textContent = "“" + txt + "…”"; nivelAlvo = 0.5; definirLocal("ouvindo", 3000); } continue; }
+        const alts = Array.from(res).map(a => a.transcript.trim()).filter(Boolean);
+        tratarFinal(alts);
+      }
+    };
+    r.onerror = ev => {
+      if (ev.error === "no-speech" || ev.error === "aborted") return;
+      o.erros++;
+      if (["not-allowed", "service-not-allowed", "audio-capture"].includes(ev.error) || o.erros >= 4) desligar(ev.error === "not-allowed" ? "o navegador não liberou o microfone" : "reconhecimento online indisponível");
+    };
+    r.onend = () => { o.rec = null; if (o.ativo && !o.calado) setTimeout(iniciar, 250); };
+    try { r.start(); } catch (_) { o.rec = null; }
+  }
+  function tratarFinal(alts){
+    let txt = alts[0] || ""; if (!txt) return;
+    const temNome = RX_NOME.test(txt);
+    const vale = o.direto || Date.now() < o.conversaAte || temNome;
+    o.direto = false; $("#mic").classList.remove("gravando");
+    if (!vale) { limparLocal("ouvindo"); return; }      // conversa do ambiente: ignora
+    const resto = txt.replace(RX_NOME, "").trim();
+    if (temNome && !resto) {                            // só "Jarvis": fica atento
+      o.conversaAte = Date.now() + 8000; definirLocal("atento", 8000); $("#ouvido").textContent = "Pode falar…"; return;
+    }
+    limparLocal("ouvindo");
+    $("#ouvido").textContent = "“" + txt + "”"; registrar(txt, true, "voz");
+    comando(txt, false, alts.slice(1));
+  }
+  o.iniciar = iniciar;
+  o.escutarAgora = () => { pararFala(); o.direto = true; $("#mic").classList.add("gravando"); definirLocal("gravando", 8000); $("#ouvido").textContent = "Pode falar…"; if (!o.rec) iniciar(); };
+  o.calar = () => { o.calado = true; try { o.rec && o.rec.abort(); } catch (_) {} };
+  o.retomar = () => { o.calado = false; if (o.ativo) setTimeout(iniciar, 350); };
+  o.suportado = !!SR;
+  return o;
+})();
+if (OUVIDO.suportado) OUVIDO.iniciar();
+
 /* ============================================================ conversa */
-async function comando(texto, eco){
+async function comando(texto, eco, alternativas){
   texto = (texto || "").trim(); if (!texto) return;
   pararFala();
   if (eco !== false) { $("#ouvido").textContent = "“" + texto + "”"; registrar(texto, true); }
   definirLocal("pensando", 30000);
   try {
-    const r = await fetch("/v1/comando", {method:"POST", headers: cab({"content-type":"application/json"}), body: JSON.stringify({texto, sessao: SESSAO})});
+    const r = await fetch("/v1/comando", {method:"POST", headers: cab({"content-type":"application/json"}), body: JSON.stringify({texto, sessao: SESSAO, alternativas: alternativas || []})});
     const j = await r.json(); limparLocal("pensando");
     if (!r.ok) throw new Error(j.detail || r.status);
     tratarResposta(j, true);
@@ -414,6 +473,7 @@ function mostrarResposta(t){
 }
 function tratarResposta(r, falarAqui){
   if (!r) return;
+  OUVIDO.conversaAte = r.aguardando ? Date.now() + 14000 : 0;
   mostrarResposta(r.fala || "");
   registrar(r.fala || "…", false, [r.intencao, r.estado].filter(Boolean).join(" · "));
   if (r.estado === "erro") definirLocal("erro", 2500);
@@ -467,8 +527,8 @@ $("#fecharHist").onclick = () => $("#historico").classList.remove("aberto");
 $("#form").addEventListener("submit", e => { e.preventDefault(); const t = $("#texto").value; $("#texto").value = ""; comando(t); });
 $("#mic").addEventListener("click", alternarGravacao);
 let espaco = false;
-addEventListener("keydown", e => { if (e.code === "Space" && document.activeElement !== $("#texto") && !espaco) { e.preventDefault(); espaco = true; iniciarGravacao(); } if (e.key === "Escape") { pararFala(); pararGravacao(); } });
-addEventListener("keyup", e => { if (e.code === "Space" && espaco) { espaco = false; pararGravacao(); } });
+addEventListener("keydown", e => { if (e.code === "Space" && document.activeElement !== $("#texto") && !espaco) { e.preventDefault(); espaco = true; if (OUVIDO.ativo) OUVIDO.escutarAgora(); else iniciarGravacao(); } if (e.key === "Escape") { pararFala(); pararGravacao(); } });
+addEventListener("keyup", e => { if (e.code === "Space" && espaco) { espaco = false; if (!OUVIDO.ativo) pararGravacao(); } });
 
 const SUGESTOES = [
   ["O que eu tenho hoje?", "o que eu tenho hoje"],
@@ -490,7 +550,7 @@ async function saude(){
     const s = await (await fetch("/v1/saude", {headers: cab()})).json();
     const ex = s.executores || {}, voz = s.voz || {};
     const sinais = [
-      ["Microfone", voz.ouvindo ? "ok" : ""],
+      [OUVIDO.ativo ? "Ouvido online" : "Microfone", OUVIDO.ativo || voz.ouvindo ? "ok" : ""],
       ["Voz neural", vozNeural === null ? "" : vozNeural ? "ok" : "aviso"],
       ["E-mail", ex.email ? "ok" : "aviso"],
       ["Jair OS", s.jos_configurado || (ex.jos && ex.jos !== "ClienteJOS") ? "ok" : "aviso"],

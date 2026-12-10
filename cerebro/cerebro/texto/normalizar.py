@@ -63,9 +63,10 @@ class Normalizador:
         prefixos = [dobrar(x) for x in desp.get("prefixos") or []]
         alt_wake = "|".join(re.escape(x) for x in sorted(self._despertar, key=len, reverse=True))
         alt_pref = "|".join(re.escape(x) for x in sorted(prefixos, key=len, reverse=True))
-        self._re_wake_ini = re.compile(r"^(?:(?P<pref>%s)\s+)?(?:%s)\b[\s,]*" % (alt_pref, alt_wake))
+        # "Jair OS, Jair OS, Jarvis, abre…": aceita o nome repetido
+        self._re_wake_ini = re.compile(r"^(?:(?P<pref>%s)\s+)?(?:%s)\b[\s,]*(?:(?:%s)\b[\s,]*)*" % (alt_pref, alt_wake, alt_wake))
         self._saudacoes = {"bom dia", "boa tarde", "boa noite", "oi", "ola", "e ai", "fala", "alo"}
-        self._re_wake_fim = re.compile(r"[\s,]+(?:%s)$" % alt_wake)
+        self._re_wake_fim = re.compile(r"(?:[\s,]+(?:%s))+$" % alt_wake)
         hes = [dobrar(x) for x in lx.expressoes.get("hesitacoes") or []]
         curtas = [h for h in hes if len(h) <= 4 and h not in ("e", "ne", "assim", "tipo")]
         self._re_hes_qualquer = _alternancia([h for h in curtas if h not in ("ah", "an")] + ["e e", "e e e"])
@@ -98,6 +99,7 @@ class Normalizador:
         s = re.sub(r"(?<=\d),(?=\d)", ",", s)
         s = re.sub(r"[^a-z0-9:,./%@ ]+", " ", s)
         s = re.sub(r"[,.](?!\d)|(?<!\d)[,.]", " ", s)  # pontuação do Whisper ("em 30.") sem quebrar 7.5
+        s = re.sub(r":(?!\d)|(?<!\d):", " ", s)  # "anota aí: comprar café" (mantém 14:30)
         s = re.sub(r"\s+", " ", s).strip()
         if self._re_corr:
             s = self._re_corr.sub(lambda m: self._corr[m.group(0)], s)

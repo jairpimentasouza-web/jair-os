@@ -38,8 +38,8 @@ class Config:
     modelo_stt: str = "small"                   # tiny | base | small | medium | large-v3-turbo (faster-whisper)
     computacao_stt: str = "int8"
     voz_tts: str = "auto"                       # auto | neural | say | windows | piper | espeak | nenhuma
-    voz_neural: str = "pt-BR-FranciscaNeural"   # voz neural (online); ex.: pt-BR-AntonioNeural, pt-BR-ThalitaMultilingualNeural
-    velocidade_neural: str = "+8%"              # ritmo da voz neural (-50% a +50%)
+    voz_neural: str = "pt-BR-ThalitaMultilingualNeural"  # voz neural (online), a mais expressiva; francisca | antonio
+    velocidade_neural: str = "+5%"              # ritmo da voz neural (-50% a +50%)
     voz_say: str = "Luciana"
     velocidade_fala: int = 195
     modelo_piper: str = ""

@@ -164,27 +164,34 @@ class VozWindows(VozBase):
 
 
 VOZES_NEURAIS = {
+    "thalita": "pt-BR-ThalitaMultilingualNeural",
     "francisca": "pt-BR-FranciscaNeural",
     "antonio": "pt-BR-AntonioNeural",
-    "thalita": "pt-BR-ThalitaMultilingualNeural",
 }
 
 
-async def gerar_mp3(texto: str, voz: str = "pt-BR-FranciscaNeural", ritmo: str = "+8%", tom: str = "+0Hz") -> bytes:
+async def gerar_mp3(texto: str, voz: str = "pt-BR-ThalitaMultilingualNeural", ritmo: str = "+5%", tom: str = "+0Hz") -> bytes:
     """Sintetiza com as vozes neurais da Microsoft (pacote ``edge-tts``) e devolve MP3."""
     import edge_tts  # dependência opcional (extra "voz")
 
     voz = VOZES_NEURAIS.get(str(voz).lower(), voz)
     proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy") or None
-    com = edge_tts.Communicate(preparar(texto), voz, rate=ritmo, pitch=tom, proxy=proxy)
-    partes = []
-    async for pedaco in com.stream():
-        if pedaco.get("type") == "audio":
-            partes.append(pedaco["data"])
-    dados = b"".join(partes)
-    if not dados:
-        raise RuntimeError("a voz neural não devolveu áudio")
-    return dados
+    erro: Optional[Exception] = None
+    # se a voz escolhida sair do catálogo, cai para a Francisca (sempre disponível)
+    for nome in dict.fromkeys([voz, "pt-BR-FranciscaNeural"]):
+        try:
+            com = edge_tts.Communicate(preparar(texto), nome, rate=ritmo, pitch=tom, proxy=proxy)
+            partes = []
+            async for pedaco in com.stream():
+                if pedaco.get("type") == "audio":
+                    partes.append(pedaco["data"])
+            dados = b"".join(partes)
+            if dados:
+                return dados
+            erro = RuntimeError("a voz neural não devolveu áudio")
+        except Exception as e:  # noqa: BLE001
+            erro = e
+    raise erro or RuntimeError("voz neural indisponível")
 
 
 def mp3_para_pcm(dados: bytes, taxa: int = 24000):
@@ -208,7 +215,7 @@ class VozNeural(VozBase):
 
     nome = "neural"
 
-    def __init__(self, voz: str = "pt-BR-FranciscaNeural", ritmo: str = "+8%", reserva: Optional[VozBase] = None,
+    def __init__(self, voz: str = "pt-BR-ThalitaMultilingualNeural", ritmo: str = "+5%", reserva: Optional[VozBase] = None,
                  timeout: float = 8.0) -> None:
         super().__init__()
         import edge_tts  # noqa: F401 - falha cedo se o pacote não estiver instalado
@@ -282,7 +289,7 @@ class VozNula(VozBase):
 
 
 def criar_voz(tipo: str = "auto", voz_say: str = "Luciana", velocidade: int = 195, modelo_piper: str = "",
-              voz_neural: str = "pt-BR-FranciscaNeural", ritmo_neural: str = "+8%") -> VozBase:
+              voz_neural: str = "pt-BR-ThalitaMultilingualNeural", ritmo_neural: str = "+5%") -> VozBase:
     """Escolhe a voz. ``auto`` usa a neural (mais natural) se o pacote estiver instalado,
     com a voz do sistema como reserva para quando faltar internet."""
     tipo = (tipo or "auto").lower()

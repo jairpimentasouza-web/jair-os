@@ -64,9 +64,13 @@
     - "(quero|vamos|bora) (ouvir|escutar|ver|assistir) {musica}"
     - "(ver|assistir) [{art}] [video|clipe|show|filme] [{prep}] {musica}"
     - "(abre|abrir|coloca|poe|bota) [{art}] {musica} no youtube"
+    - "(bota|coloca|poe|solta|liga|manda|toca|tocar|ligar|colocar|botar|por) (um|uma|uns|umas|o|a) (som|musica|musiquinha|sonzinho|playlist|cancao|trilha) [ai|pra mim|para mim|para tocar|pra tocar|ai pra mim] [de|do|da|dos|das|pra|para] [{musica}] [ai|pra mim]"
+    - "(da|de|dar|da um|de um|dar um) (play|plei) (em|no|na|nos|nas|num|numa) {musica}"
+    - "(liga|ligar|bota|coloca|poe) [um] (som|barulho|ruido) de {musica}"
+    - "(quero|queria|vamos|bora) (ouvir|escutar) (musica|um som|uma musica|algo|alguma coisa)"
   exemplos: [toca alice in chains down in a hole, coloca uma musica do legiao urbana, bota pra tocar coldplay, poe o video da aula de fisica no youtube, quero ouvir djavan, toca nutshell no youtube, reproduz lofi para estudar, toca um post punk, coloca um post punk para dormir no volume baixo, bota um jazz baixinho no imac]
   slots:
-    musica: {tipo: consulta, obrigatorio: true, pergunta: "O que você quer ouvir?", rejeitar: "^(?:um |uma |o |a )?(?:e ?mails?|mensagem|recado|aviso|whatsapp)\\b"}
+    musica: {tipo: consulta, obrigatorio: false, pergunta: "O que você quer ouvir?", rejeitar: "^(?:um |uma |o |a )?(?:e ?mails?|mensagem|recado|aviso|whatsapp)\\b"}
   acao:
     construtor: youtube_tocar
   respostas: ["Colocando {musica} pra tocar.", "Tocando {musica} no YouTube.", "Já vai tocar {musica}."]

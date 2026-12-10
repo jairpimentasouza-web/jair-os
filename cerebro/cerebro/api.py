@@ -41,6 +41,25 @@ class PedidoTexto(BaseModel):
     texto: str = Field(..., min_length=1, max_length=4000)
     sessao: str = Field("api", max_length=80)
     executar: bool = True
+    alternativas: List[str] = Field(default_factory=list, max_length=5)  # outras leituras do reconhecimento de voz
+
+
+class PedidoOuvido(BaseModel):
+    pausar_s: float = Field(0, ge=0, le=120)
+
+
+def escolher_leitura(cerebro, texto: str, alternativas: List[str], sessao: str) -> str:
+    """Entre as leituras do reconhecimento de voz, fica com a que o Jarvis entende melhor."""
+    if not alternativas or cerebro.sessao(sessao).pendente is not None:
+        return texto
+    melhor, nota = texto, -1.0
+    for i, t in enumerate([texto] + [a for a in alternativas if a and a != texto][:4]):
+        hips = cerebro.entender(t, sessao).get("hipoteses") or []
+        conf = float(hips[0]["confianca"]) if hips else 0.0
+        conf -= 0.03 * i  # empate: a primeira leitura é a mais provável
+        if conf > nota + 0.05:
+            melhor, nota = t, conf
+    return melhor
 
 
 def criar_app(cerebro, com_voz: bool = True, com_ouvido: bool = False, microfone=None,
@@ -220,7 +239,19 @@ def criar_app(cerebro, com_voz: bool = True, com_ouvido: bool = False, microfone
     @app.post("/v1/comando")
     def comando(p: PedidoTexto, _: None = Depends(auth)) -> Dict[str, Any]:
         with trava:
-            return cerebro.processar(p.texto, sessao=p.sessao, executar=p.executar).json()
+            texto = escolher_leitura(cerebro, p.texto, p.alternativas, p.sessao)
+            r = cerebro.processar(texto, sessao=p.sessao, executar=p.executar).json()
+            r["ouvido_como"] = texto
+            return r
+
+    @app.post("/v1/ouvido")
+    def ouvido_pausar(p: PedidoOuvido, _: None = Depends(auth)) -> Dict[str, Any]:
+        """A janela está ouvindo pelo navegador: o microfone do servidor descansa por ``pausar_s``."""
+        import time as _t
+        a = ouvido.get("assistente")
+        if a is not None:
+            a.pausado_ate = _t.time() + p.pausar_s
+        return {"ok": True, "servidor_ouvindo": bool(ouvido["ativo"]), "pausado_s": p.pausar_s if a is not None else 0}
 
     @app.post("/v1/audio")
     async def audio(arquivo: UploadFile = File(...), sessao: str = Form("api"), executar: bool = Form(True),

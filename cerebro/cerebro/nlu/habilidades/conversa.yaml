@@ -101,3 +101,45 @@
     frase: {tipo: texto, obrigatorio: true}
   acao: {local: esquecer}
   respostas: ["Pronto, esqueci \"{frase}\"."]
+
+- id: conversa.teste
+  descricao: Confirmar que está ouvindo
+  risco: R0
+  padroes:
+    - "[e ai|ei|oi|ola|alo] [voce] (consegue|esta|ta|tá) (me|te) (ouvir|ouvindo|entender|entendendo|escutar|escutando)"
+    - "(consegue|da para|da pra) (me ouvir|me entender|me escutar|ouvir|entender|escutar) [direito|bem|agora]"
+    - "(voce|tu) (esta|ta|ta ai|esta ai|esta me ouvindo|ta me ouvindo|me ouve|me escuta|me entende|funciona|esta funcionando|ta funcionando)"
+    - "(esta|ta) (ai|funcionando|ligado|on|me ouvindo|ouvindo)"
+    - "(testando|teste|testando o som|teste de som|alo alo|alo som|som|um dois tres testando|testando um dois tres)"
+    - "(alo|testando|teste) (alo|testando|teste|som) [som|um dois tres]"
+    - "(teste|testando|testar) [de|do|o] (audio|microfone|som|voz|reconhecimento)"
+    - "(ouvir|entender|escutar|ouvindo|entendendo)"
+  exemplos: [consegue me ouvir, ta me ouvindo, voce esta ai, testando testando, alo alo som]
+  slots: {}
+  acao: {local: nada}
+  respostas: ["Estou te ouvindo, sim. Pode falar.", "Ouvindo alto e claro. O que você precisa?", "Tô aqui, te ouvindo direitinho."]
+
+- id: conversa.elogio
+  descricao: Receber um elogio ou um "funcionou"
+  risco: R0
+  padroes:
+    - "[agora] [parece que|acho que] (melhorou|funcionou|deu certo|ficou bom|ficou otimo|ficou bem melhor|esta bom|ta bom|esta otimo|ta otimo|ta certo|esta certo|perfeito|show|top|maravilha)"
+    - "(muito bem|mandou bem|boa|isso ai|isso mesmo|excelente|perfeito|otimo|show de bola|arrasou|gostei|adorei) [jarvis|jair] [funcionou|deu certo|isso ai]"
+    - "(boa|isso) [jarvis] (funcionou|deu certo)"
+  exemplos: [agora melhorou, muito bem jarvis, boa funcionou, perfeito, gostei]
+  slots: {}
+  acao: {local: nada}
+  respostas: ["Que bom! Sigo por aqui.", "Fico feliz! O que mais?", "Show. Pode mandar o próximo."]
+
+- id: conversa.reclamacao
+  descricao: Ouvir uma reclamação e pedir para tentar de novo
+  risco: R0
+  padroes:
+    - "[voce] (nao|nunca) (entende|entendeu|entende nada|ouve|ouviu|faz nada|funciona|acerta|acertou) [nada|direito|o que eu falo|o que eu pedi|nunca]"
+    - "(nao) (foi|era|e) (isso|assim|o que eu pedi|o que eu falei|nada disso) [que eu pedi|que eu falei]"
+    - "(esta|ta|tá) (errado|tudo errado|errada|ruim|pessimo|uma porcaria|horrivel)"
+    - "(errado|errou|errou tudo|nada disso|que porcaria|que droga|nao e isso|nao era isso)"
+  exemplos: [voce nao entende nada, nao foi isso que eu pedi, ta errado, nao e assim, errou]
+  slots: {}
+  acao: {local: nada}
+  respostas: ["Desculpa. Fala de novo com outras palavras que eu tento acertar, ou toque no cérebro e repita devagar.", "Foi mal. Me diz de novo o que você quer, que eu corrijo.", "Desculpa, errei. Pode repetir o pedido?"]

@@ -19,6 +19,19 @@ def test_conjunto_cego(motor, norm):
     assert r["falsos_positivos"] == 0, r["falhas"]
 
 
+def test_frases_reais(motor, norm):
+    """Como o Jair fala no dia a dia (gíria, computador no meio da frase, frases que falharam no Asus)."""
+    r = avaliacao.avaliar(motor, norm, Path(avaliacao.OURO).with_name("frases_reais.yaml"))
+    assert r["acuracia_intencao"] >= 0.97, r["falhas"]
+    assert r["falsos_positivos"] == 0, r["falhas"]
+
+
+def test_frases_reais_cegas(motor, norm):
+    # 1ª medição (antes de olhar as falhas): 89,6%. Piso para não regredir.
+    r = avaliacao.avaliar(motor, norm, Path(avaliacao.OURO).with_name("frases_reais_cegas.yaml"))
+    assert r["acuracia_intencao"] >= 0.88, r["falhas"]
+
+
 def test_latencia(motor, norm):
     r = avaliacao.avaliar(motor, norm)
     assert r["latencia_ms_mediana"] < 30

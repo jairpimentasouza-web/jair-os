@@ -101,7 +101,7 @@ def test_musica_em_outra_maquina(com_email):
     enviados = []
     c.amb.encaminhar = lambda maquina, pedido: enviados.append((maquina, pedido)) or {"ok": True}
     r = c.processar("toca um post punk no imac")
-    assert enviados == [("imac", "toca um post punk no imac")] and "Mandei para o iMac" in r.fala
+    assert enviados == [("imac", "toca um post punk")] and "Mandei para o iMac" in r.fala
 
 
 def test_email_nao_vira_musica(cerebro):
@@ -127,3 +127,4 @@ def test_hotwords_priorizam_vocabulario(lexico):
     h = lexico.hotwords()
     assert h[:2] == ["Jarvis", "Jair OS"]
     assert "ProfGestor" in h[:10] and "Coordenação" in h[:15]
+    assert "Ajustes do Sistema" not in h  # nomes de apps no viés viravam alucinação

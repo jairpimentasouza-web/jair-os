@@ -49,6 +49,7 @@ class AssistenteVoz:
         self.bips = bips
         self._parar = threading.Event()
         self._fala_lock = threading.Lock()
+        self.pausado_ate = 0.0   # a janela do Jarvis está ouvindo pelo navegador: o microfone daqui descansa
         # Estados para a interface: dormindo | atento | ouvindo | pensando | falando (+ nível do microfone)
         self.ao_estado = ao_estado
         self.ao_resposta = ao_resposta      # (transcrição, resposta) depois de cada comando de voz
@@ -103,6 +104,8 @@ class AssistenteVoz:
         t = self.stt.transcrever(audio)
         if t.vazia or self.cerebro.norm.eh_alucinacao(t.texto) or t.sem_fala > 0.85:
             return t, None
+        if t.confianca < 0.40 and exigir_despertar:
+            return t, None  # transcrição muito incerta fora de uma conversa: melhor ignorar que agir errado
         self.log("🎙  %s  (conf. %.2f)" % (t.texto, t.confianca))
         if exigir_despertar and not self.cerebro.norm.tem_despertar(t.texto):
             return t, None
@@ -130,6 +133,11 @@ class AssistenteVoz:
                 if self._parar.is_set():
                     break
                 agora = time.time()
+                if agora < self.pausado_ate:
+                    detector = None
+                    pre.limpar()
+                    self._sinal("navegador")
+                    continue
                 falando = self.voz.falando
                 if falando:
                     self._sinal("falando")
@@ -180,7 +188,9 @@ class AssistenteVoz:
                 elif resp.fala and not resp.execucao:
                     self.falar(resp.fala)
                 mic.esvaziar()
-                if resp.dormir:
+                # Só fica ouvindo sem "Jarvis" quando fez uma pergunta. Abrir a janela depois de
+                # toda resposta criava um laço: ruído → alucinação → ação → nova janela.
+                if resp.dormir or not resp.aguardando:
                     ate_conversa = 0.0
                 else:
-                    ate_conversa = time.time() + self.janela + (4.0 if resp.aguardando else 0.0)
+                    ate_conversa = time.time() + self.janela + 4.0

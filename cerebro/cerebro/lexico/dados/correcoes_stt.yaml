@@ -186,6 +186,18 @@ correcoes:
 
 # Frases que o Whisper "alucina" em silêncio ou ruído; o reconhecimento é descartado.
 alucinacoes:
+  # vistas no Asus (10/12/2026) com ruído de fundo
+  - ajustes do sistema do
+  - parabens do
+  - parabens de jair
+  - apresentacoes do
+  - mas mas mas
+  - eca eca
+  - na boca e o carquete
+  - papai papai fogo
+  - tem um fio que quiser
+  - vem vamos la por ca
+  - saipi velho
   - legendas pela comunidade amara org
   - legenda adriana zanotto
   - legendas por

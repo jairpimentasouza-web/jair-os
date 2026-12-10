@@ -152,6 +152,42 @@ class Cerebro:
         except Exception:  # noqa: BLE001
             return None
 
+    _NOMES_MAQUINA = {"imac": "iMac", "asus": "Asus"}
+    _RX_MAQ = "(?:meu |o |a )?(imac|i mac|mac|macintosh|asus|notebook|laptop)"
+    _RX_MAQ_INI = re.compile(r"^(?:(?:entra|entre|entrar|vai|va|acessa|acesse|usa|use|conecta|conecte|liga|pega|pegue)\s+"
+                             r"(?:no|na|pelo|pela|ao)\s+" + _RX_MAQ + r"|(?:no|na|la no|pelo)\s+" + _RX_MAQ + r")\s*(?:,|\be\b|\bai\b|\bpra mim\b)?\s*")
+    _RX_MAQ_FIM = re.compile(r"\s+(?:no|na|la no|ali no|pelo|pela|do)\s+" + _RX_MAQ + r"\s*$")
+    _APELIDOS_MAQ = {"imac": "imac", "i mac": "imac", "mac": "imac", "macintosh": "imac",
+                     "asus": "asus", "notebook": "asus", "laptop": "asus"}
+
+    def _maquina_alvo(self, texto: str):
+        """"entra no meu imac e toca…" / "toca … no imac" → ("imac", "toca …")."""
+        m = self._RX_MAQ_INI.match(texto)
+        if m:
+            nome = next(g for g in m.groups() if g)
+            return self._APELIDOS_MAQ[nome], texto[m.end():].strip()
+        m = self._RX_MAQ_FIM.search(texto)
+        if m and len(texto[:m.start()].split()) >= 2:
+            return self._APELIDOS_MAQ[m.group(1)], texto[:m.start()].strip()
+        return None, texto
+
+    def _encaminhar(self, maquina: str, pedido: str, fala: Fala) -> Resposta:
+        nome = self._NOMES_MAQUINA.get(maquina, maquina)
+        if not pedido:
+            return Resposta("Certo, no %s. O que eu faço lá?" % nome, "pergunta", texto=fala.texto, aguardando=True)
+        if self.amb.encaminhar is None:
+            return Resposta("Daqui do %s eu ainda não alcanço o %s. Peça direto no Jarvis do %s." % (
+                self._NOMES_MAQUINA.get(self.amb.maquina, self.amb.maquina), nome, nome), "erro", texto=fala.texto)
+        try:
+            r = self.amb.encaminhar(maquina, pedido)
+            ok = not (isinstance(r, dict) and r.get("ok") is False)
+        except Exception as e:  # noqa: BLE001
+            return Resposta("Não consegui mandar para o %s: %s." % (nome, e), "erro", texto=fala.texto)
+        if not ok:
+            return Resposta("O %s não respondeu: %s." % (nome, r.get("erro") or "erro"), "erro", texto=fala.texto)
+        fala_r = (r.get("fala") if isinstance(r, dict) else None) or "Mandei para o %s." % nome
+        return Resposta(fala_r, "ok", "encaminhar", 1.0, "regra", fala.texto)
+
     def _reconstruir_normalizador(self) -> None:
         self.norm.reconstruir()
 
@@ -204,6 +240,14 @@ class Cerebro:
             return Resposta("Ok.", "cancelado", texto=fala.texto)
         if self.norm.pertence(texto, "repeticao") and s.ultima_fala and len(fala.tokens()) <= 4:
             return Resposta(s.ultima_fala, "ok", texto=fala.texto)
+
+        maquina, resto = self._maquina_alvo(fala.texto)
+        if maquina:
+            if maquina != self.amb.maquina:
+                return self._encaminhar(maquina, resto, fala)
+            fala = self.norm.normalizar(resto)  # "no iMac" falado no próprio iMac: só tira o computador
+            if fala.vazia:
+                return Resposta(R.escolher(R.ESCUTANDO, self.rng), "escutando", aguardando=True)
 
         hips = self._entender_com_contexto(fala, s)
         segmentos = self._compostos(fala, hips, s)

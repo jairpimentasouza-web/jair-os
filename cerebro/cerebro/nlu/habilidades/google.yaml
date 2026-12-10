@@ -8,6 +8,11 @@
     - "(o que|que|quais compromissos|quais eventos|quais reunioes|quais aulas|qual compromisso) [eu] (tenho|temos|vou ter|terei|tem marcado|tenho marcado) [marcado|agendado|na agenda|no calendario] [{quando}]"
     - "[{qual}] [e|esta|ta] [{art}] (agenda|programacao|compromissos) [{prep}] [{quando}]"
     - "tenho [alguma coisa|algo|algum compromisso|compromisso|reuniao|alguma reuniao|aula|evento] [marcado|marcada|agendado|agendada] [{quando}]"
+    - "(minha|a minha|a) (agenda|programacao) [{prep}] [{quando}]"
+    - "(minha|a minha|a) (agenda|programacao) (da|dessa|desta|nessa|nesta|essa|esta) semana"
+    - "(o que|que) (tem|ha|esta) (na|no|em) [minha|meu] (agenda|calendario) [{prep}] [{quando}]"
+    - "(como|como que) (esta|ta|vai ser|fica|vai ficar) [a|minha] [{quando}|semana|essa semana|a semana]"
+    - "(qual|quais|que) [e|sao] [o|os|a|as] [meu|meus|minha|minhas] (proximo|proxima|proximos|proximas) (compromisso|compromissos|evento|eventos|reuniao|reunioes|aula|aulas|agendamento) [{quando}]"
   exemplos: [o que eu tenho amanha, mostra minha agenda de hoje, quais compromissos tenho sexta, como esta minha agenda essa semana, tenho reuniao amanha, o que tem na agenda segunda que vem]
   slots:
     quando: {tipo: tempo, fonte: frase, padrao: hoje}
@@ -39,6 +44,8 @@
     - "{v:enviar|criar|responder} [{art}] [um|uma] (email|e mail|mail) (para|a|ao|pro|pra) [{art}] {destinatario} {texto:resto}"
     - "{v:enviar} [{art}] [um|uma] (email|e mail) [{prep}] {texto}"
     - "(escreve|escrever|escreva|manda|mandar|envia|enviar) (para|pro|pra|ao) [{art}] {destinatario} [um|uma] (email|e mail) [dizendo|falando|que|sobre|avisando|perguntando|pedindo] [{texto}]"
+    - "(quero|queria|preciso|vou|vamos) (mandar|enviar|escrever|fazer) [um|uma] (email|e mail)"
+    - "(manda|mandar|envia|enviar|escreve|escrever|escreva|cria|criar|faz|fazer|redige|redigir|prepara|preparar) [um|uma|novo|o] (email|e mail) [novo|pra mim|para mim|ai]"
   exemplos: [manda um email para a coordenacao dizendo que vou atrasar, escreve um email pro rafael sobre a aula de amanha, envia um email para joao@exemplo.com, manda um email para rafa arroba gmail ponto com dizendo que a aula mudou, manda um email com o assunto reuniao para a coordenacao]
   slots:
     destinatario: {tipo: pessoa, livre_se_falhar: true}
@@ -54,9 +61,14 @@
     - "{v:mostrar|pesquisar} [{art}] [meus|minhas|os meus|as minhas] (emails|email|e mails|e mail|mensagens|mensagens de email|caixa de entrada|inbox) [novos|novas|nao lidos|nao lidas|que chegaram|de hoje|recentes|importantes|pendentes]"
     - "(tenho|tem|chegou|chegaram|recebi|apareceu) [algum|alguma|algum novo|novo|nova|novos|algo de|mensagem de|muitos|quantos|quantas] (email|emails|e mail|e mails|mensagem no email|mensagens no email) [novo|novos|nova|novas|nao lido|nao lidos|pra mim|para mim|hoje]"
     - "quantos (emails|e mails) [eu] [tenho|tem|chegaram] [nao lidos|novos|na caixa de entrada]"
+    - "(quais|que) (emails|e mails|mensagens) (chegaram|chegou|tenho|recebi|tem) [hoje|agora|ai|novos|para mim|pra mim]"
+    - "(tem|tenho|chegou|chegaram) [alguma|algum|umas|uns] (mensagem|mensagens|email|emails|e mail|e mails) (nova|novas|novo|novos) [no|na|do] [email|gmail|caixa de entrada|e mail]"
+    - "(algum|alguma|tem algum|tem alguma) (email|e mail|emails|mensagem) [novo|nova|novos|para mim|pra mim|hoje|ai]"
+    - "(tem|tenho|chegou|recebi) [algum|alguma] (email|e mail|mensagem) (de|do|da|dos|das) {remetente:resto}"
     - "(o que|que) (chegou|tem) [de novo] (no|na) (meu email|email|gmail|caixa de entrada)"
   exemplos: [tenho email novo, le meus emails, verifica meus emails, quantos emails nao lidos eu tenho, chegou algum email, confere a caixa de entrada, o que chegou no email]
-  slots: {}
+  slots:
+    remetente: {tipo: texto}
   acao:
     construtor: gmail_ler
   respostas: ["Vou ver seus e-mails."]

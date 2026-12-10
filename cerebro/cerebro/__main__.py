@@ -220,7 +220,7 @@ def cmd_avaliar(args) -> None:
     n = Normalizador(lx)
     m = Motor(lx, n)
     pasta = Path(avaliacao.OURO).parent
-    for nome in ("frases_ouro.yaml", "frases_cegas.yaml"):
+    for nome in ("frases_ouro.yaml", "frases_cegas.yaml", "frases_reais.yaml", "frases_reais_cegas.yaml"):
         arq = pasta / nome
         if arq.exists():
             print("\n=== %s" % nome)

@@ -53,6 +53,7 @@
     - "{v:lembrar} [{art}] [de|para|do|da|dos|das] {texto}"
     - "{v:criar} [um|uma] [novo] (lembrete|alarme|alerta|aviso) [{prep}|para|pra|de|que] {texto}"
     - "nao (me deixa|deixa eu|me deixe|deixe eu) esquecer [{prep}|de|que] {texto}"
+    - "(daqui a|daqui|em) {texto:resto}"
   exemplos: [me lembra de ligar para a coordenacao amanha as 3 da tarde, me avisa daqui a 20 minutos para tirar o bolo, cria um lembrete de pagar o boleto sexta, nao me deixa esquecer da reuniao de pais]
   slots:
     texto: {tipo: texto, obrigatorio: true, pergunta: "Lembrar de quê?"}
@@ -154,7 +155,7 @@
   descricao: Resumo do dia (tarefas, prazos e alertas do JOS)
   risco: R0
   padroes:
-    - "(bom dia|da o briefing|briefing|briefing do dia|resumo do dia|resumo de hoje|panorama do dia|atualiza|poe a par|poe a par do dia|status do dia|como esta meu dia|como ta meu dia|o que tem para hoje|meu dia|como vai ser meu dia|o que espera hoje|o que me espera hoje|da um resumo do dia) [jarvis|jair]"
+    - "(bom dia|da o briefing|briefing|briefing do dia|resumo do dia|resumo de hoje|panorama do dia|atualiza|poe a par|poe a par do dia|status do dia|como esta meu dia|como ta meu dia|o que tem para hoje|meu dia|como vai ser meu dia|o que espera hoje|o que me espera hoje|da um resumo do dia|da o resumo do dia|resumo|resumo do meu dia|o resumo do dia|me resume o dia|faz o resumo do dia) [jarvis|jair]"
   exemplos: [bom dia, me da o briefing, como esta meu dia, o que tem para hoje, me atualiza]
   slots: {}
   acao:

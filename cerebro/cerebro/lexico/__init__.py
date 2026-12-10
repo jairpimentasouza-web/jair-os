@@ -196,8 +196,9 @@ class Lexico:
             por(e.nome for e in self.gaz(tipo).entidades.values())
         por(("Classroom", "ActiveSoft", "Gmail", "e-mail", "YouTube", "Google Agenda", "Drive", "WhatsApp", "AV1", "AV2",
              "ENEM", "UERJ", "CEJA", "bimestre", "gabarito", "arroba"))
-        for tipo in ("app", "site", "aluno"):
-            por(e.nome for e in self.gaz(tipo).entidades.values())
+        # Apps e sites ficam de fora: são palavras comuns que o Whisper já acerta, e com eles no
+        # viés ele "ouvia" "Ajustes do Sistema" no ruído (Asus, 10/12/2026).
+        por(e.nome for e in self.gaz("aluno").entidades.values())
         return termos[:limite]
 
     def estatisticas(self) -> Dict[str, int]:

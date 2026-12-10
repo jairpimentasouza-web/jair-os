@@ -27,6 +27,18 @@ class Transcricao:
         return not self.texto.strip()
 
 
+def repetitivo(texto: str) -> bool:
+    """"Facebook, Instagram, Facebook, Instagram…" / "seis, seis, seis…": laço de alucinação."""
+    import re
+    palavras = re.findall(r"\w+", texto.lower())
+    if len(palavras) < 6:
+        return False
+    if len(set(palavras)) / len(palavras) < 0.45:
+        return True
+    seguidas = max((len(list(g)) for _, g in __import__("itertools").groupby(palavras)), default=0)
+    return seguidas >= 4
+
+
 class TranscritorWhisper:
     def __init__(self, modelo: str = "small", dispositivo: str = "cpu", computacao: str = "int8",
                  threads: int = 0, termos: Iterable[str] = (), idioma: str = "pt") -> None:
@@ -42,9 +54,9 @@ class TranscritorWhisper:
             t = str(t).strip()
             if t and t not in lista:
                 lista.append(t)
-        self.hotwords = ", ".join(lista[:60]) or None
-        self.prompt = ("Comandos de voz em português para o Jarvis, assistente do Jair OS. "
-                       "Termos: " + ", ".join(lista[:25]) + ".") if lista else None
+        # Lista curta: termos demais fazem o Whisper "ouvir" esses nomes no ruído.
+        self.hotwords = ", ".join(lista[:30]) or None
+        self.prompt = "Jarvis, toca uma música. Abre o Chrome. Manda um e-mail."
 
     def transcrever(self, audio: Union[np.ndarray, str], feixe: int = 5) -> Transcricao:
         if isinstance(audio, np.ndarray):
@@ -71,6 +83,9 @@ class TranscritorWhisper:
         probs: List[float] = []
         sem_fala = 0.0
         for s in segmentos:
+            # segmento repetitivo ou improvável = alucinação típica do Whisper com ruído
+            if getattr(s, "compression_ratio", 0) > 2.2 or s.avg_logprob < -1.2:
+                continue
             textos.append(s.text.strip())
             probs.append(float(np.exp(s.avg_logprob)))
             sem_fala = max(sem_fala, float(s.no_speech_prob))
@@ -78,7 +93,9 @@ class TranscritorWhisper:
             duracao = float(getattr(info, "duration", 0.0) or 0.0)
         texto = " ".join(t for t in textos if t).strip()
         # Whisper às vezes devolve o próprio prompt quando não há fala (eco longo)
-        if self.prompt and len(texto) >= 20 and texto.strip(" .") in self.prompt:
+        if self.prompt and len(texto) >= 12 and texto.strip(" .") in self.prompt:
+            texto = ""
+        if repetitivo(texto):
             texto = ""
         return Transcricao(texto, float(np.mean(probs)) if probs else 0.0, duracao,
                            str(getattr(info, "language", self.idioma)), sem_fala)
