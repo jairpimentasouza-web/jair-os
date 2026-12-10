@@ -192,10 +192,10 @@
     "AP4-1",
     "AP4-2",
     "AP4-3",
-    "AP4-4"
+    "AP4-4",
+    "AP4-5"
   ],
   "fila": [
-    "AP4-5",
     "AP4-6",
     "AP4-PDF",
     "A151",
@@ -252,8 +252,8 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "AP4-4",
-    "titulo": "Apostila Módulo 4, cap. 4: Gestão de projetos e venda de soluções de IA",
+    "id": "AP4-5",
+    "titulo": "Apostila Módulo 4, cap. 5: Empreendedorismo, MEI e carreira",
     "data": "2026-12-10"
   },
   "drive_pendente": [
@@ -494,6 +494,7 @@
     "A150: juntar no Asus com juntar_videos.ps1 A150 4 10866844 'M*dulo 3*' 'A150 - Apresentacao do prototipo e fechamento do Modulo 3'",
     "AP4-1: fatos do n8n (AI Agent/Tools Agent, System Message, Max Iterations padrão 10, Simple Memory/Context Window Length, Human review com canais) conferidos em docs.n8n.io em 10/12/2026; preços do cap. 1 são fictícios com 'confira no site oficial'.",
     "AP4-2: OWASP Top 10 LLM 2025 (LLM01 Prompt Injection, LLM02 Sensitive Information Disclosure) conferido em genai.owasp.org; prazo de 3 dias úteis (Resolução CD/ANPD nº 15/2024) conferido em gov.br/anpd em 10/12/2026.",
-    "AP4-3: valores de pacote e ganhos são fictícios; fatos legais usados: LGPD (saúde = dado sensível), CDC art. 49 (7 dias), DAS do MEI dia 20 com 'confira no Portal do Empreendedor'."
+    "AP4-3: valores de pacote e ganhos são fictícios; fatos legais usados: LGPD (saúde = dado sensível), CDC art. 49 (7 dias), DAS do MEI dia 20 com 'confira no Portal do Empreendedor'.",
+    "AP4-5: MEI conferido em gov.br (10/12/2026): limite R$ 81.000 até 31/12/2026, proporcional R$ 6.750/mês; NFS-e padrão nacional obrigatória p/ MEI (Res. CGSN 169/2022); DASN-SIMEI até fim de maio. Aumento a partir de 2027 (LC 2026) com fontes inconsistentes: texto manda conferir no Portal. Ocupações permitidas não confirmadas (portal bloqueia acesso automático): texto manda conferir a lista oficial. Revisar com o Jair antes do PDF."
   ]
 }
