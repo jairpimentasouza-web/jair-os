@@ -68,7 +68,8 @@ async function emails() {
   const ids: string[] = (l.messages || []).map((m: any) => m.id);
   const ms = await Promise.all(ids.slice(0, 5).map((id) => gget(`${G}/messages/${id}?format=metadata&metadataHeaders=From&metadataHeaders=Subject`)));
   const h = (m: any, n: string) => String((m.payload?.headers || []).find((x: any) => x.name === n)?.value || "");
-  const from = (f: string) => short(f.replace(/<[^>]*>/, "").replace(/"/g, "").trim() || f, 24);
+  // nome de exibição antes do "<endereço>"; texto puro no Telegram (sem parse_mode)
+  const from = (f: string) => { const i = f.indexOf("<"); const n = (i > 0 ? f.slice(0, i) : f).split('"').join("").trim(); return short(n || f, 24); };
   return { n: Math.max(Number(l.resultSizeEstimate || 0), ids.length), list: ms.map((m) => `• ${from(h(m, "From"))} — ${short(h(m, "Subject") || "(sem assunto)", 52)}`) };
 }
 async function classroom(acct: Acct) {
@@ -161,6 +162,7 @@ Deno.serve(async (req) => {
     return out({ error: "operacao_desconhecida" }, 400);
   } catch (e) {
     console.error("morning-brief", e);
-    return out({ ok: false, error: e instanceof Error ? e.message : String(e) }, Number((e as any)?.status) || 500);
+    const st = Number((e as any)?.status) || 500;
+    return out({ ok: false, error: st === 401 ? "nao_autorizado" : "falha_interna" }, st); // detalhes só no log
   }
 });
