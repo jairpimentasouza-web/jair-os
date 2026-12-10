@@ -11,6 +11,11 @@
     python -m cerebro aprender "modo aula" "abre o classroom"
     python -m cerebro calibrar             # mede sua voz dizendo "Ei Jarvis"
     python -m cerebro nao-entendidos       # frases que ele não entendeu (para ensinar)
+    python -m cerebro telegram parear CODIGO   # liga este PC ao bot do Jair OS ("Jarvis, …")
+    python -m cerebro telegram rodar       # atende o Telegram (o "servir" já faz isso sozinho)
+    python -m cerebro telegram enviar "texto"  # manda uma mensagem ao Jair
+    python -m cerebro telegram rotina [--amanha]  # mostra a visão do dia da Central
+    python -m cerebro telegram status
     python -m cerebro configurar-email     # liga o envio e a leitura de e-mail (Gmail, senha de app)
     python -m cerebro testar-voz           # fala uma frase com a voz configurada
 """
@@ -99,8 +104,55 @@ def cmd_servir(args) -> None:
     from .api import criar_app
 
     c = _cerebro(args)
-    app = criar_app(c, com_voz=not args.sem_voz, com_ouvido=args.ouvir)
+    app = criar_app(c, com_voz=not args.sem_voz, com_ouvido=args.ouvir, com_telegram=not args.sem_telegram)
     uvicorn.run(app, host=args.host or c.config.host, port=args.porta or c.config.porta, log_level="warning")
+
+
+def cmd_telegram(args) -> None:
+    from .config import Config
+    from .telegram.fila import ErroFila, cliente_padrao
+
+    cfg = Config.carregar(getattr(args, "config", None))
+    fila = cliente_padrao(cfg.pasta)
+    try:
+        if args.acao == "parear":
+            if not args.valor:
+                sys.exit("Informe o código: python -m cerebro telegram parear ABCD-1234")
+            d = fila.parear(args.valor[0], " ".join(args.valor[1:]))
+            print("Pareado como \"%s\". Credenciais em %s (fora do Git)." % (d.nome, d.arquivo))
+            fila.batimento()
+            print("Pronto: mande \"Jarvis, bom dia\" no bot do Jair OS com o Jarvis rodando.")
+        elif args.acao == "status":
+            d = fila.disp
+            print(json.dumps({"pareado": d.pareado, "nome": d.nome, "device_id": d.device_id,
+                              "arquivo": str(d.arquivo), "api": d.api_url}, ensure_ascii=False, indent=2))
+            if d.pareado:
+                print("heartbeat:", json.dumps(fila.batimento(), ensure_ascii=False))
+        elif args.acao == "enviar":
+            from .telegram import enviar_telegram
+            print(json.dumps(enviar_telegram(" ".join(args.valor), fila=fila), ensure_ascii=False))
+        elif args.acao == "rotina":
+            print(fila.rotina(1 if args.amanha else 0, "view"))
+        elif args.acao == "rodar":
+            import logging
+            from .telegram.agente import AgenteTelegram
+            logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
+            c = _cerebro(args)
+            c.iniciar_lembretes(lambda item: _lembrete_telegram(fila, item))
+            try:
+                AgenteTelegram(c, fila, registro=print).rodar()
+            except KeyboardInterrupt:
+                print()
+    except ErroFila as e:
+        sys.exit("Erro: %s" % e)
+
+
+def _lembrete_telegram(fila, item) -> None:
+    from .telegram import enviar_telegram
+    try:
+        enviar_telegram("⏰ Lembrete: %s" % item["texto"], fila=fila)
+    except Exception as e:  # noqa: BLE001
+        print("lembrete não foi ao Telegram:", e)
 
 
 def _vivo(url: str) -> bool:
@@ -342,7 +394,13 @@ def main(argv=None) -> None:
     p.add_argument("--porta", type=int)
     p.add_argument("--sem-voz", action="store_true", help="não carrega o Whisper para /v1/audio")
     p.add_argument("--ouvir", action="store_true", help="também deixa o Jarvis ouvindo o microfone")
+    p.add_argument("--sem-telegram", action="store_true", help="não atende o bot do Jair OS mesmo se pareado")
     p.set_defaults(func=cmd_servir)
+    p = sub.add_parser("telegram", help="Jarvis no bot do Telegram do Jair OS")
+    p.add_argument("acao", choices=["parear", "status", "enviar", "rotina", "rodar"])
+    p.add_argument("valor", nargs="*", help="código de pareamento (parear) ou texto (enviar)")
+    p.add_argument("--amanha", action="store_true", help="rotina de amanhã")
+    p.set_defaults(func=cmd_telegram)
     p = sub.add_parser("janela", help="abre o Jarvis numa janela (sobe o servidor se preciso)")
     p.add_argument("--sem-ouvir", action="store_true", help="servidor sem microfone (só texto)")
     p.set_defaults(func=cmd_janela)

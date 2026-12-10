@@ -1,0 +1,258 @@
+{
+  "us-east-1": {
+    "taxas": {
+      "eks_cluster_h": {
+        "usd": 0.1,
+        "origem": "AmazonEKS perCluster: Amazon EKS cluster usage in US East (N. Virginia) [Hours]"
+      },
+      "eks_suporte_estendido_h": {
+        "usd": 0.5,
+        "origem": "AmazonEKS extendedSupport: Amazon EKS extended support usage in US East (N. Virginia) [hours]"
+      },
+      "ipv4_publico_h": {
+        "usd": 0.005,
+        "origem": "AmazonVPC PublicIPv4 InUse: $0.005 per In-use public IPv4 address per hour [Hrs]"
+      },
+      "endpoint_interface_h_por_az": {
+        "usd": 0.01,
+        "origem": "AmazonVPC VpcEndpoint-Hours: $0.01 per VPC Endpoint Hour [Hrs]"
+      },
+      "endpoint_interface_gb": {
+        "usd": 0.01,
+        "origem": "AmazonVPC VpcEndpoint-Bytes: $0.01 per GB for upto 1 PB monthly data processed by VPC Endpoints [GB]"
+      },
+      "alb_h": {
+        "usd": 0.0225,
+        "origem": "AWSELB ALB hora: $0.0225 per Application LoadBalancer-hour (or partial hour) [Hrs]"
+      },
+      "alb_lcu_h": {
+        "usd": 0.008,
+        "origem": "AWSELB ALB LCU: $0.008 per used Application load balancer capacity unit-hour (or partial hour) [LCU-Hrs]"
+      },
+      "rds_t4g_micro_h": {
+        "usd": 0.016,
+        "origem": "AmazonRDS db.t4g.micro PG Single-AZ: $ 0.016 per RDS db.t4g.micro Single-AZ instance hour (or partial hour) running PostgreSQL [Hrs]"
+      },
+      "rds_gp3_gb_mes": {
+        "usd": 0.115,
+        "origem": "AmazonRDS gp3 PostgreSQL Single-AZ: $0.115 per GB-month of provisioned GP3 storage running PostgreSQL [GB-Mo]"
+      },
+      "logs_ingestao_gb": {
+        "usd": 0.5,
+        "origem": "CloudWatch Logs ingestao: $0.50 per GB custom log data ingested in Standard log class - US East (Northern Virginia) [GB]"
+      },
+      "logs_armazenamento_gb_mes": {
+        "usd": 0.03,
+        "origem": "CloudWatch Logs armazenamento: $0.03 per GB-mo of log storage - US East (Northern Virginia) [GB-Mo]"
+      },
+      "ecr_gb_mes": {
+        "usd": 0.1,
+        "origem": "AmazonECR armazenamento: $0.10 per GB-month of data storage [GB-Mo]"
+      },
+      "segredo_mes": {
+        "usd": 0.4,
+        "origem": "SecretsManager segredo: $0.40 per Secret [Secrets]"
+      },
+      "nova_micro_entrada_1k": {
+        "usd": 3.5e-05,
+        "origem": "Bedrock Nova Micro entrada: $0.000035 per 1K tokens for USE1-NovaMicro-input-tokens-custom-model in US East (N. Virgin [1K tokens]"
+      },
+      "nova_micro_saida_1k": {
+        "usd": 0.00014,
+        "origem": "Bedrock Nova Micro saida: $0.00014 per 1K tokens for USE1-NovaMicro-output-tokens-custom-model in US East (N. Virgin [1K tokens]"
+      },
+      "ec2_t3.medium_h": {
+        "usd": 0.0416,
+        "origem": "pagina de precos EC2 Linux sob demanda t3.medium"
+      },
+      "ec2_t3.small_h": {
+        "usd": 0.0208,
+        "origem": "pagina de precos EC2 Linux sob demanda t3.small"
+      },
+      "ec2_t4g.medium_h": {
+        "usd": 0.0336,
+        "origem": "pagina de precos EC2 Linux sob demanda t4g.medium"
+      },
+      "nat_h": {
+        "usd": 0.045,
+        "origem": "oferta AmazonEC2 NatGateway-Hours: $0.045 per NAT Gateway Hour"
+      },
+      "nat_gb": {
+        "usd": 0.045,
+        "origem": "oferta AmazonEC2 NatGateway-Bytes: $0.045 per GB Data Processed by NAT Gateways"
+      },
+      "ebs_gp3_gb_mes": {
+        "usd": 0.08,
+        "origem": "oferta AmazonEC2 EBS:VolumeUsage.gp3: $0.08 per GB-month of General Purpose (gp3) provisioned storage - US East (N. Vi"
+      },
+      "codebuild_small_min": {
+        "usd": 0.005,
+        "origem": "nao_verificado: tabela publica CodeBuild general1.small (conferir)"
+      }
+    },
+    "janela": {
+      "horas": 3.0,
+      "por_hora": 0.2978,
+      "itens_por_hora": {
+        "eks_plano_de_controle": 0.1,
+        "ec2_2x_t3.medium": 0.0832,
+        "ebs_nos_2x20GB": 0.00438,
+        "nat_gateway_1az": 0.045,
+        "ipv4_publicos(NAT+2 ALB)": 0.015,
+        "alb(+1 LCU)": 0.0305,
+        "rds_db.t4g.micro": 0.016,
+        "rds_gp3_20GB": 0.00315,
+        "segredo_admin_rds": 0.00055
+      },
+      "itens_unicos": {
+        "codebuild_~40min": 0.2,
+        "nat_dados_~3GB(imagens,pacotes)": 0.135,
+        "logs_~0.3GB": 0.15,
+        "cloudfront": 0.0,
+        "bedrock_1_chamada(~150 in/60 out)": 1e-05
+      },
+      "total_janela": 1.378,
+      "residual_mes_apos_encerrar": {
+        "ecr_~0.1GB": 0.01,
+        "s3_evidencias": 0.0,
+        "reaper_lambda": 0.0
+      },
+      "eks_suporte_estendido_seria_h": 0.6
+    },
+    "dia_esquecido_24h": 7.632,
+    "nat_vs_endpoints": {
+      "nat_1az_h": 0.045,
+      "endpoints_9x2az_h": 0.18,
+      "endpoints_necessarios": "ecr.api, ecr.dkr, sts, eks-auth, ec2, elasticloadbalancing, logs, bedrock-runtime, secretsmanager (+ S3 gateway gratis)",
+      "observacao": "endpoints nao dao acesso ao GitHub/charts: o executor ainda precisaria de saida -> NAT continua necessario"
+    }
+  },
+  "sa-east-1": {
+    "taxas": {
+      "eks_cluster_h": {
+        "usd": 0.1,
+        "origem": "AmazonEKS perCluster: Amazon EKS cluster usage in South America (Sao Paulo) [Hours]"
+      },
+      "eks_suporte_estendido_h": {
+        "usd": 0.5,
+        "origem": "AmazonEKS extendedSupport: Amazon EKS extended support usage in South America (Sao Paulo) [Hours]"
+      },
+      "ipv4_publico_h": {
+        "usd": 0.005,
+        "origem": "AmazonVPC PublicIPv4 InUse: $0.005 per In-use public IPv4 address per hour [Hrs]"
+      },
+      "endpoint_interface_h_por_az": {
+        "usd": 0.021,
+        "origem": "AmazonVPC VpcEndpoint-Hours: $0.021 per VPC Endpoint Hour [Hrs]"
+      },
+      "endpoint_interface_gb": {
+        "usd": 0.01,
+        "origem": "AmazonVPC VpcEndpoint-Bytes: $0.01 per GB for upto 1 PB monthly data processed by VPC Endpoints [GB]"
+      },
+      "alb_h": {
+        "usd": 0.034,
+        "origem": "AWSELB ALB hora: $0.034 per Application LoadBalancer-hour (or partial hour) [Hrs]"
+      },
+      "alb_lcu_h": {
+        "usd": 0.011,
+        "origem": "AWSELB ALB LCU: $0.011 per used Application load balancer capacity unit-hour (or partial hour) [LCU-Hrs]"
+      },
+      "rds_t4g_micro_h": {
+        "usd": 0.034,
+        "origem": "AmazonRDS db.t4g.micro PG Single-AZ: $ 0.034 per RDS db.t4g.micro Single-AZ instance hour (or partial hour) running PostgreSQL [Hrs]"
+      },
+      "rds_gp3_gb_mes": {
+        "usd": 0.219,
+        "origem": "AmazonRDS gp3 PostgreSQL Single-AZ: $0.219 per GB-month of provisioned GP3 storage running PostgreSQL [GB-Mo]"
+      },
+      "logs_ingestao_gb": {
+        "usd": 0.9,
+        "origem": "CloudWatch Logs ingestao: $0.90 per GB custom log data ingested in Standard log class - South America (Sao Paulo) [GB]"
+      },
+      "logs_armazenamento_gb_mes": {
+        "usd": 0.0408,
+        "origem": "CloudWatch Logs armazenamento: $0.0408 per GB-mo of log storage - South America (Sao Paulo) [GB-Mo]"
+      },
+      "ecr_gb_mes": {
+        "usd": 0.1,
+        "origem": "AmazonECR armazenamento: $0.10 per GB-month of data storage [GB-Mo]"
+      },
+      "segredo_mes": {
+        "usd": 0.4,
+        "origem": "SecretsManager segredo: $0.40 per Secret [Secrets]"
+      },
+      "nova_micro_entrada_1k": {
+        "usd": null,
+        "origem": "nao_encontrado:Bedrock Nova Micro entrada"
+      },
+      "nova_micro_saida_1k": {
+        "usd": null,
+        "origem": "nao_encontrado:Bedrock Nova Micro saida"
+      },
+      "ec2_t3.medium_h": {
+        "usd": 0.0672,
+        "origem": "pagina de precos EC2 Linux sob demanda t3.medium"
+      },
+      "ec2_t3.small_h": {
+        "usd": 0.0336,
+        "origem": "pagina de precos EC2 Linux sob demanda t3.small"
+      },
+      "ec2_t4g.medium_h": {
+        "usd": 0.0536,
+        "origem": "pagina de precos EC2 Linux sob demanda t4g.medium"
+      },
+      "nat_h": {
+        "usd": 0.093,
+        "origem": "oferta AmazonEC2 SAE1-NatGateway-Hours: $0.093 per NAT Gateway Hour"
+      },
+      "nat_gb": {
+        "usd": 0.093,
+        "origem": "oferta AmazonEC2 SAE1-NatGateway-Bytes: $0.093 per GB Data Processed by NAT Gateways"
+      },
+      "ebs_gp3_gb_mes": {
+        "usd": 0.152,
+        "origem": "oferta AmazonEC2 SAE1-EBS:VolumeUsage.gp3: $0.152 per GB-month of General Purpose (gp3) provisioned storage - South America"
+      },
+      "codebuild_small_min": {
+        "usd": 0.008,
+        "origem": "nao_verificado: tabela publica CodeBuild general1.small (conferir)"
+      }
+    },
+    "janela": {
+      "horas": 3.0,
+      "por_hora": 0.4363,
+      "itens_por_hora": {
+        "eks_plano_de_controle": 0.1,
+        "ec2_2x_t3.medium": 0.1344,
+        "ebs_nos_2x20GB": 0.00833,
+        "nat_gateway_1az": 0.093,
+        "ipv4_publicos(NAT+2 ALB)": 0.015,
+        "alb(+1 LCU)": 0.045,
+        "rds_db.t4g.micro": 0.034,
+        "rds_gp3_20GB": 0.006,
+        "segredo_admin_rds": 0.00055
+      },
+      "itens_unicos": {
+        "codebuild_~40min": 0.32,
+        "nat_dados_~3GB(imagens,pacotes)": 0.279,
+        "logs_~0.3GB": 0.27,
+        "cloudfront": 0.0,
+        "bedrock_1_chamada(~150 in/60 out)": null
+      },
+      "total_janela": 2.178,
+      "residual_mes_apos_encerrar": {
+        "ecr_~0.1GB": 0.01,
+        "s3_evidencias": 0.0,
+        "reaper_lambda": 0.0
+      },
+      "eks_suporte_estendido_seria_h": 0.6
+    },
+    "dia_esquecido_24h": 11.34,
+    "nat_vs_endpoints": {
+      "nat_1az_h": 0.093,
+      "endpoints_9x2az_h": 0.378,
+      "endpoints_necessarios": "ecr.api, ecr.dkr, sts, eks-auth, ec2, elasticloadbalancing, logs, bedrock-runtime, secretsmanager (+ S3 gateway gratis)",
+      "observacao": "endpoints nao dao acesso ao GitHub/charts: o executor ainda precisaria de saida -> NAT continua necessario"
+    }
+  }
+}

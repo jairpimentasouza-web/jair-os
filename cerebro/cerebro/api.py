@@ -9,6 +9,9 @@
     POST /v1/audio         arquivo de áudio (webm/ogg/wav/m4a) → transcrição + comando
     POST /v1/falar         {"texto"} → MP3 com a voz neural (a interface toca e anima o cérebro)
     WS   /v1/conversa      {"texto"} ↔ respostas; também recebe lembretes e o estado do ouvido
+
+Com ``com_telegram`` e o PC pareado ao Jair OS, sobe junto o agente que atende "Jarvis, …" no
+bot do Jair OS e manda os lembretes também para o Telegram.
 """
 from __future__ import annotations
 
@@ -40,11 +43,13 @@ class PedidoTexto(BaseModel):
     executar: bool = True
 
 
-def criar_app(cerebro, com_voz: bool = True, com_ouvido: bool = False, microfone=None) -> FastAPI:
+def criar_app(cerebro, com_voz: bool = True, com_ouvido: bool = False, microfone=None,
+              com_telegram: bool = False) -> FastAPI:
     laco: Dict[str, Any] = {}
     sockets: Set[WebSocket] = set()
     ouvido: Dict[str, Any] = {"ativo": False, "erro": None, "assistente": None}
     estado: Dict[str, Any] = {"stt": None, "erro_stt": None}
+    telegram: Dict[str, Any] = {"agente": None, "erro": None}
 
     def transmitir(msg: Dict[str, Any]) -> None:
         loop = laco.get("loop")
@@ -58,6 +63,29 @@ def criar_app(cerebro, com_voz: bool = True, com_ouvido: bool = False, microfone
         a = ouvido.get("assistente")
         if a is not None:
             a.falar("Lembrete: %s" % item["texto"])
+        ag = telegram.get("agente")
+        if ag is not None:
+            def mandar() -> None:
+                try:
+                    from .telegram import enviar_telegram
+                    enviar_telegram("⏰ Lembrete: %s" % item["texto"], fila=ag.fila)
+                except Exception as e:  # noqa: BLE001
+                    transmitir({"tipo": "estado", "texto": "Lembrete não foi ao Telegram: %s" % e})
+            threading.Thread(target=mandar, daemon=True).start()
+
+    def ligar_telegram() -> None:
+        try:
+            from .telegram.agente import AgenteTelegram
+            from .telegram.fila import cliente_padrao
+            fila = cliente_padrao(cerebro.config.pasta)
+            if not fila.disp.pareado:
+                telegram["erro"] = "PC não pareado (python -m cerebro telegram parear CODIGO)"
+                return
+            ag = AgenteTelegram(cerebro, fila, registro=lambda m: transmitir({"tipo": "telegram", "texto": m}))
+            telegram["agente"] = ag
+            ag.iniciar()
+        except Exception as e:  # noqa: BLE001
+            telegram["erro"] = "%s: %s" % (type(e).__name__, e)
 
     def ligar_ouvido() -> None:
         """Carrega Whisper e microfone e deixa o Jarvis ouvindo (em segundo plano)."""
@@ -109,7 +137,11 @@ def criar_app(cerebro, com_voz: bool = True, com_ouvido: bool = False, microfone
         cerebro.iniciar_lembretes(avisar_lembrete)
         if com_ouvido:
             threading.Thread(target=ligar_ouvido, name="jarvis-ouvido", daemon=True).start()
+        if com_telegram:
+            ligar_telegram()
         yield
+        if telegram.get("agente") is not None:
+            telegram["agente"].parar()
         if ouvido.get("assistente") is not None:
             ouvido["assistente"].parar()
         cerebro.lembretes.parar()
@@ -167,6 +199,9 @@ def criar_app(cerebro, com_voz: bool = True, com_ouvido: bool = False, microfone
         e["voz"] = {"carregada": estado["stt"] is not None, "erro": estado["erro_stt"] or ouvido["erro"],
                     "modelo": cerebro.config.modelo_stt, "ouvindo": ouvido["ativo"]}
         e["lembretes_pendentes"] = len(cerebro.lembretes.pendentes())
+        ag = telegram.get("agente")
+        e["telegram"] = {"ativo": ag is not None, "atendidos": ag.atendidos if ag else 0, "erro": telegram["erro"]}
+        e["rotina"] = bool(getattr(cerebro, "rotina", None))
         e["usuario"] = cerebro.config.nome_usuario
         e["jos_configurado"] = bool(getattr(cerebro.jos, "configurado", False))
         e["voz_neural"] = cerebro.config.voz_neural

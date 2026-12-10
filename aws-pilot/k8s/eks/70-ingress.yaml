@@ -1,0 +1,33 @@
+# ALB público (sub-redes públicas, marcadas para o controlador).
+# Com domínio (ACM_CERT_ARN): HTTPS no próprio ALB. Sem domínio: HTTPS válido no CloudFront
+# (20-edge.yaml) e o ALB aceita só a faixa de origem do CloudFront + cabeçalho secreto.
+# Destinos em modo IP: o ALB fala direto com os pods nas sub-redes privadas.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: jairos-pilot
+  namespace: jairos-pilot
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/listen-ports: '${ALB_LISTEN_PORTS}'
+    alb.ingress.kubernetes.io/certificate-arn: "${ACM_CERT_ARN}"
+    alb.ingress.kubernetes.io/ssl-redirect: "443"
+    alb.ingress.kubernetes.io/ssl-policy: ELBSecurityPolicy-TLS13-1-2-2021-06
+    alb.ingress.kubernetes.io/healthcheck-path: /readyz
+    alb.ingress.kubernetes.io/security-groups: "${ALB_SECURITY_GROUP}"
+    # Regras do lado dos pods ficam no CloudFormation (SG do ALB -> SG do cluster, porta 8080):
+    # o controlador nao cria SG proprio, nada fica orfao no encerramento.
+    alb.ingress.kubernetes.io/manage-backend-security-group-rules: "false"
+    # Sem dominio: so atende requisicoes vindas da distribuicao CloudFront do piloto.
+    alb.ingress.kubernetes.io/conditions.jairos-pilot: '[{"field":"http-header","httpHeaderConfig":{"httpHeaderName":"X-Jairos-Origin","values":["${ORIGIN_SECRET}"]}}]'
+    alb.ingress.kubernetes.io/tags: "jairos:pilot=aws-homolog,jairos:run-id=${RUN_ID},jairos:expires-at=${EXPIRES_AT}"
+    alb.ingress.kubernetes.io/load-balancer-attributes: idle_timeout.timeout_seconds=30,deletion_protection.enabled=false
+spec:
+  ingressClassName: alb
+  rules:
+    - http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend: {service: {name: jairos-pilot, port: {name: http}}}

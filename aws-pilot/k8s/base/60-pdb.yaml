@@ -1,0 +1,8 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: jairos-pilot
+  namespace: jairos-pilot
+spec:
+  minAvailable: 1
+  selector: {matchLabels: {app: jairos-pilot}}

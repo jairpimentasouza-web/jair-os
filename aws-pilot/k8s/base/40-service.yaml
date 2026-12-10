@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: jairos-pilot
+  namespace: jairos-pilot
+  labels: {app: jairos-pilot}
+spec:
+  type: ClusterIP
+  selector: {app: jairos-pilot}
+  ports: [{name: http, port: 80, targetPort: http}]

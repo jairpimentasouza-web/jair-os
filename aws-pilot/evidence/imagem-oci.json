@@ -1,0 +1,24 @@
+{
+  "artefatos_pedidos": {
+    "Jair_OS_AWS_Homologacao.zip": "nao encontrado (repositorio, Google Drive, Gmail, PCs do Jair OS consultados)",
+    "Jair_OS_AWS_Piloto_amd64.oci.tar": "nao encontrado; digest esperado sha256:30b917ae533589e139d79426d96b1430c89daecdd30e72a542fa679d85d23804 / TAR 843279fb6918061f1007220db7660389d38c7123219d06d9d368111aa66478ba nao pode ser conferido"
+  },
+  "imagem_reconstruida": {
+    "origem": "aws-pilot/app/Dockerfile (base python:3.12-slim fixada por digest)",
+    "commit": "e1edba1",
+    "plataforma": "linux/amd64",
+    "usuario": "10001:10001",
+    "manifest_digest": "sha256:c7f1b4b9f511b69279bb8c89860c99b16aa761b8e2fed8f545a1abeba1421b2b",
+    "config_digest": "sha256:1ad206507ff0cce6d015ddd97dabce7903426a8878562f60aca32cb75db419fa",
+    "oci_tar_sha256": "abeb1fb3a885a5b22f4cbc9788f8ae5aacc43cabfb8a0310de6c71ab7c283d51",
+    "oci_tar_bytes": 64134144,
+    "observacao": "digest diferente do artefato original (codigo diferente). No EKS o digest valido e o lido do ECR apos o push; run_phase.sh compara ECR == pods.",
+    "teste_fumaca": {
+      "/healthz": "ok",
+      "/readyz": "banco ok",
+      "/v1/db/identidade": "pilot_app, TLSv1.3, verify-full, somente_leitura=true",
+      "/v1/aulas/resumo": "3/2/1, numeros_preservados=true",
+      "/v1/aulas/resumo?gerador=bedrock": "403"
+    }
+  }
+}

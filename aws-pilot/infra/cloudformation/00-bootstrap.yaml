@@ -1,0 +1,632 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  Jair OS - piloto AWS - BOOTSTRAP (implantado uma vez pelo dono da conta, no console, com MFA).
+  Cria identidade temporaria para o executor (OIDC do GitHub, sem chaves), papel de execucao do
+  CloudFormation com limite de permissoes, ECR privado, bucket de evidencias, orcamento e o
+  REAPER que apaga automaticamente qualquer piloto vencido (TTL), mesmo sem conversa aberta.
+
+Parameters:
+  GitHubRepository:
+    Type: String
+    Default: jairpimentasouza-web/jair-os
+    AllowedPattern: "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+  CreateGitHubOidcProvider:
+    Type: String
+    AllowedValues: ["true", "false"]
+    Default: "true"
+    Description: Use false se a conta ja tem o provedor token.actions.githubusercontent.com.
+  BudgetEmail:
+    Type: String
+    Default: ""
+    Description: E-mail para alertas do AWS Budgets (alerta, nao teto rigido). Vazio = sem orcamento.
+  MonthlyBudgetUsd:
+    Type: Number
+    Default: 10
+    MinValue: 1
+  MaxPilotAgeHours:
+    Type: Number
+    Default: 8
+    MinValue: 1
+    MaxValue: 48
+    Description: Teto absoluto de vida de qualquer stack jairos-pilot-*, mesmo se a tag de expiracao for alterada.
+
+Conditions:
+  MakeOidc: !Equals [!Ref CreateGitHubOidcProvider, "true"]
+  HasBudget: !Not [!Equals [!Ref BudgetEmail, ""]]
+
+Resources:
+  GitHubOidcProvider:
+    Type: AWS::IAM::OIDCProvider
+    Condition: MakeOidc
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList: [sts.amazonaws.com]
+
+  # ---------- Limite de permissoes de TODO papel criado pelas stacks do piloto ----------
+  PilotPermissionsBoundary:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      ManagedPolicyName: jairos-pilot-boundary
+      Description: Teto de permissoes para papeis criados pelo piloto (impede escalonamento via IAM).
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: PilotServices
+            Effect: Allow
+            Action:
+              - ec2:*
+              - eks:*
+              - eks-auth:*
+              - elasticloadbalancing:*
+              - autoscaling:Describe*
+              - ecr:*
+              - logs:*
+              - rds:Describe*
+              - rds-db:connect
+              - bedrock:InvokeModel
+              - secretsmanager:GetSecretValue
+              - secretsmanager:DescribeSecret
+              - kms:Decrypt
+              - kms:DescribeKey
+              - sts:GetCallerIdentity
+              - sts:TagSession
+              - ssm:GetParameter
+              - ssm:GetParameters
+              - cloudformation:DescribeStacks
+              - acm:DescribeCertificate
+              - acm:ListCertificates
+              - wafv2:*
+              - shield:GetSubscriptionState
+              - shield:DescribeProtection
+              - cognito-idp:DescribeUserPoolClient
+              - tag:GetResources
+              - iam:CreateServiceLinkedRole
+              - iam:GetServerCertificate
+              - iam:ListServerCertificates
+            Resource: "*"
+          - Sid: PilotBucketsOnly
+            Effect: Allow
+            Action: [s3:GetObject, s3:PutObject, s3:ListBucket]
+            Resource: ["arn:aws:s3:::jairos-pilot-*", "arn:aws:s3:::jairos-pilot-*/*"]
+          - Sid: NoIamWrites
+            Effect: Deny
+            Action:
+              - iam:CreateRole
+              - iam:PutRolePolicy
+              - iam:AttachRolePolicy
+              - iam:CreatePolicy*
+              - iam:DeleteRolePermissionsBoundary
+              - iam:PutRolePermissionsBoundary
+              - iam:CreateUser
+              - iam:CreateAccessKey
+            Resource: "*"
+
+  # ---------- Papel usado SOMENTE pelo CloudFormation para criar/apagar o piloto ----------
+  CfnExecutionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: jairos-pilot-cfn-exec
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: {Service: cloudformation.amazonaws.com}
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals: {aws:SourceAccount: !Ref AWS::AccountId}
+      Policies:
+        - PolicyName: pilot-infra
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: PilotInfraServices
+                Effect: Allow
+                Action:
+                  - ec2:*
+                  - eks:*
+                  - rds:*
+                  - codebuild:*
+                  - logs:*
+                  - cloudfront:*
+                  - elasticloadbalancing:Describe*
+                  - ssm:GetParameter*
+                  - secretsmanager:CreateSecret
+                  - secretsmanager:DeleteSecret
+                  - secretsmanager:DescribeSecret
+                  - secretsmanager:TagResource
+                  - secretsmanager:RotateSecret
+                  - secretsmanager:PutSecretValue
+                  - kms:DescribeKey
+                  - kms:CreateGrant
+                  - kms:Decrypt
+                  - kms:GenerateDataKey
+                  - cloudformation:DescribeStacks
+                Resource: "*"
+              - Sid: PilotRolesOnlyWithBoundary
+                Effect: Allow
+                Action: [iam:CreateRole, iam:PutRolePermissionsBoundary]
+                Resource: !Sub arn:${AWS::Partition}:iam::${AWS::AccountId}:role/jairos-pilot-run-*
+                Condition:
+                  StringEquals:
+                    iam:PermissionsBoundary: !Ref PilotPermissionsBoundary
+              - Sid: PilotRoleManagement
+                Effect: Allow
+                Action:
+                  - iam:GetRole
+                  - iam:DeleteRole
+                  - iam:TagRole
+                  - iam:UntagRole
+                  - iam:PassRole
+                  - iam:PutRolePolicy
+                  - iam:DeleteRolePolicy
+                  - iam:GetRolePolicy
+                  - iam:AttachRolePolicy
+                  - iam:DetachRolePolicy
+                  - iam:ListAttachedRolePolicies
+                  - iam:ListRolePolicies
+                  - iam:UpdateAssumeRolePolicy
+                Resource: !Sub arn:${AWS::Partition}:iam::${AWS::AccountId}:role/jairos-pilot-run-*
+              - Sid: PilotManagedPolicies
+                Effect: Allow
+                Action: [iam:CreatePolicy, iam:DeletePolicy, iam:GetPolicy, iam:GetPolicyVersion, iam:ListPolicyVersions, iam:CreatePolicyVersion, iam:DeletePolicyVersion]
+                Resource: !Sub arn:${AWS::Partition}:iam::${AWS::AccountId}:policy/jairos-pilot-run-*
+              - Sid: ServiceLinkedRoles
+                Effect: Allow
+                Action: iam:CreateServiceLinkedRole
+                Resource: "*"
+                Condition:
+                  StringLike:
+                    iam:AWSServiceName:
+                      - eks.amazonaws.com
+                      - eks-nodegroup.amazonaws.com
+                      - rds.amazonaws.com
+                      - elasticloadbalancing.amazonaws.com
+                      - autoscaling.amazonaws.com
+
+  # ---------- Identidades do executor (GitHub Actions via OIDC; credenciais de 1 h) ----------
+  InventoryRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: jairos-pilot-gha-inventory
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !Sub arn:${AWS::Partition}:iam::${AWS::AccountId}:oidc-provider/token.actions.githubusercontent.com
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                token.actions.githubusercontent.com:sub:
+                  - !Sub repo:${GitHubRepository}:ref:refs/heads/main
+                  - !Sub repo:${GitHubRepository}:environment:aws-pilot-inventory
+                  - !Sub repo:${GitHubRepository}:environment:aws-pilot-deploy
+                  - !Sub repo:${GitHubRepository}:environment:aws-pilot-teardown
+      Policies:
+        - PolicyName: read-only-inventory
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action:
+                  - sts:GetCallerIdentity
+                  - cloudformation:DescribeStacks
+                  - cloudformation:ListStacks
+                  - cloudformation:DescribeStackEvents
+                  - cloudformation:ValidateTemplate
+                  - cloudformation:GetTemplateSummary
+                  - eks:DescribeCluster
+                  - eks:ListClusters
+                  - eks:ListNodegroups
+                  - eks:DescribeNodegroup
+                  - eks:DescribeClusterVersions
+                  - eks:DescribeAddonVersions
+                  - rds:DescribeDBInstances
+                  - rds:DescribeDBSnapshots
+                  - rds:DescribeDBEngineVersions
+                  - rds:DescribeOrderableDBInstanceOptions
+                  - ec2:Describe*
+                  - elasticloadbalancing:Describe*
+                  - ecr:DescribeRepositories
+                  - ecr:DescribeImages
+                  - ecr:ListImages
+                  - logs:DescribeLogGroups
+                  - cloudfront:ListDistributions
+                  - cloudfront:GetDistribution
+                  - codebuild:BatchGetBuilds
+                  - codebuild:BatchGetProjects
+                  - budgets:ViewBudget
+                  - ce:GetCostAndUsage
+                  - bedrock:GetFoundationModel
+                  - bedrock:ListFoundationModels
+                  - tag:GetResources
+                  - ssm:GetParameter
+                  - pricing:GetProducts
+                Resource: "*"
+              - Effect: Allow
+                Action: [s3:GetObject, s3:ListBucket]
+                Resource:
+                  - !GetAtt EvidenceBucket.Arn
+                  - !Sub ${EvidenceBucket.Arn}/*
+              - Effect: Allow
+                Action: [logs:GetLogEvents, logs:FilterLogEvents]
+                Resource: !Sub arn:${AWS::Partition}:logs:*:${AWS::AccountId}:log-group:/jairos-pilot/*
+
+  DeployRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: jairos-pilot-gha-deploy
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !Sub arn:${AWS::Partition}:iam::${AWS::AccountId}:oidc-provider/token.actions.githubusercontent.com
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                # Somente jobs no ambiente protegido (aprovacao do dono no GitHub).
+                token.actions.githubusercontent.com:sub: !Sub repo:${GitHubRepository}:environment:aws-pilot-deploy
+      ManagedPolicyArns: [!Ref PilotOperatorPolicy]
+
+  TeardownRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: jairos-pilot-gha-teardown
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !Sub arn:${AWS::Partition}:iam::${AWS::AccountId}:oidc-provider/token.actions.githubusercontent.com
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                token.actions.githubusercontent.com:sub:
+                  - !Sub repo:${GitHubRepository}:ref:refs/heads/main
+                  - !Sub repo:${GitHubRepository}:environment:aws-pilot-teardown
+      Policies:
+        - PolicyName: teardown-only
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: [cloudformation:DeleteStack]
+                Resource: !Sub arn:${AWS::Partition}:cloudformation:*:${AWS::AccountId}:stack/jairos-pilot-*/*
+              - Effect: Allow
+                Action: iam:PassRole
+                Resource: !GetAtt CfnExecutionRole.Arn
+              - Effect: Allow
+                Action: [codebuild:StartBuild, codebuild:BatchGetBuilds]
+                Resource: !Sub arn:${AWS::Partition}:codebuild:*:${AWS::AccountId}:project/jairos-pilot-*
+              - Effect: Allow
+                Action: lambda:InvokeFunction
+                Resource: !GetAtt ReaperFunction.Arn
+      ManagedPolicyArns: [!Ref ReadOnlyForOperators]
+
+  ReadOnlyForOperators:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      ManagedPolicyName: jairos-pilot-operator-read
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Action:
+              - sts:GetCallerIdentity
+              - cloudformation:Describe*
+              - cloudformation:List*
+              - cloudformation:GetTemplateSummary
+              - cloudformation:ValidateTemplate
+              - eks:Describe*
+              - eks:List*
+              - rds:Describe*
+              - ec2:Describe*
+              - elasticloadbalancing:Describe*
+              - ecr:Describe*
+              - ecr:List*
+              - cloudfront:Get*
+              - cloudfront:List*
+              - codebuild:BatchGet*
+              - logs:Describe*
+              - logs:GetLogEvents
+              - logs:FilterLogEvents
+              - bedrock:GetFoundationModel
+              - tag:GetResources
+              - ssm:GetParameter
+            Resource: "*"
+          - Effect: Allow
+            Action: [s3:GetObject, s3:ListBucket]
+            Resource: [!GetAtt EvidenceBucket.Arn, !Sub "${EvidenceBucket.Arn}/*"]
+
+  PilotOperatorPolicy:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      ManagedPolicyName: jairos-pilot-operator-deploy
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: StacksOfThePilotOnly
+            Effect: Allow
+            Action:
+              - cloudformation:CreateStack
+              - cloudformation:UpdateStack
+              - cloudformation:DeleteStack
+              - cloudformation:CreateChangeSet
+              - cloudformation:DescribeChangeSet
+              - cloudformation:ExecuteChangeSet
+              - cloudformation:DeleteChangeSet
+              - cloudformation:TagResource
+            Resource: !Sub arn:${AWS::Partition}:cloudformation:*:${AWS::AccountId}:stack/jairos-pilot-*/*
+          - Sid: OnlyThroughTheExecutionRole
+            Effect: Allow
+            Action: iam:PassRole
+            Resource: !GetAtt CfnExecutionRole.Arn
+          - Sid: RunTheInVpcExecutor
+            Effect: Allow
+            Action: [codebuild:StartBuild, codebuild:BatchGetBuilds, codebuild:StopBuild]
+            Resource: !Sub arn:${AWS::Partition}:codebuild:*:${AWS::AccountId}:project/jairos-pilot-*
+          - Sid: ReadEverythingOfThePilot
+            Effect: Allow
+            Action:
+              - sts:GetCallerIdentity
+              - cloudformation:Describe*
+              - cloudformation:List*
+              - cloudformation:GetTemplateSummary
+              - cloudformation:ValidateTemplate
+              - eks:Describe*
+              - eks:List*
+              - rds:Describe*
+              - ec2:Describe*
+              - elasticloadbalancing:Describe*
+              - ecr:Describe*
+              - ecr:List*
+              - cloudfront:Get*
+              - cloudfront:List*
+              - codebuild:BatchGet*
+              - logs:Describe*
+              - logs:GetLogEvents
+              - logs:FilterLogEvents
+              - bedrock:GetFoundationModel
+              - tag:GetResources
+              - ssm:GetParameter
+              - ce:GetCostAndUsage
+              - budgets:ViewBudget
+            Resource: "*"
+          - Sid: Evidence
+            Effect: Allow
+            Action: [s3:GetObject, s3:ListBucket, s3:PutObject]
+            Resource: [!GetAtt EvidenceBucket.Arn, !Sub "${EvidenceBucket.Arn}/*"]
+
+  # ---------- Armazenamento persistente pequeno (sobrevive ao encerramento) ----------
+  ImageRepository:
+    Type: AWS::ECR::Repository
+    Properties:
+      RepositoryName: jairos-pilot
+      ImageTagMutability: IMMUTABLE
+      ImageScanningConfiguration: {ScanOnPush: true}
+      EncryptionConfiguration: {EncryptionType: AES256}
+      EmptyOnDelete: true
+      LifecyclePolicy:
+        LifecyclePolicyText: >-
+          {"rules":[{"rulePriority":1,"description":"manter as 5 imagens mais recentes (permite voltar a anterior)",
+          "selection":{"tagStatus":"any","countType":"imageCountMoreThan","countNumber":5},"action":{"type":"expire"}}]}
+      Tags:
+        - {Key: jairos:pilot, Value: aws-homolog}
+        - {Key: jairos:persistent, Value: "true"}
+
+  EvidenceBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BucketName: !Sub jairos-pilot-evidence-${AWS::AccountId}-${AWS::Region}
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      OwnershipControls:
+        Rules: [{ObjectOwnership: BucketOwnerEnforced}]
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: {SSEAlgorithm: AES256}
+      LifecycleConfiguration:
+        Rules:
+          - {Id: expire-evidence, Status: Enabled, ExpirationInDays: 90}
+      Tags:
+        - {Key: jairos:pilot, Value: aws-homolog}
+        - {Key: jairos:persistent, Value: "true"}
+
+  EvidenceBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref EvidenceBucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: TlsOnly
+            Effect: Deny
+            Principal: "*"
+            Action: s3:*
+            Resource: [!GetAtt EvidenceBucket.Arn, !Sub "${EvidenceBucket.Arn}/*"]
+            Condition: {Bool: {aws:SecureTransport: "false"}}
+
+  # ---------- Alerta de custo (NAO e teto rigido) ----------
+  MonthlyBudget:
+    Type: AWS::Budgets::Budget
+    Condition: HasBudget
+    Properties:
+      Budget:
+        BudgetName: jairos-pilot-monthly
+        BudgetType: COST
+        TimeUnit: MONTHLY
+        BudgetLimit: {Amount: !Ref MonthlyBudgetUsd, Unit: USD}
+      NotificationsWithSubscribers:
+        - Notification: {NotificationType: ACTUAL, ComparisonOperator: GREATER_THAN, Threshold: 20, ThresholdType: PERCENTAGE}
+          Subscribers: [{SubscriptionType: EMAIL, Address: !Ref BudgetEmail}]
+        - Notification: {NotificationType: ACTUAL, ComparisonOperator: GREATER_THAN, Threshold: 80, ThresholdType: PERCENTAGE}
+          Subscribers: [{SubscriptionType: EMAIL, Address: !Ref BudgetEmail}]
+        - Notification: {NotificationType: FORECASTED, ComparisonOperator: GREATER_THAN, Threshold: 100, ThresholdType: PERCENTAGE}
+          Subscribers: [{SubscriptionType: EMAIL, Address: !Ref BudgetEmail}]
+
+  # ---------- REAPER: encerramento autonomo por TTL (a cada 15 min) ----------
+  ReaperRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: jairos-pilot-reaper
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: {Service: lambda.amazonaws.com}
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: reap-pilot-only
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: [cloudformation:ListStacks, cloudformation:DescribeStacks, elasticloadbalancing:DescribeLoadBalancers,
+                         elasticloadbalancing:DescribeTargetGroups, elasticloadbalancing:DescribeTags, ec2:DescribeSecurityGroups]
+                Resource: "*"
+              - Effect: Allow
+                Action: cloudformation:DeleteStack
+                Resource: !Sub arn:${AWS::Partition}:cloudformation:*:${AWS::AccountId}:stack/jairos-pilot-*/*
+              - Effect: Allow
+                Action: iam:PassRole
+                Resource: !GetAtt CfnExecutionRole.Arn
+              - Sid: OnlyLoadBalancersOfPilotClusters
+                Effect: Allow
+                Action: [elasticloadbalancing:DeleteLoadBalancer, elasticloadbalancing:DeleteTargetGroup]
+                Resource: "*"
+                Condition:
+                  StringLike: {aws:ResourceTag/elbv2.k8s.aws/cluster: jairos-pilot-*}
+              - Sid: OnlySecurityGroupsOfPilotClusters
+                Effect: Allow
+                Action: ec2:DeleteSecurityGroup
+                Resource: "*"
+                Condition:
+                  StringLike: {aws:ResourceTag/elbv2.k8s.aws/cluster: jairos-pilot-*}
+              - Effect: Allow
+                Action: ssm:PutParameter
+                Resource: !Sub arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/jairos-pilot/reaper/*
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !Sub ${ReaperLogGroup.Arn}:*
+
+  ReaperLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /jairos-pilot/reaper
+      RetentionInDays: 14
+
+  ReaperFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: jairos-pilot-reaper
+      Runtime: python3.12
+      Handler: index.handler
+      Timeout: 120
+      MemorySize: 128
+      ReservedConcurrentExecutions: 1
+      Role: !GetAtt ReaperRole.Arn
+      LoggingConfig: {LogGroup: !Ref ReaperLogGroup}
+      Environment:
+        Variables:
+          CFN_ROLE: !GetAtt CfnExecutionRole.Arn
+          MAX_AGE_H: !Ref MaxPilotAgeHours
+      Code:
+        ZipFile: |
+          import boto3,os,json,datetime as D
+          cf=boto3.client('cloudformation');elb=boto3.client('elbv2');ec2=boto3.client('ec2');ssm=boto3.client('ssm')
+          ROLE=os.environ['CFN_ROLE'];MAXH=float(os.environ['MAX_AGE_H'])
+          def now():return D.datetime.now(D.timezone.utc)
+          def tg(x):return{t['Key']:t['Value'] for t in x.get('Tags',[])}
+          def vencida(s,forcar=None):
+            t=tg(s)
+            if t.get('jairos:pilot')!='aws-homolog':return None
+            if forcar and t.get('jairos:run-id')==forcar:return 'encerramento solicitado (run %s)'%forcar
+            idade=(now()-s['CreationTime']).total_seconds()/3600
+            if idade>MAXH:return 'idade %.1fh > %.0fh'%(idade,MAXH)
+            try:
+              e=D.datetime.fromisoformat(t['jairos:expires-at'].replace('Z','+00:00'))
+              if now()>e:return 'expirou em '+t['jairos:expires-at']
+            except Exception:return 'sem jairos:expires-at valida'
+          def lbs(cl):
+            arns=[l['LoadBalancerArn'] for p in elb.get_paginator('describe_load_balancers').paginate() for l in p['LoadBalancers']]
+            out=[]
+            for i in range(0,len(arns),20):
+              for d in elb.describe_tags(ResourceArns=arns[i:i+20])['TagDescriptions']:
+                if {x['Key']:x['Value'] for x in d['Tags']}.get('elbv2.k8s.aws/cluster')==cl:out.append(d['ResourceArn'])
+            return out
+          def limpar_lb(cl,log):
+            a=lbs(cl)
+            for x in a:
+              try:elb.delete_load_balancer(LoadBalancerArn=x);log.append('ALB apagado '+x)
+              except Exception as e:log.append('ALB falhou %s %s'%(x,e))
+            if a:return False
+            for p in elb.get_paginator('describe_target_groups').paginate():
+              ts=[t['TargetGroupArn'] for t in p['TargetGroups']]
+              for i in range(0,len(ts),20):
+                for d in elb.describe_tags(ResourceArns=ts[i:i+20])['TagDescriptions']:
+                  if {x['Key']:x['Value'] for x in d['Tags']}.get('elbv2.k8s.aws/cluster')==cl:
+                    try:elb.delete_target_group(TargetGroupArn=d['ResourceArn']);log.append('TG apagado')
+                    except Exception as e:log.append('TG falhou %s'%e)
+            for g in ec2.describe_security_groups(Filters=[{'Name':'tag:elbv2.k8s.aws/cluster','Values':[cl]}])['SecurityGroups']:
+              try:ec2.delete_security_group(GroupId=g['GroupId']);log.append('SG apagado '+g['GroupId'])
+              except Exception as e:log.append('SG pendente %s'%e)
+            return True
+          def handler(ev,ctx):
+            log=[];vivas=[];forcar=(ev or {}).get('forcar_run_id')
+            st=[s for p in cf.get_paginator('describe_stacks').paginate() for s in p['Stacks'] if s['StackName'].startswith('jairos-pilot-') and s['StackStatus']!='DELETE_COMPLETE']
+            nomes={s['StackName'] for s in st}
+            for s in sorted(st,key=lambda s:not s['StackName'].endswith('-edge')):
+              n=s['StackName'];m=vencida(s,forcar)
+              if not m:vivas.append(n);continue
+              if s['StackStatus']=='DELETE_IN_PROGRESS':log.append(n+' ja apagando');continue
+              if not n.endswith('-edge'):
+                if n+'-edge' in nomes:log.append(n+' aguarda edge');continue
+                if not limpar_lb(n,log):log.append(n+' aguarda ALB sair');continue
+              cf.delete_stack(StackName=n,RoleARN=ROLE);log.append('%s: delete_stack (%s)'%(n,m))
+            r={'t':now().isoformat(),'forcar_run_id':forcar,'ativas_no_prazo':vivas,'restantes':sorted(nomes),'acoes':log}
+            print(json.dumps(r))
+            ssm.put_parameter(Name='/jairos-pilot/reaper/last-run',Value=json.dumps(r)[:4000],Type='String',Overwrite=True)
+            return r
+
+  ReaperSchedule:
+    Type: AWS::Events::Rule
+    Properties:
+      Name: jairos-pilot-reaper-15min
+      ScheduleExpression: rate(15 minutes)
+      State: ENABLED
+      Targets:
+        - Id: reaper
+          Arn: !GetAtt ReaperFunction.Arn
+
+  ReaperPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref ReaperFunction
+      Action: lambda:InvokeFunction
+      Principal: events.amazonaws.com
+      SourceArn: !GetAtt ReaperSchedule.Arn
+
+Outputs:
+  AccountId: {Value: !Ref AWS::AccountId}
+  Region: {Value: !Ref AWS::Region}
+  InventoryRoleArn: {Value: !GetAtt InventoryRole.Arn, Export: {Name: jairos-pilot-inventory-role}}
+  DeployRoleArn: {Value: !GetAtt DeployRole.Arn, Export: {Name: jairos-pilot-deploy-role}}
+  TeardownRoleArn: {Value: !GetAtt TeardownRole.Arn, Export: {Name: jairos-pilot-teardown-role}}
+  CfnExecutionRoleArn: {Value: !GetAtt CfnExecutionRole.Arn, Export: {Name: jairos-pilot-cfn-exec-role}}
+  PermissionsBoundaryArn: {Value: !Ref PilotPermissionsBoundary, Export: {Name: jairos-pilot-boundary}}
+  RepositoryUri: {Value: !GetAtt ImageRepository.RepositoryUri, Export: {Name: jairos-pilot-ecr-uri}}
+  RepositoryArn: {Value: !GetAtt ImageRepository.Arn, Export: {Name: jairos-pilot-ecr-arn}}
+  EvidenceBucket: {Value: !Ref EvidenceBucket, Export: {Name: jairos-pilot-evidence-bucket}}
+  ReaperFunction: {Value: !Ref ReaperFunction}

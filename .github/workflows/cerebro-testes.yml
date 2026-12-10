@@ -4,21 +4,19 @@ on:
   push:
     paths: ["cerebro/**", ".github/workflows/cerebro-testes.yml"]
   pull_request:
-    paths: ["cerebro/**"]
+    paths: ["cerebro/**", ".github/workflows/cerebro-testes.yml"]
 
 permissions:
   contents: read
 
 jobs:
   testes:
-    # Python 3.9 (o do iMac) não existe mais nas imagens novas do Ubuntu: roda no 22.04.
-    runs-on: ${{ matrix.os }}
+    # O iMac roda Python 3.9; a imagem ubuntu-latest (26.04) não tem mais 3.9 no setup-python.
+    runs-on: ${{ matrix.python == '3.9' && 'ubuntu-24.04' || 'ubuntu-latest' }}
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - {python: "3.9", os: ubuntu-22.04}
-          - {python: "3.13", os: ubuntu-latest}
+        python: ["3.9", "3.13"]
     defaults:
       run:
         working-directory: cerebro
