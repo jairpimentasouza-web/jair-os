@@ -191,10 +191,10 @@
     "A150",
     "AP4-1",
     "AP4-2",
-    "AP4-3"
+    "AP4-3",
+    "AP4-4"
   ],
   "fila": [
-    "AP4-4",
     "AP4-5",
     "AP4-6",
     "AP4-PDF",
@@ -252,8 +252,8 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "AP4-3",
-    "titulo": "Apostila Módulo 4, cap. 3: IA por setor",
+    "id": "AP4-4",
+    "titulo": "Apostila Módulo 4, cap. 4: Gestão de projetos e venda de soluções de IA",
     "data": "2026-12-10"
   },
   "drive_pendente": [
