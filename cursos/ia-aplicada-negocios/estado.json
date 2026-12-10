@@ -189,10 +189,10 @@
     "A148",
     "A149",
     "A150",
-    "AP4-1"
+    "AP4-1",
+    "AP4-2"
   ],
   "fila": [
-    "AP4-2",
     "AP4-3",
     "AP4-4",
     "AP4-5",
@@ -252,9 +252,9 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "AP4-1",
-    "titulo": "Apostila Módulo 4, cap. 1: Agentes de IA e fluxos de várias etapas",
-    "data": "2026-12-09"
+    "id": "AP4-2",
+    "titulo": "Apostila Módulo 4, cap. 2: Segurança, qualidade e monitoramento",
+    "data": "2026-12-10"
   },
   "drive_pendente": [
     "A107",
@@ -492,6 +492,7 @@
     "A148: juntar no Asus com juntar_videos.ps1 A148 3 6002834 'M*dulo 3*' 'A148 - Teste com usuario real'",
     "A149: juntar no Asus com juntar_videos.ps1 A149 4 8843641 'M*dulo 3*' 'A149 - Custo mensal e riscos'",
     "A150: juntar no Asus com juntar_videos.ps1 A150 4 10866844 'M*dulo 3*' 'A150 - Apresentacao do prototipo e fechamento do Modulo 3'",
-    "AP4-1: fatos do n8n (AI Agent/Tools Agent, System Message, Max Iterations padrão 10, Simple Memory/Context Window Length, Human review com canais) conferidos em docs.n8n.io em 10/12/2026; preços do cap. 1 são fictícios com 'confira no site oficial'."
+    "AP4-1: fatos do n8n (AI Agent/Tools Agent, System Message, Max Iterations padrão 10, Simple Memory/Context Window Length, Human review com canais) conferidos em docs.n8n.io em 10/12/2026; preços do cap. 1 são fictícios com 'confira no site oficial'.",
+    "AP4-2: OWASP Top 10 LLM 2025 (LLM01 Prompt Injection, LLM02 Sensitive Information Disclosure) conferido em genai.owasp.org; prazo de 3 dias úteis (Resolução CD/ANPD nº 15/2024) conferido em gov.br/anpd em 10/12/2026."
   ]
 }
