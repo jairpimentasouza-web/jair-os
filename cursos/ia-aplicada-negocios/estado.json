@@ -199,10 +199,10 @@
     "A151",
     "A152",
     "A153",
-    "A154"
+    "A154",
+    "A155"
   ],
   "fila": [
-    "A155",
     "A156",
     "A157",
     "A158",
@@ -252,10 +252,10 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A154",
-    "titulo": "Planejamento e verificação",
-    "duracao": "2:22",
-    "qa": "98,8%",
+    "id": "A155",
+    "titulo": "Aprovação humana nos pontos de risco",
+    "duracao": "2:10",
+    "qa": "97,8%",
     "data": "2026-12-10"
   },
   "drive_pendente": [
@@ -293,7 +293,8 @@
     "A151",
     "A152",
     "A153",
-    "A154"
+    "A154",
+    "A155"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -506,6 +507,7 @@
     "A151: juntar no Asus com juntar_videos.ps1 A151 3 8493255 'M*dulo 4*' 'A151 - Fluxo fixo ou agente'",
     "A152: juntar no Asus com juntar_videos.ps1 A152 3 7825951 'M*dulo 4*' 'A152 - Ferramentas o que o agente pode fazer'",
     "A153: juntar no Asus com juntar_videos.ps1 A153 3 7546692 'M*dulo 4*' 'A153 - Memoria e contexto do agente'",
-    "A154: juntar no Asus com juntar_videos.ps1 A154 3 6698483 'M*dulo 4*' 'A154 - Planejamento e verificacao'"
+    "A154: juntar no Asus com juntar_videos.ps1 A154 3 6698483 'M*dulo 4*' 'A154 - Planejamento e verificacao'",
+    "A155: juntar no Asus com juntar_videos.ps1 A155 3 6609424 'M*dulo 4*' 'A155 - Aprovacao humana nos pontos de risco'"
   ]
 }
