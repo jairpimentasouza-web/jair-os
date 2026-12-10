@@ -11,11 +11,14 @@ permissions:
 
 jobs:
   testes:
-    runs-on: ubuntu-latest
+    # Python 3.9 (o do iMac) não existe mais nas imagens novas do Ubuntu: roda no 22.04.
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        python: ["3.9", "3.13"]
+        include:
+          - {python: "3.9", os: ubuntu-22.04}
+          - {python: "3.13", os: ubuntu-latest}
     defaults:
       run:
         working-directory: cerebro
