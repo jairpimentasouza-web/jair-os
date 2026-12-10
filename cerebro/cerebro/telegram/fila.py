@@ -122,8 +122,11 @@ class ClienteFila:
         self.disp.device_id = str(r["device_id"])
         self.disp.device_token = str(r["device_token"])
         self.disp.nome = str(r.get("device_name") or nome)
-        if r.get("api_url"):
-            self.disp.api_url = str(r["api_url"])
+        # O fleet_pair devolve a URL interna do runtime (http://<ref>.supabase.co/<slug>, sem /functions/v1),
+        # que não funciona de fora: só aceita uma URL pública https completa.
+        api = str(r.get("api_url") or "")
+        if api.startswith("https://") and "/functions/v1/" in api:
+            self.disp.api_url = api
         self.disp.salvar()
         return self.disp
 

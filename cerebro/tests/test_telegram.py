@@ -176,3 +176,12 @@ def test_parear_salva_credenciais_fora_do_git(tmp_path):
     assert ClienteFila(d, http=http).rotina(0) == "🗓️ Hoje"
     assert chamadas[-1][2] == {"action": "jarvis_rotina", "offset": 0, "mode": "view"}
     assert chamadas[-1][3]["x-jairo-device-token"] == "a" * 64
+
+
+def test_parear_ignora_api_url_interna_do_runtime(tmp_path):
+    def http(metodo, url, corpo=None, cab=None, timeout=30.0):
+        return 200, {"ok": True, "device_id": "11111111-1111-4111-8111-111111111111", "device_token": "a" * 64,
+                     "api_url": "http://exemplo.supabase.co/jairo-desktop-agent-api"}
+    d = Dispositivo(tmp_path / "d.json", api_url="https://exemplo.supabase.co/functions/v1/jairo-desktop-agent-api")
+    ClienteFila(d, http=http).parear("ABCD-1234")
+    assert Dispositivo.carregar(tmp_path / "d.json").api_url == "https://exemplo.supabase.co/functions/v1/jairo-desktop-agent-api"
