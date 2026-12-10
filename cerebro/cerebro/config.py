@@ -15,6 +15,7 @@ PASTA = Path(os.environ.get("CEREBRO_HOME", "~/.jos-cerebro")).expanduser()
 class Config:
     pasta: Path = PASTA
     nome_usuario: str = "Jair"
+    maquina: str = "auto"               # auto | imac | asus — nome deste computador ("toca ... no iMac")
     # Execução
     modo_desktop: str = "auto"          # auto | ponte | simulado
     ponte_desktop: str = "~/JairOS/desktop-personal/desktop_command_bridge.py"
@@ -34,13 +35,23 @@ class Config:
     modelo_despertar: str = "hey_jarvis"        # modelo do openWakeWord quando modo_despertar = oww
     limiar_despertar: float = 0.35              # calibre com "python -m cerebro calibrar"
     modelo_stt_despertar: str = "base"          # Whisper rápido que só procura "Jarvis/Jair" no começo da fala
-    modelo_stt: str = "small"                   # tiny | base | small | medium (faster-whisper)
+    modelo_stt: str = "small"                   # tiny | base | small | medium | large-v3-turbo (faster-whisper)
     computacao_stt: str = "int8"
-    voz_tts: str = "auto"                       # auto | say | piper | espeak | nenhuma
+    voz_tts: str = "auto"                       # auto | neural | say | windows | piper | espeak | nenhuma
+    voz_neural: str = "pt-BR-FranciscaNeural"   # voz neural (online); ex.: pt-BR-AntonioNeural, pt-BR-ThalitaMultilingualNeural
+    velocidade_neural: str = "+8%"              # ritmo da voz neural (-50% a +50%)
     voz_say: str = "Luciana"
     velocidade_fala: int = 195
     modelo_piper: str = ""
     janela_conversa_s: float = 7.0              # escuta sem palavra de despertar depois de responder
+    # E-mail (Gmail com senha de app: myaccount.google.com/apppasswords)
+    email_usuario: str = ""
+    email_senha_app: str = ""
+    email_nome: str = ""
+    email_assinatura: str = ""
+    email_smtp: str = "smtp.gmail.com"
+    email_porta_smtp: int = 465
+    email_imap: str = "imap.gmail.com"
     # API
     host: str = "127.0.0.1"
     porta: int = 8767

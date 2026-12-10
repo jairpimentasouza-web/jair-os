@@ -12,6 +12,25 @@ JOS e responde em voz alta. Tudo roda no iMac, sem nuvem obrigatória.
 "quando eu falar modo aula quero dizer abre o classroom" → aprende o seu jeito de falar
 ```
 
+## Novidades de dezembro: cérebro interativo, voz natural, e-mail e música
+
+* **Interface de cérebro** (<http://127.0.0.1:8767>, a mesma janela do atalho Jarvis): um cérebro 3D de neurônios
+  que muda de cor e pulsa conforme o Jarvis está aguardando, ouvindo, pensando ou falando, e reage ao volume da
+  sua voz e da voz dele. Clique no cérebro ou segure **Espaço** para falar; arraste para girar. Pedidos que exigem
+  confirmação aparecem num cartão com **Confirmar / Cancelar**. O console antigo continua em `/classico`.
+* **Voz natural:** voz neural pt-BR (Microsoft Francisca; `voz_neural: antonio` ou `thalita` para trocar). Precisa de
+  internet; sem ela, o Jarvis fala com a voz do computador (Maria/Luciana). Teste com `python -m cerebro testar-voz`.
+* **E-mail de verdade:** `python -m cerebro configurar-email` (Gmail + senha de app). Depois:
+  "manda um e-mail pra coordenação dizendo que vou atrasar" → ele lê para quem vai, o assunto e o texto e **só envia
+  depois do sim**. Endereço ditado funciona ("rafa arroba gmail ponto com"); contatos com e-mail ficam em
+  `pessoas:` do `local.yaml`. "Tenho e-mail novo?" lê quem mandou e o assunto dos não lidos (sem marcar como lido).
+  Sem senha de app, ele continua abrindo o rascunho no Gmail.
+* **Música:** "coloca um post-punk para dormir no volume reduzido" → baixa o volume para 20 e toca uma playlist de
+  post-punk para dormir. Gêneros viram playlist; "baixinho", "no talo", "no volume 30" ajustam o volume; "no iMac" /
+  "no Asus" mandam para o outro computador quando a fila do Jair OS estiver ligada (`maquina: imac|asus` no config).
+* **Seu vocabulário:** `vocabulario: [...]` no `local.yaml` vai na frente de tudo no viés do Whisper, seguido de
+  contatos, escolas e turmas. Para mais precisão num PC rápido: `modelo_stt: large-v3-turbo`.
+
 ## O que existia antes (diagnóstico de 18/11/2026)
 
 O JOS já tinha **peças** de um cérebro, mas desconectadas:

@@ -32,18 +32,34 @@
   respostas: ["Abri o evento {titulo} para {quando.desc}; é só salvar.", "Preparei {titulo} na agenda para {quando.desc}."]
 
 - id: gmail.escrever
-  descricao: Escrever um e-mail (abre o rascunho no Gmail para você revisar e enviar)
+  descricao: Enviar um e-mail (lê para você e só envia depois do "sim"; sem senha de app, abre o rascunho no Gmail)
   risco: R1
   padroes:
-    - "{v:enviar|criar|responder} [{art}] [um|uma] (email|emails|mensagem de email|e mail) (para|a|ao) [{art}] {destinatario} [dizendo|falando|que|sobre|com o assunto|assunto|avisando|perguntando|pedindo] [{texto}]"
+    - "{v:enviar|criar|responder} [{art}] [um|uma] (email|emails|mensagem de email|e mail|mail) (para|a|ao|pro|pra) [{art}] {destinatario} [dizendo|falando|que|sobre|avisando|perguntando|pedindo|com o texto|escrito] [{texto}]"
+    - "{v:enviar|criar|responder} [{art}] [um|uma] (email|e mail|mail) (para|a|ao|pro|pra) [{art}] {destinatario} {texto:resto}"
     - "{v:enviar} [{art}] [um|uma] (email|e mail) [{prep}] {texto}"
-  exemplos: [manda um email para a coordenacao dizendo que vou atrasar, escreve um email pro rafael sobre a aula de amanha, envia um email para joao@exemplo.com]
+    - "(escreve|escrever|escreva|manda|mandar|envia|enviar) (para|pro|pra|ao) [{art}] {destinatario} [um|uma] (email|e mail) [dizendo|falando|que|sobre|avisando|perguntando|pedindo] [{texto}]"
+  exemplos: [manda um email para a coordenacao dizendo que vou atrasar, escreve um email pro rafael sobre a aula de amanha, envia um email para joao@exemplo.com, manda um email para rafa arroba gmail ponto com dizendo que a aula mudou, manda um email com o assunto reuniao para a coordenacao]
   slots:
     destinatario: {tipo: pessoa, livre_se_falhar: true}
     texto: {tipo: texto}
   acao:
     construtor: gmail_escrever
   respostas: ["Abri um rascunho para {destinatario.nome}. Revise e envie.", "Rascunho pronto no Gmail."]
+
+- id: gmail.ler
+  descricao: Ver os e-mails não lidos (lê quem mandou e o assunto)
+  risco: R0
+  padroes:
+    - "{v:mostrar|pesquisar} [{art}] [meus|minhas|os meus|as minhas] (emails|email|e mails|e mail|mensagens|mensagens de email|caixa de entrada|inbox) [novos|novas|nao lidos|nao lidas|que chegaram|de hoje|recentes|importantes|pendentes]"
+    - "(tenho|tem|chegou|chegaram|recebi|apareceu) [algum|alguma|algum novo|novo|nova|novos|algo de|mensagem de|muitos|quantos|quantas] (email|emails|e mail|e mails|mensagem no email|mensagens no email) [novo|novos|nova|novas|nao lido|nao lidos|pra mim|para mim|hoje]"
+    - "quantos (emails|e mails) [eu] [tenho|tem|chegaram] [nao lidos|novos|na caixa de entrada]"
+    - "(o que|que) (chegou|tem) [de novo] (no|na) (meu email|email|gmail|caixa de entrada)"
+  exemplos: [tenho email novo, le meus emails, verifica meus emails, quantos emails nao lidos eu tenho, chegou algum email, confere a caixa de entrada, o que chegou no email]
+  slots: {}
+  acao:
+    construtor: gmail_ler
+  respostas: ["Vou ver seus e-mails."]
 
 - id: classroom.avisos
   descricao: Ver os avisos recentes do mural de uma turma no Classroom

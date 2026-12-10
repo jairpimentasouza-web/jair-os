@@ -26,6 +26,7 @@ from .dialogo.politica import Auditoria, Politica
 from .execucao.base import Executores, Passo, Plano, PrecisaSlot, ResultadoPasso
 from .execucao.construtores import Ambiente, construir
 from .execucao.desktop import DesktopSimulado, PonteDesktop
+from .execucao.email import ServicoEmail
 from .execucao.jos import ClienteJOS, JOSSimulado
 from .execucao.lembretes import AgendaLembretes
 from .lexico import Lexico
@@ -85,7 +86,7 @@ class Sessao:
 class Cerebro:
     def __init__(self, config: Optional[Config] = None, lexico: Optional[Lexico] = None, desktop=None, jos=None,
                  llm: Any = "auto", relogio: Optional[Callable[[], datetime]] = None, semente: Optional[int] = None,
-                 usar_cache: bool = True) -> None:
+                 usar_cache: bool = True, email: Any = None) -> None:
         self.config = config or Config.carregar()
         cfg = self.config
         self.relogio = relogio or datetime.now
@@ -104,6 +105,9 @@ class Cerebro:
         self.lembretes = AgendaLembretes(cfg.arquivo_lembretes)
         self.amb = Ambiente(self.lexico, self.motor, self.llm, self.lembretes, cfg.nome_usuario, self.rng,
                             self.relogio, ao_aprender=self._reconstruir_normalizador)
+        self.amb.email = email if email is not None else ServicoEmail.da_config(cfg)
+        from .execucao.construtores import maquina_local
+        self.amb.maquina = maquina_local(cfg.maquina)
         self.sessoes: Dict[str, Sessao] = {}
         self._trava = threading.RLock()  # voz e API podem chamar ao mesmo tempo
         self._log_nao_entendidos = cfg.arquivo_nao_entendidos
@@ -531,4 +535,5 @@ class Cerebro:
     def estatisticas(self) -> Dict[str, Any]:
         return {"lexico": self.lexico.estatisticas(), "motor": self.motor.cobertura(),
                 "executores": {"desktop": type(self.desktop).__name__, "jos": type(self.jos).__name__,
-                               "llm": bool(self.llm and self.llm.disponivel())}}
+                               "llm": bool(self.llm and self.llm.disponivel()),
+                               "email": bool(self.amb.email is not None and self.amb.email.configurado)}}

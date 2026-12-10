@@ -1,11 +1,17 @@
-"""Fala (TTS) em PT-BR: ``say`` do macOS (voz Luciana), Piper neural offline ou eSpeak.
+"""Fala (TTS) em PT-BR: voz neural (Francisca/Antonio, online), ``say`` do macOS (voz Luciana),
+voz do Windows (Maria), Piper neural offline ou eSpeak.
+
+A voz neural é a mais natural; quando a internet falha ela passa a frase para a
+voz de reserva do próprio computador, sem o Jarvis ficar mudo.
 
 Todas as vozes podem ser interrompidas (``parar``) — é isso que permite cortar
 o Jarvis no meio da frase dizendo "Jarvis" de novo.
 """
 from __future__ import annotations
 
+import asyncio
 import base64
+import io
 import os
 import platform
 import re
@@ -13,6 +19,7 @@ import shutil
 import subprocess
 import tempfile
 import threading
+import time
 import wave
 from pathlib import Path
 from typing import Optional
@@ -156,6 +163,111 @@ class VozWindows(VozBase):
         return ["powershell", "-NoProfile", "-NonInteractive", "-EncodedCommand", cod]
 
 
+VOZES_NEURAIS = {
+    "francisca": "pt-BR-FranciscaNeural",
+    "antonio": "pt-BR-AntonioNeural",
+    "thalita": "pt-BR-ThalitaMultilingualNeural",
+}
+
+
+async def gerar_mp3(texto: str, voz: str = "pt-BR-FranciscaNeural", ritmo: str = "+8%", tom: str = "+0Hz") -> bytes:
+    """Sintetiza com as vozes neurais da Microsoft (pacote ``edge-tts``) e devolve MP3."""
+    import edge_tts  # dependência opcional (extra "voz")
+
+    voz = VOZES_NEURAIS.get(str(voz).lower(), voz)
+    proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy") or None
+    com = edge_tts.Communicate(preparar(texto), voz, rate=ritmo, pitch=tom, proxy=proxy)
+    partes = []
+    async for pedaco in com.stream():
+        if pedaco.get("type") == "audio":
+            partes.append(pedaco["data"])
+    dados = b"".join(partes)
+    if not dados:
+        raise RuntimeError("a voz neural não devolveu áudio")
+    return dados
+
+
+def mp3_para_pcm(dados: bytes, taxa: int = 24000):
+    """Decodifica MP3 em PCM mono float32 (PyAV, que já vem com o faster-whisper)."""
+    import av
+    import numpy as np
+
+    blocos = []
+    with av.open(io.BytesIO(dados)) as c:
+        reamostrar = av.AudioResampler(format="flt", layout="mono", rate=taxa)
+        for quadro in c.decode(audio=0):
+            for q in reamostrar.resample(quadro):
+                blocos.append(q.to_ndarray().reshape(-1))
+        for q in reamostrar.resample(None):
+            blocos.append(q.to_ndarray().reshape(-1))
+    return (np.concatenate(blocos) if blocos else np.zeros(0, dtype="float32")), taxa
+
+
+class VozNeural(VozBase):
+    """Voz neural (Microsoft Francisca/Antonio) com reserva local quando não há internet."""
+
+    nome = "neural"
+
+    def __init__(self, voz: str = "pt-BR-FranciscaNeural", ritmo: str = "+8%", reserva: Optional[VozBase] = None,
+                 timeout: float = 8.0) -> None:
+        super().__init__()
+        import edge_tts  # noqa: F401 - falha cedo se o pacote não estiver instalado
+        import sounddevice  # noqa: F401
+
+        self.voz = voz
+        self.ritmo = ritmo
+        self.reserva = reserva
+        self.timeout = timeout
+        self._fim = 0.0
+        self.falhas = 0
+        self.ao_falar = None          # callback(pcm, taxa) — a interface usa para animar o cérebro
+
+    @property
+    def falando(self) -> bool:
+        return time.time() < self._fim or bool(self.reserva is not None and self.reserva.falando)
+
+    def _sintetizar(self, texto: str) -> bytes:
+        return asyncio.run(asyncio.wait_for(gerar_mp3(texto, self.voz, self.ritmo), self.timeout))
+
+    def falar(self, texto: str, bloquear: bool = True) -> None:
+        texto = preparar(texto)
+        if not texto:
+            return
+        self.parar()
+        try:
+            pcm, taxa = mp3_para_pcm(self._sintetizar(texto))
+            self.falhas = 0
+        except Exception:  # noqa: BLE001 - sem internet: a voz do computador assume
+            self.falhas += 1
+            if self.reserva is not None:
+                self.reserva.falar(texto, bloquear)
+            return
+        import sounddevice as sd
+
+        with self._trava:
+            self._fim = time.time() + len(pcm) / float(taxa) + 0.15
+            if self.ao_falar is not None:
+                try:
+                    self.ao_falar(pcm, taxa)
+                except Exception:  # noqa: BLE001
+                    pass
+            sd.play(pcm, taxa)
+        if bloquear:
+            while self.falando and time.time() < self._fim:
+                time.sleep(0.05)
+
+    def parar(self) -> None:
+        if time.time() < self._fim:
+            try:
+                import sounddevice as sd
+                sd.stop()
+            except Exception:  # noqa: BLE001
+                pass
+        self._fim = 0.0
+        if self.reserva is not None:
+            self.reserva.parar()
+
+
 class VozNula(VozBase):
     nome = "texto"
 
@@ -169,8 +281,21 @@ class VozNula(VozBase):
         return False
 
 
-def criar_voz(tipo: str = "auto", voz_say: str = "Luciana", velocidade: int = 195, modelo_piper: str = "") -> VozBase:
+def criar_voz(tipo: str = "auto", voz_say: str = "Luciana", velocidade: int = 195, modelo_piper: str = "",
+              voz_neural: str = "pt-BR-FranciscaNeural", ritmo_neural: str = "+8%") -> VozBase:
+    """Escolhe a voz. ``auto`` usa a neural (mais natural) se o pacote estiver instalado,
+    com a voz do sistema como reserva para quando faltar internet."""
     tipo = (tipo or "auto").lower()
+    if tipo in ("auto", "neural"):
+        local = _criar_voz_local("auto" if tipo == "neural" else tipo, voz_say, velocidade, modelo_piper)
+        try:
+            return VozNeural(voz_neural, ritmo_neural, reserva=local)
+        except Exception:  # noqa: BLE001 - sem edge-tts/sounddevice
+            return local
+    return _criar_voz_local(tipo, voz_say, velocidade, modelo_piper)
+
+
+def _criar_voz_local(tipo: str, voz_say: str, velocidade: int, modelo_piper: str) -> VozBase:
     mac = platform.system() == "Darwin" and Path("/usr/bin/say").exists()
     if tipo == "windows" or (tipo == "auto" and os.name == "nt" and not modelo_piper):
         return VozWindows(voz_say if voz_say and voz_say != "Luciana" else "Microsoft Maria Desktop", 1)

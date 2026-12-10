@@ -36,7 +36,8 @@ def _bip(arquivo: str) -> None:
 class AssistenteVoz:
     def __init__(self, cerebro, transcritor, voz, despertador=None, janela_conversa_s: float = 7.0,
                  sessao: str = "voz", registro: Optional[Callable[[str], None]] = None, bips: bool = True,
-                 transcritor_rapido=None) -> None:
+                 transcritor_rapido=None, ao_estado: Optional[Callable[..., None]] = None,
+                 ao_resposta: Optional[Callable[..., None]] = None) -> None:
         self.cerebro = cerebro
         self.stt = transcritor
         self.stt_rapido = transcritor_rapido  # só procura "Jarvis/Jair" nos primeiros segundos
@@ -48,12 +49,42 @@ class AssistenteVoz:
         self.bips = bips
         self._parar = threading.Event()
         self._fala_lock = threading.Lock()
+        # Estados para a interface: dormindo | atento | ouvindo | pensando | falando (+ nível do microfone)
+        self.ao_estado = ao_estado
+        self.ao_resposta = ao_resposta      # (transcrição, resposta) depois de cada comando de voz
+        self.estado = "dormindo"
+        self._ultimo_nivel = 0.0
+
+    def _sinal(self, estado: str) -> None:
+        if estado == self.estado:
+            return
+        self.estado = estado
+        if self.ao_estado is not None:
+            try:
+                self.ao_estado(estado, None)
+            except Exception:  # noqa: BLE001 - a interface nunca derruba o laço de voz
+                pass
+
+    def _nivel(self, quadro) -> None:
+        agora = time.time()
+        if self.ao_estado is None or agora - self._ultimo_nivel < 0.08:
+            return
+        self._ultimo_nivel = agora
+        try:
+            q = np.asarray(quadro, dtype=np.float32).reshape(-1)
+            if q.size and np.abs(q).max() > 1.5:
+                q = q / 32768.0
+            rms = float(np.sqrt(np.mean(q * q))) if q.size else 0.0
+            self.ao_estado(self.estado, min(1.0, rms * 8.0))
+        except Exception:  # noqa: BLE001
+            pass
 
     # ----------------------------------------------------------- utilidades
     def falar(self, texto: str, bloquear: bool = False) -> None:
         if not texto:
             return
         self.log("🤖 %s" % texto)
+        self._sinal("falando")
         with self._fala_lock:
             self.voz.falar(texto, bloquear=bloquear)
 
@@ -68,6 +99,7 @@ class AssistenteVoz:
             if previa.vazia or not self.cerebro.norm.tem_despertar(previa.texto):
                 return previa, None
             exigir_despertar = False
+        self._sinal("pensando")
         t = self.stt.transcrever(audio)
         if t.vazia or self.cerebro.norm.eh_alucinacao(t.texto) or t.sem_fala > 0.85:
             return t, None
@@ -75,6 +107,11 @@ class AssistenteVoz:
         if exigir_despertar and not self.cerebro.norm.tem_despertar(t.texto):
             return t, None
         resp = self.cerebro.processar(t.texto, sessao=self.sessao, ao_iniciar=lambda f: self.falar(f))
+        if self.ao_resposta is not None:
+            try:
+                self.ao_resposta(t, resp)
+            except Exception:  # noqa: BLE001
+                pass
         return t, resp
 
     def parar(self) -> None:
@@ -94,6 +131,13 @@ class AssistenteVoz:
                     break
                 agora = time.time()
                 falando = self.voz.falando
+                if falando:
+                    self._sinal("falando")
+                elif detector is not None:
+                    self._sinal("ouvindo")
+                else:
+                    self._sinal("atento" if agora < ate_conversa else "dormindo")
+                self._nivel(quadro)
                 acordou = False
                 if self.despertador is not None:
                     acordou = self.despertador.acordou(quadro)

@@ -124,6 +124,11 @@ def resolver(defn: SlotDef, capturado: Optional[str], fala, lexico, contexto: Op
             return Valor("url", fala.urls[0], fala.urls[0], None, 1.0), True
         return None, False
 
+    if tipo == "email":  # endereço escrito ou ditado ("rafa arroba gmail ponto com")
+        from ..execucao.email import email_ditado
+        endereco = email_ditado(getattr(fala, "original", "")) or email_ditado(cap or texto)
+        return (Valor("email", endereco, cap or texto, None, 1.0), True) if endereco else (None, False)
+
     # texto / consulta (livres)
     if not cap and defn.fonte_alternativa == "frase":
         cap = texto
@@ -131,6 +136,8 @@ def resolver(defn: SlotDef, capturado: Optional[str], fala, lexico, contexto: Op
         return None, True
     livre = limpar_livre(cap, "consulta" if tipo == "consulta" else "texto")
     if not livre:
+        return None, False
+    if getattr(defn, "rejeitar", "") and re.search(defn.rejeitar, livre):
         return None, False
     return Valor(tipo, restaurar_acentos(livre, fala.original), livre, None, 1.0), True
 

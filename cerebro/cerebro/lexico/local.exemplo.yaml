@@ -43,6 +43,15 @@ pessoas:
     nome: Coordenação
     aliases: [coordenacao, coordenadora, coordenador, a coordenacao]
     dados: {email: coordenacao@exemplo.com}
+  # Contatos com e-mail: "Jarvis, manda um e-mail pra Ana dizendo que..." usa o endereço daqui.
+  ana_souza:
+    nome: Ana Souza
+    aliases: [ana, ana souza, a ana]
+    dados: {email: ana.souza@exemplo.com}
+
+# Seu vocabulário: palavras e nomes que o reconhecimento de voz deve priorizar
+# (vão na frente de tudo no viés do Whisper). Ex.: nomes de projetos, bandas, siglas.
+vocabulario: [Jair OS, ProfGestor, Le Stratège, CEJA Jacarepaguá, Legacy]
 
 # Apps extras instalados só nesta máquina
 apps: {}

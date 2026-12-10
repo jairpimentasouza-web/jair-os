@@ -64,6 +64,7 @@ class Lexico:
         self.verbos_por_familia: Dict[str, List[str]] = {}
         self.expressoes: Dict[str, object] = {}
         self.correcoes: Dict[str, str] = {}
+        self.vocabulario: List[str] = []   # palavras suas que o Whisper deve priorizar (local.yaml)
         self.alucinacoes: List[str] = []
         self.apelidos: Dict[str, str] = {}
         self.gazetteers: Dict[str, Gazetteer] = {}
@@ -122,6 +123,7 @@ class Lexico:
                         existentes[e.id].dados.update(e.dados)
                     else:
                         tipos[tipo].append(e)
+        lx.vocabulario = [str(x).strip() for x in loc.get("vocabulario") or [] if str(x).strip()]
         for k, v in (loc.get("correcoes") or {}).items():
             lx.correcoes[dobrar(k)] = dobrar(v)
         for nome, d in (loc.get("verbos") or {}).items():
@@ -134,6 +136,7 @@ class Lexico:
         lx.caminho_aprendido = Path(aprendido).expanduser() if aprendido else None
         apr = _ler_yaml(lx.caminho_aprendido) if lx.caminho_aprendido else {}
         lx.apelidos = {dobrar(k): str(v) for k, v in (apr.get("apelidos") or {}).items()}
+        lx.vocabulario += [str(x).strip() for x in apr.get("vocabulario") or [] if str(x).strip()]
         for k, v in (apr.get("correcoes") or {}).items():
             lx.correcoes[dobrar(k)] = dobrar(v)
         for tipo, bloco in (apr.get("entidades") or {}).items():
@@ -175,15 +178,26 @@ class Lexico:
         return [dobrar(x) for x in v]
 
     def hotwords(self, limite: int = 80) -> List[str]:
-        """Termos raros que o reconhecimento de voz deve priorizar (nomes próprios)."""
+        """Termos raros que o reconhecimento de voz deve priorizar (nomes próprios).
+
+        Ordem de prioridade (o Whisper só aproveita os primeiros): o seu vocabulário
+        pessoal, contatos, escolas e turmas, termos do dia a dia, apps e sites, alunos.
+        """
         termos: List[str] = ["Jarvis", "Jair OS"]
-        for tipo in ("aluno", "escola", "turma", "app", "site", "pessoa"):
-            for e in self.gaz(tipo).entidades.values():
-                if e.nome not in termos:
-                    termos.append(e.nome)
-        for termo in ("Classroom", "ActiveSoft", "Drive", "Gmail", "WhatsApp", "YouTube", "AV1", "AV2", "ENEM", "UERJ", "bimestre", "gabarito"):
-            if termo not in termos:
-                termos.append(termo)
+
+        def por(lista) -> None:
+            for t in lista:
+                t = str(t).strip()
+                if t and t not in termos:
+                    termos.append(t)
+
+        por(self.vocabulario)
+        for tipo in ("pessoa", "escola", "turma"):
+            por(e.nome for e in self.gaz(tipo).entidades.values())
+        por(("Classroom", "ActiveSoft", "Gmail", "e-mail", "YouTube", "Google Agenda", "Drive", "WhatsApp", "AV1", "AV2",
+             "ENEM", "UERJ", "CEJA", "bimestre", "gabarito", "arroba"))
+        for tipo in ("app", "site", "aluno"):
+            por(e.nome for e in self.gaz(tipo).entidades.values())
         return termos[:limite]
 
     def estatisticas(self) -> Dict[str, int]:

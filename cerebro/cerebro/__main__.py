@@ -11,6 +11,8 @@
     python -m cerebro aprender "modo aula" "abre o classroom"
     python -m cerebro calibrar             # mede sua voz dizendo "Ei Jarvis"
     python -m cerebro nao-entendidos       # frases que ele não entendeu (para ensinar)
+    python -m cerebro configurar-email     # liga o envio e a leitura de e-mail (Gmail, senha de app)
+    python -m cerebro testar-voz           # fala uma frase com a voz configurada
 """
 from __future__ import annotations
 
@@ -71,7 +73,7 @@ def cmd_ouvir(args) -> None:
     cfg = c.config
     print("Carregando reconhecimento de voz (Whisper %s)…" % cfg.modelo_stt, flush=True)
     stt = TranscritorWhisper(cfg.modelo_stt, computacao=cfg.computacao_stt, termos=c.lexico.hotwords())
-    voz = criar_voz(cfg.voz_tts, cfg.voz_say, cfg.velocidade_fala, cfg.modelo_piper)
+    voz = criar_voz(cfg.voz_tts, cfg.voz_say, cfg.velocidade_fala, cfg.modelo_piper, cfg.voz_neural, cfg.velocidade_neural)
     despertador = None
     rapido = None
     modo = "oww" if args.oww else ("transcricao" if args.sem_oww else cfg.modo_despertar)
@@ -150,7 +152,7 @@ def cmd_janela(args) -> None:
     ]
     for nav in navegadores:
         if nav and os.path.exists(nav):
-            subprocess.Popen([nav, "--app=" + url, "--window-size=520,760",
+            subprocess.Popen([nav, "--app=" + url, "--window-size=1100,780",
                               "--user-data-dir=" + str(cfg.pasta / "janela")])
             return
     webbrowser.open(url)
@@ -261,6 +263,57 @@ def cmd_calibrar(args) -> None:
         print("openWakeWord ativado (modo_despertar: oww).")
 
 
+def _salvar_config(cfg, novos: dict) -> Path:
+    import yaml
+
+    arq = cfg.pasta / "config.yaml"
+    dados = {}
+    if arq.exists():
+        dados = yaml.safe_load(arq.read_text(encoding="utf-8-sig")) or {}
+    dados.update(novos)
+    cfg.pasta.mkdir(parents=True, exist_ok=True)
+    arq.write_text(yaml.safe_dump(dados, allow_unicode=True, sort_keys=True), encoding="utf-8")
+    return arq
+
+
+def cmd_configurar_email(args) -> None:
+    """Pede o Gmail e a senha de app, testa o login e grava no config.yaml (só neste computador)."""
+    import getpass
+
+    from .config import Config
+    from .execucao.email import ServicoEmail
+
+    cfg = Config.carregar(getattr(args, "config", None))
+    print("E-mail do Jarvis (Gmail). Crie uma senha de app em https://myaccount.google.com/apppasswords")
+    print("(precisa da verificação em duas etapas ligada). Ela fica só em %s." % (cfg.pasta / "config.yaml"))
+    usuario = args.usuario or input("Seu Gmail: ").strip()
+    senha = args.senha or getpass.getpass("Senha de app (16 letras): ").strip()
+    nome = args.nome or input("Nome no remetente [%s]: " % (cfg.email_nome or cfg.nome_usuario)).strip() or cfg.email_nome or cfg.nome_usuario
+    s = ServicoEmail(usuario, senha, nome)
+    try:
+        s.testar()
+    except Exception as e:  # noqa: BLE001
+        print("Não consegui entrar no Gmail: %s" % e)
+        print("Confira o endereço e a senha de app (não é a senha normal da conta).")
+        sys.exit(1)
+    arq = _salvar_config(cfg, {"email_usuario": usuario, "email_senha_app": s.senha, "email_nome": nome})
+    print("Pronto: login ok, salvo em %s. Reinicie o Jarvis." % arq)
+
+
+def cmd_testar_voz(args) -> None:
+    from .config import Config
+    from .voz.tts import VozNeural, criar_voz
+
+    cfg = Config.carregar(getattr(args, "config", None))
+    voz = criar_voz(args.tipo or cfg.voz_tts, cfg.voz_say, cfg.velocidade_fala, cfg.modelo_piper,
+                    args.voz or cfg.voz_neural, cfg.velocidade_neural)
+    frase = " ".join(args.frase) or "Oi, %s. Eu sou o Jarvis. Posso ver sua agenda, ler seus e-mails e tocar uma música." % cfg.nome_usuario
+    print("Voz: %s%s" % (voz.nome, " (%s)" % voz.voz if isinstance(voz, VozNeural) else ""))
+    voz.falar(frase, bloquear=True)
+    if isinstance(voz, VozNeural) and voz.falhas:
+        print("A voz neural não respondeu (sem internet?). Falei com a voz de reserva: %s." % getattr(voz.reserva, "nome", "-"))
+
+
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(prog="cerebro", description="Cérebro JOS — o Jarvis do Jair OS")
     ap.add_argument("--config", help="arquivo de configuração (padrão ~/.jos-cerebro/config.yaml)")
@@ -307,6 +360,17 @@ def main(argv=None) -> None:
     p.add_argument("--vezes", type=int, default=3)
     p.add_argument("--microfone", default=None)
     p.set_defaults(func=cmd_calibrar)
+
+    p = sub.add_parser("configurar-email", help="liga o envio e a leitura de e-mail (Gmail, senha de app)")
+    p.add_argument("--usuario")
+    p.add_argument("--senha")
+    p.add_argument("--nome")
+    p.set_defaults(func=cmd_configurar_email)
+    p = sub.add_parser("testar-voz", help="fala uma frase com a voz configurada")
+    p.add_argument("frase", nargs="*")
+    p.add_argument("--voz", help="francisca | antonio | thalita | nome completo da voz neural")
+    p.add_argument("--tipo", help="auto | neural | say | windows | piper | espeak")
+    p.set_defaults(func=cmd_testar_voz)
 
     args = ap.parse_args(argv)
     if not getattr(args, "func", None):
