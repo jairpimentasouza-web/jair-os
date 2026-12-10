@@ -193,10 +193,10 @@
     "AP4-2",
     "AP4-3",
     "AP4-4",
-    "AP4-5"
+    "AP4-5",
+    "AP4-6"
   ],
   "fila": [
-    "AP4-6",
     "AP4-PDF",
     "A151",
     "A152",
@@ -252,8 +252,8 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "AP4-5",
-    "titulo": "Apostila Módulo 4, cap. 5: Empreendedorismo, MEI e carreira",
+    "id": "AP4-6",
+    "titulo": "Apostila Módulo 4, cap. 6: Projeto III, implantação e medição",
     "data": "2026-12-10"
   },
   "drive_pendente": [
