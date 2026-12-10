@@ -203,10 +203,10 @@
     "A155",
     "A157",
     "A158",
-    "A161"
+    "A161",
+    "A162"
   ],
   "fila": [
-    "A162",
     "A163",
     "A164",
     "A165",
@@ -249,10 +249,10 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A161",
-    "titulo": "Injeção de instruções",
-    "duracao": "2:42",
-    "qa": "97,3%",
+    "id": "A162",
+    "titulo": "Vazamento de dados",
+    "duracao": "2:07",
+    "qa": "98%",
     "data": "2026-12-10"
   },
   "drive_pendente": [
@@ -294,7 +294,8 @@
     "A155",
     "A157",
     "A158",
-    "A161"
+    "A161",
+    "A162"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -516,6 +517,7 @@
     "A157: juntar no Asus com juntar_videos.ps1 A157 3 7379023 'M*dulo 4*' 'A157 - Limites de custo e de acao'",
     "A158: juntar no Asus com juntar_videos.ps1 A158 3 6811208 'M*dulo 4*' 'A158 - Quando nao usar agente'",
     "A159/A160 (Agente de orçamento partes 1 e 2): construção do agente no n8n com IA → fila_tela (gravação de tela real no Asus).",
-    "A161: juntar no Asus com juntar_videos.ps1 A161 3 7645062 'M*dulo 4*' 'A161 - Injecao de instrucoes'"
+    "A161: juntar no Asus com juntar_videos.ps1 A161 3 7645062 'M*dulo 4*' 'A161 - Injecao de instrucoes'",
+    "A162: juntar no Asus com juntar_videos.ps1 A162 3 6682567 'M*dulo 4*' 'A162 - Vazamento de dados'"
   ]
 }
