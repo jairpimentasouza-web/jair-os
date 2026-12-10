@@ -197,10 +197,10 @@
     "AP4-6",
     "AP4-PDF",
     "A151",
-    "A152"
+    "A152",
+    "A153"
   ],
   "fila": [
-    "A153",
     "A154",
     "A155",
     "A156",
@@ -252,10 +252,10 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A152",
-    "titulo": "Ferramentas: o que o agente pode fazer",
-    "duracao": "2:32",
-    "qa": "99,5%",
+    "id": "A153",
+    "titulo": "Memória e contexto do agente",
+    "duracao": "2:27",
+    "qa": "99,7%",
     "data": "2026-12-10"
   },
   "drive_pendente": [
@@ -291,7 +291,8 @@
     "A149",
     "A150",
     "A151",
-    "A152"
+    "A152",
+    "A153"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -502,6 +503,7 @@
     "AP4-5: MEI conferido em gov.br (10/12/2026): limite R$ 81.000 até 31/12/2026, proporcional R$ 6.750/mês; NFS-e padrão nacional obrigatória p/ MEI (Res. CGSN 169/2022); DASN-SIMEI até fim de maio. Aumento a partir de 2027 (LC 2026) com fontes inconsistentes: texto manda conferir no Portal. Ocupações permitidas não confirmadas (portal bloqueia acesso automático): texto manda conferir a lista oficial. Revisar com o Jair antes do PDF.",
     "AP4-PDF: revisar com o Jair as ocupações do MEI e o limite de 2027 (cap. 5) antes de vender o Módulo 4.",
     "A151: juntar no Asus com juntar_videos.ps1 A151 3 8493255 'M*dulo 4*' 'A151 - Fluxo fixo ou agente'",
-    "A152: juntar no Asus com juntar_videos.ps1 A152 3 7825951 'M*dulo 4*' 'A152 - Ferramentas o que o agente pode fazer'"
+    "A152: juntar no Asus com juntar_videos.ps1 A152 3 7825951 'M*dulo 4*' 'A152 - Ferramentas o que o agente pode fazer'",
+    "A153: juntar no Asus com juntar_videos.ps1 A153 3 7546692 'M*dulo 4*' 'A153 - Memoria e contexto do agente'"
   ]
 }
