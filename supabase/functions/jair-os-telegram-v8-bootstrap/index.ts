@@ -9,7 +9,7 @@ const admin=createClient(BASE,SERVICE,{auth:{persistSession:false}});
 const V8=`${BASE}/functions/v1/jair-os-telegram-v8`, SELF=`${BASE}/functions/v1/jair-os-telegram-v8-bootstrap`, AUDIO_BUCKET='jair-os-telegram-audio';
 const json=(b:unknown,s=200)=>new Response(JSON.stringify(b),{status:s,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store"}});
 const isUuid=(v:any)=>/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(String(v||""));
-function norm(s:string){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ').trim()}
+function norm(s:string){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim()}
 async function vault(name:string){const r=await sql`select decrypted_secret from vault.decrypted_secrets where name=${name} limit 1`;return String(r[0]?.decrypted_secret||"")}
 async function owner(user:number){const r=await sql`select owner_id from jair_os.telegram_identities where telegram_user_id=${user} and active=true limit 1`;return r[0]?.owner_id?String(r[0].owner_id):null}
 async function tg(method:string,p:any){const r=await boundedFetch(`https://api.telegram.org/bot${BOT}/${method}`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(p)});const x=await r.json().catch(()=>({}));if(!r.ok||x?.ok===false)throw new Error(x?.description||`telegram_${r.status}`);return x.result}
