@@ -4,14 +4,15 @@ on:
   push:
     paths: ["cerebro/**", ".github/workflows/cerebro-testes.yml"]
   pull_request:
-    paths: ["cerebro/**"]
+    paths: ["cerebro/**", ".github/workflows/cerebro-testes.yml"]
 
 permissions:
   contents: read
 
 jobs:
   testes:
-    runs-on: ubuntu-latest
+    # O iMac roda Python 3.9; a imagem ubuntu-latest (26.04) não tem mais 3.9 no setup-python.
+    runs-on: ${{ matrix.python == '3.9' && 'ubuntu-24.04' || 'ubuntu-latest' }}
     strategy:
       fail-fast: false
       matrix:
