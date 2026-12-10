@@ -186,10 +186,10 @@
     "A144",
     "A145",
     "A146",
-    "A148"
+    "A148",
+    "A149"
   ],
   "fila": [
-    "A149",
     "A150",
     "AP4-1",
     "AP4-2",
@@ -252,10 +252,10 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A148",
-    "titulo": "Teste com usuário real",
-    "duracao": "1:58",
-    "qa": "97,0%",
+    "id": "A149",
+    "titulo": "Custo mensal e riscos",
+    "duracao": "3:00",
+    "qa": "94,4%",
     "data": "2026-12-09"
   },
   "drive_pendente": [
@@ -287,7 +287,8 @@
     "A144",
     "A145",
     "A146",
-    "A148"
+    "A148",
+    "A149"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -489,6 +490,7 @@
     "A145: juntar no Asus com juntar_videos.ps1 A145 3 6106302 'M*dulo 3*' 'A145 - Criterios de aceite'",
     "A146: juntar no Asus com juntar_videos.ps1 A146 2 5757690 'M*dulo 3*' 'A146 - Construindo o prototipo parte 1'",
     "A147 (protótipo parte 2, com prompt de IA): movida para fila_tela, gravar no Asus.",
-    "A148: juntar no Asus com juntar_videos.ps1 A148 3 6002834 'M*dulo 3*' 'A148 - Teste com usuario real'"
+    "A148: juntar no Asus com juntar_videos.ps1 A148 3 6002834 'M*dulo 3*' 'A148 - Teste com usuario real'",
+    "A149: juntar no Asus com juntar_videos.ps1 A149 4 8843641 'M*dulo 3*' 'A149 - Custo mensal e riscos'"
   ]
 }
