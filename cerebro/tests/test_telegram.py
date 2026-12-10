@@ -185,3 +185,24 @@ def test_parear_ignora_api_url_interna_do_runtime(tmp_path):
     d = Dispositivo(tmp_path / "d.json", api_url="https://exemplo.supabase.co/functions/v1/jairo-desktop-agent-api")
     ClienteFila(d, http=http).parear("ABCD-1234")
     assert Dispositivo.carregar(tmp_path / "d.json").api_url == "https://exemplo.supabase.co/functions/v1/jairo-desktop-agent-api"
+
+
+def test_encaminhar_para_outro_pc(tmp_path):
+    from cerebro.execucao.rotina import RotinaJOS
+    from cerebro.telegram.fila import encaminhador
+    chamadas = []
+
+    def http(metodo, url, corpo=None, cab=None, timeout=30.0):
+        chamadas.append(corpo)
+        if corpo.get("maquina") == "imac":
+            return 200, {"ok": True, "task_id": "t1", "maquina": "imac"}
+        return 409, {"ok": False, "erro": "o Jarvis do Asus não está ligado"}
+
+    fila = ClienteFila(Dispositivo(tmp_path / "d.json", "11111111-1111-4111-8111-111111111111", "a" * 64), http=http)
+    enc = encaminhador(fila)
+    assert enc("imac", "toca post punk")["ok"] is True
+    assert chamadas[-1] == {"action": "jarvis_encaminhar", "maquina": "imac", "texto": "toca post punk"}
+    assert enc("asus", "abre o chrome") == {"ok": False, "erro": "o Jarvis do Asus não está ligado"}
+    c = _cerebro(tmp_path, rotina=RotinaJOS(fila))
+    assert c.amb.encaminhar is not None
+    assert _cerebro(tmp_path).amb.encaminhar is None

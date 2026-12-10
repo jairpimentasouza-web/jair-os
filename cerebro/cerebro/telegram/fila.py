@@ -176,11 +176,29 @@ class ClienteFila:
         """Visão do dia da Central do Jair OS: agenda (Google + ProfGestor), tarefas, contas."""
         return str(self._porta({"action": "jarvis_rotina", "offset": int(deslocamento), "mode": modo}).get("text") or "")
 
+    def encaminhar(self, maquina: str, texto: str) -> Dict[str, Any]:
+        """Põe o pedido na fila do Jarvis de outro computador ("imac" ou "asus")."""
+        st, r = self._http("POST", self.disp.porta_url, {"action": "jarvis_encaminhar", "maquina": maquina, "texto": texto},
+                           self.disp.cabecalhos(), timeout=20.0)
+        if st == 200 and r.get("ok"):
+            return r
+        return {"ok": False, "erro": r.get("erro") or r.get("error") or "HTTP %s" % st}
+
     def enviar(self, texto: str, botoes: Optional[Sequence[Sequence[str]]] = None) -> Dict[str, Any]:
         corpo: Dict[str, Any] = {"action": "jarvis_enviar", "texto": texto}
         if botoes:
             corpo["botoes"] = [list(b) for b in botoes]
         return self._porta(corpo)
+
+
+def encaminhador(fila: "ClienteFila"):
+    """Gancho ``Ambiente.encaminhar(maquina, pedido)``: manda o pedido ao Jarvis de outro PC do Jair."""
+    def encaminhar(maquina: str, pedido: str) -> Dict[str, Any]:
+        try:
+            return fila.encaminhar(maquina, pedido)
+        except ErroFila as e:
+            return {"ok": False, "erro": str(e)}
+    return encaminhar
 
 
 def cliente_padrao(pasta: Path) -> ClienteFila:

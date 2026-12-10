@@ -112,6 +112,9 @@ class Cerebro:
         self.amb.email = email if email is not None else ServicoEmail.da_config(cfg)
         from .execucao.construtores import maquina_local
         self.amb.maquina = maquina_local(cfg.maquina)
+        if rotina is not None and getattr(rotina, "fila", None) is not None and self.amb.encaminhar is None:
+            from .telegram.fila import encaminhador
+            self.amb.encaminhar = encaminhador(rotina.fila)  # "no iMac"/"no Asus" por voz vai à fila do outro PC
         self.sessoes: Dict[str, Sessao] = {}
         self._trava = threading.RLock()  # voz e API podem chamar ao mesmo tempo
         self._log_nao_entendidos = cfg.arquivo_nao_entendidos
