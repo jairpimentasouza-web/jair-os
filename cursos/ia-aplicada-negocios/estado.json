@@ -198,10 +198,10 @@
     "AP4-PDF",
     "A151",
     "A152",
-    "A153"
+    "A153",
+    "A154"
   ],
   "fila": [
-    "A154",
     "A155",
     "A156",
     "A157",
@@ -252,10 +252,10 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A153",
-    "titulo": "Memória e contexto do agente",
-    "duracao": "2:27",
-    "qa": "99,7%",
+    "id": "A154",
+    "titulo": "Planejamento e verificação",
+    "duracao": "2:22",
+    "qa": "98,8%",
     "data": "2026-12-10"
   },
   "drive_pendente": [
@@ -292,7 +292,8 @@
     "A150",
     "A151",
     "A152",
-    "A153"
+    "A153",
+    "A154"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -504,6 +505,7 @@
     "AP4-PDF: revisar com o Jair as ocupações do MEI e o limite de 2027 (cap. 5) antes de vender o Módulo 4.",
     "A151: juntar no Asus com juntar_videos.ps1 A151 3 8493255 'M*dulo 4*' 'A151 - Fluxo fixo ou agente'",
     "A152: juntar no Asus com juntar_videos.ps1 A152 3 7825951 'M*dulo 4*' 'A152 - Ferramentas o que o agente pode fazer'",
-    "A153: juntar no Asus com juntar_videos.ps1 A153 3 7546692 'M*dulo 4*' 'A153 - Memoria e contexto do agente'"
+    "A153: juntar no Asus com juntar_videos.ps1 A153 3 7546692 'M*dulo 4*' 'A153 - Memoria e contexto do agente'",
+    "A154: juntar no Asus com juntar_videos.ps1 A154 3 6698483 'M*dulo 4*' 'A154 - Planejamento e verificacao'"
   ]
 }
