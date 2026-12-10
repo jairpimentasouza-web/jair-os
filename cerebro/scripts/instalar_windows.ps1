@@ -85,12 +85,20 @@ usar_llm: true              # usa o Ollama local se estiver rodando
 modelo_stt: small           # small = mais exato; base = mais rápido
 modelo_stt_despertar: base
 modo_despertar: transcricao # funciona com qualquer pronúncia de "Jarvis"/"Jair"
-voz_tts: windows
+voz_tts: auto               # voz neural (Thalita); sem internet usa a Maria
 voz_say: Microsoft Maria Desktop
 janela_conversa_s: 7
 porta: 8767
 "@ | Set-Content -Encoding UTF8 $Cfg
     Passo "Configuração criada em $Cfg"
+} else {
+    # Versões antigas gravavam a Maria fixa; a voz neural é o padrão agora (a Maria fica de reserva).
+    $txt = Get-Content -Raw -Encoding UTF8 $Cfg
+    if ($txt -match "(?m)^voz_tts:\s*windows\s*$") {
+        $txt = $txt -replace "(?m)^voz_tts:\s*windows\s*$", "voz_tts: auto               # voz neural (Thalita); sem internet usa a Maria"
+        Set-Content -Encoding UTF8 -NoNewline -Path $Cfg -Value $txt
+        Passo "Voz trocada para a neural (Maria fica de reserva)"
+    }
 }
 
 # 4. Modelos de voz -----------------------------------------------------------

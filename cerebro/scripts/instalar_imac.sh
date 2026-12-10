@@ -38,12 +38,16 @@ usar_llm: true            # Ollama local (qwen3) como último recurso de entendi
 modelo_llm: qwen3:1.7b
 modelo_stt: small         # small = melhor exatidão em PT-BR; base = mais rápido, menos exato
 modo_despertar: transcricao   # funciona com qualquer pronúncia; "oww" após "python -m cerebro calibrar"
-voz_tts: say
+voz_tts: auto               # voz neural (Thalita); sem internet usa a Luciana
 voz_say: Luciana
 janela_conversa_s: 7
 porta: 8767
 YAML
   echo "→ Criado $CASA/config.yaml"
+elif grep -qE '^voz_tts:[[:space:]]*say[[:space:]]*$' "$CASA/config.yaml"; then
+  # versões antigas gravavam a Luciana fixa; a voz neural é o padrão agora (Luciana fica de reserva)
+  sed -i '' -E 's/^voz_tts:[[:space:]]*say[[:space:]]*$/voz_tts: auto/' "$CASA/config.yaml"
+  echo "→ Voz trocada para a neural (Luciana fica de reserva)"
 fi
 
 echo "→ Baixando modelos de voz (uma vez só)…"
