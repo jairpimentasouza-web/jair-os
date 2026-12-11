@@ -206,10 +206,10 @@
     "A161",
     "A162",
     "A163",
-    "A164"
+    "A164",
+    "A165"
   ],
   "fila": [
-    "A165",
     "A166",
     "A167",
     "A168",
@@ -249,10 +249,10 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A164",
-    "titulo": "Registros e auditoria",
-    "duracao": "1:57",
-    "qa": "98,6%",
+    "id": "A165",
+    "titulo": "Conjunto de testes e indicador de qualidade",
+    "duracao": "1:59",
+    "qa": "98,7%",
     "data": "2026-12-10"
   },
   "drive_pendente": [
@@ -297,7 +297,8 @@
     "A161",
     "A162",
     "A163",
-    "A164"
+    "A164",
+    "A165"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -522,6 +523,7 @@
     "A161: juntar no Asus com juntar_videos.ps1 A161 3 7645062 'M*dulo 4*' 'A161 - Injecao de instrucoes'",
     "A162: juntar no Asus com juntar_videos.ps1 A162 3 6682567 'M*dulo 4*' 'A162 - Vazamento de dados'",
     "A163: juntar no Asus com juntar_videos.ps1 A163 3 5913164 'M*dulo 4*' 'A163 - Senhas chaves e acessos'",
-    "A164: juntar no Asus com juntar_videos.ps1 A164 2 5685955 'M*dulo 4*' 'A164 - Registros e auditoria'"
+    "A164: juntar no Asus com juntar_videos.ps1 A164 2 5685955 'M*dulo 4*' 'A164 - Registros e auditoria'",
+    "A165: juntar no Asus com juntar_videos.ps1 A165 3 5821981 'M*dulo 4*' 'A165 - Conjunto de testes e indicador de qualidade'"
   ]
 }
