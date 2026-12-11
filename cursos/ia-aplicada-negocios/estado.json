@@ -218,10 +218,10 @@
     "A173",
     "A175",
     "A176",
-    "A177"
+    "A177",
+    "A178"
   ],
   "fila": [
-    "A178",
     "A179",
     "A180",
     "A181",
@@ -248,10 +248,10 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A177",
-    "titulo": "Pacote setorial (entrega)",
-    "duracao": "1:56",
-    "qa": "98,5%",
+    "id": "A178",
+    "titulo": "Escopo, cronograma e riscos",
+    "duracao": "2:30",
+    "qa": "99,2%",
     "data": "2026-12-11"
   },
   "drive_pendente": [
@@ -308,7 +308,8 @@
     "A173",
     "A175",
     "A176",
-    "A177"
+    "A177",
+    "A178"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -547,6 +548,7 @@
     "A174 (Condomínios: comunicados e regimento): demonstra o prompt de rascunho de comunicado em IA → fila_tela (gravação de tela real no Asus).",
     "A175: juntar no Asus com juntar_videos.ps1 A175 3 5886527 'M*dulo 4*' 'A175 - Restaurantes e delivery'",
     "A176: juntar no Asus com juntar_videos.ps1 A176 3 6394825 'M*dulo 4*' 'A176 - Montando o pacote de solucao'",
-    "A177: juntar no Asus com juntar_videos.ps1 A177 3 5817635 'M*dulo 4*' 'A177 - Pacote setorial (entrega)'"
+    "A177: juntar no Asus com juntar_videos.ps1 A177 3 5817635 'M*dulo 4*' 'A177 - Pacote setorial (entrega)'",
+    "A178: juntar no Asus com juntar_videos.ps1 A178 3 7368893 'M*dulo 4*' 'A178 - Escopo cronograma e riscos'"
   ]
 }
