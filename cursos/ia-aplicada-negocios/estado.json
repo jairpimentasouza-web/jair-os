@@ -213,10 +213,10 @@
     "A168",
     "A169",
     "A170",
-    "A171"
+    "A171",
+    "A172"
   ],
   "fila": [
-    "A172",
     "A173",
     "A174",
     "A175",
@@ -249,10 +249,10 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A171",
-    "titulo": "Comércio: pós-venda e recompra",
-    "duracao": "1:59",
-    "qa": "98,9%",
+    "id": "A172",
+    "titulo": "Serviços e beleza: agenda e recorrência",
+    "duracao": "1:55",
+    "qa": "96,1%",
     "data": "2026-12-11"
   },
   "drive_pendente": [
@@ -304,7 +304,8 @@
     "A168",
     "A169",
     "A170",
-    "A171"
+    "A171",
+    "A172"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -536,6 +537,7 @@
     "A168: juntar no Asus com juntar_videos.ps1 A168 3 7191592 'M*dulo 4*' 'A168 - Clinicas agenda e confirmacao'",
     "A169: juntar no Asus com juntar_videos.ps1 A169 3 6744089 'M*dulo 4*' 'A169 - Clinicas limites e dados de saude'",
     "A170: juntar no Asus com juntar_videos.ps1 A170 2 5779411 'M*dulo 4*' 'A170 - Comercio catalogo e estoque'",
-    "A171: juntar no Asus com juntar_videos.ps1 A171 2 5551427 'M*dulo 4*' 'A171 - Comercio pos-venda e recompra'"
+    "A171: juntar no Asus com juntar_videos.ps1 A171 2 5551427 'M*dulo 4*' 'A171 - Comercio pos-venda e recompra'",
+    "A172: juntar no Asus com juntar_videos.ps1 A172 2 5337220 'M*dulo 4*' 'A172 - Servicos e beleza agenda e recorrencia'"
   ]
 }
