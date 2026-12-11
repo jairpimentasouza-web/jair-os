@@ -216,10 +216,10 @@
     "A171",
     "A172",
     "A173",
-    "A175"
+    "A175",
+    "A176"
   ],
   "fila": [
-    "A176",
     "A177",
     "A178",
     "A179",
@@ -248,10 +248,10 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A175",
-    "titulo": "Restaurantes e delivery",
-    "duracao": "2:07",
-    "qa": "99%",
+    "id": "A176",
+    "titulo": "Montando o pacote de solução",
+    "duracao": "2:16",
+    "qa": "99,4%",
     "data": "2026-12-11"
   },
   "drive_pendente": [
@@ -306,7 +306,8 @@
     "A171",
     "A172",
     "A173",
-    "A175"
+    "A175",
+    "A176"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -543,6 +544,7 @@
     "A172: juntar no Asus com juntar_videos.ps1 A172 2 5337220 'M*dulo 4*' 'A172 - Servicos e beleza agenda e recorrencia'",
     "A173: juntar no Asus com juntar_videos.ps1 A173 3 6613877 'M*dulo 4*' 'A173 - Escritorios contabeis documentos e prazos'",
     "A174 (Condomínios: comunicados e regimento): demonstra o prompt de rascunho de comunicado em IA → fila_tela (gravação de tela real no Asus).",
-    "A175: juntar no Asus com juntar_videos.ps1 A175 3 5886527 'M*dulo 4*' 'A175 - Restaurantes e delivery'"
+    "A175: juntar no Asus com juntar_videos.ps1 A175 3 5886527 'M*dulo 4*' 'A175 - Restaurantes e delivery'",
+    "A176: juntar no Asus com juntar_videos.ps1 A176 3 6394825 'M*dulo 4*' 'A176 - Montando o pacote de solucao'"
   ]
 }
