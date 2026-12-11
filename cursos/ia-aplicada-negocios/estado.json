@@ -211,10 +211,10 @@
     "A166",
     "A167",
     "A168",
-    "A169"
+    "A169",
+    "A170"
   ],
   "fila": [
-    "A170",
     "A171",
     "A172",
     "A173",
@@ -249,10 +249,10 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A169",
-    "titulo": "Clínicas: limites e dados de saúde",
-    "duracao": "2:12",
-    "qa": "98,7%",
+    "id": "A170",
+    "titulo": "Comércio: catálogo e estoque",
+    "duracao": "2:01",
+    "qa": "94,3%",
     "data": "2026-12-11"
   },
   "drive_pendente": [
@@ -302,7 +302,8 @@
     "A166",
     "A167",
     "A168",
-    "A169"
+    "A169",
+    "A170"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -532,6 +533,7 @@
     "A166: juntar no Asus com juntar_videos.ps1 A166 3 6758521 'M*dulo 4*' 'A166 - Plano de incidente e copia de seguranca'",
     "A167: juntar no Asus com juntar_videos.ps1 A167 3 7078620 'M*dulo 4*' 'A167 - Teste de seguranca etico (entrega)'",
     "A168: juntar no Asus com juntar_videos.ps1 A168 3 7191592 'M*dulo 4*' 'A168 - Clinicas agenda e confirmacao'",
-    "A169: juntar no Asus com juntar_videos.ps1 A169 3 6744089 'M*dulo 4*' 'A169 - Clinicas limites e dados de saude'"
+    "A169: juntar no Asus com juntar_videos.ps1 A169 3 6744089 'M*dulo 4*' 'A169 - Clinicas limites e dados de saude'",
+    "A170: juntar no Asus com juntar_videos.ps1 A170 2 5779411 'M*dulo 4*' 'A170 - Comercio catalogo e estoque'"
   ]
 }
