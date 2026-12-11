@@ -208,10 +208,10 @@
     "A163",
     "A164",
     "A165",
-    "A166"
+    "A166",
+    "A167"
   ],
   "fila": [
-    "A167",
     "A168",
     "A169",
     "A170",
@@ -249,10 +249,10 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A166",
-    "titulo": "Plano de incidente e cópia de segurança",
-    "duracao": "2:17",
-    "qa": "97,9%",
+    "id": "A167",
+    "titulo": "Teste de segurança ético (entrega)",
+    "duracao": "2:25",
+    "qa": "99%",
     "data": "2026-12-11"
   },
   "drive_pendente": [
@@ -299,7 +299,8 @@
     "A163",
     "A164",
     "A165",
-    "A166"
+    "A166",
+    "A167"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -526,6 +527,7 @@
     "A163: juntar no Asus com juntar_videos.ps1 A163 3 5913164 'M*dulo 4*' 'A163 - Senhas chaves e acessos'",
     "A164: juntar no Asus com juntar_videos.ps1 A164 2 5685955 'M*dulo 4*' 'A164 - Registros e auditoria'",
     "A165: juntar no Asus com juntar_videos.ps1 A165 3 5821981 'M*dulo 4*' 'A165 - Conjunto de testes e indicador de qualidade'",
-    "A166: juntar no Asus com juntar_videos.ps1 A166 3 6758521 'M*dulo 4*' 'A166 - Plano de incidente e copia de seguranca'"
+    "A166: juntar no Asus com juntar_videos.ps1 A166 3 6758521 'M*dulo 4*' 'A166 - Plano de incidente e copia de seguranca'",
+    "A167: juntar no Asus com juntar_videos.ps1 A167 3 7078620 'M*dulo 4*' 'A167 - Teste de seguranca etico (entrega)'"
   ]
 }
