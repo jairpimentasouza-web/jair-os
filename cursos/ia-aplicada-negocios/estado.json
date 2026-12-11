@@ -205,10 +205,10 @@
     "A158",
     "A161",
     "A162",
-    "A163"
+    "A163",
+    "A164"
   ],
   "fila": [
-    "A164",
     "A165",
     "A166",
     "A167",
@@ -249,10 +249,10 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A163",
-    "titulo": "Senhas, chaves e acessos",
-    "duracao": "2:10",
-    "qa": "97,6%",
+    "id": "A164",
+    "titulo": "Registros e auditoria",
+    "duracao": "1:57",
+    "qa": "98,6%",
     "data": "2026-12-10"
   },
   "drive_pendente": [
@@ -296,7 +296,8 @@
     "A158",
     "A161",
     "A162",
-    "A163"
+    "A163",
+    "A164"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -520,6 +521,7 @@
     "A159/A160 (Agente de orçamento partes 1 e 2): construção do agente no n8n com IA → fila_tela (gravação de tela real no Asus).",
     "A161: juntar no Asus com juntar_videos.ps1 A161 3 7645062 'M*dulo 4*' 'A161 - Injecao de instrucoes'",
     "A162: juntar no Asus com juntar_videos.ps1 A162 3 6682567 'M*dulo 4*' 'A162 - Vazamento de dados'",
-    "A163: juntar no Asus com juntar_videos.ps1 A163 3 5913164 'M*dulo 4*' 'A163 - Senhas chaves e acessos'"
+    "A163: juntar no Asus com juntar_videos.ps1 A163 3 5913164 'M*dulo 4*' 'A163 - Senhas chaves e acessos'",
+    "A164: juntar no Asus com juntar_videos.ps1 A164 2 5685955 'M*dulo 4*' 'A164 - Registros e auditoria'"
   ]
 }
