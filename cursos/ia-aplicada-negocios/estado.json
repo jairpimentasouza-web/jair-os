@@ -215,11 +215,10 @@
     "A170",
     "A171",
     "A172",
-    "A173"
+    "A173",
+    "A175"
   ],
   "fila": [
-    "A174",
-    "A175",
     "A176",
     "A177",
     "A178",
@@ -249,10 +248,10 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A173",
-    "titulo": "Escritórios contábeis: documentos e prazos",
-    "duracao": "2:22",
-    "qa": "97,8%",
+    "id": "A175",
+    "titulo": "Restaurantes e delivery",
+    "duracao": "2:07",
+    "qa": "99%",
     "data": "2026-12-11"
   },
   "drive_pendente": [
@@ -306,7 +305,8 @@
     "A170",
     "A171",
     "A172",
-    "A173"
+    "A173",
+    "A175"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -479,7 +479,8 @@
     "A147",
     "A156",
     "A159",
-    "A160"
+    "A160",
+    "A174"
   ],
   "regra_tela_real": "07/12/2026 (Jair): todo vídeo com IA é gravação de tela real navegando na plataforma (padrão C1), obrigatório. fila_tela = regravações (trilhas de IA + aulas A que tinham IA simulada em slide) e itens novos com IA; só anda com o Asus online. Ver ROTINA.md seção 1A.",
   "notas": [
@@ -540,6 +541,8 @@
     "A170: juntar no Asus com juntar_videos.ps1 A170 2 5779411 'M*dulo 4*' 'A170 - Comercio catalogo e estoque'",
     "A171: juntar no Asus com juntar_videos.ps1 A171 2 5551427 'M*dulo 4*' 'A171 - Comercio pos-venda e recompra'",
     "A172: juntar no Asus com juntar_videos.ps1 A172 2 5337220 'M*dulo 4*' 'A172 - Servicos e beleza agenda e recorrencia'",
-    "A173: juntar no Asus com juntar_videos.ps1 A173 3 6613877 'M*dulo 4*' 'A173 - Escritorios contabeis documentos e prazos'"
+    "A173: juntar no Asus com juntar_videos.ps1 A173 3 6613877 'M*dulo 4*' 'A173 - Escritorios contabeis documentos e prazos'",
+    "A174 (Condomínios: comunicados e regimento): demonstra o prompt de rascunho de comunicado em IA → fila_tela (gravação de tela real no Asus).",
+    "A175: juntar no Asus com juntar_videos.ps1 A175 3 5886527 'M*dulo 4*' 'A175 - Restaurantes e delivery'"
   ]
 }
