@@ -221,10 +221,10 @@
     "A177",
     "A178",
     "A179",
-    "A180"
+    "A180",
+    "A181"
   ],
   "fila": [
-    "A181",
     "A182",
     "A183",
     "A184",
@@ -248,10 +248,10 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A180",
-    "titulo": "Custo de ferramenta e de hora",
-    "duracao": "2:19",
-    "qa": "98,8%",
+    "id": "A181",
+    "titulo": "Retorno estimado: horas e vendas",
+    "duracao": "2:14",
+    "qa": "99,7%",
     "data": "2026-12-11"
   },
   "drive_pendente": [
@@ -311,7 +311,8 @@
     "A177",
     "A178",
     "A179",
-    "A180"
+    "A180",
+    "A181"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -553,6 +554,7 @@
     "A177: juntar no Asus com juntar_videos.ps1 A177 3 5817635 'M*dulo 4*' 'A177 - Pacote setorial (entrega)'",
     "A178: juntar no Asus com juntar_videos.ps1 A178 3 7368893 'M*dulo 4*' 'A178 - Escopo cronograma e riscos'",
     "A179: juntar no Asus com juntar_videos.ps1 A179 2 4392355 'M*dulo 4*' 'A179 - Quadro de tarefas'",
-    "A180: juntar no Asus com juntar_videos.ps1 A180 3 6618943 'M*dulo 4*' 'A180 - Custo de ferramenta e de hora'"
+    "A180: juntar no Asus com juntar_videos.ps1 A180 3 6618943 'M*dulo 4*' 'A180 - Custo de ferramenta e de hora'",
+    "A181: juntar no Asus com juntar_videos.ps1 A181 3 6418150 'M*dulo 4*' 'A181 - Retorno estimado horas e vendas'"
   ]
 }
