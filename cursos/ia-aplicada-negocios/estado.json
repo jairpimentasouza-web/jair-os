@@ -219,10 +219,10 @@
     "A175",
     "A176",
     "A177",
-    "A178"
+    "A178",
+    "A179"
   ],
   "fila": [
-    "A179",
     "A180",
     "A181",
     "A182",
@@ -248,10 +248,10 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A178",
-    "titulo": "Escopo, cronograma e riscos",
-    "duracao": "2:30",
-    "qa": "99,2%",
+    "id": "A179",
+    "titulo": "Quadro de tarefas",
+    "duracao": "1:41",
+    "qa": "98,3%",
     "data": "2026-12-11"
   },
   "drive_pendente": [
@@ -309,7 +309,8 @@
     "A175",
     "A176",
     "A177",
-    "A178"
+    "A178",
+    "A179"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -549,6 +550,7 @@
     "A175: juntar no Asus com juntar_videos.ps1 A175 3 5886527 'M*dulo 4*' 'A175 - Restaurantes e delivery'",
     "A176: juntar no Asus com juntar_videos.ps1 A176 3 6394825 'M*dulo 4*' 'A176 - Montando o pacote de solucao'",
     "A177: juntar no Asus com juntar_videos.ps1 A177 3 5817635 'M*dulo 4*' 'A177 - Pacote setorial (entrega)'",
-    "A178: juntar no Asus com juntar_videos.ps1 A178 3 7368893 'M*dulo 4*' 'A178 - Escopo cronograma e riscos'"
+    "A178: juntar no Asus com juntar_videos.ps1 A178 3 7368893 'M*dulo 4*' 'A178 - Escopo cronograma e riscos'",
+    "A179: juntar no Asus com juntar_videos.ps1 A179 2 4392355 'M*dulo 4*' 'A179 - Quadro de tarefas'"
   ]
 }
