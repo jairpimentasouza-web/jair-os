@@ -232,11 +232,10 @@
     "A189",
     "A190",
     "A191",
-    "A192"
+    "A192",
+    "A194"
   ],
   "fila": [
-    "A193",
-    "A194",
     "A195",
     "A196",
     "A197",
@@ -247,10 +246,10 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A192",
-    "titulo": "Treinando a equipe",
-    "duracao": "1:34",
-    "qa": "95,2%",
+    "id": "A194",
+    "titulo": "Medindo o antes",
+    "duracao": "1:51",
+    "qa": "97,9%",
     "data": "2026-12-12"
   },
   "drive_pendente": [
@@ -321,7 +320,8 @@
     "A189",
     "A190",
     "A191",
-    "A192"
+    "A192",
+    "A194"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -496,7 +496,8 @@
     "A159",
     "A160",
     "A174",
-    "A182"
+    "A182",
+    "A193"
   ],
   "regra_tela_real": "07/12/2026 (Jair): todo vídeo com IA é gravação de tela real navegando na plataforma (padrão C1), obrigatório. fila_tela = regravações (trilhas de IA + aulas A que tinham IA simulada em slide) e itens novos com IA; só anda com o Asus online. Ver ROTINA.md seção 1A.",
   "notas": [
@@ -577,6 +578,8 @@
     "A189: juntar no Asus com juntar_videos.ps1 A189 2 4289833 'M*dulo 4*' 'A189 - Preparando o ambiente do cliente'",
     "A190: juntar no Asus com juntar_videos.ps1 A190 2 4326612 'M*dulo 4*' 'A190 - Implantacao parte 1'",
     "A191: juntar no Asus com juntar_videos.ps1 A191 2 3834047 'M*dulo 4*' 'A191 - Implantacao parte 2'",
-    "A192: juntar no Asus com juntar_videos.ps1 A192 2 4525467 'M*dulo 4*' 'A192 - Treinando a equipe'"
+    "A192: juntar no Asus com juntar_videos.ps1 A192 2 4525467 'M*dulo 4*' 'A192 - Treinando a equipe'",
+    "A193 (Manual de uso): demonstra o prompt de rascunho do manual em IA → fila_tela (gravação de tela real no Asus).",
+    "A194: juntar no Asus com juntar_videos.ps1 A194 2 5258338 'M*dulo 4*' 'A194 - Medindo o antes'"
   ]
 }
