@@ -238,18 +238,18 @@
     "A196",
     "A197",
     "A198",
-    "A199"
+    "A199",
+    "A200"
   ],
   "fila": [
-    "A200",
     "KIT2"
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A199",
-    "titulo": "Entrega formal e manutenção",
-    "duracao": "1:33",
-    "qa": "98,6%",
+    "id": "A200",
+    "titulo": "Formatura: seu portfólio e os próximos passos",
+    "duracao": "2:10",
+    "qa": "99%",
     "data": "2026-12-12"
   },
   "drive_pendente": [
@@ -326,7 +326,8 @@
     "A196",
     "A197",
     "A198",
-    "A199"
+    "A199",
+    "A200"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -590,6 +591,7 @@
     "A196: juntar no Asus com juntar_videos.ps1 A196 2 4280704 'M*dulo 4*' 'A196 - Ajustes finos'",
     "A197: juntar no Asus com juntar_videos.ps1 A197 2 4383494 'M*dulo 4*' 'A197 - Medindo o depois'",
     "A198: juntar no Asus com juntar_videos.ps1 A198 2 4790933 'M*dulo 4*' 'A198 - Relatorio de resultado'",
-    "A199: juntar no Asus com juntar_videos.ps1 A199 2 4164919 'M*dulo 4*' 'A199 - Entrega formal e manutencao'"
+    "A199: juntar no Asus com juntar_videos.ps1 A199 2 4164919 'M*dulo 4*' 'A199 - Entrega formal e manutencao'",
+    "A200: juntar no Asus com juntar_videos.ps1 A200 2 5618835 'M*dulo 4*' 'A200 - Formatura portfolio e proximos passos'"
   ]
 }
