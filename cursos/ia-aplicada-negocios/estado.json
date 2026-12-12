@@ -230,10 +230,10 @@
     "A187",
     "A188",
     "A189",
-    "A190"
+    "A190",
+    "A191"
   ],
   "fila": [
-    "A191",
     "A192",
     "A193",
     "A194",
@@ -247,10 +247,10 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A190",
-    "titulo": "Implantação (parte 1)",
-    "duracao": "1:35",
-    "qa": "98,8%",
+    "id": "A191",
+    "titulo": "Implantação (parte 2)",
+    "duracao": "1:21",
+    "qa": "99,5%",
     "data": "2026-12-12"
   },
   "drive_pendente": [
@@ -319,7 +319,8 @@
     "A187",
     "A188",
     "A189",
-    "A190"
+    "A190",
+    "A191"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -573,6 +574,7 @@
     "A187: juntar no Asus com juntar_videos.ps1 A187 3 7233609 'M*dulo 4*' 'A187 - Entrevista e primeiro cliente'",
     "A188: juntar no Asus com juntar_videos.ps1 A188 2 4962176 'M*dulo 4*' 'A188 - Plano de implantacao'",
     "A189: juntar no Asus com juntar_videos.ps1 A189 2 4289833 'M*dulo 4*' 'A189 - Preparando o ambiente do cliente'",
-    "A190: juntar no Asus com juntar_videos.ps1 A190 2 4326612 'M*dulo 4*' 'A190 - Implantacao parte 1'"
+    "A190: juntar no Asus com juntar_videos.ps1 A190 2 4326612 'M*dulo 4*' 'A190 - Implantacao parte 1'",
+    "A191: juntar no Asus com juntar_videos.ps1 A191 2 3834047 'M*dulo 4*' 'A191 - Implantacao parte 2'"
   ]
 }
