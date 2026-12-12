@@ -237,19 +237,19 @@
     "A195",
     "A196",
     "A197",
-    "A198"
+    "A198",
+    "A199"
   ],
   "fila": [
-    "A199",
     "A200",
     "KIT2"
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A198",
-    "titulo": "Relatório de resultado",
-    "duracao": "1:43",
-    "qa": "99,6%",
+    "id": "A199",
+    "titulo": "Entrega formal e manutenção",
+    "duracao": "1:33",
+    "qa": "98,6%",
     "data": "2026-12-12"
   },
   "drive_pendente": [
@@ -325,7 +325,8 @@
     "A195",
     "A196",
     "A197",
-    "A198"
+    "A198",
+    "A199"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -588,6 +589,7 @@
     "A195: juntar no Asus com juntar_videos.ps1 A195 2 4001569 'M*dulo 4*' 'A195 - Acompanhamento da 1a semana'",
     "A196: juntar no Asus com juntar_videos.ps1 A196 2 4280704 'M*dulo 4*' 'A196 - Ajustes finos'",
     "A197: juntar no Asus com juntar_videos.ps1 A197 2 4383494 'M*dulo 4*' 'A197 - Medindo o depois'",
-    "A198: juntar no Asus com juntar_videos.ps1 A198 2 4790933 'M*dulo 4*' 'A198 - Relatorio de resultado'"
+    "A198: juntar no Asus com juntar_videos.ps1 A198 2 4790933 'M*dulo 4*' 'A198 - Relatorio de resultado'",
+    "A199: juntar no Asus com juntar_videos.ps1 A199 2 4164919 'M*dulo 4*' 'A199 - Entrega formal e manutencao'"
   ]
 }
