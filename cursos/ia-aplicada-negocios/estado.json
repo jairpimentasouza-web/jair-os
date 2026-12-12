@@ -223,10 +223,10 @@
     "A179",
     "A180",
     "A181",
-    "A183"
+    "A183",
+    "A184"
   ],
   "fila": [
-    "A184",
     "A185",
     "A186",
     "A187",
@@ -247,11 +247,11 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A183",
-    "titulo": "Contrato de manutenção",
-    "duracao": "2:08",
-    "qa": "99,4%",
-    "data": "2026-12-11"
+    "id": "A184",
+    "titulo": "Simulação de venda (entrega)",
+    "duracao": "2:17",
+    "qa": "99,1%",
+    "data": "2026-12-12"
   },
   "drive_pendente": [
     "A107",
@@ -312,7 +312,8 @@
     "A179",
     "A180",
     "A181",
-    "A183"
+    "A183",
+    "A184"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -558,6 +559,7 @@
     "A180: juntar no Asus com juntar_videos.ps1 A180 3 6618943 'M*dulo 4*' 'A180 - Custo de ferramenta e de hora'",
     "A181: juntar no Asus com juntar_videos.ps1 A181 3 6418150 'M*dulo 4*' 'A181 - Retorno estimado horas e vendas'",
     "A182 (Escrevendo a proposta comercial): demonstra o prompt de rascunho da proposta em IA → fila_tela (gravação de tela real no Asus).",
-    "A183: juntar no Asus com juntar_videos.ps1 A183 3 6435977 'M*dulo 4*' 'A183 - Contrato de manutencao'"
+    "A183: juntar no Asus com juntar_videos.ps1 A183 3 6435977 'M*dulo 4*' 'A183 - Contrato de manutencao'",
+    "A184: juntar no Asus com juntar_videos.ps1 A184 3 6728387 'M*dulo 4*' 'A184 - Simulacao de venda (entrega)'"
   ]
 }
