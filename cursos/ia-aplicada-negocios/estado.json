@@ -225,10 +225,10 @@
     "A181",
     "A183",
     "A184",
-    "A185"
+    "A185",
+    "A186"
   ],
   "fila": [
-    "A186",
     "A187",
     "A188",
     "A189",
@@ -247,10 +247,10 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A185",
-    "titulo": "MEI, nota fiscal e preço",
-    "duracao": "3:15",
-    "qa": "98,1%",
+    "id": "A186",
+    "titulo": "Currículo, LinkedIn e portfólio",
+    "duracao": "2:26",
+    "qa": "97%",
     "data": "2026-12-12"
   },
   "drive_pendente": [
@@ -314,7 +314,8 @@
     "A181",
     "A183",
     "A184",
-    "A185"
+    "A185",
+    "A186"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -563,6 +564,7 @@
     "A183: juntar no Asus com juntar_videos.ps1 A183 3 6435977 'M*dulo 4*' 'A183 - Contrato de manutencao'",
     "A184: juntar no Asus com juntar_videos.ps1 A184 3 6728387 'M*dulo 4*' 'A184 - Simulacao de venda (entrega)'",
     "A185: juntar no Asus com juntar_videos.ps1 A185 4 9612163 'M*dulo 4*' 'A185 - MEI nota fiscal e preco'",
-    "A185: o vídeo diz só \"o limite pode mudar: confira o valor vigente\" (sem citar a lei de 2026 da apostila); revisar ocupações MEI e limite 2027 antes de vender, junto com o cap. 5 da apostila."
+    "A185: o vídeo diz só \"o limite pode mudar: confira o valor vigente\" (sem citar a lei de 2026 da apostila); revisar ocupações MEI e limite 2027 antes de vender, junto com o cap. 5 da apostila.",
+    "A186: juntar no Asus com juntar_videos.ps1 A186 3 6791389 'M*dulo 4*' 'A186 - Curriculo LinkedIn e portfolio'"
   ]
 }
