@@ -222,11 +222,10 @@
     "A178",
     "A179",
     "A180",
-    "A181"
+    "A181",
+    "A183"
   ],
   "fila": [
-    "A182",
-    "A183",
     "A184",
     "A185",
     "A186",
@@ -248,10 +247,10 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A181",
-    "titulo": "Retorno estimado: horas e vendas",
-    "duracao": "2:14",
-    "qa": "99,7%",
+    "id": "A183",
+    "titulo": "Contrato de manutenção",
+    "duracao": "2:08",
+    "qa": "99,4%",
     "data": "2026-12-11"
   },
   "drive_pendente": [
@@ -312,7 +311,8 @@
     "A178",
     "A179",
     "A180",
-    "A181"
+    "A181",
+    "A183"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -486,7 +486,8 @@
     "A156",
     "A159",
     "A160",
-    "A174"
+    "A174",
+    "A182"
   ],
   "regra_tela_real": "07/12/2026 (Jair): todo vídeo com IA é gravação de tela real navegando na plataforma (padrão C1), obrigatório. fila_tela = regravações (trilhas de IA + aulas A que tinham IA simulada em slide) e itens novos com IA; só anda com o Asus online. Ver ROTINA.md seção 1A.",
   "notas": [
@@ -555,6 +556,8 @@
     "A178: juntar no Asus com juntar_videos.ps1 A178 3 7368893 'M*dulo 4*' 'A178 - Escopo cronograma e riscos'",
     "A179: juntar no Asus com juntar_videos.ps1 A179 2 4392355 'M*dulo 4*' 'A179 - Quadro de tarefas'",
     "A180: juntar no Asus com juntar_videos.ps1 A180 3 6618943 'M*dulo 4*' 'A180 - Custo de ferramenta e de hora'",
-    "A181: juntar no Asus com juntar_videos.ps1 A181 3 6418150 'M*dulo 4*' 'A181 - Retorno estimado horas e vendas'"
+    "A181: juntar no Asus com juntar_videos.ps1 A181 3 6418150 'M*dulo 4*' 'A181 - Retorno estimado horas e vendas'",
+    "A182 (Escrevendo a proposta comercial): demonstra o prompt de rascunho da proposta em IA → fila_tela (gravação de tela real no Asus).",
+    "A183: juntar no Asus com juntar_videos.ps1 A183 3 6435977 'M*dulo 4*' 'A183 - Contrato de manutencao'"
   ]
 }
