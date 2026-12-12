@@ -234,10 +234,10 @@
     "A191",
     "A192",
     "A194",
-    "A195"
+    "A195",
+    "A196"
   ],
   "fila": [
-    "A196",
     "A197",
     "A198",
     "A199",
@@ -246,9 +246,9 @@
   ],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A195",
-    "titulo": "Acompanhamento da 1ª semana",
-    "duracao": "1:29",
+    "id": "A196",
+    "titulo": "Ajustes finos",
+    "duracao": "1:31",
     "qa": "98,6%",
     "data": "2026-12-12"
   },
@@ -322,7 +322,8 @@
     "A191",
     "A192",
     "A194",
-    "A195"
+    "A195",
+    "A196"
   ],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -582,6 +583,7 @@
     "A192: juntar no Asus com juntar_videos.ps1 A192 2 4525467 'M*dulo 4*' 'A192 - Treinando a equipe'",
     "A193 (Manual de uso): demonstra o prompt de rascunho do manual em IA → fila_tela (gravação de tela real no Asus).",
     "A194: juntar no Asus com juntar_videos.ps1 A194 2 5258338 'M*dulo 4*' 'A194 - Medindo o antes'",
-    "A195: juntar no Asus com juntar_videos.ps1 A195 2 4001569 'M*dulo 4*' 'A195 - Acompanhamento da 1a semana'"
+    "A195: juntar no Asus com juntar_videos.ps1 A195 2 4001569 'M*dulo 4*' 'A195 - Acompanhamento da 1a semana'",
+    "A196: juntar no Asus com juntar_videos.ps1 A196 2 4280704 'M*dulo 4*' 'A196 - Ajustes finos'"
   ]
 }
