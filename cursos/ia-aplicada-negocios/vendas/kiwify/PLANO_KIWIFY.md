@@ -9,6 +9,25 @@ Versão 1 · 13/12/2026
 
 São 5 produtos na Kiwify: um por módulo e a Formação completa, que dá acesso aos 4.
 
+### Versão 2 (13/12/2026): preços de volume, em vigor
+
+Decisão do Jair: preço bem mais baixo, para vender rápido e em quantidade. Esta tabela substitui a da versão 1, que fica abaixo só como registro.
+
+| Produto | Preço cheio | Lançamento (cupom `LANCAMENTO`, 7 dias) | Líquido aprox. (cheio) |
+|---|---|---|---|
+| Módulo 1 (porta de entrada) | R$ 27 | R$ 19,90 | R$ 22,08 |
+| Módulo 2, Módulo 3, Módulo 4 (cada) | R$ 37 | R$ 27 | R$ 31,18 |
+| **Formação completa** | **R$ 97** (12x de cerca de R$ 9,70 mais juros) | **R$ 67** | R$ 85,79 |
+
+- **Âncora:** os 4 módulos avulsos somam R$ 138; a Formação por R$ 97 economiza R$ 41 (30%).
+- **Order bump no checkout do Módulo 1:** Módulo 2 por R$ 17 (líquido de R$ 12,98).
+- **Upsell depois da compra de um módulo:** Formação completa por R$ 47 (líquido de R$ 40,28).
+- **Afiliados:** 40% de comissão, para acelerar a divulgação. Com preço baixo, quem divulga precisa ganhar bem por venda.
+- **Garantia:** 7 dias. **Acesso:** 12 meses nos módulos e 24 meses na Formação.
+- **Meta:** com preço de impulso, o lucro vem do volume e do upsell. Exemplo: 100 vendas da Formação a R$ 97 dão cerca de R$ 8.579 líquidos.
+
+### Versão 1 (substituída)
+
 | Produto | Conteúdo | Preço cheio | Preço de lançamento (7 dias) | Acesso |
 |---|---|---|---|---|
 | Módulo 1 — Fundamentos e IA no escritório | 50 aulas + 25 aulas bônus de assistentes (Claude, ChatGPT, Gemini, Copilot, Perplexity, Grok) + apostila + certificado 300 h | R$ 147 | R$ 97 | 12 meses |
