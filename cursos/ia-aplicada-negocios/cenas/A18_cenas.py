@@ -2,7 +2,7 @@ AULA = "Aula 18"
 CENAS = [
  {"tipo": "capa", "kicker": "FORMAÇÃO EM IA APLICADA A NEGÓCIOS", "titulo": "Aula 18", "sub": "Nivelamento: arquivos, pastas e nuvem",
   "rodape": "Prof. Jair Pimenta  ·  Módulo 1  ·  Produtividade no escritório",
-  "steps": ["Olá! Bem-vindo à Aula 18, que abre o componente de produtividade com I.A. no escritório. Antes de produzir com inteligência artificial, é preciso saber onde guardar e como encontrar cada arquivo."]},
+  "steps": ["Olá! Bem-vindo à Aula 18, que abre o componente de produtividade com inteligência artificial no escritório. Antes de produzir com ela, é preciso saber onde guardar e como encontrar cada arquivo."]},
  {"tipo": "regra", "titulo": "O problema", "frase": "Um escritório desorganizado perde horas procurando documentos.",
   "itens": ["Arquivos espalhados no computador, no celular e no e-mail", "Nomes como “final”, “final2”, “agora vai”", "Links abertos para qualquer pessoa"],
   "steps": ["Esse é o problema do Escritório Contábil Exato: um escritório desorganizado perde horas procurando documentos.",
@@ -29,8 +29,8 @@ CENAS = [
             "Documentos com dados pessoais devem ser compartilhados só com pessoas específicas. E o mesmo cuidado vale para os arquivos que você anexa numa inteligência artificial."]},
  {"tipo": "regra", "titulo": "Desafio aplicado", "frase": "Reorganize a pasta Minha Formação IA no padrão profissional.",
   "itens": ["Pastas por área e por ano", "Renomeie todos os arquivos já criados: data + assunto + versão", "Revise os compartilhamentos"],
-  "steps": ["O desafio de hoje: reorganize a pasta Minha Formação I.A. no padrão profissional.",
+  "steps": ["O desafio de hoje: reorganize a pasta da sua Formação no padrão profissional.",
             "Crie pastas por área e por ano, renomeie todos os arquivos que você já criou com data, assunto e versão, e revise os compartilhamentos."]},
  {"tipo": "capa", "kicker": "PRÓXIMA AULA", "titulo": "Aula 19", "sub": "E-mails e comunicados profissionais com IA", "rodape": "Te vejo lá!  ·  Prof. Jair Pimenta",
-  "steps": ["Na próxima aula: e-mails e comunicados profissionais com I.A., com o tom certo para cada situação. Te vejo lá. Um abraço!"]},
+  "steps": ["Na próxima aula: e-mails e comunicados profissionais com inteligência artificial, com o tom certo para cada situação. Te vejo lá. Um abraço!"]},
 ]

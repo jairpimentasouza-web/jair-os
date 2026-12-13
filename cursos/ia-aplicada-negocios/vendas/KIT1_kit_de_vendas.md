@@ -73,7 +73,7 @@ Certificado de conclusão do Módulo 1 (curso livre), com 300 horas, emitido em 
 
 | Opção | Valor sugerido | Quando faz sentido |
 |---|---|---|
-| A — Entrada | R$ 97 | Lançamento, venda em volume, alunos do CEJA e indicações |
+| A — Entrada | R$ 97 | Lançamento, venda em volume e indicações |
 | B — Padrão | R$ 197 | Preço regular do Módulo 1 + bônus |
 | C — Premium | R$ 297 | Com encontro ao vivo mensal ou grupo de dúvidas |
 

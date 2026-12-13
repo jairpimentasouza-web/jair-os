@@ -1,33 +1,33 @@
 Nº,Módulo,Componente,Título da aula,Duração-alvo (min),Roteiro,Slides,Apostila e quiz,Gravação,Edição,Publicação,Data de gravação,Observações
-1,M1,1.1,Boas-vindas: como esta formação vai mudar seu trabalho,15-25,Pronto,Pronto,Pronto,A gravar,,,,
-2,M1,1.1,O que é inteligência artificial (e o que ela não é),15-25,A fazer,A fazer,A fazer,,,,,
-3,M1,1.1,Como um modelo de linguagem funciona: tokens e contexto,15-25,A fazer,A fazer,A fazer,,,,,
-4,M1,1.1,Alucinação: por que a IA erra com confiança,15-25,A fazer,A fazer,A fazer,,,,,
-5,M1,1.1,"Texto, imagem, voz e vídeo: o mapa das IAs generativas",15-25,A fazer,A fazer,A fazer,,,,,
-6,M1,1.1,"ChatGPT, Claude, Gemini e Copilot: qual usar e quanto custa",15-25,A fazer,A fazer,A fazer,,,,,
-7,M1,1.1,"Comparativo prático: 3 assistentes, a mesma tarefa",15-25,A fazer,A fazer,A fazer,,,,,
-8,M1,1.2,O Método BAIRRO: o pedido completo,15-25,A fazer,A fazer,A fazer,,,,,
-9,M1,1.2,Base e Alvo: contexto e tarefa,15-25,A fazer,A fazer,A fazer,,,,,
-10,M1,1.2,Informações: alimentando a IA com os dados certos,15-25,A fazer,A fazer,A fazer,,,,,
-11,M1,1.2,"Restrições e Resultado: tom, tamanho e formato",15-25,A fazer,A fazer,A fazer,,,,,
-12,M1,1.2,"Olhar crítico: conferindo fatos, números e fontes",15-25,A fazer,A fazer,A fazer,,,,,
-13,M1,1.2,Exemplos dentro do prompt,15-25,A fazer,A fazer,A fazer,,,,,
-14,M1,1.2,Tarefas em etapas: dividir para acertar,15-25,A fazer,A fazer,A fazer,,,,,
-15,M1,1.2,Modelos de prompt reutilizáveis,15-25,A fazer,A fazer,A fazer,,,,,
-16,M1,1.2,Vieses e armadilhas da IA,15-25,A fazer,A fazer,A fazer,,,,,
-17,M1,1.2,Sua biblioteca de 20 prompts (entrega),15-25,A fazer,A fazer,A fazer,,,,,
+1,M1,1.1,Boas-vindas: como esta formação vai mudar seu trabalho,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
+2,M1,1.1,O que é inteligência artificial (e o que ela não é),15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
+3,M1,1.1,Como um modelo de linguagem funciona: tokens e contexto,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
+4,M1,1.1,Alucinação: por que a IA erra com confiança,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
+5,M1,1.1,"Texto, imagem, voz e vídeo: o mapa das IAs generativas",15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
+6,M1,1.1,"ChatGPT, Claude, Gemini e Copilot: qual usar e quanto custa",15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
+7,M1,1.1,"Comparativo prático: 3 assistentes, a mesma tarefa",15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
+8,M1,1.2,O Método BAIRRO: o pedido completo,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
+9,M1,1.2,Base e Alvo: contexto e tarefa,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
+10,M1,1.2,Informações: alimentando a IA com os dados certos,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
+11,M1,1.2,"Restrições e Resultado: tom, tamanho e formato",15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
+12,M1,1.2,"Olhar crítico: conferindo fatos, números e fontes",15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
+13,M1,1.2,Exemplos dentro do prompt,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
+14,M1,1.2,Tarefas em etapas: dividir para acertar,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
+15,M1,1.2,Modelos de prompt reutilizáveis,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
+16,M1,1.2,Vieses e armadilhas da IA,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
+17,M1,1.2,Sua biblioteca de 20 prompts (entrega),15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 18,M1,1.3,"Nivelamento: arquivos, pastas e nuvem",15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-19,M1,1.3,E-mails e comunicados profissionais com IA,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-20,M1,1.3,Atas e resumos de reunião,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-21,M1,1.3,Propostas comerciais e orçamentos,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-22,M1,1.3,Contratos-modelo e documentos padronizados,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-23,M1,1.3,Planilhas: fórmulas com ajuda da IA,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
+19,M1,1.3,E-mails e comunicados profissionais com IA,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
+20,M1,1.3,Atas e resumos de reunião,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
+21,M1,1.3,Propostas comerciais e orçamentos,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
+22,M1,1.3,Contratos-modelo e documentos padronizados,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
+23,M1,1.3,Planilhas: fórmulas com ajuda da IA,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
 24,M1,1.3,Apresentações em minutos,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 25,M1,1.3,Transcrição de áudio e vídeo,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-26,M1,1.3,NotebookLM: estudar e consultar documentos,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
+26,M1,1.3,NotebookLM: estudar e consultar documentos,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
 27,M1,1.3,Kit do escritório (entrega),15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 28,M1,1.4,Porcentagem no balcão: descontos e aumentos,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-29,M1,1.4,"Margem, markup e preço de venda",15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
+29,M1,1.4,"Margem, markup e preço de venda",15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
 30,M1,1.4,Juros simples e compostos no negócio,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 31,M1,1.4,"Razão, proporção e regra de três",15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 32,M1,1.4,"Média, mediana e moda nas vendas",15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
@@ -39,46 +39,46 @@ Nº,Módulo,Componente,Título da aula,Duração-alvo (min),Roteiro,Slides,Apost
 38,M1,1.5,O que é processo e por que ele importa,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 39,M1,1.5,Mapa de processo com raias,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 40,M1,1.5,Jornada do cliente,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-41,M1,1.5,"Atendimento presencial, telefone e WhatsApp",15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
+41,M1,1.5,"Atendimento presencial, telefone e WhatsApp",15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
 42,M1,1.5,Indicadores de atendimento,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-43,M1,1.5,Roteiro de atendimento,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
+43,M1,1.5,Roteiro de atendimento,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
 44,M1,1.5,Mapeando um comércio real (entrega),15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 45,M1,1.6,LGPD sem juridiquês,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 46,M1,1.6,"Dados sensíveis: saúde, menores e biometria",15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 47,M1,1.6,Direitos autorais e conteúdo gerado por IA,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-48,M1,1.6,"Deepfakes, golpes e engenharia social",15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-49,M1,1.6,Transparência e vieses: IA com responsabilidade,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
+48,M1,1.6,"Deepfakes, golpes e engenharia social",15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
+49,M1,1.6,Transparência e vieses: IA com responsabilidade,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
 50,M1,1.6,Política de uso de IA e fechamento do Módulo 1 (entrega),15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 51,M2,2.1,Tabela bem estruturada,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-52,M2,2.1,Limpeza e padronização de dados,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
+52,M2,2.1,Limpeza e padronização de dados,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
 53,M2,2.1,PROCX e PROCV,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-54,M2,2.1,SE e condições,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-55,M2,2.1,SOMASES e CONT.SES,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
+54,M2,2.1,SE e condições,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
+55,M2,2.1,SOMASES e CONT.SES,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
 56,M2,2.1,Tabela dinâmica,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-57,M2,2.1,Análise de dados com assistente de IA,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
+57,M2,2.1,Análise de dados com assistente de IA,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
 58,M2,2.1,Conciliação de planilhas,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-59,M2,2.1,Fluxo de caixa simples,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-60,M2,2.1,Relatório mensal da clínica-exemplo (entrega),15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-61,M2,2.2,O que medir num pequeno negócio,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
+59,M2,2.1,Fluxo de caixa simples,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
+60,M2,2.1,Relatório mensal da clínica-exemplo (entrega),15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
+61,M2,2.2,O que medir num pequeno negócio,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
 62,M2,2.2,"Ticket médio, conversão e recompra",15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-63,M2,2.2,Faltas e ocupação de agenda,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-64,M2,2.2,Escolhendo o gráfico certo,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
+63,M2,2.2,Faltas e ocupação de agenda,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
+64,M2,2.2,Escolhendo o gráfico certo,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
 65,M2,2.2,Looker Studio: primeiro painel,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-66,M2,2.2,Conectando o painel à planilha,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
+66,M2,2.2,Conectando o painel à planilha,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
 67,M2,2.2,Filtros e comparações,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 68,M2,2.2,Metas e semáforos,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 69,M2,2.2,Atualização automática,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-70,M2,2.2,Painel de 1 página (entrega),15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-71,M2,2.3,Público e persona do bairro,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-72,M2,2.3,Calendário editorial,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-73,M2,2.3,Textos e legendas com IA,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-74,M2,2.3,Roteiros de vídeos curtos,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-75,M2,2.3,Imagens com IA e Canva,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
+70,M2,2.2,Painel de 1 página (entrega),15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
+71,M2,2.3,Público e persona do bairro,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
+72,M2,2.3,Calendário editorial,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
+73,M2,2.3,Textos e legendas com IA,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
+74,M2,2.3,Roteiros de vídeos curtos,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
+75,M2,2.3,Imagens com IA e Canva,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
 76,M2,2.3,Edição de vídeo curto com CapCut,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-77,M2,2.3,Google Perfil da Empresa e avaliações,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-78,M2,2.3,Anúncio local de baixo custo,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-79,M2,2.3,Direitos de imagem e de marca,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-80,M2,2.3,Calendário de 30 dias (entrega),15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
+77,M2,2.3,Google Perfil da Empresa e avaliações,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
+78,M2,2.3,Anúncio local de baixo custo,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
+79,M2,2.3,Direitos de imagem e de marca,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
+80,M2,2.3,Calendário de 30 dias (entrega),15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
 81,M2,2.4,Por que quem não programa deve ler código,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 82,M2,2.4,Google Colab: primeiro programa,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 83,M2,2.4,Variáveis e tipos,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
@@ -89,25 +89,25 @@ Nº,Módulo,Componente,Título da aula,Duração-alvo (min),Roteiro,Slides,Apost
 88,M2,2.4,Lendo planilhas e CSV,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 89,M2,2.4,pandas básico,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 90,M2,2.4,JSON: a língua das integrações,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-91,M2,2.4,Pedindo código à IA do jeito certo,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-92,M2,2.4,Testando e corrigindo código,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
+91,M2,2.4,Pedindo código à IA do jeito certo,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
+92,M2,2.4,Testando e corrigindo código,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
 93,M2,2.4,Script de resumo de vendas (entrega),15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-94,M2,2.5,Como entrevistar o dono do negócio,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-95,M2,2.5,Mapeando os processos do negócio real,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-96,M2,2.5,Matriz impacto × esforço,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-97,M2,2.5,Estimando horas e dinheiro economizados,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-98,M2,2.5,Riscos e LGPD no diagnóstico,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-99,M2,2.5,Escrevendo o Diagnóstico de IA,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
+94,M2,2.5,Como entrevistar o dono do negócio,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
+95,M2,2.5,Mapeando os processos do negócio real,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
+96,M2,2.5,Matriz impacto × esforço,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
+97,M2,2.5,Estimando horas e dinheiro economizados,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
+98,M2,2.5,Riscos e LGPD no diagnóstico,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
+99,M2,2.5,Escrevendo o Diagnóstico de IA,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
 100,M2,2.5,Apresentação ao dono e fechamento do Módulo 2 (entrega),15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 101,M3,3.1,O que é automação e onde ela paga,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 102,M3,3.1,"Gatilhos, ações e condições",15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 103,M3,3.1,Primeiros passos no n8n,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 104,M3,3.1,Make e Zapier: quando usar cada um,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 105,M3,3.1,"Formulário, planilha e resposta automática",15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-106,M3,3.1,E-mails automáticos,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
+106,M3,3.1,E-mails automáticos,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
 107,M3,3.1,Agenda e lembretes,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-108,M3,3.1,IA no fluxo: classificar,15-25,A fazer,A fazer,A fazer,,,,,
-109,M3,3.1,IA no fluxo: resumir e extrair dados,15-25,A fazer,A fazer,A fazer,,,,,
+108,M3,3.1,IA no fluxo: classificar,15-25,A fazer,A fazer,A fazer,,,,,Aguarda gravação de tela real no Asus (fila_tela)
+109,M3,3.1,IA no fluxo: resumir e extrair dados,15-25,A fazer,A fazer,A fazer,,,,,Aguarda gravação de tela real no Asus (fila_tela)
 110,M3,3.1,Tratamento de erros,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 111,M3,3.1,Rotinas diárias agendadas,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 112,M3,3.1,Custos e limites das automações,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
@@ -116,36 +116,36 @@ Nº,Módulo,Componente,Título da aula,Duração-alvo (min),Roteiro,Slides,Apost
 115,M3,3.2,"Requisições, JSON e códigos de resposta",15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 116,M3,3.2,Chaves de acesso: onde guardar,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 117,M3,3.2,Webhooks,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-118,M3,3.2,Chamando uma IA por API,15-25,A fazer,A fazer,A fazer,,,,,
+118,M3,3.2,Chamando uma IA por API,15-25,A fazer,A fazer,A fazer,,,,,Aguarda gravação de tela real no Asus (fila_tela)
 119,M3,3.2,"Limites, custos e cotas",15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-120,M3,3.2,"Integração agenda, planilha e IA (entrega)",15-25,A fazer,A fazer,A fazer,,,,,
+120,M3,3.2,"Integração agenda, planilha e IA (entrega)",15-25,A fazer,A fazer,A fazer,,,,,Aguarda gravação de tela real no Asus (fila_tela)
 121,M3,3.3,Atendimento no WhatsApp: as regras do jogo,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-122,M3,3.3,WhatsApp Business: recursos nativos,15-25,A fazer,A fazer,A fazer,,,,,
+122,M3,3.3,WhatsApp Business: recursos nativos,15-25,A fazer,A fazer,A fazer,,,,,Aguarda gravação de tela real no Asus (fila_tela)
 123,M3,3.3,API oficial da Meta: como funciona,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 124,M3,3.3,Roteiro de conversa,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 125,M3,3.3,Menus ou respostas livres com IA,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 126,M3,3.3,Typebot: primeiro assistente,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-127,M3,3.3,Conectando a IA ao assistente,15-25,A fazer,A fazer,A fazer,,,,,
+127,M3,3.3,Conectando a IA ao assistente,15-25,A fazer,A fazer,A fazer,,,,,Aguarda gravação de tela real no Asus (fila_tela)
 128,M3,3.3,Passando a conversa para um humano,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 129,M3,3.3,Agendamento e confirmação automáticos,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 130,M3,3.3,Instagram Direct e site,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 131,M3,3.3,Métricas de atendimento,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 132,M3,3.3,Testando com 30 conversas,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-133,M3,3.3,Assistente da clínica-exemplo (entrega),15-25,A fazer,A fazer,A fazer,,,,,
+133,M3,3.3,Assistente da clínica-exemplo (entrega),15-25,A fazer,A fazer,A fazer,,,,,Aguarda gravação de tela real no Asus (fila_tela)
 134,M3,3.4,Por que a IA precisa dos seus documentos,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 135,M3,3.4,RAG sem jargão,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-136,M3,3.4,"Preparando documentos: preços, regras e FAQ",15-25,A fazer,A fazer,A fazer,,,,,
+136,M3,3.4,"Preparando documentos: preços, regras e FAQ",15-25,A fazer,A fazer,A fazer,,,,,Aguarda gravação de tela real no Asus (fila_tela)
 137,M3,3.4,Dividindo em trechos,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-138,M3,3.4,Busca por significado,15-25,A fazer,A fazer,A fazer,,,,,
-139,M3,3.4,NotebookLM e projetos com arquivos,15-25,A fazer,A fazer,A fazer,,,,,
-140,M3,3.4,Base de conhecimento no n8n,15-25,A fazer,A fazer,A fazer,,,,,
+138,M3,3.4,Busca por significado,15-25,A fazer,A fazer,A fazer,,,,,Aguarda gravação de tela real no Asus (fila_tela)
+139,M3,3.4,NotebookLM e projetos com arquivos,15-25,A fazer,A fazer,A fazer,,,,,Aguarda gravação de tela real no Asus (fila_tela)
+140,M3,3.4,Base de conhecimento no n8n,15-25,A fazer,A fazer,A fazer,,,,,Aguarda gravação de tela real no Asus (fila_tela)
 141,M3,3.4,Perguntas difíceis: testando a base,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 142,M3,3.4,Atualizando a base,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-143,M3,3.4,Assistente do condomínio-exemplo (entrega),15-25,A fazer,A fazer,A fazer,,,,,
+143,M3,3.4,Assistente do condomínio-exemplo (entrega),15-25,A fazer,A fazer,A fazer,,,,,Aguarda gravação de tela real no Asus (fila_tela)
 144,M3,3.5,Do diagnóstico ao protótipo: escopo mínimo,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 145,M3,3.5,Critérios de aceite,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 146,M3,3.5,Construindo o protótipo (parte 1),15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-147,M3,3.5,Construindo o protótipo (parte 2),15-25,A fazer,A fazer,A fazer,,,,,
+147,M3,3.5,Construindo o protótipo (parte 2),15-25,A fazer,A fazer,A fazer,,,,,Aguarda gravação de tela real no Asus (fila_tela)
 148,M3,3.5,Teste com usuário real,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 149,M3,3.5,Custo mensal e riscos,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 150,M3,3.5,Apresentação do protótipo e fechamento do Módulo 3 (entrega),15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
@@ -154,11 +154,11 @@ Nº,Módulo,Componente,Título da aula,Duração-alvo (min),Roteiro,Slides,Apost
 153,M4,4.1,Memória e contexto do agente,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 154,M4,4.1,Planejamento e verificação,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 155,M4,4.1,Aprovação humana nos pontos de risco,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-156,M4,4.1,Agentes no n8n,15-25,A fazer,A fazer,A fazer,,,,,
+156,M4,4.1,Agentes no n8n,15-25,A fazer,A fazer,A fazer,,,,,Aguarda gravação de tela real no Asus (fila_tela)
 157,M4,4.1,Limites de custo e de ação,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 158,M4,4.1,Quando não usar agente,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-159,M4,4.1,Agente de orçamento (parte 1),15-25,A fazer,A fazer,A fazer,,,,,
-160,M4,4.1,"Agente de orçamento (parte 2, entrega)",15-25,A fazer,A fazer,A fazer,,,,,
+159,M4,4.1,Agente de orçamento (parte 1),15-25,A fazer,A fazer,A fazer,,,,,Aguarda gravação de tela real no Asus (fila_tela)
+160,M4,4.1,"Agente de orçamento (parte 2, entrega)",15-25,A fazer,A fazer,A fazer,,,,,Aguarda gravação de tela real no Asus (fila_tela)
 161,M4,4.2,Injeção de instruções,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 162,M4,4.2,Vazamento de dados,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 163,M4,4.2,"Senhas, chaves e acessos",15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
@@ -172,7 +172,7 @@ Nº,Módulo,Componente,Título da aula,Duração-alvo (min),Roteiro,Slides,Apost
 171,M4,4.3,Comércio: pós-venda e recompra,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 172,M4,4.3,Serviços e beleza: agenda e recorrência,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 173,M4,4.3,Escritórios contábeis: documentos e prazos,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-174,M4,4.3,Condomínios: comunicados e regimento,15-25,A fazer,A fazer,A fazer,,,,,
+174,M4,4.3,Condomínios: comunicados e regimento,15-25,A fazer,A fazer,A fazer,,,,,Aguarda gravação de tela real no Asus (fila_tela)
 175,M4,4.3,Restaurantes e delivery,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 176,M4,4.3,Montando o pacote de solução,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 177,M4,4.3,Pacote setorial (entrega),15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
@@ -180,7 +180,7 @@ Nº,Módulo,Componente,Título da aula,Duração-alvo (min),Roteiro,Slides,Apost
 179,M4,4.4,Quadro de tarefas,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 180,M4,4.4,Custo de ferramenta e de hora,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 181,M4,4.4,Retorno estimado: horas e vendas,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-182,M4,4.4,Escrevendo a proposta comercial,15-25,A fazer,A fazer,A fazer,,,,,
+182,M4,4.4,Escrevendo a proposta comercial,15-25,A fazer,A fazer,A fazer,,,,,Aguarda gravação de tela real no Asus (fila_tela)
 183,M4,4.4,Contrato de manutenção,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 184,M4,4.4,Simulação de venda (entrega),15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 185,M4,4.5,"MEI, nota fiscal e preço",15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
@@ -191,7 +191,7 @@ Nº,Módulo,Componente,Título da aula,Duração-alvo (min),Roteiro,Slides,Apost
 190,M4,4.6,Implantação (parte 1),15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 191,M4,4.6,Implantação (parte 2),15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 192,M4,4.6,Treinando a equipe,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-193,M4,4.6,Manual de uso,15-25,A fazer,A fazer,A fazer,,,,,
+193,M4,4.6,Manual de uso,15-25,A fazer,A fazer,A fazer,,,,,Aguarda gravação de tela real no Asus (fila_tela)
 194,M4,4.6,Medindo o antes,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 195,M4,4.6,Acompanhamento da 1ª semana,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 196,M4,4.6,Ajustes finos,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
