@@ -132,3 +132,35 @@ Use a seção 10 do `KIT1_kit_de_vendas.md`, com estes preços.
    - sobe os vídeos, as apostilas e as capas;
    - configura o order bump, o upsell e o cupom.
 4. **Jair:** revisa cada produto e clica em publicar ou enviar para aprovação.
+
+## 7. Estado na Kiwify (14/12/2026)
+
+Tudo configurado, **nada publicado para venda**: o Jair revisa e publica.
+
+- Área de membros "Formação em IA Aplicada a Negócios: Agentes e Automação": 35 módulos, 224 aulas (181 videoaulas + 39 bônus + 4 aulas "Apostila do Módulo k (PDF)" com o PDF anexado).
+- Grupos de acesso: Módulo 1, 2, 3, 4 e "Formação completa" (grupo padrão).
+- Afiliados: ligados nos 5 produtos, comissão de 40%, aprovação automática, cookie de 30 dias, sem acesso aos dados dos compradores e fora do marketplace público (o Jair decide se entra).
+- Order bump: no checkout do Módulo 1, oferta do Módulo 2 por R$ 17.
+- Cada oferta está ligada ao grupo do seu módulo. As da Formação usam o grupo padrão.
+
+| Produto | Oferta | Preço | Checkout |
+|---|---|---|---|
+| Módulo 1 | Padrão | R$ 27,00 | https://pay.kiwify.com.br/MrMPRx5 |
+| Módulo 1 | Lançamento (7 dias) | R$ 19,90 | https://pay.kiwify.com.br/7x4Y2OR |
+| Módulo 2 | Padrão | R$ 37,00 | https://pay.kiwify.com.br/XnsHxaB |
+| Módulo 2 | Lançamento (7 dias) | R$ 27,00 | https://pay.kiwify.com.br/DrQ81j9 |
+| Módulo 2 | Order bump no Módulo 1 | R$ 17,00 | https://pay.kiwify.com.br/PxjvQ10 |
+| Módulo 3 | Padrão | R$ 37,00 | https://pay.kiwify.com.br/6RhkTX0 |
+| Módulo 3 | Lançamento (7 dias) | R$ 27,00 | https://pay.kiwify.com.br/Cn83EV9 |
+| Módulo 4 | Padrão | R$ 37,00 | https://pay.kiwify.com.br/XOKzOum |
+| Módulo 4 | Lançamento (7 dias) | R$ 27,00 | https://pay.kiwify.com.br/zXhSjT8 |
+| Formação | Padrão | R$ 97,00 | https://pay.kiwify.com.br/NEgnmyb |
+| Formação | Lançamento (7 dias) | R$ 67,00 | https://pay.kiwify.com.br/mpOXggI |
+| Formação | Upsell pós-compra de módulo | R$ 47,00 | https://pay.kiwify.com.br/hAATmVv |
+
+O lançamento usa ofertas com preço exato em vez de cupom. Basta divulgar o link "Lançamento" nos 7 primeiros dias e depois desativar a oferta.
+
+Pendências para o Jair:
+1. Corrigir a descrição da Formação: hoje diz "200 videoaulas legendadas". O texto exato é "181 videoaulas já disponíveis (as 19 restantes dos Módulos 3 e 4 são liberadas em etapas)".
+2. Upsell de 1 clique: a Kiwify exige uma página de obrigado própria (URL). Até lá, mandar o link da oferta "Upsell" (R$ 47) no e-mail ou na página de obrigado.
+3. Dados bancários e CPF da conta, a página de vendas real (hoje kiwify.com.br) e a publicação dos produtos.
