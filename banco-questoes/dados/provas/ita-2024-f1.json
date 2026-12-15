@@ -1,0 +1,2831 @@
+{
+ "prova": {
+  "id": "ita-2024-f1",
+  "banca": "ITA",
+  "instituicao": "Instituto Tecnológico de Aeronáutica",
+  "segmento": "vestibular-militar",
+  "ano": 2024,
+  "fase": "1ª fase",
+  "cargo": null,
+  "url_prova": "https://www.vestibular.ita.br/provas/2024_fase1.pdf",
+  "url_gabarito": "https://www.vestibular.ita.br/provas/gabarito_2024.pdf",
+  "catalogo": "ita.yaml"
+ },
+ "fonte_sha256": "b18e8f95aa95e1cc0b5e07c54e0c82783c95148725d90d24cc0c42c491267834",
+ "paginas": 22,
+ "processado_em": "2026-12-15T12:12:06+00:00",
+ "avisos": [],
+ "estimulos": [
+  {
+   "id": "ita-2024-f1-e01",
+   "tipo": "dados",
+   "titulo": "FÍSICA",
+   "disciplina": "Física",
+   "alcance": null,
+   "segmentos": [
+    {
+     "pagina": 1,
+     "bbox": [
+      53.16,
+      55.26,
+      541.56,
+      153.3
+     ]
+    }
+   ],
+   "rotulo": null,
+   "texto_ocr": "FÍSICA\nQuando necessário, use os seguintes valores para as constantes:\nAceleração local da gravidade g = 10 m/s2. Velocidade da luz no vácuo c = 3,0×108 m/s.\nConstante de gravitação universal G = 6,7 ×10–11 N.m2/kg3.\nMassa da Terra MTerra = 6,0 ×1024 kg. Raio da Terra RTerra = 6,4 ×106 m.\n√\n60 ≈7,7. (1 + x)n ≈1 + nx quando |x| ≪1.\nAproximações numéricas:"
+  },
+  {
+   "id": "ita-2024-f1-e02",
+   "tipo": "texto",
+   "titulo": "Leia o texto a seguir para responder às questões de 25 a 30.",
+   "disciplina": "Inglês",
+   "alcance": [
+    25,
+    30
+   ],
+   "segmentos": [
+    {
+     "pagina": 9,
+     "bbox": [
+      53.16,
+      90.8,
+      541.56,
+      761.96
+     ]
+    },
+    {
+     "pagina": 10,
+     "bbox": [
+      53.88,
+      56.04,
+      541.56,
+      136.2
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 9,
+    "bbox": [
+     56.64,
+     92.8,
+     400.25,
+     104.8
+    ]
+   },
+   "texto_ocr": "Leia o texto a seguir para responder às questões de 25 a 30.\nRead Your Way Through Salvador\nBy Itamar Vieira Junior and translated by Johnny Lorenz. July 19, 2023.\nI was born in Salvador, in the Brazilian state of Bahia, and lived in the general vicinity until I\nreached the age of 15. But it was when I left that I really came to know my city. How was I\nable to discover more about my birthplace while traveling far from home? It might sound\nrather clichéd but, I assure you, literature made this possible: It took me on a journey, long\nand profound, back home, enveloping me in words and imagination.\nTo understand the formation of our unique society and, consequently, the cityscape of\nSalvador, one should read, before anything else, “The Story of Rufino: Slavery, Freedom\nand Islam in the Black Atlantic,” by João José Reis, Flávio dos Santos Gomes and Marcus\nJ.M. de Carvalho. Rufino was an alufá, or Muslim spiritual leader, born in the Oyo empire in\npresent-day Nigeria and enslaved during his adolescence. “The Story of Rufino” is an epic\ntale, encapsulating the life of one man in search of freedom as well as the history of the\ndevelopment of Salvador itself, a place inextricably linked with the diaspora across the Black\nAtlantic. Another book for which I have deep affection is “The City of Women,” by the\nAmerican anthropologist Ruth Landes. It offers an intriguing perspective, focusing on\nmatriarchal power in candomblé, an Afro-Brazilian sacred practice, and revealing how the\nsocial organization of its spiritual communities reverberates across the city.\nIf you want to feel the intensity of life on the streets of Salvador, these two books, both by\nAmado, are indispensable: “Captains of the Sands” and “Dona Flor and Her Two\nHusbands.” The first is a coming-of-age story in which we follow a group of children and\nadolescents living on the streets and on the beaches around the Bay of All Saints. Written\nmore than 80 years ago, the book was banned and even burned in the public square during\nthe dictatorship of Getúlio Vargas in the first half of the 20th century. As a portrait of\nSalvador, it is still relevant and reveals our deep inequalities. “Dona Flor and her Two\nHusbands” is one of Amado’s most popular novels, translated into more than 30 languages\nand adapted many times for theater, cinema, and television. The book is a kind of manifesto\nfor a woman’s liberation. Dona Flor possesses great culinary talent, and oppressed by a\npatriarchal society, finds herself divided between two men, one being her deceased\nhusband. While the novel captures the daily life of the city in the 1940s, it is also a wonderful\nguide to the cuisine of Salvador, with its African and Portuguese influences.\nI invite readers to travel into the interior of Bahia, many hours by car from Salvador to the\nregion known as the Sertão, whose name translates loosely to “backwoods.” Two books can\nalso transport you there, and they are sides of the same story: “Backlands: The Canudos\nCampaign,” by Euclides da Cunha, and “The War of the End of the World,” by Mario\nVargas Llosa.\n“Backlands” is one of the most important works in the history of Brazilian literature. It is a\njournalistic telling that introduces us not only to the brutal War of Canudos, but also to the\nintriguing landscape of the Sertão, a place so full of contradictions. In his writing of the\nconflict, da Cunha tells the story of the genesis of the tough sertanejo: a mythic,\ncowboyesque figure of the drought-stricken, lawless interior. “The War of the End of the\nWorld” is an essential epic that amplifies the narrative of “Backlands,” bringing a more\nimaginative, creative aspect to the story of Antônio Conselheiro, the spiritual leader of a\nrebellion, and of the multitude that followed him to their deaths.\n[Fonte: “Read Your Way Through Salvador”. In: The New York Times, 19/07/2023,\n<www.nytimes.com/2023/07/19/books/salvador-bahia-brazil-books.html>. Adaptado. Data\nde acesso: 01/09/2023.]"
+  },
+  {
+   "id": "ita-2024-f1-e03",
+   "tipo": "texto",
+   "titulo": "Leia o texto a seguir para responder às questões de 31 a 36.",
+   "disciplina": "Inglês",
+   "alcance": [
+    31,
+    36
+   ],
+   "segmentos": [
+    {
+     "pagina": 11,
+     "bbox": [
+      53.88,
+      470.48,
+      541.56,
+      779.48
+     ]
+    },
+    {
+     "pagina": 12,
+     "bbox": [
+      53.88,
+      56.76,
+      541.56,
+      527.16
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 11,
+    "bbox": [
+     56.64,
+     472.48,
+     400.25,
+     484.48
+    ]
+   },
+   "texto_ocr": "Leia o texto a seguir para responder às questões de 31 a 36.\nOn the surface, there is little to distinguish the Woolf Social Club from any other hipster\nhangout in Seoul, South Korea. Customers perch on wooden stools at formica tables,\ntapping on laptops while they sip their coffee. Records and cds line the walls, soft jazz\ntrickles from speakers. On the white wall above the bar, in big black letters, is the statement:\n“More dignity, less bullshit”.\nIt is only on closer inspection that you realise this is more than just another coffee shop. On\nthe mugs are cartoon drawings of Virginia Woolf, an angry wolf roaring from her shirt. A\nbookshelf contains South Korean feminist novels and works of self-help (titles include\n“Lessons on Being Unmarried”) alongside “The Second Sex” by Simone de Beauvoir and\n“The Handmaid’s Tale” by Margaret Atwood. On the wall is a poster for an exhibition of\nfeminist art at a nearby gallery.\n“I wanted a space for like-minded women to meet and talk,” says Kim Jina, a 47-year-old\nformer advertising executive and politician who founded the café six years ago. Kim was\ninspired by Woolf’s dictum that in order to write fiction, a woman needed “five hundred\n[pounds] a year and a room with a lock on the door”. That is, financial independence and a\nplace to think. The café’s casual vibe is deliberate: she wanted to avoid creating barriers to\nentry for women who were merely curious, rather than fully committed to the movement.\nBesides, she adds, “If I limited myself to feminist customers, I could never make a living.”\nSouth Korea, even its trendy capital, is a difficult place to be a woman. The wage gap\nbetween the sexes is the highest in the rich world. Traditional expectations about gender\nroles, beauty standards and the way women should conduct themselves remain pervasive.\n“Misogyny surrounds you so naturally that you barely even notice it,” says Kim. “I had no\nrole models, so my idea of how a successful woman should be came straight from ‘Sex and\nthe City’.” For much of her 20s and 30s, she spent most of her money on make-up and\nexpensive handbags, partying every weekend and dreaming about meeting her version of\nMr Big, the rich, smooth-talking love interest of the show’s main character, Carrie.\n“I never worried about misogyny because I thought being sexually attractive was a form of\npower,” says Kim. “But eventually I realised that men with real power don’t wear make-up\nand expensive dresses.” Her epiphany came when she was passed over for promotion in\nfavour of a male colleague. “My boss said, ‘He needs it more than you because he has a\nwife and a child to take care of,’ and I realised that I had been wrong to think that all I needed\nto do was work hard and be good at my job.”\nKim’s burgeoning feminism crystallised in the summer of 2016, after a woman was murdered\nin a public toilet in an upmarket part of Seoul. The killer initially claimed that he had done it\nbecause he had been ignored by women. “I lived right around the corner, and I thought: that\ncould have been me,” says Kim. Like many other women, she was upset by media coverage\nthat ignored the misogynist motives for his crime and blamed it entirely on his mental-health\nproblems.\nThe murder prompted South Korean women to come together, initially in online\ncommunities, and discuss how to fight back against sexism. Then they took to the streets.\nIn 2018 there was a series of protests against the widespread practice of recording illegal\nfootage of women by hiding small cameras in public toilets or changing rooms.\nKim founded the Woolf Social Club in 2017. “I thought, we talk to each other on the internet,\nbut it would be good to have a physical space in which to do that,” she says. “If you walk\naround Seoul, you see all these cafés aimed at couples, where women look pretty and lower\ntheir voices. I wanted a space where they could raise them.”\n[Fonte: Lena Schipper. “Virginia Woolf is inspiring South Korean feminists”. In: The\nEconomist, 09/05/2022, <www.economist.com/1843/2022/05/09/virginia-woolf-is-inspiring-\nsouth-korean-feminists>. Adaptado. Data de acesso: 27/08/2023.]"
+  },
+  {
+   "id": "ita-2024-f1-e04",
+   "tipo": "dados",
+   "titulo": "MATEMÁTICA",
+   "disciplina": "Matemática",
+   "alcance": null,
+   "segmentos": [
+    {
+     "pagina": 14,
+     "bbox": [
+      53.88,
+      57.46,
+      548.04,
+      352.06
+     ]
+    }
+   ],
+   "rotulo": null,
+   "texto_ocr": "MATEMÁTICA\nConvenções: Considere o sistema de coordenadas cartesiano, a menos que haja indica-\nção contrária.\nN = {1; 2; 3; : : : }\n: denota o conjunto dos números naturais.\nR\n: denota o conjunto dos números reais.\nC\n: denota o conjunto dos números complexos.\nA −B\n: denota a diferença dos conjuntos A e B.\n: denota a unidade imaginária, i2 = −1:\ni\nMn(R)\n: denota o conjunto das matrizes n × n de entradas reais.\nAB\n: denota o segmento de reta de extremidades nos pontos A e B.\nAB\n: denota a reta que passa pelos pontos A e B.\nm(AB)\n: denota o comprimento do segmento AB.\nAB̂C\n: denota o ângulo formado pelos segmentos BA e BC, com vértice em B.\ndet A\n: denota o determinante da matriz A.\nAT\n: denota a transposta da matriz A."
+  },
+  {
+   "id": "ita-2024-f1-e05",
+   "tipo": "dados",
+   "titulo": "QUÍMICA",
+   "disciplina": "Química",
+   "alcance": null,
+   "segmentos": [
+    {
+     "pagina": 17,
+     "bbox": [
+      53.16,
+      67.06,
+      541.56,
+      755.5
+     ]
+    }
+   ],
+   "rotulo": null,
+   "texto_ocr": "QUÍMICA\nConstantes\nConstante de Avogadro (NA) = 6,02 × 1023 mol−1\nConstante de Faraday (F) = 9,65 × 104 C mol−1 = 9,65 × 104 A s mol−1 = 9,65 × 104 J V−1 mol−1\nCarga elementar = 1,60 × 10−19 C\nConstante dos gases (R) = 8,21 × 10−2 atm L K−1 mol−1 = 8,31 J K−1 mol−1 = 1,98 cal K−1 mol−1\nConstante de Planck (h) = 6,63 × 10−34 J s\nVelocidade da luz no vácuo = 3,0 × 108 m s−1\nNúmero de Euler (e) = 2,72\nDefinições\nPressão: 1 atm = 760 Torr = 1,01325 × 105 N m−2 = 1,01325 bar\nEnergia: 1 J = 1 N m = 1 kg m2 s−2 = 6,24 × 1018 eV\nCondições normais de temperatura e pressão (CNTP): 0 °C e 1 atm, equivalente a um volume de\num gás ideal de 22,4 L.\nCondições ambientes: 25 °C e 1 atm\nCondições padrão: 1 bar; concentração das soluções = 1 mol L−1 (rigorosamente: atividade unitária\ndas espécies); sólido com estrutura cristalina mais estável nas condições de pressão e\ntemperatura em questão.\n(s) = sólido. (ℓ) = líquido. (g) = gasoso. (aq) = aquoso. (conc) = concentrado. (ua) = unidades\narbitrárias. u.m.a. = unidade de massa atômica. [X] = concentração da espécie X em mol L−1.\nln X = 2,3 log X; √2 = 1,41; √3 = 1,73.\nEPH = eletrodo padrão de hidrogênio\nMassas Molares\nElemento\nNúmero\nMassa Molar\nElemento\nNúmero\nMassa Molar\nQuímico\nAtômico\n(g mol1)\nQuímico\nAtômico\n(g mol1)\nH\n1\n1,01\nCa\n20\n40,08\nHe\n2\n4,00\nMn\n25\n54,94\nC\n6\n12,01\nFe\n26\n55,85\nN\n7\n14,01\nCu\n29\n63,55\nO\n8\n16,00\nBr\n35\n79,90\nF\n9\n19,00\nSn\n50\n118,71\nNa\n11\n22,99\nI\n53\n126,90\nCl\n17\n35,45\nAu\n79\n196,97\nK\n19\n39,10\nHg\n80\n200,59\n18"
+  }
+ ],
+ "questoes": [
+  {
+   "id": "ita-2024-f1-q001",
+   "prova_id": "ita-2024-f1",
+   "numero": 1,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Física",
+   "assunto": "Trabalho, energia e momento",
+   "topicos": [
+    "Trabalho, energia e momento"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "D",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2024-f1-e01"
+   ],
+   "segmentos": [
+    {
+     "pagina": 1,
+     "bbox": [
+      53.88,
+      165.71,
+      547.32,
+      493.43
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 1,
+    "bbox": [
+     56.69,
+     167.71,
+     115.9,
+     178.78
+    ]
+   },
+   "texto_ocr": "Questão 1.\nEm um centro de pesquisa foram\ndesenvolvidos três equipamentos para medições\nde tempo, comprimento e massa, cujas leituras\nsão Et, Ec, Em, respectivamente.\nAs curvas de\ncalibração de cada equipamento estão apresenta-\ndas na ﬁgura.\nEsses equipamentos foram utiliza-\ndos para medir o movimento retilı́neo uniforme de\numa partı́cula pontual. A medição da massa indicou\nleitura de 3 contagens, e a medição do movimento\nmostrou que ele percorreu uma distância entre as\nposições indicadas pelas contagens 6 e 2, em um\nintervalo de tempo de 0 a 1 contagens.\nPode-se aﬁrmar que a energia cinética da partı́cula\né:\nA ( ) 20 J.\nB ( ) 10 J.\nC ( ) 2,0 µJ.\nD ( ) 1,0 µJ.\nE ( ) 0,75 µJ."
+  },
+  {
+   "id": "ita-2024-f1-q002",
+   "prova_id": "ita-2024-f1",
+   "numero": 2,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Física",
+   "assunto": "Óptica",
+   "topicos": [
+    "Óptica",
+    "Cinemática",
+    "Ondulatória e acústica"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "D",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2024-f1-e01"
+   ],
+   "segmentos": [
+    {
+     "pagina": 1,
+     "bbox": [
+      53.88,
+      514.55,
+      561.72,
+      745.79
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 1,
+    "bbox": [
+     56.69,
+     516.55,
+     114.21,
+     527.61
+    ]
+   },
+   "texto_ocr": "Questão 2.\nUma fonte luminosa está presa ao\nteto de um recinto fechado, a uma altura H do\nsolo, conforme mostra a ﬁgura. No recinto há um\nobjeto de altura h (h < H/2) a uma distância 2a\nde uma das paredes. A lâmpada desprende-se,\nH\niniciando um movimento de queda livre, e atinge\no solo a uma distância 3a da parede. Considere\nque o efeito de reﬂexão de luz nas paredesé des-\nh\nprezı́vel e que a fonte de luzé pontual.\na\na\na\nAssinale a alternativa que apresenta a expressão correta do módulo da velocidade da sombra a\npartir do instante em que esta começa a ser projetada sobre a parede.\nq\nq\n2g(H – 3\nC ( ) 1\n2g(H – 3\nE ( ) 2\np\n2g(H – h)\nA ( )\n2h)\n2h)\n2\nq\n2g(H – 3\nB ( )\np\n2g(H – h)\nD ( ) 2\n2h)"
+  },
+  {
+   "id": "ita-2024-f1-q003",
+   "prova_id": "ita-2024-f1",
+   "numero": 3,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Física",
+   "assunto": "Trabalho, energia e momento",
+   "topicos": [
+    "Trabalho, energia e momento",
+    "Cinemática"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "C",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2024-f1-e01"
+   ],
+   "segmentos": [
+    {
+     "pagina": 2,
+     "bbox": [
+      53.88,
+      56.43,
+      543.0,
+      259.59
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 2,
+    "bbox": [
+     56.69,
+     58.49,
+     112.8,
+     69.55
+    ]
+   },
+   "texto_ocr": "Questão 3. Uma esfera de raio R possui uma cavidade esférica\ninterna de raio R/2 conforme mostra a ﬁgura. A cavidade tan-\ngencia internamente a esfera no seuápice A, que está a uma al-\ntura H = 15R do ponto S, localizado no solo verticalmente abaixo.\nOs dois centros de curvatura e o ponto A se encontram na linha\nvertical que passa por S. A esferaé então abandonada de seu\nrepouso em queda livre, atinge o solo em S e inverte seu movi-\nmento.\nConsiderando que a distribuição de massaé homogênea na\nregião sólida do objeto e que o coeﬁciente de restituição da co-\nlisãoé 0,80, a altura máxima alcançada pelo centro de massa da\nesfera após a colisãoé aproximadamente igual a:\nA ( ) 7,7R.\nB ( ) 8,5R.\nC ( ) 9,3R.\nD ( ) 10,1R.\nE ( ) 10,9R."
+  },
+  {
+   "id": "ita-2024-f1-q004",
+   "prova_id": "ita-2024-f1",
+   "numero": 4,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Física",
+   "assunto": "Trabalho, energia e momento",
+   "topicos": [
+    "Trabalho, energia e momento",
+    "Cinemática"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "B",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2024-f1-e01"
+   ],
+   "segmentos": [
+    {
+     "pagina": 2,
+     "bbox": [
+      53.88,
+      269.34,
+      541.56,
+      356.58
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 2,
+    "bbox": [
+     56.69,
+     271.34,
+     112.63,
+     282.4
+    ]
+   },
+   "texto_ocr": "Questão 4. Sejam duas bases de lançamento de foguete. A primeira localizada em uma cidade no\nequador terrestre e a segunda na latitude 60◦.\nAssinale a alternativa que correspondeà melhor estimativa da razão entre os impulsos necessários\npara que um foguete seja lançado ao espaço partindo da primeira base e da segunda base.\nA ( ) 1,08\nB ( ) 0,98\nC ( ) 0,87\nD ( ) 0,76\nE ( ) 0,68"
+  },
+  {
+   "id": "ita-2024-f1-q005",
+   "prova_id": "ita-2024-f1",
+   "numero": 5,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Física",
+   "assunto": "Gravitação",
+   "topicos": [
+    "Gravitação"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "B",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2024-f1-e01"
+   ],
+   "segmentos": [
+    {
+     "pagina": 2,
+     "bbox": [
+      53.88,
+      366.6,
+      542.28,
+      574.08
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 2,
+    "bbox": [
+     56.69,
+     368.66,
+     113.88,
+     379.72
+    ]
+   },
+   "texto_ocr": "Questão 5. Na sua obra “Diálogo sobre os Dois Principais Sistemas do Mundo”, Galileu Galilei\ncita a variação de tamanho aparente de Marte no céu como uma evidência de que os planetas não\norbitavam a Terra:\nSimplı́cio: Mas quais são os indı́cios de que eles se movem em torno do Sol?\nSalviati: Isso se conclui, para os três planetas superiores, Marte, Júpiter e Saturno, a partir de eles\nse encontrarem sempre muito próximosà Terra quando estão em oposição ao Sol, e muito distantes\nquando estão em conjunção; e estas aproximação e afastamento têm tanta importância que, quando\nMarte está próximo, vê-se 60 vezes maior que quando está afastadı́ssimo (MARICONDA, 2011, p.\n404).\nCom base nos dados disponı́veis no trecho e sabendo que a razão apontada por Galileu refere-se\nàárea aparente de Marte visto da Terra, assinale a alternativa que contém a melhor estimativa do\nperı́odo de revolução de Marte ao redor do Sol em meses terrestres.\nA ( ) 13 meses\nB ( ) 18 meses\nC ( ) 30 meses\nD ( ) 42 meses\nE ( ) 55 meses"
+  },
+  {
+   "id": "ita-2024-f1-q006",
+   "prova_id": "ita-2024-f1",
+   "numero": 6,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Física",
+   "assunto": "Termologia e termodinâmica",
+   "topicos": [
+    "Termologia e termodinâmica"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "B",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2024-f1-e01"
+   ],
+   "segmentos": [
+    {
+     "pagina": 2,
+     "bbox": [
+      53.88,
+      583.66,
+      541.56,
+      739.3
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 2,
+    "bbox": [
+     56.69,
+     585.72,
+     112.61,
+     596.78
+    ]
+   },
+   "texto_ocr": "Questão 6. Um professor montou um experimento com dois pêndulos simples, com ﬁos de mesmo\ncomprimento. Os pêndulos se mantiveram perfeitamente sı́ncronos, cada qual com perı́odo de 2s,\nem um dia cuja temperatura local era de 10◦C. Num outro dia, passados alguns minutos, notou-\nse que os pêndulos perdiam a sincronicidade. O professor associou tal fenômenoà variação de\ntemperatura local, já que o termômetro do laboratório marcava 30◦C naquele dia e que o coeﬁciente\nde dilatação térmica dos ﬁos era de α1 = 2 × 10–5 ◦C–1 e α2 = 7 × 10–5 ◦C–1.\nAssinale a alternativa que contém a melhor estimativa do intervalo de tempo entre o inı́cio do movi-\nmento e o instante em que os pêndulos apresentaram uma defasagem de meio ciclo pela primeira\nvez.\nA ( ) 17 min\nB ( ) 33 min\nC ( ) 40 min\nD ( ) 66 min\nE ( ) 80 min"
+  },
+  {
+   "id": "ita-2024-f1-q007",
+   "prova_id": "ita-2024-f1",
+   "numero": 7,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Física",
+   "assunto": "Óptica",
+   "topicos": [
+    "Óptica"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "E",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2024-f1-e01"
+   ],
+   "segmentos": [
+    {
+     "pagina": 3,
+     "bbox": [
+      53.88,
+      57.05,
+      541.56,
+      187.91
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 3,
+    "bbox": [
+     56.69,
+     59.11,
+     112.1,
+     70.17
+    ]
+   },
+   "texto_ocr": "Questão 7. Um microscópioóptico, formado por duas lentes convergentes,é utilizado para observar\numa amostra biológica em laboratório. A lente objetiva tem uma distância focal de 5 mm, enquanto\na ocular tem uma distância focal de 70 mm. A distância entre a objetiva e a ocularé ajustada para\n190 mm.\nSabendo que a amostra encontra-se a 5,2 mm da lente objetiva, assinale a alternativa que contém\no módulo do aumento linear do microscópio descrito.\nA ( ) 7\nB ( ) 14\nC ( ) 25\nD ( ) 75\nE ( ) 175"
+  },
+  {
+   "id": "ita-2024-f1-q008",
+   "prova_id": "ita-2024-f1",
+   "numero": 8,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Física",
+   "assunto": "Óptica",
+   "topicos": [
+    "Óptica",
+    "Ondulatória e acústica"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "A",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2024-f1-e01"
+   ],
+   "segmentos": [
+    {
+     "pagina": 3,
+     "bbox": [
+      53.88,
+      187.91,
+      534.36,
+      357.95
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 3,
+    "bbox": [
+     56.69,
+     189.91,
+     112.21,
+     200.97
+    ]
+   },
+   "texto_ocr": "Questão 8. Considere que no experimento de Young da dupla fenda, uma lente,\ncomposta de um material comı́ndice de refração n (1 < n < 2), no formato de\num semicı́rculo de raio R,é colocada na saı́da de uma das fendas, conforme\nmostra a ﬁgura.\nSabendo que o comprimento de onda λé maior que R e que a distância entre\no anteparo e as fendas, L,é muito maior do que λ, assinale a alternativa que\ncorrespondeà expressão da posição xm do m-ésimo pico do padrão de inter-\nferência acima do máximo central.\nA ( ) (λm + (n – 1)R) L\nC ( ) λm L\nE ( ) (λm – nR) L\na + (n – 1)R\na\n2a\nB ( ) (λm – nR) L\nD ( ) (λm + nR) L\na\na"
+  },
+  {
+   "id": "ita-2024-f1-q009",
+   "prova_id": "ita-2024-f1",
+   "numero": 9,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Física",
+   "assunto": "Eletrostática",
+   "topicos": [
+    "Eletrostática"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "E",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2024-f1-e01"
+   ],
+   "segmentos": [
+    {
+     "pagina": 3,
+     "bbox": [
+      53.88,
+      360.61,
+      535.8,
+      545.05
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 3,
+    "bbox": [
+     56.69,
+     362.67,
+     113.66,
+     373.73
+    ]
+   },
+   "texto_ocr": "Questão 9. Ao redor de uma carga elétrica Q, localizada no ponto\ny\n(0, R/2), existe uma casca metálica aterrada de raio R e com centro\nlocalizado na origem do sistema de coordenadas, conforme ilustrado\nQ\nna ﬁgura.\nA respeito dessa situação fı́sica, são feitas as seguintes aﬁrmações.\nx\nI. O campo elétrico no exterior da casca metálicaé nulo.\nR\nII. A carga elétrica induzida na casca metálicaé igual a –Q.\nIII. O campo elétrico no ponto (0, 3R/4)é mais intenso do que o\ncampo elétrico no ponto (0, R/4).\nAssinale a alternativa que contém todas as aﬁrmações corretas com respeito ao sistema descrito.\nA ( )\nI\nB ( )\nI e II\nC ( )\nI e III\nD ( )\nII e III\nE ( )\nI, II e III"
+  },
+  {
+   "id": "ita-2024-f1-q010",
+   "prova_id": "ita-2024-f1",
+   "numero": 10,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Física",
+   "assunto": "Magnetismo e indução",
+   "topicos": [
+    "Magnetismo e indução",
+    "Cinemática"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": null,
+   "anulada": true,
+   "estimulos": [],
+   "dados": [
+    "ita-2024-f1-e01"
+   ],
+   "segmentos": [
+    {
+     "pagina": 3,
+     "bbox": [
+      53.88,
+      563.94,
+      538.68,
+      772.14
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 3,
+    "bbox": [
+     56.69,
+     566.0,
+     119.39,
+     577.06
+    ]
+   },
+   "texto_ocr": "Questão 10. Um próton com posição inicial x = R e velo-\ncidade inicial⃗v0 na direção y (v0 ≪c) adentra uma região\n(x > 0 e y > 0) onde atua um campo magnético perpendi-\ncular ao plano xy, conforme mostra a ﬁgura. Considere que\nlogo após acessar esta região a trajetória do próton apre-\nsenta um raio de curvatura R (L/2 < R < L) e que um detetor\nsuﬁcientemente estreitoé posicionado para sua contagem\nem y = L/2.\nDetermine a posição em x que o detetor deve estar para a\ncontagem deste próton.\nA ( ) R cos(arcsen(L/R))\nC ( ) R sen(arccos(L/(2R)))\nE ( ) R sen(arccos(L/R))\nD ( ) R cos(arcsen(L/(2R)))\nB ( ) 0"
+  },
+  {
+   "id": "ita-2024-f1-q011",
+   "prova_id": "ita-2024-f1",
+   "numero": 11,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Física",
+   "assunto": "Eletrodinâmica",
+   "topicos": [
+    "Eletrodinâmica",
+    "Magnetismo e indução"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "C",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2024-f1-e01"
+   ],
+   "segmentos": [
+    {
+     "pagina": 4,
+     "bbox": [
+      53.88,
+      57.05,
+      541.56,
+      426.53
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 4,
+    "bbox": [
+     56.69,
+     59.11,
+     119.15,
+     70.17
+    ]
+   },
+   "texto_ocr": "Questão 11. Uma sonda composta por um conjunto de m espiras de raio ré colocada no interior\nde um solenoide de n espiras circulares e comprimento L. O solenoideé conectado a um circuito C\ncomposto por uma fonte de tensão variável U e um resistor de resistência elétrica R. A tensão da\nfonte cresce linearmente com o tempo t, conforme a relação:\nU0\nU0\n> 0.\nU =\nt,\nt0\nt0\nA sondaé conectada a um voltı́metro e orientada de modo que o eixo axial de suas espiras seja\nparalelo ao campo magnético. Considere que Ré muito maior do que a resistência/impedância\nproporcionada pelo solenoide e que a permeabilidade magnética do interior do solenoideé µ0.\nA magnitude da tensão medida pelo voltı́metroé:\nπr2\nπr2\nπr2\nA ( ) mnµ0\nU0\nC ( ) mnµ0\nU0\nE ( ) 2nµ0\nU0\nt0 .\nt0 .\nt0 .\n2L\nR\nL\nR\nL\nR\nB ( ) 3mnµ0\nπr2\nU0\nD ( ) 2mnµ0\nπr2\nU0\nt0 .\nt0 .\n2L\nR\nL\nR"
+  },
+  {
+   "id": "ita-2024-f1-q012",
+   "prova_id": "ita-2024-f1",
+   "numero": 12,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Física",
+   "assunto": "Ondulatória e acústica",
+   "topicos": [
+    "Ondulatória e acústica",
+    "Cinemática"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "C",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2024-f1-e01"
+   ],
+   "segmentos": [
+    {
+     "pagina": 4,
+     "bbox": [
+      53.88,
+      433.03,
+      541.56,
+      534.67
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 4,
+    "bbox": [
+     56.69,
+     435.09,
+     120.0,
+     446.15
+    ]
+   },
+   "texto_ocr": "Questão 12. Um foguete de 700 m de comprimento se afasta de uma estação espacial a uma\nvelocidade de 3 × 103 km/s. Em cada extremo do foguete há um emissor de ondas de rádio que,\npara um observador no foguete, emitem pulsos simultâneos.\nDetermine o intervalo temporal entre as emissões dos sinais observado por um astronauta na\nestação espacial.\nA ( ) 1 ns\nB ( ) 4 ns\nC ( ) 20 ns\nD ( ) 1 µs\nE ( ) 2 µs"
+  },
+  {
+   "id": "ita-2024-f1-q013",
+   "prova_id": "ita-2024-f1",
+   "numero": 13,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Português",
+   "assunto": null,
+   "topicos": [],
+   "tipo": "multipla_escolha",
+   "gabarito": "E",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [],
+   "segmentos": [
+    {
+     "pagina": 5,
+     "bbox": [
+      53.88,
+      102.46,
+      541.56,
+      288.46
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 5,
+    "bbox": [
+     56.7,
+     103.14,
+     125.13,
+     116.53
+    ]
+   },
+   "texto_ocr": "Questão 13. A respeito do livro Nós matamos o cão tinhoso, de Luís Bernardo Honwana,\nassinale a alternativa INCORRETA.\nA ( ) A perspectiva infantil, como no conto que dá título ao livro, acaba por destacar as\ncontradições e tensões sociais produzidas pelo colonialismo.\nB ( ) Em todos os contos do livro, a violência do racismo, seja qual for a sua natureza, é\ndenunciada.\nC ( ) O silenciamento, como em “A velhota”, pode ser interpretado como uma estratégia\nde sobrevivência, preservação da humanidade e cuidado com os outros.\nD ( ) O uso de termos do idioma ronga é uma das características linguísticas do livro.\nE ( ) No livro, não há questionamentos quanto às estruturas sociais do poder colonizador,\napenas quanto aos aspectos culturais do colonialismo."
+  },
+  {
+   "id": "ita-2024-f1-q014",
+   "prova_id": "ita-2024-f1",
+   "numero": 14,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Português",
+   "assunto": null,
+   "topicos": [],
+   "tipo": "multipla_escolha",
+   "gabarito": "D",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [],
+   "segmentos": [
+    {
+     "pagina": 5,
+     "bbox": [
+      53.88,
+      310.38,
+      541.56,
+      495.66
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 5,
+    "bbox": [
+     56.7,
+     310.74,
+     127.2,
+     324.13
+    ]
+   },
+   "texto_ocr": "Questão 14. A respeito de Nós matamos o cão tinhoso, de Luís Bernardo Honwana,\nassinale a alternativa CORRETA.\nA ( ) A crítica ao colonialismo é circunscrita às mulheres, como em “Dina”.\nB ( ) O vocabulário com termos do idioma ronga é uma forma de inscrever, na própria\nlinguagem, o sucesso humanitário do colonialismo português.\nC ( ) O uso de termos do idioma ronga é uma forma de inscrever, na própria linguagem,\no desprezo para com a cultura local por parte do escritor.\nD ( ) Marcas de oralidade e vocabulário, a despeito da ocupação portuguesa, sugerem\numa identidade cultural autônoma e forte.\nE ( ) Uma das características que as personagens apresentam é o elitismo introjetado\npelos povos colonizados, como em “Nhinguitimo”."
+  },
+  {
+   "id": "ita-2024-f1-q015",
+   "prova_id": "ita-2024-f1",
+   "numero": 15,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Português",
+   "assunto": null,
+   "topicos": [],
+   "tipo": "multipla_escolha",
+   "gabarito": "D",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [],
+   "segmentos": [
+    {
+     "pagina": 5,
+     "bbox": [
+      53.88,
+      517.66,
+      541.56,
+      764.14
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 5,
+    "bbox": [
+     56.7,
+     518.34,
+     125.34,
+     531.73
+    ]
+   },
+   "texto_ocr": "Questão 15. Leia abaixo o excerto do conto “A velhota”, de Luís Bernardo Honwana. Em\nseguida, assinale a alternativa INCORRETA.\n“Não, eu não contaria. Não fora para isso que viera para casa. Além disso, não seria eu a\ndestruir neles fosse o que fosse. A seu tempo alguém se encarregaria de os pôr na raiva.\nNão, eu não contaria.”\nA ( ) O narrador revela a sua certeza em relação ao futuro de seus irmãos e deixa\ntransparecer a sua impotência para evitar isso.\nB ( ) A recusa do narrador em relatar o que lhe acontecera é uma maneira de poupar a\nsua família de maiores preocupações.\nC ( ) A violenta dominação portuguesa é representada por aqueles que agrediram o\nnarrador.\nD ( ) A raiva a que se refere o narrador aparece, o tempo todo, em suas relações\nfamiliares, tanto com seus irmãos, quanto com sua mãe.\nE ( ) Assim como Madala, o narrador do conto não tem o que fazer, além de suportar as\nviolências às quais é submetido, inclusive para proteger sua família.\n6"
+  },
+  {
+   "id": "ita-2024-f1-q016",
+   "prova_id": "ita-2024-f1",
+   "numero": 16,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Português",
+   "assunto": null,
+   "topicos": [],
+   "tipo": "multipla_escolha",
+   "gabarito": "B",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [],
+   "segmentos": [
+    {
+     "pagina": 6,
+     "bbox": [
+      53.88,
+      56.26,
+      541.56,
+      283.02
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 6,
+    "bbox": [
+     56.7,
+     56.94,
+     126.18,
+     70.33
+    ]
+   },
+   "texto_ocr": "Questão 16. No conto “Dina”, de Luís Bernardo Honwana, o capataz, ao descobrir que\nMaria é filha de Madala, desespera-se e oferece ao ancião a tarde de folga para que ele\npossa conversar com a moça. Tal passagem sugere que:\nA ( ) o capataz se arrependeu de ter violentado Maria, pois nutria por Madala grande\nestima e consideração.\nB ( ) apesar de todas as violências cometidas pelo capataz contra os negros, estuprar\numa mulher na presença do pai dela extrapola toda e qualquer ética possível entre\nhomens.\nC ( ) Madala recebia do capataz um tratamento privilegiado, principalmente em relação\nao tempo de descanso, e, por isso, era menosprezado por seus iguais.\nD ( ) o capataz teve receio de alguma tentativa de retaliação por parte de Madala e seus\ncompanheiros, o que o fez reavaliar as suas atitudes violentas.\nE ( ) por ter se apaixonado pela moça, o capataz quis agradar ao seu velho pai, por quem\nnutria grande afeto, respeito e consideração."
+  },
+  {
+   "id": "ita-2024-f1-q017",
+   "prova_id": "ita-2024-f1",
+   "numero": 17,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Português",
+   "assunto": "Literatura",
+   "topicos": [
+    "Literatura"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "B",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [],
+   "segmentos": [
+    {
+     "pagina": 6,
+     "bbox": [
+      53.88,
+      285.06,
+      541.56,
+      484.56
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 6,
+    "bbox": [
+     56.7,
+     286.14,
+     124.74,
+     299.53
+    ]
+   },
+   "texto_ocr": "Questão 17. A respeito do romance O avesso da pele, de Jeferson Tenório, assinale a\nalternativa CORRETA.\nA ( ) Trata-se de um narrador em terceira pessoa, onisciente, que apresenta seus\njulgamentos a respeito das ações das personagens.\nB ( ) Trata-se de um narrador onisciente, que reproduz, inclusive, pensamentos e\nmemórias das personagens.\nC ( ) Trata-se de um narrador em primeira pessoa, que reproduz as suas próprias\nmemórias e as de seus pais.\nD ( ) Trata-se de um narrador em primeira pessoa, que reproduz apenas as suas próprias\nmemórias e sentimentos.\nE ( ) Trata-se de um narrador em segunda pessoa, onisciente, que reproduz apenas as\nmemórias do seu pai."
+  },
+  {
+   "id": "ita-2024-f1-q018",
+   "prova_id": "ita-2024-f1",
+   "numero": 18,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Português",
+   "assunto": null,
+   "topicos": [],
+   "tipo": "multipla_escolha",
+   "gabarito": "B",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [],
+   "segmentos": [
+    {
+     "pagina": 6,
+     "bbox": [
+      53.88,
+      486.6,
+      541.56,
+      769.08
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 6,
+    "bbox": [
+     56.7,
+     487.68,
+     124.8,
+     501.07
+    ]
+   },
+   "texto_ocr": "Questão 18. Tema predominante ao longo de O avesso da pele, a tomada de consciência\nsobre a negritude pode ser verificada em todos os trechos seguintes, EXCETO EM:\nA ( ) “Resistir fazia parte da sua vida e você nunca havia se questionado por que as coisas\neram assim. Nunca se questionou por que era pobre, nunca se questionou por que\nvivia sem pai. Nunca se perguntou por que a polícia o abordava na rua com tanta\nfrequência. A vida simplesmente acontecia e você simplesmente passava por ela.”\nB ( ) “para ela [Martha], o racismo se fortalecia justamente quando começávamos a falar\nsobre ele, que isso era uma coisa que já deveria ter sido superada. E falar sobre a\ncor da pele só fortalecia o preconceito.”\nC ( ) “quando pela primeira vez você ouviu a palavra ‘negritude’, seu entendimento sobre\na vida tomou outra dimensão, e você se deu conta de que ser negro era mais grave\ndo que imaginava.”\nD ( ) “Você tinha dezenove anos, mas ainda não sabia muita coisa sobre autoestima, nem\nsobre se valorizar e essas coisas necessárias para manter a sanidade, por isso você\nnão conseguia olhar por muito tempo nos olhos dele.”\nE ( ) “no dia em que você me perguntou que cor eu tinha e foi a primeira vez que eu olhei\npara os meus braços e vi que tínhamos quase a mesma cor, eu era pequeno, mas\neu disse que não sabia que cor era aquela.”\n7"
+  },
+  {
+   "id": "ita-2024-f1-q019",
+   "prova_id": "ita-2024-f1",
+   "numero": 19,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Português",
+   "assunto": null,
+   "topicos": [],
+   "tipo": "multipla_escolha",
+   "gabarito": "D",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [],
+   "segmentos": [
+    {
+     "pagina": 7,
+     "bbox": [
+      53.16,
+      56.26,
+      541.56,
+      336.9
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 7,
+    "bbox": [
+     56.7,
+     56.94,
+     125.1,
+     70.33
+    ]
+   },
+   "texto_ocr": "Questão 19. Leia abaixo os excertos 1 e 2 e, em seguida, as asserções I, II e III. Por fim,\nassinale a alternativa CORRETA.\n1. “Não ousou endireitar-se mais porque sabia\nI. Em Moçambique ou no Brasil, no passado\nque apenas deveria largar o trabalho\nou no presente, a população negra, jovem\nquando ouvisse a ordem traduzida num\nou idosa, deve se portar de determinada\nberro.” (“Dina”, Luís Bernardo Honwana).\nmaneira a fim de “minimizar” os efeitos do\nracismo e da dominação.\n2. “Então, no início da rua, você viu uma\nviatura com sirenes tocando, e àquela\nII.\nEm Moçambique ou no Brasil, no passado\naltura da sua vida, aos catorze anos, você\nou no presente, o racismo e a submissão\njá havia aprendido que aquela visão era um\nsocial\nacontecem\na\ndespeito\ndo\nproblema,\nnão\nque\nvocê\ntivesse\ncomportamento da população negra.\nconsciência de que a polícia te abordava\nIII. Mulheres negras que se submetem às\nporque\nvocê\nera\nnegro,\nmas\nsua\nviolentas imposições dos dominadores\nexperiência já te dizia para se manter longe\nracistas são poupadas e acabam por ter\ndas viaturas.” (O avesso da pele, Jeferson\nalguns privilégios.\nTenório).\nA ( ) Apenas I e IIII são verdadeiras.\nD ( ) Apenas I e II são verdadeiras.\nB ( ) I, II e III são verdadeiras.\nE ( ) Apenas II é verdadeira.\nC ( ) Apenas I é falsa."
+  },
+  {
+   "id": "ita-2024-f1-q020",
+   "prova_id": "ita-2024-f1",
+   "numero": 20,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Português",
+   "assunto": "Literatura",
+   "topicos": [
+    "Literatura"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "C",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [],
+   "segmentos": [
+    {
+     "pagina": 7,
+     "bbox": [
+      53.88,
+      339.66,
+      541.56,
+      578.1
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 7,
+    "bbox": [
+     56.7,
+     340.02,
+     124.62,
+     353.41
+    ]
+   },
+   "texto_ocr": "Questão 20. Tendo em vista o romance O avesso da pele, avalie as asserções de I a IV e,\nem seguida, assinale a alternativa CORRETA.\nI.\nJuliana e Martha, assim como Henrique, lidam com o racismo de modo consciente e\ncombativo, sem jamais deixar de perder a ternura.\nII.\nA tomada de consciência em relação ao racismo é um processo que acontece de\nmaneira semelhante para Henrique e Martha, às vezes com culpa, às vezes com\njúbilo.\nIII. Martha, apesar de sofrer as consequências do racismo e do machismo, não se sente\numa vítima e, por isso, não assume uma postura combativa contra isso.\nIV. No romance, um processo que afeta todas as personagens, mas de maneiras\ndiferentes e nem sempre no mesmo grau, é a conscientização sobre o racismo.\nA ( ) Todas são verdadeiras.\nD ( ) Apenas II e III são verdadeiras.\nB ( ) Apenas I e IV são verdadeiras.\nE ( ) Todas são falsas.\nC ( ) Apenas III e IV são verdadeiras."
+  },
+  {
+   "id": "ita-2024-f1-q021",
+   "prova_id": "ita-2024-f1",
+   "numero": 21,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Português",
+   "assunto": null,
+   "topicos": [],
+   "tipo": "multipla_escolha",
+   "gabarito": "D",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [],
+   "segmentos": [
+    {
+     "pagina": 7,
+     "bbox": [
+      53.88,
+      580.86,
+      541.56,
+      766.86
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 7,
+    "bbox": [
+     56.7,
+     581.22,
+     124.5,
+     594.61
+    ]
+   },
+   "texto_ocr": "Questão 21. Na peça A falecida, Nelson Rodrigues mergulha na realidade social do Rio de\nJaneiro da década de 1950. Sinal disso\nA ( ) são as referências ao mundo da alta cultura, como as óperas e os concertos\nsinfônicos frequentados pelas personagens da peça.\nB ( ) é a incorporação da linguagem bíblica nos diálogos, a fim de reforçar o moralismo e\na necessidade de defender os bons costumes populares.\nC ( ) é a ambientação na Zona Sul carioca, região mais rica do Brasil naquela época.\nD ( ) são a linguagem coloquial, com muitas gírias, e os elementos do cotidiano, como o\nfutebol e o jogo do bicho.\nE ( ) é o experimentalismo estético que leva a peça ao limite do vanguardismo e da\ndissolução dos gêneros.\n8"
+  },
+  {
+   "id": "ita-2024-f1-q022",
+   "prova_id": "ita-2024-f1",
+   "numero": 22,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Português",
+   "assunto": "Interpretação de texto",
+   "topicos": [
+    "Interpretação de texto",
+    "Literatura"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "D",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [],
+   "segmentos": [
+    {
+     "pagina": 8,
+     "bbox": [
+      53.88,
+      56.58,
+      541.56,
+      253.38
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 8,
+    "bbox": [
+     56.7,
+     56.94,
+     124.56,
+     70.33
+    ]
+   },
+   "texto_ocr": "Questão 22. A exemplo da peça A falecida, são elementos que atestam a modernidade do\nteatro de Nelson Rodrigues:\nA ( ) o privilégio absoluto da palavra, com diálogos versificados e formas fixas,\ncaracterística maior do texto dramatúrgico.\nB ( ) a recusa a tratar da vida frenética dos centros urbanos, característica do\nparnasianismo programático do autor.\nC ( ) a unidade de objetividade, realidade e verossimilhança, segundo as regras da\nmimese clássica, fixadas na Poética, de Aristóteles.\nD ( ) a incorporação de elementos do cinema e da crônica jornalística, como o diálogo\nespontâneo do cotidiano, cortes de cena, elipses e flashback.\nE ( ) o artificialismo burguês do melodrama romântico, atualizado pelo dramaturgo para a\ncomédia de costumes do século XX."
+  },
+  {
+   "id": "ita-2024-f1-q023",
+   "prova_id": "ita-2024-f1",
+   "numero": 23,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Português",
+   "assunto": null,
+   "topicos": [],
+   "tipo": "multipla_escolha",
+   "gabarito": "D",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [],
+   "segmentos": [
+    {
+     "pagina": 8,
+     "bbox": [
+      53.88,
+      277.98,
+      541.56,
+      461.1
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 8,
+    "bbox": [
+     56.7,
+     278.34,
+     124.74,
+     291.73
+    ]
+   },
+   "texto_ocr": "Questão 23. A respeito de Zulmira, protagonista de A falecida, é possível afirmar que:\nI.\nseu apego ao racional e ao mundo real a faz tomar consciência de sua situação\nprecária e marginalidade social.\nII.\ntrai seu marido, Tuninho, porque ela achava que ele a considerava suja e fria.\nIII. seu escapismo é fruto de sua insatisfação com a própria precariedade em que vive.\nIV. sua obsessão pela morte e por um enterro luxuoso é uma forma de negar sua\nrealidade depauperada.\nA ( ) I, II e IV são falsas.\nD ( ) II, III e IV são verdadeiras.\nB ( ) apenas II é falsa.\nE ( ) apenas I e III são falsas.\nC ( ) apenas III é verdadeira."
+  },
+  {
+   "id": "ita-2024-f1-q024",
+   "prova_id": "ita-2024-f1",
+   "numero": 24,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Português",
+   "assunto": null,
+   "topicos": [],
+   "tipo": "multipla_escolha",
+   "gabarito": "C",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [],
+   "segmentos": [
+    {
+     "pagina": 8,
+     "bbox": [
+      53.88,
+      483.06,
+      541.56,
+      655.38
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 8,
+    "bbox": [
+     56.7,
+     484.14,
+     124.74,
+     497.53
+    ]
+   },
+   "texto_ocr": "Questão 24. A respeito de Tuninho, personagem de A falecida, é possível afirmar que:\nA ( ) ele recusa a chantagem de Pimentel e distribui aos pobres o dinheiro que ganhou\nhonestamente, trabalhando como pipoqueiro no estádio do Maracanã.\nB ( ) ele exige de Pimentel que honre seu compromisso e pague a conta da festa de\ndebutante de Glorinha.\nC ( ) mostra-se tão derrotado quanto Zulmira, sua esposa, a quem nega o último desejo.\nD ( ) ele não é hipócrita e, após a morte de Zulmira, sua esposa, esforça-se para honrar\na sua memória, como prometeu a ela.\nE ( ) ele não se deixa abater pelo desemprego e pela falta de perspectivas, lutando\nbravamente para mudar de vida como jogador profissional de sinuca.\n9"
+  },
+  {
+   "id": "ita-2024-f1-q025",
+   "prova_id": "ita-2024-f1",
+   "numero": 25,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Inglês",
+   "assunto": "Interpretação de texto",
+   "topicos": [
+    "Interpretação de texto"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "B",
+   "anulada": false,
+   "estimulos": [
+    "ita-2024-f1-e02"
+   ],
+   "dados": [],
+   "segmentos": [
+    {
+     "pagina": 10,
+     "bbox": [
+      53.88,
+      159.45,
+      540.84,
+      305.85
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 10,
+    "bbox": [
+     56.64,
+     161.32,
+     124.79,
+     173.32
+    ]
+   },
+   "texto_ocr": "Questão 25. The text mainly intends to\nA ( ) recommend the best books about Salvador to scholars who wish to study African\nheritage in Brazil.\nB ( ) present Salvador, Bahia as well as part of the backwoods through literature to a\nforeign reader.\nC ( ) recount the story of the author’s journey as a novelist himself.\nD ( ) instigate foreigners to travel to Salvador to appreciate Afro-Brazilian cuisine.\nE ( ) highlight inequalities and violence that underlie Brazilian society."
+  },
+  {
+   "id": "ita-2024-f1-q026",
+   "prova_id": "ita-2024-f1",
+   "numero": 26,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Inglês",
+   "assunto": "Interpretação de texto",
+   "topicos": [
+    "Interpretação de texto"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "A",
+   "anulada": false,
+   "estimulos": [
+    "ita-2024-f1-e02"
+   ],
+   "dados": [],
+   "segmentos": [
+    {
+     "pagina": 10,
+     "bbox": [
+      53.88,
+      327.45,
+      541.56,
+      516.93
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 10,
+    "bbox": [
+     56.64,
+     329.92,
+     125.14,
+     341.92
+    ]
+   },
+   "texto_ocr": "Questão 26. According to the text, the author recommends the book “The Story of Rufino:\nSlavery, Freedom and Islam in the Black Atlantic” for the reader to\nA ( ) establish a connection of the book with Salvador, which epitomizes the Black\ndiaspora.\nB ( ) understand how Rufino’s Nigerian roots led him to fight for freedom in Salvador.\nC ( ) learn about Muslim leaders and their influence on cultures such as the present\n“quilombolas”.\nD ( ) find out how the city of Salvador presents a unique mix of African and European\ncultures.\nE ( ) agree that freedom of religion and belief is the most precious human right worth\nfighting for."
+  },
+  {
+   "id": "ita-2024-f1-q027",
+   "prova_id": "ita-2024-f1",
+   "numero": 27,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Inglês",
+   "assunto": null,
+   "topicos": [],
+   "tipo": "multipla_escolha",
+   "gabarito": "D",
+   "anulada": false,
+   "estimulos": [
+    "ita-2024-f1-e02"
+   ],
+   "dados": [],
+   "segmentos": [
+    {
+     "pagina": 10,
+     "bbox": [
+      53.88,
+      539.01,
+      541.56,
+      685.41
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 10,
+    "bbox": [
+     56.64,
+     540.88,
+     125.5,
+     552.88
+    ]
+   },
+   "texto_ocr": "Questão 27. The two books that present same gender main characters around which the\naction centers are:\nA ( ) “Captains of the Sands” and “Dona Flor and Her Two Husbands”.\nB ( ) “The Story of Rufino: Slavery, Freedom and Islam in the Black Atlantic” and “The City\nof Women”.\nC ( ) “Backlands: The Canudos Campaign” and “Dona Flor and Her Two Husbands”.\nD ( ) “Dona Flor and Her Two Husbands” and “The City of Women”.\nE ( ) “The City of Women” and “Captains of the Sands”."
+  },
+  {
+   "id": "ita-2024-f1-q028",
+   "prova_id": "ita-2024-f1",
+   "numero": 28,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Inglês",
+   "assunto": null,
+   "topicos": [],
+   "tipo": "multipla_escolha",
+   "gabarito": "C",
+   "anulada": false,
+   "estimulos": [
+    "ita-2024-f1-e02"
+   ],
+   "dados": [],
+   "segmentos": [
+    {
+     "pagina": 11,
+     "bbox": [
+      53.88,
+      56.25,
+      540.84,
+      142.77
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 11,
+    "bbox": [
+     56.64,
+     58.72,
+     124.3,
+     70.72
+    ]
+   },
+   "texto_ocr": "Questão 28. No trecho do terceiro parágrafo “As a portrait of Salvador, it is still relevant and\nreveals our deep inequalities”, o termo sublinhado contém um prefixo de negação. Assinale\na alternativa que apresenta o termo que NÃO contém prefixo de negação.\nA ( ) dishonest.\nC ( ) impact.\nE ( ) unlucky.\nB ( ) illogical.\nD ( ) irreversible."
+  },
+  {
+   "id": "ita-2024-f1-q029",
+   "prova_id": "ita-2024-f1",
+   "numero": 29,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Inglês",
+   "assunto": "Vocabulário e gramática",
+   "topicos": [
+    "Vocabulário e gramática"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "E",
+   "anulada": false,
+   "estimulos": [
+    "ita-2024-f1-e02"
+   ],
+   "dados": [],
+   "segmentos": [
+    {
+     "pagina": 11,
+     "bbox": [
+      53.88,
+      165.21,
+      541.56,
+      251.13
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 11,
+    "bbox": [
+     56.64,
+     167.08,
+     125.14,
+     179.08
+    ]
+   },
+   "texto_ocr": "Questão 29. No trecho do terceiro parágrafo “While the novel captures the daily life of the\ncity in the 1940s, it is also a wonderful guide to the cuisine of Salvador” o termo sublinhado\npode ser substituído, sem alteração de sentido, por:\nA ( ) until.\nC ( ) as long as.\nE ( ) whereas.\nB ( ) during the time.\nD ( ) also."
+  },
+  {
+   "id": "ita-2024-f1-q030",
+   "prova_id": "ita-2024-f1",
+   "numero": 30,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Inglês",
+   "assunto": "Interpretação de texto",
+   "topicos": [
+    "Interpretação de texto"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "D",
+   "anulada": false,
+   "estimulos": [
+    "ita-2024-f1-e02"
+   ],
+   "dados": [],
+   "segmentos": [
+    {
+     "pagina": 11,
+     "bbox": [
+      53.88,
+      273.45,
+      541.56,
+      445.77
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 11,
+    "bbox": [
+     56.64,
+     275.32,
+     124.97,
+     287.32
+    ]
+   },
+   "texto_ocr": "Questão 30. According to the information about the two books presented in the fourth and\nfifth paragraphs,\nA ( ) both books concentrate on the lawless character of the “sertanejo”.\nB ( ) one of the books blames the “sertanejo” for the war of Canudos and the other\ncompares the character to the American cowboy.\nC ( ) both books present the landscape of the “sertão” as an idyllic genesis of the world.\nD ( ) one of the books is more creative while the other is a more fact-based journalistic\naccount.\nE ( ) both books consider Antonio Conselheiro as a spiritual leader, a prophet and even a\nsaint."
+  },
+  {
+   "id": "ita-2024-f1-q031",
+   "prova_id": "ita-2024-f1",
+   "numero": 31,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Inglês",
+   "assunto": null,
+   "topicos": [],
+   "tipo": "multipla_escolha",
+   "gabarito": "E",
+   "anulada": false,
+   "estimulos": [
+    "ita-2024-f1-e03"
+   ],
+   "dados": [],
+   "segmentos": [
+    {
+     "pagina": 12,
+     "bbox": [
+      53.88,
+      546.93,
+      415.56,
+      665.85
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 12,
+    "bbox": [
+     56.64,
+     549.4,
+     124.73,
+     561.4
+    ]
+   },
+   "texto_ocr": "Questão 31. O Woolf Social Club é primordialmente um local onde\nA ( ) militantes feministas realizam palestras.\nB ( ) mulheres vão para ser admiradas.\nC ( ) mulheres normalmente devem falar baixo.\nD ( ) casais se encontram para ouvir jazz.\nE ( ) mulheres podem ter voz própria."
+  },
+  {
+   "id": "ita-2024-f1-q032",
+   "prova_id": "ita-2024-f1",
+   "numero": 32,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Inglês",
+   "assunto": "Vocabulário e gramática",
+   "topicos": [
+    "Vocabulário e gramática"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "C",
+   "anulada": false,
+   "estimulos": [
+    "ita-2024-f1-e03"
+   ],
+   "dados": [],
+   "segmentos": [
+    {
+     "pagina": 12,
+     "bbox": [
+      53.88,
+      685.65,
+      541.56,
+      785.97
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 12,
+    "bbox": [
+     56.64,
+     687.52,
+     124.37,
+     699.52
+    ]
+   },
+   "texto_ocr": "Questão 32. In the excerpt from the second paragraph “A bookshelf contains South Korean\nfeminist novels and works of self-help (titles include “Lessons on Being Unmarried”)\nalongside “The Second Sex” by Simone de Beauvoir and “The Handmaid’s Tale” by\nMargaret Atwood”, the underlined word expresses an idea of:\nA ( ) scarcity.\nC ( ) proximity.\nE ( ) width.\nB ( ) length.\nD ( ) remoteness."
+  },
+  {
+   "id": "ita-2024-f1-q033",
+   "prova_id": "ita-2024-f1",
+   "numero": 33,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Inglês",
+   "assunto": null,
+   "topicos": [],
+   "tipo": "multipla_escolha",
+   "gabarito": "D",
+   "anulada": false,
+   "estimulos": [
+    "ita-2024-f1-e03"
+   ],
+   "dados": [],
+   "segmentos": [
+    {
+     "pagina": 13,
+     "bbox": [
+      53.88,
+      56.25,
+      541.56,
+      202.53
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 13,
+    "bbox": [
+     56.64,
+     58.72,
+     123.89,
+     70.72
+    ]
+   },
+   "texto_ocr": "Questão 33. Kim Jina was inspired by Virginia Woolf to open the Woolf Social Club because:\nA ( ) both Woolf and the coffee shop founder share deep admiration for feminist writers\nsuch as Beauvoir and Atwood.\nB ( ) Virginia Woolf is very admired by young hipsters in Seoul.\nC ( ) the artist is present in a number of elements incorporated in the shop’s concept and\ndesign.\nD ( ) both Virginia Woolf and Kim Jina praised economic autonomy and freedom of thought.\nE ( ) the statement phrase written above the bar was actually uttered by Virginia Woolf."
+  },
+  {
+   "id": "ita-2024-f1-q034",
+   "prova_id": "ita-2024-f1",
+   "numero": 34,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Inglês",
+   "assunto": null,
+   "topicos": [],
+   "tipo": "multipla_escolha",
+   "gabarito": "C",
+   "anulada": false,
+   "estimulos": [
+    "ita-2024-f1-e03"
+   ],
+   "dados": [],
+   "segmentos": [
+    {
+     "pagina": 13,
+     "bbox": [
+      53.88,
+      225.45,
+      540.84,
+      296.97
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 13,
+    "bbox": [
+     56.64,
+     227.32,
+     126.53,
+     239.32
+    ]
+   },
+   "texto_ocr": "Questão 34. In the excerpt from the third paragraph “I wanted a space for like-minded\nwomen to meet and talk,” the underlined term expresses an idea of:\nA ( ) appreciation.\nC ( ) similarity.\nE ( ) contempt.\nB ( ) preference.\nD ( ) fondness."
+  },
+  {
+   "id": "ita-2024-f1-q035",
+   "prova_id": "ita-2024-f1",
+   "numero": 35,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Inglês",
+   "assunto": "Interpretação de texto",
+   "topicos": [
+    "Interpretação de texto"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "A",
+   "anulada": false,
+   "estimulos": [
+    "ita-2024-f1-e03"
+   ],
+   "dados": [],
+   "segmentos": [
+    {
+     "pagina": 13,
+     "bbox": [
+      53.88,
+      319.65,
+      541.56,
+      507.81
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 13,
+    "bbox": [
+     56.64,
+     321.52,
+     125.09,
+     333.52
+    ]
+   },
+   "texto_ocr": "Questão 35. Dentre as razões expostas no texto sobre as dificuldades encontradas pelas\nmulheres coreanas, são corretas as afirmações, EXCETO:\nA ( ) a Coreia foi a última entre as nações mais ricas a garantir equidade salarial entre os\ngêneros.\nB ( ) a misoginia ainda é uma característica muito presente na sociedade coreana.\nC ( ) a mulher coreana ainda se inspira em modelos ocidentais no que diz respeito à\nemancipação.\nD ( ) a sociedade coreana mantém rigor quanto a padrões de beleza e comportamento\ndas mulheres.\nE ( ) as expectativas sobre os papéis tradicionais atribuídos aos diferentes gêneros\npermanecem."
+  },
+  {
+   "id": "ita-2024-f1-q036",
+   "prova_id": "ita-2024-f1",
+   "numero": 36,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Inglês",
+   "assunto": null,
+   "topicos": [],
+   "tipo": "multipla_escolha",
+   "gabarito": "B",
+   "anulada": false,
+   "estimulos": [
+    "ita-2024-f1-e03"
+   ],
+   "dados": [],
+   "segmentos": [
+    {
+     "pagina": 13,
+     "bbox": [
+      53.88,
+      530.61,
+      540.84,
+      662.61
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 13,
+    "bbox": [
+     56.64,
+     532.48,
+     125.14,
+     544.48
+    ]
+   },
+   "texto_ocr": "Questão 36. De acordo com os parágrafos seis e sete, as manifestações nas ruas contra\no sexismo na Coreia tiveram como estopim\nA ( ) a postura da mídia com relação à misoginia em geral.\nB ( ) a prática de filmarem clandestinamente mulheres em banheiros e vestiários.\nC ( ) a revolta das mulheres com relação à motivação de um assassinato em local público.\nD ( ) o assassinato de uma mulher em uma área empobrecida de Seul.\nE ( ) o assédio sofrido por parte das mulheres em diversas comunidades on-line."
+  },
+  {
+   "id": "ita-2024-f1-q037",
+   "prova_id": "ita-2024-f1",
+   "numero": 37,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Matemática",
+   "assunto": null,
+   "topicos": [],
+   "tipo": "multipla_escolha",
+   "gabarito": "B",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2024-f1-e04"
+   ],
+   "segmentos": [
+    {
+     "pagina": 14,
+     "bbox": [
+      53.88,
+      365.41,
+      459.48,
+      482.29
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 14,
+    "bbox": [
+     56.69,
+     368.13,
+     124.47,
+     380.09
+    ]
+   },
+   "texto_ocr": "Questão 37. Sejam A, B, C ⊆R tais que C ⊆A. Considere as aﬁrmações:\nI. (A ∩B) ∪C = A ∩(B ∪C).\nII. A ∩B = C ∪(B ∩(R −C)).\nIII. A ∩(B −C) = (A ∩B) −C.\nÉ (São) VERDADEIRA(S):\nA ( ) apenas I e II.\nC ( ) apenas II.\nE ( ) I, II e III.\nB ( ) apenas I e III.\nD ( ) apenas III."
+  },
+  {
+   "id": "ita-2024-f1-q038",
+   "prova_id": "ita-2024-f1",
+   "numero": 38,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Matemática",
+   "assunto": "Matrizes e determinantes",
+   "topicos": [
+    "Matrizes e determinantes"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "E",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2024-f1-e04"
+   ],
+   "segmentos": [
+    {
+     "pagina": 14,
+     "bbox": [
+      53.88,
+      497.53,
+      468.84,
+      682.09
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 14,
+    "bbox": [
+     56.69,
+     500.25,
+     124.47,
+     512.21
+    ]
+   },
+   "texto_ocr": "Questão 38. Sejam A; B; C; D ∈Mn(R). Considere o sistema linear\n(\nAX = B\nDX + Y = C\nnas variáveis X; Y ∈Mn(R). Considere as aﬁrmações:\nI. Se det A = 0 ou det D = 0, então o sistema é impossível.\nII. Se A = B, então o sistema possui uma única solução.\nIII. O sistema possui uma única solução apenas se A e D são inversíveis.\nÉ (São) VERDADEIRA(S):\nA ( ) apenas I.\nC ( ) apenas III.\nE ( ) nenhuma.\nB ( ) apenas II.\nD ( ) apenas II e III.\n15"
+  },
+  {
+   "id": "ita-2024-f1-q039",
+   "prova_id": "ita-2024-f1",
+   "numero": 39,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Matemática",
+   "assunto": "Trigonometria",
+   "topicos": [
+    "Trigonometria"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "A",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2024-f1-e04"
+   ],
+   "segmentos": [
+    {
+     "pagina": 15,
+     "bbox": [
+      53.88,
+      57.45,
+      499.08,
+      141.09
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 15,
+    "bbox": [
+     56.69,
+     59.46,
+     124.47,
+     71.41
+    ]
+   },
+   "texto_ocr": "Questão 39. Determine o valor de\n„4\n„4\n„\n««\n„\n««\ncos\n2 arctg\n+ sen\n2 arctg\n:\n3\n3\nA ( ) 17\nB ( ) 4\nC ( ) 24\nD ( ) 28\nE ( ) 31\n5.\n25.\n25.\n25.\n25"
+  },
+  {
+   "id": "ita-2024-f1-q040",
+   "prova_id": "ita-2024-f1",
+   "numero": 40,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Matemática",
+   "assunto": "Conjuntos e funções",
+   "topicos": [
+    "Conjuntos e funções"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "B",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2024-f1-e04"
+   ],
+   "segmentos": [
+    {
+     "pagina": 15,
+     "bbox": [
+      53.88,
+      166.06,
+      541.56,
+      291.46
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 15,
+    "bbox": [
+     56.69,
+     168.07,
+     124.47,
+     180.02
+    ]
+   },
+   "texto_ocr": "Questão 40. Considere o conjunto:\nA = {1; 2; 4; 8; 16; 32; 64; 128; 256}:\nQual o menor n ∈N tal que todo subconjunto de A com n elementos contenha pelo menos\num par cujo produto seja 256?\nA ( ) n = 5.\nC ( ) n = 7.\nE ( ) n = 9.\nB ( ) n = 6.\nD ( ) n = 8."
+  },
+  {
+   "id": "ita-2024-f1-q041",
+   "prova_id": "ita-2024-f1",
+   "numero": 41,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Matemática",
+   "assunto": "Polinômios e equações algébricas",
+   "topicos": [
+    "Polinômios e equações algébricas",
+    "Conjuntos e funções"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "D",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2024-f1-e04"
+   ],
+   "segmentos": [
+    {
+     "pagina": 15,
+     "bbox": [
+      53.88,
+      307.65,
+      541.56,
+      442.41
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 15,
+    "bbox": [
+     56.69,
+     309.65,
+     125.3,
+     321.61
+    ]
+   },
+   "texto_ocr": "Questão 41.\nConsidere o conjunto C = {1; 2; 3; 4; 5}. Para cada escolha possível de\na0, a1, a2, a3, a4 ∈C, dois a dois distintos, formamos o polinômio\na0 + a1x + a2x2 + a3x3 + a4x4:\nA soma das raízes, contadas com multiplicidade, de todos os polinômios formados nesse\nprocesso é igual a:\nA ( ) −17125\nD ( ) −351\nE ( ) −101\nB ( ) −1800.\nC ( ) −360.\n.\n2 .\n4 .\n4"
+  },
+  {
+   "id": "ita-2024-f1-q042",
+   "prova_id": "ita-2024-f1",
+   "numero": 42,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Matemática",
+   "assunto": "Polinômios e equações algébricas",
+   "topicos": [
+    "Polinômios e equações algébricas",
+    "Progressões"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "C",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2024-f1-e04"
+   ],
+   "segmentos": [
+    {
+     "pagina": 15,
+     "bbox": [
+      53.88,
+      454.07,
+      540.84,
+      514.07
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 15,
+    "bbox": [
+     56.69,
+     457.51,
+     124.13,
+     469.47
+    ]
+   },
+   "texto_ocr": "Questão 42. O valor de k ∈R de modo que as raízes do polinômio p(x) = x3 +3x2 −6x +k\nestejam em progressão geométrica é:\nA ( ) −18.\nB ( ) −16.\nC ( ) −8.\nD ( ) −2.\nE ( ) −1."
+  },
+  {
+   "id": "ita-2024-f1-q043",
+   "prova_id": "ita-2024-f1",
+   "numero": 43,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Matemática",
+   "assunto": "Geometria plana",
+   "topicos": [
+    "Geometria plana",
+    "Geometria espacial",
+    "Progressões"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "E",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2024-f1-e04"
+   ],
+   "segmentos": [
+    {
+     "pagina": 15,
+     "bbox": [
+      53.88,
+      529.85,
+      541.56,
+      613.49
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 15,
+    "bbox": [
+     56.69,
+     531.85,
+     124.75,
+     543.8
+    ]
+   },
+   "texto_ocr": "Questão 43.\nConsidere um cilindro circular reto tal que a área da sua base A1, a área da\nsua superfície lateral A2 e o seu volume A3 formem, nesta ordem, uma progressão geomé-\ntrica crescente. A medida do raio da base pode estar no intervalo:\n„\n1; 5\n«\n„5\n4; 3\n«\n„3\n2; 7\n«\n„7\n«\n„\n2; 5\n«\nA ( )\n.\nB ( )\n.\nC ( )\n.\nD ( )\n4; 2\n.\nE ( )\n.\n4\n2\n4\n2"
+  },
+  {
+   "id": "ita-2024-f1-q044",
+   "prova_id": "ita-2024-f1",
+   "numero": 44,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Matemática",
+   "assunto": "Geometria analítica",
+   "topicos": [
+    "Geometria analítica"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "D",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2024-f1-e04"
+   ],
+   "segmentos": [
+    {
+     "pagina": 15,
+     "bbox": [
+      53.88,
+      625.43,
+      541.56,
+      727.07
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 15,
+    "bbox": [
+     56.69,
+     627.58,
+     124.04,
+     639.54
+    ]
+   },
+   "texto_ocr": "Questão 44. Um poliedro convexo tem 24 vértices e 36 arestas. Sabemos que cada vértice\nune 3 faces e que o número de arestas em cada face só pode assumir um entre dois valores\nm ou n. É CORRETO aﬁrmar que:\nA ( ) é possível que m = 3 e n = 4.\nD ( ) é possível que m = 3 e n = 8.\nB ( ) é possível que m = 3 e n = 5.\nE ( ) é possível que m = 4 e n = 5.\nC ( ) é possível que m = 3 e n = 7.\n16"
+  },
+  {
+   "id": "ita-2024-f1-q045",
+   "prova_id": "ita-2024-f1",
+   "numero": 45,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Matemática",
+   "assunto": "Geometria plana",
+   "topicos": [
+    "Geometria plana",
+    "Geometria analítica",
+    "Trigonometria"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "C",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2024-f1-e04"
+   ],
+   "segmentos": [
+    {
+     "pagina": 16,
+     "bbox": [
+      53.88,
+      57.46,
+      540.84,
+      159.1
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 16,
+    "bbox": [
+     56.69,
+     59.46,
+     124.78,
+     71.41
+    ]
+   },
+   "texto_ocr": "Questão 45.\nConsidere um triângulo ABC e M o ponto médio do lado BC. Tome o ponto\nR̸ = A na reta AB tal que m(AB) = m(BR) e o ponto Q na reta AC tal que m(AC) = 2 m(CQ)\ne Q não esteja no segmento AC. A reta RM corta o lado AC no ponto S e a reta QM corta\no lado AB no ponto P. Sendo 24 a área do triângulo ABC, o valor da área do quadrilátero\nAPMS vale:\nA ( ) 15.\nB ( ) 16.\nC ( ) 17.\nD ( ) 18.\nE ( ) 19.\n√\n√\n3+4i números complexos. O menor valor m ∈N"
+  },
+  {
+   "id": "ita-2024-f1-q046",
+   "prova_id": "ita-2024-f1",
+   "numero": 46,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Matemática",
+   "assunto": "Números complexos",
+   "topicos": [
+    "Números complexos"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "D",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2024-f1-e04"
+   ],
+   "segmentos": [
+    {
+     "pagina": 16,
+     "bbox": [
+      53.88,
+      174.98,
+      540.84,
+      280.67
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 16,
+    "bbox": [
+     56.69,
+     177.13,
+     124.07,
+     189.08
+    ]
+   },
+   "texto_ocr": "Questão 46. Sejam a = 1+3\n3i e b = 2\n3+4i números complexos. O menor valor m ∈N\ntal que am = bm é:\nA ( ) 6.\nD ( ) 12.\n) não existe m ∈N satisfazendo esta\nB ( ) 8.\nE (\nC ( ) 10.\nigualdade.\n√\n√\n√\n„5\n«"
+  },
+  {
+   "id": "ita-2024-f1-q047",
+   "prova_id": "ita-2024-f1",
+   "numero": 47,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Matemática",
+   "assunto": "Geometria plana",
+   "topicos": [
+    "Geometria plana",
+    "Geometria analítica"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "A",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2024-f1-e04"
+   ],
+   "segmentos": [
+    {
+     "pagina": 16,
+     "bbox": [
+      53.88,
+      280.67,
+      540.84,
+      375.11
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 16,
+    "bbox": [
+     56.69,
+     282.82,
+     124.6,
+     294.78
+    ]
+   },
+   "texto_ocr": "Questão 47. Considere o triângulo de vértices A = (0; 0), B = (\n2;\n3) e C =\n2; 0\n.\n2\nA equação da reta que passa por B e é perpendicular à bissetriz do ângulo AB̂C é:\n√\n√\n√\n√\n√\n√\nA ( ) y = (5 −2\n6)x + 5\n3 −5\n2.\nD ( ) y = −(5 + 2\n6)x + 5\n3 + 5\n2.\n√\n√\n√\n√\n√\n√\nB ( ) y = (5 + 2\n6)x −3\n3 −5\n2.\nE ( ) y = (−5 + 2\n6)x −3\n3 + 5\n2.\n√\n√\n√\nC ( ) y = (5 −\n6)x + 3\n3 −5\n2."
+  },
+  {
+   "id": "ita-2024-f1-q048",
+   "prova_id": "ita-2024-f1",
+   "numero": 48,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Matemática",
+   "assunto": "Geometria analítica",
+   "topicos": [
+    "Geometria analítica"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "C",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2024-f1-e04"
+   ],
+   "segmentos": [
+    {
+     "pagina": 16,
+     "bbox": [
+      53.88,
+      390.85,
+      541.56,
+      537.85
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 16,
+    "bbox": [
+     56.69,
+     392.86,
+     124.47,
+     404.81
+    ]
+   },
+   "texto_ocr": "Questão 48. Considere a elipse dada pela equação\n–x2 + (– + 4)y 2 −4–x −(10– + 40)y + 25(– + 4) −–2 = 0;\ne o círculo de equação\nx2 + y 2 −4x −12y + 36 = 0:\nEstando o interior do círculo inteiramente contido no interior da elipse,\no valor\nde – ∈R −{−4; 0} quando a excentricidade da elipse é máxima é igual a:\nA ( ) 3.\nB ( ) 5.\nC ( ) 9.\nD ( ) 13.\nE ( ) 15.\n17"
+  },
+  {
+   "id": "ita-2024-f1-q049",
+   "prova_id": "ita-2024-f1",
+   "numero": 49,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Química",
+   "assunto": "Estequiometria",
+   "topicos": [
+    "Estequiometria",
+    "Termoquímica"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "C",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2024-f1-e05"
+   ],
+   "segmentos": [
+    {
+     "pagina": 18,
+     "bbox": [
+      53.88,
+      56.26,
+      541.56,
+      277.54
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 18,
+    "bbox": [
+     56.7,
+     56.94,
+     126.18,
+     70.33
+    ]
+   },
+   "texto_ocr": "Questão 49. Considere as afirmações a respeito da reação de combustão completa de\nmisturas estequiométricas, nas condições ambientes.\nI.\nEm uma mistura de hidrogênio e oxigênio, o combustível representa aproximadamente\n11% da massa total.\nII.\nEm uma mistura de octano e oxigênio, o combustível representa aproximadamente 78%\nda massa total.\nIII. A variação de temperatura da reação de combustível e oxigênio (por mol de\ncombustível) é igual à variação de temperatura da reação de combustível e ar\natmosférico (por mol de combustível).\nIV. A entalpia molar de combustão de uma mistura de combustível e oxigênio é igual à\nentalpia molar de combustão de uma mistura de combustível e ar atmosférico.\nAssinale a opção que contém as afirmações CORRETAS.\nA ( ) Apenas I, II e III.\nC ( ) Apenas I e IV.\nE ( ) Apenas II e IV.\nB ( ) Apenas I e III.\nD ( ) Apenas II, III e IV."
+  },
+  {
+   "id": "ita-2024-f1-q050",
+   "prova_id": "ita-2024-f1",
+   "numero": 50,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Química",
+   "assunto": null,
+   "topicos": [],
+   "tipo": "multipla_escolha",
+   "gabarito": "C",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2024-f1-e05"
+   ],
+   "segmentos": [
+    {
+     "pagina": 18,
+     "bbox": [
+      53.88,
+      299.98,
+      541.56,
+      562.3
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 18,
+    "bbox": [
+     56.7,
+     299.94,
+     124.74,
+     313.33
+    ]
+   },
+   "texto_ocr": "Questão 50. Considere as seguintes afirmações relacionadas ao ciclo do nitrogênio.\nI.\nAs principais formas de obtenção de compostos nitrogenados incluem a biológica por\nbactérias, a industrial por meio do processo Haber-Bosch e a atmosférica por descargas\nelétricas.\nII.\nA nitrificação é um processo de duas etapas no qual a amônia é convertida em nitrato\npor bactérias no solo: primeiro a amônia é oxidada a nitrito e, em seguida, o nitrito é\noxidado a nitrato.\nIII. A desnitrificação é o processo pelo qual o nitrato é convertido novamente em nitrogênio\natmosférico por bactérias desnitrificantes, processo que ocorre preferencialmente em\ncondições de alto teor de oxigênio.\nIV. As plantas contribuem para o ciclo do nitrogênio fixando o nitrogênio atmosférico por\nmeio de relações simbióticas com bactérias fixadoras de nitrogênio.\nV. O ciclo do nitrogênio consiste em várias etapas interconectadas, tais como: fixação,\nnitrificação, desnitrificação e amonificação.\nDas afirmações acima, estão CORRETAS\nA ( ) apenas I, II e IV.\nC ( ) apenas I, II, IV e V.\nE ( ) todas.\nB ( ) apenas I, III e V.\nD ( ) apenas II, III e IV."
+  },
+  {
+   "id": "ita-2024-f1-q051",
+   "prova_id": "ita-2024-f1",
+   "numero": 51,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Química",
+   "assunto": "Soluções e propriedades coligativas",
+   "topicos": [
+    "Soluções e propriedades coligativas",
+    "Equilíbrio químico",
+    "Termoquímica"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "E",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2024-f1-e05"
+   ],
+   "segmentos": [
+    {
+     "pagina": 18,
+     "bbox": [
+      53.88,
+      584.32,
+      540.84,
+      742.24
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 18,
+    "bbox": [
+     56.7,
+     584.28,
+     125.76,
+     597.67
+    ]
+   },
+   "texto_ocr": "Questão 51. Dados os processos químicos abaixo, assinale aquele que representa uma\nreação endotérmica.\nA ( ) Cristalização de cloreto de sódio a partir do sal puro fundido.\nB ( ) Corrosão de uma placa de ferro.\nC ( ) Neutralização de uma solução aquosa de um ácido forte com uma solução aquosa\nde uma base fraca.\nD ( ) Decomposição de uma solução aquosa de peróxido de hidrogênio 40 volumes na\npresença de um catalisador.\nE ( ) Formação de cal virgem por decomposição de calcário.\n19"
+  },
+  {
+   "id": "ita-2024-f1-q052",
+   "prova_id": "ita-2024-f1",
+   "numero": 52,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Química",
+   "assunto": "Atomística e tabela periódica",
+   "topicos": [
+    "Atomística e tabela periódica"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "E",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2024-f1-e05"
+   ],
+   "segmentos": [
+    {
+     "pagina": 19,
+     "bbox": [
+      53.88,
+      56.26,
+      541.56,
+      312.82
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 19,
+    "bbox": [
+     56.7,
+     56.94,
+     124.92,
+     70.33
+    ]
+   },
+   "texto_ocr": "Questão 52. As afirmações a seguir relacionam processos físico-químicos que podem ser\ninterpretados utilizando diferentes modelos atômicos e representados por meio de uma\nequação química.\nI.\nO modelo de Bohr contém o arcabouço teórico minimamente necessário para\nrepresentar uma equação do tipo: 𝛾 + H(g) → H*(gሻ, em que H* representa o estado\neletrônico excitado do H.\nII.\nO modelo de Dalton contém o arcabouço teórico minimamente necessário para\nrepresentar uma equação do tipo: 12 Feሺsሻ + C(s) → Fe12C(s).\nIII. O modelo de Rutherford contém o arcabouço teórico minimamente necessário para\n4\n4\nrepresentar uma equação do tipo: He2+\n+ Au → He2+\n+ Au.\n2\n2\nIV. O modelo de Thomson contém o arcabouço teórico minimamente necessário para\nrepresentar uma equação do tipo: 2H+ + 2e ⇌ H2.\nAssinale a opção que contém a(s) afirmação(ões) CORRETA(S) sobre a relação entre os\nmodelos atômicos e as equações químicas mostradas.\nA ( ) Apenas I.\nC ( ) Apenas II e IV.\nE ( ) Todas as afirmações.\nB ( ) Apenas I, II e III.\nD ( ) Apenas III e IV."
+  },
+  {
+   "id": "ita-2024-f1-q053",
+   "prova_id": "ita-2024-f1",
+   "numero": 53,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Química",
+   "assunto": null,
+   "topicos": [],
+   "tipo": "multipla_escolha",
+   "gabarito": "D",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2024-f1-e05"
+   ],
+   "segmentos": [
+    {
+     "pagina": 19,
+     "bbox": [
+      53.88,
+      334.9,
+      541.56,
+      514.42
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 19,
+    "bbox": [
+     56.7,
+     335.58,
+     124.14,
+     348.97
+    ]
+   },
+   "texto_ocr": "Questão 53. Considere as seguintes afirmações sobre misturas e processos de separação.\nI.\nMisturas azeotrópicas são separadas por destilação simples.\nII.\nOs elementos constituintes de ligas metálicas, como o bronze, podem ser separados\npor fusão.\nIII. A filtração a pressão reduzida, usando um funil de Büchner, é um processo utilizado\npara reduzir o tempo de separação de um sólido suspenso em um líquido.\nIV. A temperatura aumenta continuamente no aquecimento de uma mistura simples,\nmesmo durante a fusão e a ebulição.\nAssinale a opção que contém a(s) afirmação(ões) CORRETA(S).\nA ( ) Apenas I.\nC ( ) Apenas II e III.\nE ( ) Apenas IV.\nB ( ) Apenas I e II.\nD ( ) Apenas III e IV."
+  },
+  {
+   "id": "ita-2024-f1-q054",
+   "prova_id": "ita-2024-f1",
+   "numero": 54,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Química",
+   "assunto": "Equilíbrio químico",
+   "topicos": [
+    "Equilíbrio químico",
+    "Química orgânica"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "A",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2024-f1-e05"
+   ],
+   "segmentos": [
+    {
+     "pagina": 19,
+     "bbox": [
+      53.88,
+      536.5,
+      540.84,
+      689.38
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 19,
+    "bbox": [
+     56.7,
+     537.18,
+     124.5,
+     550.57
+    ]
+   },
+   "texto_ocr": "Questão 54. São feitas comparações entre os valores do pKa de compostos orgânicos, em\nque Ka é a primeira constante de ionização.\nI.\nÁcido metanoico ൐ ácido etanodioico.\nII.\nÁcido propanodioico ൐ ácido etanodioico.\nIII. Ácido 2-cloro etanoico ൐ ácido 4-cloro butanoico.\nIV. Ácido 2-trifluor etanoico ൐ ácido 2-tricloro etanoico.\nAssinale a opção que apresenta as comparações CORRETAS.\nA ( ) Apenas I e II.\nC ( ) Apenas II e III.\nE ( ) Apenas III e IV.\nB ( ) Apenas I e III.\nD ( ) Apenas II e IV.\n20"
+  },
+  {
+   "id": "ita-2024-f1-q055",
+   "prova_id": "ita-2024-f1",
+   "numero": 55,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Química",
+   "assunto": "Soluções e propriedades coligativas",
+   "topicos": [
+    "Soluções e propriedades coligativas",
+    "Gases"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "A",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2024-f1-e05"
+   ],
+   "segmentos": [
+    {
+     "pagina": 20,
+     "bbox": [
+      53.88,
+      56.26,
+      541.56,
+      291.22
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 20,
+    "bbox": [
+     56.7,
+     56.94,
+     127.08,
+     70.33
+    ]
+   },
+   "texto_ocr": "Questão 55. Considere as seguintes afirmações relacionadas à ocorrência ou não de\nreações químicas em condições ambientes.\nI.\nAo borbulhar gás cloro em uma solução aquosa de iodeto de sódio, haverá a formação\nde um sólido.\nII.\nAo borbulhar gás cloro em uma solução aquosa e incolor de brometo de sódio, a\nsolução se tornará ligeiramente marrom.\nIII. Ao adicionar uma solução aquosa de iodeto de sódio a uma solução aquosa de cloreto\nde potássio, haverá a formação de um gás.\nIV. Ao adicionar bromo líquido a uma solução aquosa de fluoreto de sódio, haverá\nformação de um gás.\nV. Ao adicionar bromo líquido a uma solução aquosa de iodeto de sódio, haverá formação\nde um sólido.\nDas afirmações acima, estão CORRETAS\nA ( ) apenas I, II e V.\nC ( ) apenas II e III.\nE ( ) apenas III e IV.\nB ( ) apenas I e IV.\nD ( ) apenas II, III e V."
+  },
+  {
+   "id": "ita-2024-f1-q056",
+   "prova_id": "ita-2024-f1",
+   "numero": 56,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Química",
+   "assunto": "Equilíbrio químico",
+   "topicos": [
+    "Equilíbrio químico",
+    "Estequiometria",
+    "Soluções e propriedades coligativas"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "B",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2024-f1-e05"
+   ],
+   "segmentos": [
+    {
+     "pagina": 20,
+     "bbox": [
+      53.88,
+      313.78,
+      541.56,
+      393.22
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 20,
+    "bbox": [
+     56.7,
+     313.74,
+     124.86,
+     327.13
+    ]
+   },
+   "texto_ocr": "Questão 56. Considere 1 L de solução aquosa preparada por meio da adição de 1 mol de\num ácido monoprótico hipotético, 1 mol de sua base conjugada e 0,82 mol de uma base\nforte. Sabendo que a constante de ionização do ácido é igual a 104, assinale a alternativa\nque melhor representa o pH da solução resultante.\nA ( ) 4.\nB ( ) 5.\nC ( ) 6.\nD ( ) 7.\nE ( ) 8."
+  },
+  {
+   "id": "ita-2024-f1-q057",
+   "prova_id": "ita-2024-f1",
+   "numero": 57,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Química",
+   "assunto": "Equilíbrio químico",
+   "topicos": [
+    "Equilíbrio químico",
+    "Química orgânica"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "C",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2024-f1-e05"
+   ],
+   "segmentos": [
+    {
+     "pagina": 20,
+     "bbox": [
+      53.88,
+      414.76,
+      541.56,
+      566.92
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 20,
+    "bbox": [
+     56.7,
+     415.44,
+     124.74,
+     428.83
+    ]
+   },
+   "texto_ocr": "Questão 57. Considere as seguintes afirmações a respeito de reações orgânicas.\nI.\nA reatividade do ácido acético com 2-propanol é maior do que com 2-metil-2-propanol.\nII.\nA reação do 2-butino com KMnO4 em meio ácido a quente leva à formação majoritária\nde aldeídos.\nIII. A redução do fenol para a formação do ciclo-hexanol exige condições mais enérgicas\ndo que aquelas necessárias à redução do fenol a benzeno.\nDas afirmações acima, está(ão) CORRETA(S)\nA ( ) apenas I e II.\nC ( ) apenas I e III.\nE ( ) apenas III.\nB ( ) apenas I, II e III.\nD ( ) apenas II."
+  },
+  {
+   "id": "ita-2024-f1-q058",
+   "prova_id": "ita-2024-f1",
+   "numero": 58,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Química",
+   "assunto": "Estequiometria",
+   "topicos": [
+    "Estequiometria",
+    "Soluções e propriedades coligativas",
+    "Equilíbrio químico"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "B",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2024-f1-e05"
+   ],
+   "segmentos": [
+    {
+     "pagina": 20,
+     "bbox": [
+      53.88,
+      589.42,
+      541.56,
+      743.74
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 20,
+    "bbox": [
+     56.7,
+     589.38,
+     127.8,
+     602.77
+    ]
+   },
+   "texto_ocr": "Questão 58. Uma solução foi preparada a partir da dissolução de 1,00 mol de uma\nsubstância A em 1,0 kg de um solvente. Essa substância se dissocia de acordo com a\nreação química: A ⇌ B + C. Assinale a opção que apresenta a diferença de temperatura de\nebulição, em °C, dessa solução após atingir o equilíbrio químico, em relação à temperatura\nde ebulição de um sistema contendo apenas uma substância D, produzido nas mesmas\ncondições (1,00 mol dissolvido em 1,0 kg do mesmo solvente). Considere que a substância\nD não se dissocia. Dados: constante ebuliométrica molal do solvente: Ke = 1,0 °C kg mol1;\nconstante de equilíbrio (K) da dissociação de A: K = 2.\nA ( ) 0,12.\nC ( ) 1,09.\nE ( ) 2,21.\nB ( ) 0,73.\nD ( ) 1,27.\n21"
+  },
+  {
+   "id": "ita-2024-f1-q059",
+   "prova_id": "ita-2024-f1",
+   "numero": 59,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Química",
+   "assunto": "Eletroquímica",
+   "topicos": [
+    "Eletroquímica",
+    "Equilíbrio químico"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "D",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2024-f1-e05"
+   ],
+   "segmentos": [
+    {
+     "pagina": 21,
+     "bbox": [
+      53.88,
+      56.26,
+      541.56,
+      304.9
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 21,
+    "bbox": [
+     56.7,
+     56.94,
+     124.74,
+     70.33
+    ]
+   },
+   "texto_ocr": "Questão 59. Considere as afirmações relacionadas a células eletroquímicas.\nI.\nO potencial padrão de uma célula eletroquímica é diretamente proporcional à variação\nde energia livre de Gibbs padrão da reação envolvida e inversamente proporcional à\nsua constante de equilíbrio.\nII.\nDado que os valores de potencial padrão do eletrodo de cobre e do calomelano\nsaturado em relação ao eletrodo padrão de hidrogênio são, respectivamente, 0,34 V e\n0,24 V, o potencial do eletrodo de cobre em relação ao eletrodo de calomelano saturado\nserá 0,10 V.\nIII. Os potenciais padrão de eletrodo não são valores absolutos de semicélulas, mas sim\ndiferenças de potencial entre semicélulas.\nIV. O catodo de uma célula galvânica torna-se o anodo quando essa célula passa a operar\ncomo célula eletrolítica, embora a redução sempre ocorra no catodo da célula e a\noxidação sempre ocorra no anodo.\nAssinale a opção que contém as afirmações CORRETAS.\nA ( ) Apenas I e II.\nC ( ) Apenas I e III.\nE ( ) Apenas III e IV.\nB ( ) Apenas I, II e IV.\nD ( ) Apenas II, III e IV."
+  },
+  {
+   "id": "ita-2024-f1-q060",
+   "prova_id": "ita-2024-f1",
+   "numero": 60,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2024,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2024",
+   "disciplina": "Química",
+   "assunto": "Estequiometria",
+   "topicos": [
+    "Estequiometria",
+    "Termoquímica",
+    "Ligações e geometria molecular"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "B",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2024-f1-e05"
+   ],
+   "segmentos": [
+    {
+     "pagina": 21,
+     "bbox": [
+      53.88,
+      326.86,
+      540.84,
+      414.94
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 21,
+    "bbox": [
+     56.7,
+     327.54,
+     124.14,
+     340.93
+    ]
+   },
+   "texto_ocr": "Questão 60. As energias de ligação do H2, do Cl2 e do HCl nas condições padrão e a 25 °C,\nem kJ mol1, são 434, 243 e 431, respectivamente. Com base nessas informações, assinale\na alternativa que apresenta a entalpia padrão de formação do HCl, em kJ mol1.\nA ( ) 185\nC ( ) 92,5.\nE ( ) 769,5.\nB ( ) 92,5.\nD ( ) 185.\n22"
+  }
+ ]
+}

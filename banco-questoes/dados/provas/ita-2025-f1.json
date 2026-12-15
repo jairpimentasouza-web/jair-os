@@ -1,0 +1,2405 @@
+{
+ "prova": {
+  "id": "ita-2025-f1",
+  "banca": "ITA",
+  "instituicao": "Instituto Tecnológico de Aeronáutica",
+  "segmento": "vestibular-militar",
+  "ano": 2025,
+  "fase": "1ª fase",
+  "cargo": null,
+  "url_prova": "https://www.vestibular.ita.br/provas/2025_fase1.pdf",
+  "url_gabarito": "https://www.vestibular.ita.br/provas/gabarito_2025.pdf",
+  "catalogo": "ita.yaml"
+ },
+ "fonte_sha256": "cd5c3fb869f4a4d77d2f36cc19df602f6ed109c341e45ed9a09c73cf75a86aa6",
+ "paginas": 28,
+ "processado_em": "2026-12-15T09:05:19+00:00",
+ "avisos": [],
+ "estimulos": [
+  {
+   "id": "ita-2025-f1-e01",
+   "tipo": "dados",
+   "titulo": "MATEMÁTICA",
+   "disciplina": "Matemática",
+   "alcance": null,
+   "segmentos": [
+    {
+     "pagina": 1,
+     "bbox": [
+      53.88,
+      57.46,
+      544.44,
+      243.34
+     ]
+    }
+   ],
+   "rotulo": null,
+   "texto_ocr": "MATEMÁTICA\nConvenções: Considere o sistema de coordenadas cartesiano, a menos que haja indica-\nção contrária. Os eixos horizontal e vertical são indicados respectivamente por Ox e Oy, e\no centro do sistema, por O.\nN = {1; 2; 3; : : : }\n: denota o conjunto dos números naturais.\nR\n: denota o conjunto dos números reais.\ni\n: denota a unidade imaginária, i2 = −1:\nAB\n: denota o segmento de reta de extremidades nos pontos A e B.\nAB\n: denota a reta que passa pelos pontos A e B.\nSeja z = a + 2i um número complexo, em que a ∈R é positivo. O valor de"
+  },
+  {
+   "id": "ita-2025-f1-e02",
+   "tipo": "dados",
+   "titulo": "FÍSICA",
+   "disciplina": "Física",
+   "alcance": null,
+   "segmentos": [
+    {
+     "pagina": 4,
+     "bbox": [
+      48.12,
+      55.26,
+      541.56,
+      175.62
+     ]
+    }
+   ],
+   "rotulo": null,
+   "texto_ocr": "FÍSICA\nQuando necessário, use os seguintes valores para as constantes:\nAceleração local da gravidade g = 10 m/s2.\nConstante de gravitação universal G = 6,7 ×10–11 N·m2/kg2.\nMassa da Terra MTerra = 6,0 ×1024 kg.\nConstante de Planck vezes a velocidade da luz hc = 1240 eV·nm.\nPermissividade elétrica no vácuo ε0 = 8,85 × 10–12 C2·N–1·m–2."
+  },
+  {
+   "id": "ita-2025-f1-e03",
+   "tipo": "dados",
+   "titulo": "QUÍMICA",
+   "disciplina": "Química",
+   "alcance": null,
+   "segmentos": [
+    {
+     "pagina": 9,
+     "bbox": [
+      53.88,
+      68.37,
+      541.56,
+      752.61
+     ]
+    }
+   ],
+   "rotulo": null,
+   "texto_ocr": "QUÍMICA\n________________________________________________________________________\nConstantes\nConstante de Avogadro (NA) = 6,02 × 1023 mol−1\nConstante de Faraday (F) = 9,65 × 104 Cmol−1 = 9,65 × 104 Asmol−1 = 9,65 × 104 JV−1mol−1\nCarga elementar = 1,60 × 10−19 C\nConstante dos gases (R) = 8,21 × 10−2 atmLK−1mol−1 = 8,31 JK−1mol−1 = 1,98 calK−1mol−1\nConstante de Planck (h) = 6,63 × 10−34 Js\nVelocidade da luz no vácuo = 3,0 × 108 ms−1\nNúmero de Euler (e) = 2,72\nDefinições\nPressão: 1 atm = 760 Torr = 1,01325 × 105 Nm−2 = 1,01325 bar\nEnergia: 1 J = 1 Nm = 1 kg m2s−2 = 6,24 × 1018 eV\nCondições normais de temperatura e pressão (CNTP): 0 °C e 1 atm\nCondições ambiente: 25 °C e 1 atm\nCondições padrão: 1 bar; concentração das soluções = 1 molL−1 (rigorosamente: atividade unitária\ndas espécies); sólido com estrutura cristalina mais estável nas condições de pressão e temperatura\nem questão.\n(s) = sólido. (ℓ) = líquido. (g) = gasoso. (aq) = aquoso. (conc) = concentrado. (ua) = unidades\narbitrárias. u.m.a. = unidade de massa atômica. [X] = concentração da espécie X em molL−1\nln X = 2,3 log X\nMassas Molares\nElemento\nNúmero\nMassa Molar\nElemento\nNúmero\nMassa Molar\nQuímico\nAtômico\n(gmol-1)\nQuímico\nAtômico\n(gmol-1)\nH\n1\n1,01\nMn\n25\n54,94\nC\n6\n12,01\nFe\n26\n55,85\nN\n7\n14,01\nAs\n33\n74,92\nO\n8\n16,00\nSe\n34\n78,97\nF\n9\n19,00\nBr\n35\n79,90\nNa\n11\n22,99\nSr\n38\n87,62\nMg\n12\n24,31\nNb\n41\n92,91\nP\n15\n30,97\nI\n53\n126,90\nS\n16\n32,06\nBa\n56\n137,33\nCℓ\n17\n35,45\nAu\n79\n196,97\nK\n19\n39,10\nHg\n80\n200,59\n10"
+  },
+  {
+   "id": "ita-2025-f1-e04",
+   "tipo": "texto",
+   "titulo": "Leia o texto a seguir para responderàs questões de 37 a 39.",
+   "disciplina": "Inglês",
+   "alcance": [
+    37,
+    39
+   ],
+   "segmentos": [
+    {
+     "pagina": 14,
+     "bbox": [
+      53.16,
+      107.54,
+      543.0,
+      441.02
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 14,
+    "bbox": [
+     56.69,
+     109.54,
+     398.7,
+     121.66
+    ]
+   },
+   "texto_ocr": "Leia o texto a seguir para responderàs questões de 37 a 39.\n“In recent years, no more than a week goes by without news of a cosmic discovery\nworthy of banner headlines. While media gatekeepers may have developed an interest in the\nuniverse, this rise in coverage likely comes from a genuine increase in the public’s appetite for\nscience. Evidence for this abounds, from hit television shows inspired or informed by science,\nto the success of science ﬁction ﬁlms starring marquee actors, and brought to the screens by\ncelebrated producers and directors. And lately, theatrical release biopics featuring important\nscientists have become a genre unto itself. Thereś also widespread interest around the\nworld in science festivals, science ﬁction conventions, and documentaries for television.\nThe highest grossing ﬁlm of all time is by a famous director who set his story on a planet\norbiting a distant star. And it features a famous actress who plays an astrobiologist. While\nmost branches of science have ascended in this era, the ﬁeld of astrophysics persistently\nrises to the top. I think I know why. At one time or another every one of us has looked up at\nnight sky and wondered: What does it all mean? How does it all work? And, what is my place\nin the universe? [. . . ]”\nFonte: TYSON, Neil DeGrasse. Astrophysics for people in a hurry. United States of America: W.\nW. Norton & Company, Inc., 2017."
+  },
+  {
+   "id": "ita-2025-f1-e05",
+   "tipo": "texto",
+   "titulo": "Leia o texto a seguir para responderàs questões de 40 a 42.",
+   "disciplina": "Inglês",
+   "alcance": [
+    40,
+    42
+   ],
+   "segmentos": [
+    {
+     "pagina": 15,
+     "bbox": [
+      53.16,
+      510.91,
+      543.0,
+      791.83
+     ]
+    },
+    {
+     "pagina": 16,
+     "bbox": [
+      53.16,
+      56.76,
+      543.0,
+      303.96
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 15,
+    "bbox": [
+     56.69,
+     512.91,
+     398.7,
+     525.03
+    ]
+   },
+   "texto_ocr": "Leia o texto a seguir para responderàs questões de 40 a 42.\nWhat links Sir Isaac Newton, alien solar systems, and a new multi-million dollar TV show ?\nThe answer is “the three-body problem”: a conundrum in astronomy and mathematics that\ndescribes why it’s often difﬁcult to predict the long-term trajectory of planets, moons and stars.\nSo, what exactly is the problem? And how did it end up becoming the title of a TV series?\nTo understand, you ﬁrst need to know a bit about the background to the TV show, and\nits premise. The story is based on Liu Cixin’s epic sci-ﬁtrilogy, the Remembrance of Earth’s\nPast, of which The Three-body Problem is the ﬁrst book. The original trilogy is characterised\nby the author’s attention to scientiﬁc detail. The adaptation is less so, but still crammed with\nscientiﬁc ideas.\nThe TV series focuses on the “Oxford Five”, who all studied under the same professor\nat the University of Oxford. Some have gone on to become scientists themselves (a post-\ndoctoral physics researcher, a founder and chief scientiﬁc ofﬁcer of a nano-tech company,\nand a theoretical physics academic), one has become a school physics teacher, while the\nﬁfth is now a snack-food entrepreneur. Scientiﬁc credentials abound.\nThe crux of the story is that an alien race – called the Trisolarans or San-Ti Ren\n– is headed to Earth to colonise it. Through intergalactic communication, these travellers\nattempt to intimidate human scientists into slowing down our rapid technological advancement,\nmaking Earth easier to conquer. But why are these aliens so hell-bent on taking over our\nplanet in the ﬁrst place? This is where the three-body problem comes in.\nBodies, in this context, is a scientiﬁc byword for planets, moons, suns or any other\nmassive astronomical object. The extraterrestrials’ home planet is situated in a solar system\nwith three suns, hence their name in the English translation of the book – the Trisolarans.\nThis three-sun system can be highly unstable, making conditions difﬁcult for life, hence the\ndesire to travel across the Universe in order to inhabit our relatively stable Solar System. We\nonly have one Sun, so Earth’s future is relatively predictable – at least for the next few million\nyears.\nFonte: YATES, kit. What is the three-body problem? The chaotic, cosmic mathematics behind the Netﬂix TV\nshow. BBC, 2024. Disponı́vel em: https://www.bbc.com/future/article/20240328-the-science-astronomy-and-\nmathematics-of-netﬂixs-3-body-problem-tv-show. Adaptado."
+  },
+  {
+   "id": "ita-2025-f1-e06",
+   "tipo": "texto",
+   "titulo": "Leia o texto a seguir para responderàs questões 43 e 44.",
+   "disciplina": "Inglês",
+   "alcance": [
+    43,
+    44
+   ],
+   "segmentos": [
+    {
+     "pagina": 17,
+     "bbox": [
+      53.16,
+      338.17,
+      543.0,
+      693.25
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 17,
+    "bbox": [
+     56.69,
+     340.17,
+     381.43,
+     352.29
+    ]
+   },
+   "texto_ocr": "Leia o texto a seguir para responderàs questões 43 e 44.\nThe early development of radar was driven primarily by military imperatives, and the\ntargets that were to be detected were mainly aircraft and ships. It was no surprise that echoes\nwere also received from terrain and from rainstorms, but the discovery, during World War\nII, that birds were often detectable was less expected. As the technology developed, and\nspecially after transmission at the shorter ‘microwave’ wavelengths became commonplace,\nechoes from insects were also identiﬁed. In the late 1940’s and the 1950’s, radar technology\nwas adapted rapidly to the needs of meteorologists, while ornithologists pioneered the use of\ndefence and air-trafﬁc control radars to study bird migration.\nRadar observations of insects, however, were relatively sparse until the early 1960’s,\nwhen radar meteorologists became rather intensely interested in a type of warm-weather echo\nthat appeared, puzzlingly from their perspective, when there was not a cloud in sight. Perhaps\nspurred by the meteorologists’ observations, entomologists began their own exploitation of\nthe technology in 1968, when a rather modest radar, built by G.W. Schaefer speciﬁcally for\ninsect observation and operated in West Africa just south of the Sahara, proved to be very\neffective.\nFonte: DRAKE, V.A. and REYNOLDS, D.R. Radar Entomology: Observing Insect Flight and Mi-\ngration. CAB Internacional, 2012."
+  },
+  {
+   "id": "ita-2025-f1-e07",
+   "tipo": "texto",
+   "titulo": "Leia o texto a seguir para responderàs questões de 45 a 48.",
+   "disciplina": "Inglês",
+   "alcance": [
+    45,
+    48
+   ],
+   "segmentos": [
+    {
+     "pagina": 18,
+     "bbox": [
+      53.88,
+      484.19,
+      543.0,
+      791.75
+     ]
+    },
+    {
+     "pagina": 19,
+     "bbox": [
+      53.16,
+      56.04,
+      543.0,
+      276.6
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 18,
+    "bbox": [
+     56.69,
+     486.19,
+     398.7,
+     498.31
+    ]
+   },
+   "texto_ocr": "Leia o texto a seguir para responderàs questões de 45 a 48.\nAs scientists explore AI-written text, journals hammer out policies\nMany ask authors to disclose use of ChatGPT and other generative artiﬁcial intelligence\n“It’s all we’ve been talking about since November,” says Patrick Franzen, publishing\ndirector for SPIE, the international society for optics and photonics. He’s referring to ChatGPT,\nthe artiﬁcial intelligence (AI) - powered chatbot unveiled that month. In response to a prompt,\nChatGPT can spin out ﬂuent and seemingly well-informed reports, essays — and scientiﬁc\nmanuscripts. Worried about the ethics and accuracy of such content, Franzen and managers\nat other journals are scrambling to protect the scholarly literature from a potential ﬂood of\nmanuscripts written in whole or part by computer programs.\nSome publishers have not yet formulated policies. Most of those that have avoid an\noutright ban on AI-generated text, but ask authors to disclose their use of the automated\ntools, as SPIE is likely to do. For now, editors and peer reviewers have few alternatives, as\nthey lack enforcement tools. No software so far can consistently detect the synthetic text the\nmajority of the time.[. . . ]\nIn some cases, the resulting text is indistinguishable from what people would write.\nFor example, researchers who read medical journal abstracts generated by ChatGPT failed\nto identify one-third of them as written by machine, according to a December 2022 preprint.\nAI developers are expected to create even more powerful versions, including ones trained\nspeciﬁ-cally on scientiﬁc literature - a prospect that has sent a shock wave through the\nscholarly publishing industry.\nSo far, scientists report playing around with ChatGPT to explore its capabilities,\nand a few have listed ChatGPT as a co-author on manuscripts. Publishing experts worry\nsuch limited use could morph into a spike of manuscripts containing substantial chunks of\nAI-written text.\nFonte: BRAINARD, Jeffrey. As scientists explore AI-written text, journals hammer out policies. Science, v. 379,\nn. 6634, p. 740-741, 22 fev.2023. Disponı́vel em https://www.science.org/content/article/scientists-explore-ai-\nwritten-text-journals-hammer-policies."
+  }
+ ],
+ "questoes": [
+  {
+   "id": "ita-2025-f1-q001",
+   "prova_id": "ita-2025-f1",
+   "numero": 1,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Matemática",
+   "assunto": "Geometria plana",
+   "topicos": [
+    "Geometria plana",
+    "Números complexos"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "B",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2025-f1-e01"
+   ],
+   "segmentos": [
+    {
+     "pagina": 1,
+     "bbox": [
+      53.88,
+      257.43,
+      541.56,
+      330.27
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 1,
+    "bbox": [
+     56.69,
+     259.43,
+     118.55,
+     271.38
+    ]
+   },
+   "texto_ocr": "Seja z = a + 2i um número complexo, em que a ∈R é positivo. O valor de\nQuestão 1.\na para que as representações de 1; z e z2 no plano de Argand-Gauss formem um triângulo\nde área 200 é\nA ( ) 14.\nB ( ) 15.\nC ( ) 16.\nD ( ) 17.\nE ( ) 18."
+  },
+  {
+   "id": "ita-2025-f1-q002",
+   "prova_id": "ita-2025-f1",
+   "numero": 2,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Matemática",
+   "assunto": "Geometria analítica",
+   "topicos": [
+    "Geometria analítica"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "E",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2025-f1-e01"
+   ],
+   "segmentos": [
+    {
+     "pagina": 1,
+     "bbox": [
+      53.88,
+      346.2,
+      537.96,
+      513.17
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 1,
+    "bbox": [
+     56.69,
+     348.21,
+     117.82,
+     360.16
+    ]
+   },
+   "texto_ocr": "Questão 2. Considere as aﬁrmações:\nI.\nExiste um poliedro formado por 3 faces triangulares e as demais faces quadrangulares.\nII. Existe um poliedro não convexo com 5 vértices, 9 arestas e 6 faces.\nIII. Existe um poliedro convexo com 7 vértices, 16 arestas e 11 faces.\nEstá(ão) correta(s):\nA ( ) I e II.\nC ( ) II e III.\nE ( ) apenas II.\nB ( ) I e III.\nD ( ) apenas III.\n«6 „\n«5\n„\nx + 1\nx −2"
+  },
+  {
+   "id": "ita-2025-f1-q003",
+   "prova_id": "ita-2025-f1",
+   "numero": 3,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Matemática",
+   "assunto": null,
+   "topicos": [],
+   "tipo": "multipla_escolha",
+   "gabarito": "C",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2025-f1-e01"
+   ],
+   "segmentos": [
+    {
+     "pagina": 1,
+     "bbox": [
+      53.88,
+      513.17,
+      496.2,
+      560.09
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 1,
+    "bbox": [
+     56.69,
+     515.18,
+     117.82,
+     527.14
+    ]
+   },
+   "texto_ocr": "Questão 3. O termo independente da expansão de\né\nx\nx\nA ( ) −18.\nB ( ) −12.\nC ( ) 0.\nD ( ) 12.\nE ( ) 18."
+  },
+  {
+   "id": "ita-2025-f1-q004",
+   "prova_id": "ita-2025-f1",
+   "numero": 4,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Matemática",
+   "assunto": "Conjuntos e funções",
+   "topicos": [
+    "Conjuntos e funções"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "D",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2025-f1-e01"
+   ],
+   "segmentos": [
+    {
+     "pagina": 1,
+     "bbox": [
+      53.88,
+      568.25,
+      541.56,
+      656.33
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 1,
+    "bbox": [
+     56.69,
+     570.97,
+     117.47,
+     582.93
+    ]
+   },
+   "texto_ocr": "Questão 4. Sejam f (x) e g(x) funções reais deﬁnidas para todo x ∈R. Se para todo x > 0\nvale a igualdade g(x2) = f (2x2 −x + 1), podemos aﬁrmar que\nA ( ) f não é sobrejetora.\nD ( ) g não é injetora.\nE ( ) f (a)̸ = g(a) para todo a > 0.\nB ( ) f não é injetora.\nC ( ) g não é sobrejetora."
+  },
+  {
+   "id": "ita-2025-f1-q005",
+   "prova_id": "ita-2025-f1",
+   "numero": 5,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Matemática",
+   "assunto": null,
+   "topicos": [],
+   "tipo": "multipla_escolha",
+   "gabarito": "D",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2025-f1-e01"
+   ],
+   "segmentos": [
+    {
+     "pagina": 2,
+     "bbox": [
+      53.88,
+      57.3,
+      468.84,
+      271.26
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 2,
+    "bbox": [
+     56.69,
+     59.46,
+     117.82,
+     71.41
+    ]
+   },
+   "texto_ocr": "Questão 5. Sejam (an)n∈N e (bn)n∈N duas sequências numéricas tais que\nn\nX\nak = bn+1 −b1 para todo n ∈N.\nSn =\nk=1\nConsidere as aﬁrmações abaixo:\nI.\nSe (bn)n∈N é uma PG, então (an)n∈N também é PG.\nII. Se (an)n∈N é uma PG, então (bn)n∈N também é PG.\nIII. Se (an)n∈N é uma PA, então (Sn)n∈N também é PA.\nEstá(ão) correta(s):\nA ( ) I e II.\nC ( ) I e III.\nE ( ) nenhuma.\nB ( ) II e III.\nD ( ) apenas I."
+  },
+  {
+   "id": "ita-2025-f1-q006",
+   "prova_id": "ita-2025-f1",
+   "numero": 6,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Matemática",
+   "assunto": "Conjuntos e funções",
+   "topicos": [
+    "Conjuntos e funções"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "B",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2025-f1-e01"
+   ],
+   "segmentos": [
+    {
+     "pagina": 2,
+     "bbox": [
+      53.88,
+      286.42,
+      459.48,
+      375.22
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 2,
+    "bbox": [
+     56.69,
+     289.15,
+     117.82,
+     301.1
+    ]
+   },
+   "texto_ocr": "Questão 6. O conjunto de todos os valores a ∈R para os quais a equação\n9x −(3a + 4)3x + 2a2 + 9a −5 = 0 tem duas soluções reais distintas é\nA ( )(6; ∞).\n„3\n«\nD ( ) R\\{6}.\nC ( )\n2; ∞\n\\{6}.\nE ( ) R.\n„1\n«\nB ( )\n2; ∞\n\\{6}."
+  },
+  {
+   "id": "ita-2025-f1-q007",
+   "prova_id": "ita-2025-f1",
+   "numero": 7,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Matemática",
+   "assunto": "Conjuntos e funções",
+   "topicos": [
+    "Conjuntos e funções"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "A",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2025-f1-e01"
+   ],
+   "segmentos": [
+    {
+     "pagina": 2,
+     "bbox": [
+      53.88,
+      388.03,
+      540.84,
+      531.43
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 2,
+    "bbox": [
+     56.69,
+     390.18,
+     117.82,
+     402.13
+    ]
+   },
+   "texto_ocr": "Questão 7. Sejam m; n e k números reais. Considere os sistemas abaixo:\n8\nx + y + z = 1\n8\nx + y + z = 1\n<\n<\nx + 2y −z = 2\nI :\nII :\nx + my + nz = 5\n2x + y + 4z = 1\nkx + y −z = 3m + 2n\n:\n:\nSabendo-se que os dois sistemas são equivalentes (isto é, possuem o mesmo conjunto\nsolução), o valor de k é\nA ( ) 1\nB ( ) 1\nC ( ) 1.\nD ( ) 2.\nE ( ) 3.\n3.\n2."
+  },
+  {
+   "id": "ita-2025-f1-q008",
+   "prova_id": "ita-2025-f1",
+   "numero": 8,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Matemática",
+   "assunto": "Trigonometria",
+   "topicos": [
+    "Trigonometria",
+    "Conjuntos e funções"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "E",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2025-f1-e01"
+   ],
+   "segmentos": [
+    {
+     "pagina": 2,
+     "bbox": [
+      53.88,
+      543.01,
+      541.56,
+      684.97
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 2,
+    "bbox": [
+     56.69,
+     545.02,
+     117.82,
+     556.97
+    ]
+   },
+   "texto_ocr": "Questão 8. Considere a função\ns\n2sen (2x) + 2sen (x) −2 cos(x) −1\nf (x) =\n:\n8(cos(2x) + 1)\nSeja I = (a; b) o intervalo de maior comprimento contido em [−ı; 2ı] tal que f (x) está\ndeﬁnida para todo x ∈I. O valor de a + b é\nB ( ) ı\nC ( ) 2ı\nD ( ) 5ı\nE ( ) 13ı\nA ( ) 0.\n3 .\n3 .\n6 .\n6 ."
+  },
+  {
+   "id": "ita-2025-f1-q009",
+   "prova_id": "ita-2025-f1",
+   "numero": 9,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Matemática",
+   "assunto": "Geometria plana",
+   "topicos": [
+    "Geometria plana",
+    "Geometria espacial",
+    "Geometria analítica"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": null,
+   "anulada": true,
+   "estimulos": [],
+   "dados": [
+    "ita-2025-f1-e01"
+   ],
+   "segmentos": [
+    {
+     "pagina": 3,
+     "bbox": [
+      53.88,
+      57.46,
+      541.56,
+      159.1
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 3,
+    "bbox": [
+     56.69,
+     59.46,
+     118.56,
+     71.41
+    ]
+   },
+   "texto_ocr": "Questão 9.\nDuas circunferências C1 e C2 de centros O1 e O2, respectivamente, têm raio\nigual a 5 cm e se interceptam nos pontos P e Q, determinando uma corda comum PQ de\ntamanho 6 cm. As interseções de cada circunferência com o segmento O1O2 determinam\nos pontos R em C1 e S em C2. O volume do sólido de revolução obtido pela rotação do\ntriângulo PO1R em torno da reta O1O2 é, em cm3, igual a\nA ( ) ı.\nB ( ) 3ı.\nC ( ) 4ı.\nD ( ) 6ı.\nE ( ) 9ı."
+  },
+  {
+   "id": "ita-2025-f1-q010",
+   "prova_id": "ita-2025-f1",
+   "numero": 10,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Matemática",
+   "assunto": "Polinômios e equações algébricas",
+   "topicos": [
+    "Polinômios e equações algébricas"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "D",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2025-f1-e01"
+   ],
+   "segmentos": [
+    {
+     "pagina": 3,
+     "bbox": [
+      53.88,
+      173.75,
+      528.6,
+      233.63
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 3,
+    "bbox": [
+     56.69,
+     177.13,
+     124.47,
+     189.08
+    ]
+   },
+   "texto_ocr": "Questão 10. Uma raiz comum aos polinômios p(x) = x5 −x3 + 12x −18 e\nq(x) = x4 −x3 + 5x −3 é\n√\n√\n√\n√\n√\n√\nA ( ) −1 +\n2i.\nB ( )\n2 +\n2i.\nC ( )\n2 + i.\nD ( ) 1 +\n2i.\nE ( ) −\n2 + i."
+  },
+  {
+   "id": "ita-2025-f1-q011",
+   "prova_id": "ita-2025-f1",
+   "numero": 11,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Matemática",
+   "assunto": "Geometria analítica",
+   "topicos": [
+    "Geometria analítica",
+    "Trigonometria",
+    "Geometria plana"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "A",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2025-f1-e01"
+   ],
+   "segmentos": [
+    {
+     "pagina": 3,
+     "bbox": [
+      53.88,
+      249.31,
+      541.56,
+      384.79
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 3,
+    "bbox": [
+     56.69,
+     251.46,
+     124.27,
+     263.42
+    ]
+   },
+   "texto_ocr": "Questão 11. Seja H uma hipérbole no plano cartesiano cujos focos são comuns aos focos\nda elipse E : x2\n4 + y 2 = 1. Seja P um ponto de intersecção de E e H no primeiro quadrante\ne O a origem do sistema cartesiano. Sabendo que OP forma um ângulo „ com o eixo hori-\n√\n3\nzontal Ox, com tan(„) =\n6 , a excentricidade de H é\n√\n√\n√\n√\n√\nA ( ) 2\n3\n6\nC ( ) 3\n3\nD ( ) 2\n6\nE ( ) 3\n3\n3 .\nB ( )\n2 .\n4 .\n3 .\n2 .\nUm número m ∈N, ao ser multiplicado por 16, resulta em um número com"
+  },
+  {
+   "id": "ita-2025-f1-q012",
+   "prova_id": "ita-2025-f1",
+   "numero": 12,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Matemática",
+   "assunto": null,
+   "topicos": [],
+   "tipo": "multipla_escolha",
+   "gabarito": "C",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2025-f1-e01"
+   ],
+   "segmentos": [
+    {
+     "pagina": 3,
+     "bbox": [
+      53.88,
+      396.96,
+      540.84,
+      556.2
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 3,
+    "bbox": [
+     56.69,
+     398.96,
+     124.98,
+     410.92
+    ]
+   },
+   "texto_ocr": "Um número m ∈N, ao ser multiplicado por 16, resulta em um número com\nQuestão 12.\n231 divisores inteiros positivos. Considere as aﬁrmações:\nI.\nm é um número par.\nII. m é um quadrado perfeito.\nIII. 16m tem 3 fatores primos distintos.\nÉ(São) VERDADEIRA(S):\nA ( ) apenas I.\nC ( ) I e II.\nE ( ) II e III.\nB ( ) apenas II.\nD ( ) I e III."
+  },
+  {
+   "id": "ita-2025-f1-q013",
+   "prova_id": "ita-2025-f1",
+   "numero": 13,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Física",
+   "assunto": "Cinemática",
+   "topicos": [
+    "Cinemática"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "B",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2025-f1-e02"
+   ],
+   "segmentos": [
+    {
+     "pagina": 4,
+     "bbox": [
+      53.88,
+      204.95,
+      541.56,
+      374.27
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 4,
+    "bbox": [
+     56.69,
+     207.02,
+     124.47,
+     219.14
+    ]
+   },
+   "texto_ocr": "Questão 13. Considere uma partı́cula cuja posiçãoé dada pela função horária\nq\nD2 + (V t – D)2,\nx(t) =\nem que V e D são constantes positivas, com unidades adequadas. Seja v(t) a velocidade\nmédia do móvel entre o instante inicial t0 = 0 s e um instante arbitrário t. Assinale a alter-\nnativa que contém a distância percorrida pela partı́cula desde o inı́cio do movimento até o\ninstante no qual v(t) = 0 m/s.\n√\n√\n√\nA ( ) (\n2 – 1)D\nC ( )\n2D\nE ( ) 2\n2D\n√\nB ( ) 2(\n2 – 1)D\nD ( ) 2D"
+  },
+  {
+   "id": "ita-2025-f1-q014",
+   "prova_id": "ita-2025-f1",
+   "numero": 14,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Física",
+   "assunto": "Cinemática",
+   "topicos": [
+    "Cinemática",
+    "Dinâmica e leis de Newton",
+    "Trabalho, energia e momento"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "A",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2025-f1-e02"
+   ],
+   "segmentos": [
+    {
+     "pagina": 4,
+     "bbox": [
+      53.88,
+      392.72,
+      540.84,
+      674.36
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 4,
+    "bbox": [
+     56.69,
+     394.72,
+     127.06,
+     406.84
+    ]
+   },
+   "texto_ocr": "Questão 14.\nUm carrinho realiza um per-\ncurso sobre um trilho em um plano vertical,\ncomo mostra a ﬁgura ao lado. Partindo do re-\npouso no ponto A, ele percorre uma distância\nℓaté o ponto B com aceleração constante a0.\nAo chegar ao ponto B, segue uma trajetória\ncircular de raio R sob a ação da aceleração\ngravitacional até o ponto C. Então, passa a\nexecutar um movimento retilı́neo uniforme. Ao\nchegar ao ponto D, realiza uma colisão perfei-\ntamente inelástica com um outro carrinho de\nmesma massa.\nDesconsiderando efeitos de forças de atrito, assinale a alternativa que corresponde ao\nmódulo da velocidade do carrinho após o choque.\nA ( ) 1\np\np\np\nC ( )\na0ℓ+ 2gR\nE ( )\n2(a0ℓ+ 2gR)\n2a0ℓ+ 4gR\n2\nr\n1\nD ( ) 1\nB ( )\n2(a0ℓ+ gR)\np\na0ℓ+ 2gR\n2"
+  },
+  {
+   "id": "ita-2025-f1-q015",
+   "prova_id": "ita-2025-f1",
+   "numero": 15,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Física",
+   "assunto": "Gravitação",
+   "topicos": [
+    "Gravitação"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "B",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2025-f1-e02"
+   ],
+   "segmentos": [
+    {
+     "pagina": 5,
+     "bbox": [
+      53.88,
+      57.22,
+      541.56,
+      179.02
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 5,
+    "bbox": [
+     56.69,
+     59.29,
+     125.83,
+     71.41
+    ]
+   },
+   "texto_ocr": "Questão 15. Um explorador em um planeta exótico, circundado por um satélite natural,\nobserva que o intervalo de tempo entre as fases cheia e nova de seu satéliteé de 58 dias\nterrestres. Sabe-se que a massa desse planetaé igualà massa da Terra e muito maior que\na massa de seu satélite.\nAssinale a alternativa que contém a estimativa correta da distância entre o planeta exótico\ne seu satélite.\nA ( ) 8 × 108 m\nB ( ) 1 × 109 m\nC ( ) 2 × 109 m\nD ( ) 4 × 109 m\nE ( ) 6 × 109 m"
+  },
+  {
+   "id": "ita-2025-f1-q016",
+   "prova_id": "ita-2025-f1",
+   "numero": 16,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Física",
+   "assunto": "Ondulatória e acústica",
+   "topicos": [
+    "Ondulatória e acústica"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "D",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2025-f1-e02"
+   ],
+   "segmentos": [
+    {
+     "pagina": 5,
+     "bbox": [
+      53.88,
+      187.93,
+      543.0,
+      368.77
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 5,
+    "bbox": [
+     56.69,
+     189.99,
+     125.3,
+     202.11
+    ]
+   },
+   "texto_ocr": "Questão 16. Considere três osciladores massa-mola independentes (1, 2 e 3) de massa\nm e constantes elásticas k1, k2 e k3, respectivamente. O tempo que o sistema massa-\nmola 1 leva para completar uma oscilaçãoé igual ao tempo que o sistema massa-mola 2\nleva para completar duas oscilações e ao tempo que o sistema massa-mola 3 leva para\ncompletar três oscilações. Agora considere um sistema composto por essas mesmas três\nmolas acopladas em série e colocadas para oscilar junto a um objeto de massa 4m.\nAssinale a alternativa que contém o valor numérico mais próximo da razão entre a frequência\ndo sistema massa-mola 1 e a frequência do sistema massa-mola em série.\nA ( ) 7,5\nC ( ) 2,7\nE ( ) 1,0\nB ( ) 3,8\nD ( ) 2,3"
+  },
+  {
+   "id": "ita-2025-f1-q017",
+   "prova_id": "ita-2025-f1",
+   "numero": 17,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Física",
+   "assunto": "Dinâmica e leis de Newton",
+   "topicos": [
+    "Dinâmica e leis de Newton"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "B",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2025-f1-e02"
+   ],
+   "segmentos": [
+    {
+     "pagina": 5,
+     "bbox": [
+      53.88,
+      377.59,
+      541.56,
+      811.87
+     ],
+     "mascaras": [
+      [
+       293.59,
+       798.44,
+       301.68,
+       811.4
+      ]
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 5,
+    "bbox": [
+     56.69,
+     379.66,
+     125.05,
+     391.78
+    ]
+   },
+   "texto_ocr": "Questão 17. Uma barra homogênea e ﬁna de seção reta circular A e comprimento L tem\numa de suas extremidades ﬁxas a uma articulação, podendo girar sem atrito. As ﬁguras\nabaixo mostram duas situações nas quais a barra se encontra em equilı́brio estático. No\nprimeiro caso, a barra está parcialmente mergulhada em uma cuba preenchida com um\nlı́quido, de forma que 25% de seu comprimento ﬁcam submersos, conforme a ﬁgura (a).\nNo segundo caso, um objeto pontual, com 50% da massa da barra, está ﬁxado em sua\nextremidade livre, como ilustra a ﬁgura (b).\nAssinale a alternativa correspondente ao novo comprimento submerso da barra na situação\nexposta na ﬁgura (b).\n√\n!\nC ( ) 1\nE ( ) 3\n2\n2L\n4L\nA ( ) L\n1 –\n2\n√\n!\n2\nD ( ) 3\nB ( ) L\n1 –\n4\n8L\n6"
+  },
+  {
+   "id": "ita-2025-f1-q018",
+   "prova_id": "ita-2025-f1",
+   "numero": 18,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Física",
+   "assunto": "Termologia e termodinâmica",
+   "topicos": [
+    "Termologia e termodinâmica",
+    "Física moderna",
+    "Estática e hidrostática"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": null,
+   "anulada": true,
+   "estimulos": [],
+   "dados": [
+    "ita-2025-f1-e02"
+   ],
+   "segmentos": [
+    {
+     "pagina": 6,
+     "bbox": [
+      53.88,
+      57.22,
+      541.56,
+      445.42
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 6,
+    "bbox": [
+     56.69,
+     59.29,
+     126.18,
+     71.41
+    ]
+   },
+   "texto_ocr": "Questão 18. Um recipiente de paredes diatérmicasé dividido ao meio por umêmbolo\ndeárea A. O lado esquerdo doêmboloé conectado ao recipiente por uma mola ideal de\nconstante elástica k, em uma região onde há vácuo. No lado direito doêmbolo, há um gás\nideal a uma pressão inicial P0. Então, uma quantidade Q de caloré transferida a esse gás\npor um processo reversı́vel e isotérmico.\nk\nAssinale a alternativa que fornece a diferença entre o comprimento natural da mola e o seu\ncomprimento ao ﬁnal do processo descrito.\nr\ns\n2Q\n2\nQ\nP0A\nA ( )\nD ( )\nk +\nk\nk\nr\n2Q\n+ P0A\nB ( )\ns\n2\nk\nk\n2Q\nP0A\nE ( )\n+\nk\nk\nr\n2k + P0A\nQ\nC ( )\nk"
+  },
+  {
+   "id": "ita-2025-f1-q019",
+   "prova_id": "ita-2025-f1",
+   "numero": 19,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Física",
+   "assunto": "Trabalho, energia e momento",
+   "topicos": [
+    "Trabalho, energia e momento",
+    "Ondulatória e acústica",
+    "Dinâmica e leis de Newton"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "C",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2025-f1-e02"
+   ],
+   "segmentos": [
+    {
+     "pagina": 6,
+     "bbox": [
+      53.88,
+      454.91,
+      535.8,
+      785.51
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 6,
+    "bbox": [
+     56.69,
+     456.97,
+     123.99,
+     469.09
+    ]
+   },
+   "texto_ocr": "Questão 19. O estetoscópioé um instrumento ampla-\nmente utilizado por proﬁssionais de saúde para aus-\ncultar sons internos do corpo humano, como batimen-\ntos cardı́acos e ﬂuxo sanguı́neo. Considere o modelo\nsimpliﬁcado de um estetoscópio, ilustrado na ﬁgura,\ncomposto de um cone truncado de bases circulares,\ncuja base maior possui raio R1, e a base menor, raio\nR2. Nos cilindros, perfeitamente conectados em cada\nbase, há pistões ﬁnos e rı́gidos de massa desprezı́vel,\nque podem se mover para cima e para baixo sem\natrito. Considere que a onda sonora atinge toda a su-\nperfı́cie do pistão maior e que sua energiaé transfe-\nrida integralmente para o pistão menor.\nAssinale\na\nalternativa\nque\ncorresponde\nà\nampliﬁcação,\nem dB, em função dos raios das\nextremidades do estetoscópio.\nR1\nR1\nR1\nA ( ) 2 log\nC ( ) 20 log\nE ( ) 80 log\nR2\nR2\nR2\nR1\nR1\nB ( ) 4 log\nD ( ) 40 log\nR2\nR2"
+  },
+  {
+   "id": "ita-2025-f1-q020",
+   "prova_id": "ita-2025-f1",
+   "numero": 20,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Física",
+   "assunto": "Óptica",
+   "topicos": [
+    "Óptica",
+    "Ondulatória e acústica",
+    "Física moderna"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "D",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2025-f1-e02"
+   ],
+   "segmentos": [
+    {
+     "pagina": 7,
+     "bbox": [
+      53.88,
+      57.22,
+      541.56,
+      322.3
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 7,
+    "bbox": [
+     56.69,
+     59.29,
+     124.98,
+     71.41
+    ]
+   },
+   "texto_ocr": "Questão 20. O arco-ı́risé um fenômeno meteorológico de grande beleza e com profundo\nsimbolismo para diferentes culturas. Sua explicação fı́sica foi debatida desde a antigui-\ndade até o inı́cio da idade moderna. A respeito desse fenômeno, são feitas as seguintes\naﬁrmações:\nI. Cada componente de comprimento de onda da luz do Sol que incide sobre uma\ngotı́cula deágua suspensa na atmosfera emerge com o mesmoângulo de espalha-\nmento.\nII. Para a formação do arco-ı́ris, são necessárias tanto a ocorrência de refração quanto\na de reﬂexão da luz.\nIII. O efeito visual do arco-ı́risé resultado de a luz do Sol ser policromática e de aágua\nser um meio dispersivo na faixa do espectro eletromagnético visı́vel.\nEstá(ão) correta(s):\nA ( ) apenas I.\nC ( ) apenas I e III.\nE ( ) I, II e III.\nB ( ) apenas I e II.\nD ( ) apenas II e III."
+  },
+  {
+   "id": "ita-2025-f1-q021",
+   "prova_id": "ita-2025-f1",
+   "numero": 21,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Física",
+   "assunto": "Estática e hidrostática",
+   "topicos": [
+    "Estática e hidrostática",
+    "Trabalho, energia e momento"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "A",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2025-f1-e02"
+   ],
+   "segmentos": [
+    {
+     "pagina": 7,
+     "bbox": [
+      53.88,
+      331.5,
+      537.96,
+      778.02
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 7,
+    "bbox": [
+     56.69,
+     333.5,
+     130.32,
+     345.62
+    ]
+   },
+   "texto_ocr": "Questão 21.\nConsidere um tanque cúbico\nmetálico de lado L + a (L ≫a), aberto no topo,\npreenchido comágua eóleo. O tanque contém,\nno seu interior, um cubo metálico de lado L, com\n5 de seus lados totalmente submersos e o ou-\ntro emerso na superfı́cie, centralizado com a face\naberta do tanque.\nUma diferença de potencial\nde Vé estabelecida entre o cubo e o tanque,\nde forma que o sistema atue como um capaci-\ntor.\nA vista frontal do sistema encontra-se ilus-\ntrada na ﬁgura ao lado. Sabe-se que oóleo possui\numa densidade de do = 0,90 g/cm3 e constante\ndielétrica κo, que aágua tem uma densidade igual\na da = 1,0 g/cm3 e constante dielétrica κa e que a\ndensidade do cuboé dc = 0,92 g/cm3.\nDesconsiderando efeitos de borda, assinale a al-\nternativa que fornece a capacitância do sistema.\nA ( ) ε0L2\n(6,4κo + 2,6κa)\na\nB ( ) ε0L2\n(6,4κo + 1,6κa)\na\nC ( ) ε0L2\n(3,2κo + 0,8κa)\na\nD ( ) ε0L2\n(3,2κo + 1,8κa)\na\nE ( ) ε0L2\n(1,6κo + 6,4κa)\na"
+  },
+  {
+   "id": "ita-2025-f1-q022",
+   "prova_id": "ita-2025-f1",
+   "numero": 22,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Física",
+   "assunto": "Eletrodinâmica",
+   "topicos": [
+    "Eletrodinâmica"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "B",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2025-f1-e02"
+   ],
+   "segmentos": [
+    {
+     "pagina": 8,
+     "bbox": [
+      53.88,
+      57.22,
+      541.56,
+      431.74
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 8,
+    "bbox": [
+     56.69,
+     59.29,
+     125.1,
+     71.41
+    ]
+   },
+   "texto_ocr": "Questão 22. Com o intuito de medir a resistência elétrica de um resistor Rx, foi montado\no circuito mostrado na ﬁgura. Nesse circuito, sabe-se que os resistores R1 e R3 possuem\nresistências de 20 Ωe 30 Ω, respectivamente, e que R2é um reostato cuja resistência pode\nvariar de 0 a 100 Ω. Foi feito um experimento em que,à medida que a resistência R2 era\nvariada, a voltagem entre os pontos C e B era medida por um voltı́metro V. Os resultados\ndas medições estão apresentados no gráﬁco.\nSabendo que a tensão da fonteé contı́nua e possui um valor de 12,0 V, assinale a alternativa\nque corresponde ao valor aproximado da resistência elétrica Rx.\nA ( ) 4 Ω\nC ( ) 12 Ω\nE ( ) 50 Ω\nB ( ) 10 Ω\nD ( ) 20 Ω"
+  },
+  {
+   "id": "ita-2025-f1-q023",
+   "prova_id": "ita-2025-f1",
+   "numero": 23,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Física",
+   "assunto": "Eletrodinâmica",
+   "topicos": [
+    "Eletrodinâmica",
+    "Magnetismo e indução"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "C",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2025-f1-e02"
+   ],
+   "segmentos": [
+    {
+     "pagina": 8,
+     "bbox": [
+      53.88,
+      443.86,
+      540.84,
+      576.58
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 8,
+    "bbox": [
+     56.69,
+     448.39,
+     125.24,
+     460.52
+    ]
+   },
+   "texto_ocr": "Questão 23. Um campo magnético diminui ao longo do tempo a uma taxa ﬁxa de (20î –\n10ĵ+12k̂) T/s. Considere uma circunferência feita com material cuja resistência por unidade\nde comprimento vale 3 Ω/m e que passa pela origem e pelos pontos (4 m, 0 m, 0 m) e (2 m,\n2 m, 0 m).\nAssinale a alternativa que corresponde ao valor da corrente que ﬂui pela circunferência.\nA ( ) 2,0 A\nC ( ) 4,0 A\nE ( ) 8,5 A\nB ( ) 3,3 A\nD ( ) 6,7 A"
+  },
+  {
+   "id": "ita-2025-f1-q024",
+   "prova_id": "ita-2025-f1",
+   "numero": 24,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Física",
+   "assunto": "Ondulatória e acústica",
+   "topicos": [
+    "Ondulatória e acústica",
+    "Física moderna",
+    "Termologia e termodinâmica"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "E",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2025-f1-e02"
+   ],
+   "segmentos": [
+    {
+     "pagina": 8,
+     "bbox": [
+      53.88,
+      599.94,
+      541.56,
+      787.98
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 8,
+    "bbox": [
+     56.69,
+     602.01,
+     126.26,
+     614.13
+    ]
+   },
+   "texto_ocr": "Questão 24. O efeito Raman ocorre quando há o espalhamento inelástico da luz pela\nmatéria, de forma que o fóton espalhado contém um pequeno decremento ou incremento\nde um quantum de energia relacionado a transições entre modos vibracionais na matéria.\nEm um experimento realizado a temperatura ambiente, um fóton incidente de comprimento\nde onda de 620 nmé espalhado por um cristal, resultando em um fóton espalhado com\ncomprimento de onda de 590 nm. Suponha que esse mesmo cristal, submetidoà mesma\nradiação incidente, seja mantido a uma temperatura próxima ao zero absoluto, de tal forma\nque somente um modo vibracional esteja envolvido no espalhamento inelástico.\nAssinale a alternativa que corresponde ao comprimento de onda do fóton espalhado.\nA ( ) 565 nm\nC ( ) 602 nm\nE ( ) 653 nm\nB ( ) 590 nm\nD ( ) 640 nm"
+  },
+  {
+   "id": "ita-2025-f1-q025",
+   "prova_id": "ita-2025-f1",
+   "numero": 25,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Química",
+   "assunto": null,
+   "topicos": [],
+   "tipo": "multipla_escolha",
+   "gabarito": "B",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2025-f1-e03"
+   ],
+   "segmentos": [
+    {
+     "pagina": 10,
+     "bbox": [
+      53.88,
+      56.73,
+      541.56,
+      254.25
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 10,
+    "bbox": [
+     56.64,
+     55.25,
+     124.8,
+     72.43
+    ]
+   },
+   "texto_ocr": "Questão 25. São feitas as seguintes afirmações sobre processos de combustão:\nI.\nA velocidade de propagação da chama é a velocidade com que a frente de chama se\nmove através de uma mistura reagente.\nII.\nUm combustível pode gerar uma chama azul ou amarela, sendo esta última a de maior\nenergia.\nIII.\nA detonação é um tipo de combustão que ocorre à alta pressão e temperatura, em\nque a onda de choque se propaga em velocidade supersônica.\nIV.\nReações de combustão não sofrem efeitos catalíticos.\nEstão CORRETAS\nA ( ) apenas I e II.\nC ( ) apenas II e III.\nE ( ) apenas III e IV.\nB ( ) apenas I e III. D ( ) apenas II e IV."
+  },
+  {
+   "id": "ita-2025-f1-q026",
+   "prova_id": "ita-2025-f1",
+   "numero": 26,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Química",
+   "assunto": null,
+   "topicos": [],
+   "tipo": "multipla_escolha",
+   "gabarito": "A",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2025-f1-e03"
+   ],
+   "segmentos": [
+    {
+     "pagina": 10,
+     "bbox": [
+      53.88,
+      263.75,
+      541.56,
+      522.47
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 10,
+    "bbox": [
+     56.64,
+     262.27,
+     124.44,
+     279.45
+    ]
+   },
+   "texto_ocr": "Questão 26. Considere a seguinte equação química que representa a reação do composto\nC8H16:\n(1) KMnO4 conc., H2O, OH−, calor\n(2) H+\nC8H16\n→ CH3(CH2)3COOH + Y.\nSão feitas as seguintes afirmações a respeito da reação:\nI.\nO produto Y é, majoritariamente, o propanal.\nII.\nO alqueno reagente pode ser o cis-oct-3-eno.\nIII.\nO alqueno reagente pode ser o trans-oct-3-eno.\nIV.\nA reação, nas condições mencionadas, é de oxidação, portanto leva à formação\nmajoritária de compostos oxidados.\nAssinale a opção que contém a(s) afirmação(ões) ERRADA(S).\nA ( ) Apenas I.\nC ( ) Apenas I, III e IV.\nE ( ) Apenas III e IV.\nB ( ) Apenas I e II.\nD ( ) Apenas II e IV."
+  },
+  {
+   "id": "ita-2025-f1-q027",
+   "prova_id": "ita-2025-f1",
+   "numero": 27,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Química",
+   "assunto": "Atomística e tabela periódica",
+   "topicos": [
+    "Atomística e tabela periódica",
+    "Gases"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "B",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2025-f1-e03"
+   ],
+   "segmentos": [
+    {
+     "pagina": 10,
+     "bbox": [
+      53.16,
+      532.48,
+      541.56,
+      730.0
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 10,
+    "bbox": [
+     56.64,
+     531.0,
+     124.8,
+     548.18
+    ]
+   },
+   "texto_ocr": "Questão 27. Considere as seguintes afirmações relacionadas a propriedades periódicas:\nI.\nOs gases nobres não possuem tendência em receber elétrons, porque qualquer\nelétron adicionado deve ocupar um orbital exterior a uma camada completa e distante\ndo núcleo.\nII.\nO raio iônico do As3− é menor que do Se2−.\nIII.\nA primeira energia de ionização do P é menor que a primeira energia de ionização do\nS.\nIV.\nO raio atômico do Na é maior que o raio atômico do Mg.\nAssinale a opção que contém a(s) afirmação(ões) CORRETA(S).\nA ( ) Apenas I, II e IV.\nC ( ) Apenas II e III.\nE ( ) Todas.\nB ( ) Apenas I e IV.\nD ( ) Apenas III.\n11"
+  },
+  {
+   "id": "ita-2025-f1-q028",
+   "prova_id": "ita-2025-f1",
+   "numero": 28,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Química",
+   "assunto": null,
+   "topicos": [],
+   "tipo": "multipla_escolha",
+   "gabarito": "C",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2025-f1-e03"
+   ],
+   "segmentos": [
+    {
+     "pagina": 11,
+     "bbox": [
+      53.88,
+      56.73,
+      540.84,
+      157.05
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 11,
+    "bbox": [
+     56.64,
+     55.25,
+     124.92,
+     72.43
+    ]
+   },
+   "texto_ocr": "Questão 28. O volume de 400 mL de ar foi recolhido em um recipiente hermético, a bordo\nde um avião em voo, à pressão interna de 0,8 atm e 30 °C. Após o pouso, o ar foi transferido\npara um instrumento de medição em solo em condições ambiente. Assinale a alternativa\nque apresenta aproximadamente o volume de ar, em mL, medido pelo instrumento em solo.\nA ( ) 267.\nC ( ) 315.\nE ( ) 492.\nB ( ) 300.\nD ( ) 325."
+  },
+  {
+   "id": "ita-2025-f1-q029",
+   "prova_id": "ita-2025-f1",
+   "numero": 29,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Química",
+   "assunto": "Equilíbrio químico",
+   "topicos": [
+    "Equilíbrio químico",
+    "Soluções e propriedades coligativas",
+    "Estequiometria"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "B",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2025-f1-e03"
+   ],
+   "segmentos": [
+    {
+     "pagina": 11,
+     "bbox": [
+      53.88,
+      167.15,
+      541.56,
+      505.07
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 11,
+    "bbox": [
+     56.64,
+     165.67,
+     126.12,
+     182.85
+    ]
+   },
+   "texto_ocr": "Questão 29. Para quantificar o ácido ascórbico (C6H8O6) em uma amostra de alimento,\nforam adicionados 100 mL de uma solução aquosa 0,005 mol·L-1 em I2. Após a reação\ncompleta do ácido ascórbico, o I2 remanescente foi titulado com uma solução aquosa\n0,005 mol·L-1 em Na2S2O3, sendo utilizados 20 mL dessa solução até o ponto de\nequivalência.\nC6H8O6(aq) + I2(aq) → 2H+(aq) + 2I−(aq) + C6H6O6(aq)\nI2(aq) + 2S2O3\n2−(aq) → 2I−(aq) + S4O6\n2−(aq)\nConsidere as seguintes afirmações sobre a reação:\nI.\nEntre I2 e o ácido ascórbico, há uma reação de oxirredução, em que o ácido ascórbico\nage como agente redutor, e o I2, como agente oxidante.\nII.\nA quantidade de ácido ascórbico presente na amostra é de aproximadamente 0,08 g.\nIII.\nApós a titulação de neutralização do ácido ascórbico (pKa1 = 4,17) com I2, no ponto\nde equivalência, o pH da solução resultante é maior que 7,0.\nIV.\nO I2 pode ser substituído por Br2 como titulante no processo de quantificação do ácido\nascórbico por titulação.\nCom base nas afirmações acima, estão CORRETAS\nA ( ) apenas I e II. C ( ) apenas I e III. E ( ) todas.\nB ( ) apenas I, II e IV. D ( ) apenas III e IV."
+  },
+  {
+   "id": "ita-2025-f1-q030",
+   "prova_id": "ita-2025-f1",
+   "numero": 30,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Química",
+   "assunto": "Estequiometria",
+   "topicos": [
+    "Estequiometria"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "D",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2025-f1-e03"
+   ],
+   "segmentos": [
+    {
+     "pagina": 11,
+     "bbox": [
+      53.88,
+      515.68,
+      540.84,
+      715.36
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 11,
+    "bbox": [
+     56.64,
+     514.2,
+     124.8,
+     531.38
+    ]
+   },
+   "texto_ocr": "Questão 30. Considere a seguinte reação química não balanceada de obtenção do ferro:\nFe2O3(s) + C(s) → Fe(s) + CO2(g).\nSão fornecidos os seguintes dados termodinâmicos:\nfH⦵(CO2) = −393,5 kJmol-1\nfH⦵(Fe2O3) = −824,2 kJmol-1\nSm⦵(CO2) = 213,7 JK−1 mol−1\nSm⦵(Fe2O3) = 87,4 JK−1mol−1\nSm⦵(C) = 5,7 JK−1mol−1\nSm⦵(Fe) = 27,3 JK−1mol−1\nAssinale a opção que apresenta a temperatura mínima, em oC, para que essa reação seja\nespontânea.\nA ( ) 541,8.\nC ( ) 560,8.\nE ( ) 585,8.\nB ( ) 554,8.\nD ( ) 564,8.\n12"
+  },
+  {
+   "id": "ita-2025-f1-q031",
+   "prova_id": "ita-2025-f1",
+   "numero": 31,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Química",
+   "assunto": "Cinética química",
+   "topicos": [
+    "Cinética química",
+    "Estequiometria"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "B",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2025-f1-e03"
+   ],
+   "segmentos": [
+    {
+     "pagina": 12,
+     "bbox": [
+      53.88,
+      56.73,
+      540.84,
+      173.61
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 12,
+    "bbox": [
+     56.64,
+     55.25,
+     125.28,
+     72.43
+    ]
+   },
+   "texto_ocr": "Questão 31. Uma determinada reação química “A” tem a mesma ordem e o mesmo fator\npré-exponencial (k0) do que uma reação química “B”. Considerando que a energia de\nativação da reação “A” é 8,31 kJmol-1 maior do que a energia de ativação da reação “B”,\nassinale a alternativa que apresenta a relação entre as constantes de velocidade dessas\nreações a 227 ºC.\nA ( ) KA = e−0,002KB.\nC ( ) KA = e−20KB.\nE ( ) KA = e+20KB.\nB ( ) KA = e−2KB.\nD ( ) KA = e+0,002KB."
+  },
+  {
+   "id": "ita-2025-f1-q032",
+   "prova_id": "ita-2025-f1",
+   "numero": 32,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Química",
+   "assunto": "Estequiometria",
+   "topicos": [
+    "Estequiometria",
+    "Atomística e tabela periódica"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "A",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2025-f1-e03"
+   ],
+   "segmentos": [
+    {
+     "pagina": 12,
+     "bbox": [
+      53.88,
+      183.71,
+      541.56,
+      304.91
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 12,
+    "bbox": [
+     56.64,
+     182.23,
+     124.8,
+     199.41
+    ]
+   },
+   "texto_ocr": "Questão 32. Considere que dois átomos de Cℓ da molécula PCℓ5 são substituídos por dois\nátomos de F. Considerando todas as possibilidades de substituição, sejam elas\ndistinguíveis ou indistinguíveis, assinale a alternativa que apresenta a proporção do número\nde possibilidades de moléculas apolares e polares, respectivamente, em relação ao total.\n1\n9\n3\n7\n5\n5\nA ( )\n10 e\n10 .\nC ( )\n10 e\n10 .\nE ( )\n10 e\n10 .\n2\n8\n4\n6\nB ( )\n10 e\n10 .\nD ( )\n10 e\n10 ."
+  },
+  {
+   "id": "ita-2025-f1-q033",
+   "prova_id": "ita-2025-f1",
+   "numero": 33,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Química",
+   "assunto": "Soluções e propriedades coligativas",
+   "topicos": [
+    "Soluções e propriedades coligativas"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "C",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2025-f1-e03"
+   ],
+   "segmentos": [
+    {
+     "pagina": 12,
+     "bbox": [
+      53.88,
+      322.7,
+      540.84,
+      602.3
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 12,
+    "bbox": [
+     56.64,
+     321.22,
+     126.96,
+     338.4
+    ]
+   },
+   "texto_ocr": "Questão 33. Um dos procedimentos mais utilizados para purificação de alguns sais é\ndescrito abaixo:\nI.\nlavagem com água gelada;\nII.\nadição de uma certa quantidade de água para a obtenção de uma solução saturada à\nalta temperatura e aquecimento dessa mistura até total dissolução do sal;\nIII.\nfiltração a quente;\nIV.\nresfriamento controlado da solução sob agitação.\nA respeito do procedimento descrito, assinale a opção que contém a afirmação ERRADA.\nA ( ) A lavagem com água gelada é realizada para remover as impurezas solúveis em\nágua, evitando maiores perdas do sal.\nB ( ) A curva de solubilidade do sal em água é fundamental para determinação da\ntemperatura de aquecimento da mistura.\nC ( ) A filtração a quente é realizada para remoção das impurezas solúveis em água,\nevitando perdas do sal.\nD ( ) O controle da temperatura de resfriamento e o grau de agitação da solução\ndeterminam o formato e a granulometria dos cristais.\nE ( ) O processo apresentado pode ser utilizado na recristalização de sais.\n13"
+  },
+  {
+   "id": "ita-2025-f1-q034",
+   "prova_id": "ita-2025-f1",
+   "numero": 34,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Química",
+   "assunto": "Termoquímica",
+   "topicos": [
+    "Termoquímica",
+    "Soluções e propriedades coligativas",
+    "Gases"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "D",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2025-f1-e03"
+   ],
+   "segmentos": [
+    {
+     "pagina": 13,
+     "bbox": [
+      53.88,
+      56.73,
+      541.56,
+      236.97
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 13,
+    "bbox": [
+     56.64,
+     55.25,
+     128.76,
+     72.43
+    ]
+   },
+   "texto_ocr": "Questão 34. Assinale a opção que apresenta a afirmação ERRADA a respeito de\nprocessos termodinâmicos.\nA ( ) A variação de energia interna de um processo de expansão isotérmica de um gás\nideal é igual a zero.\nB ( ) A variação de energia de Gibbs é menor do que zero em um processo de precipitação\nde uma substância a partir de uma solução supersaturada.\nC ( ) A variação de entalpia de um processo de compressão isobárica é igual ao calor\ntrocado.\nD ( ) A variação de entropia de fusão de uma substância independe da temperatura à\npressão constante.\nE ( ) A variação de entropia da vizinhança é igual a zero em um processo de expansão\nadiabática."
+  },
+  {
+   "id": "ita-2025-f1-q035",
+   "prova_id": "ita-2025-f1",
+   "numero": 35,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Química",
+   "assunto": "Química orgânica",
+   "topicos": [
+    "Química orgânica",
+    "Equilíbrio químico",
+    "Atomística e tabela periódica"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "E",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2025-f1-e03"
+   ],
+   "segmentos": [
+    {
+     "pagina": 13,
+     "bbox": [
+      53.88,
+      249.95,
+      540.84,
+      364.67
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 13,
+    "bbox": [
+     56.64,
+     248.47,
+     125.76,
+     265.65
+    ]
+   },
+   "texto_ocr": "Questão 35. Assinale a opção que contém o valor ERRADO do número de oxidação de\nátomos de carbono em diferentes compostos.\nA ( ) −4 no metano.\nB ( ) +4 no dióxido de carbono.\nC ( ) +3 no carbono do grupo nitrila na propanonitrila.\nD ( ) +2 no carbono do grupo cetona na propanona.\nE ( ) +3 no ácido metanoico."
+  },
+  {
+   "id": "ita-2025-f1-q036",
+   "prova_id": "ita-2025-f1",
+   "numero": 36,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Química",
+   "assunto": "Gases",
+   "topicos": [
+    "Gases"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "C",
+   "anulada": false,
+   "estimulos": [],
+   "dados": [
+    "ita-2025-f1-e03"
+   ],
+   "segmentos": [
+    {
+     "pagina": 13,
+     "bbox": [
+      53.88,
+      375.14,
+      541.56,
+      504.26
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 13,
+    "bbox": [
+     56.64,
+     373.66,
+     125.88,
+     390.84
+    ]
+   },
+   "texto_ocr": "Questão 36. Uma mistura de gases hipotéticos A2 e B2 pode reagir na presença de luz.\nSabendo-se que a energia mínima do fóton para iniciar a reação entre os gases é de 2,3 eV,\nassinale a alternativa que apresenta o tipo de laser de menor energia que possibilita a\nocorrência da reação.\nDados\neventualmente\nnecessários:\nvioleta = 405 × 10−9 m,\nverde = 532 × 10−9 m\ne\nvermelha = 650 × 10−9 m.\nA ( ) Ultravioleta.\nC ( ) Verde.\nE ( ) Infravermelho.\nB ( ) Violeta.\nD ( ) Vermelho.\n14"
+  },
+  {
+   "id": "ita-2025-f1-q037",
+   "prova_id": "ita-2025-f1",
+   "numero": 37,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Inglês",
+   "assunto": "Interpretação de texto",
+   "topicos": [
+    "Interpretação de texto"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "C",
+   "anulada": false,
+   "estimulos": [
+    "ita-2025-f1-e04"
+   ],
+   "dados": [],
+   "segmentos": [
+    {
+     "pagina": 14,
+     "bbox": [
+      53.88,
+      455.52,
+      543.0,
+      755.88
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 14,
+    "bbox": [
+     56.69,
+     457.59,
+     124.31,
+     469.71
+    ]
+   },
+   "texto_ocr": "Questão 37. De acordo com as informações encontradas no texto,é CORRETO aﬁrmar que\nA (\n) recentemente, descobertas cósmicas que mereçam destaque nas manchetes dos jor-\nnais têm se tornado cada vez mais escassas, limitando-se a divulgações esporádicas.\nB (\n) o aumento expressivo na cobertura de assuntos relacionados ao universo deve-se\nprincipalmente ao interesse crescente pelo tema por parte das pessoas que controlam\na mı́dia.\nC (\n) o incremento na produção de ﬁlmes, documentários e programas de televisão ba-\nseados na ciência comprova o aumento do apetite popular por temas ligados ao\nuniverso.\nD (\n) nosúltimos anos, importantes cientistas têm sido retratados em lançamentos teatrais\ncomo indivı́duos voltados exclusivamente para si mesmos, preocupados apenas com\nsuas trajetórias pessoais.\nE (\n) o campo da astrofı́sica cresceu dado o cenário pessimista atual, em que se nota a\npreocupação humana com a transitoriedade e instabilidade da vida."
+  },
+  {
+   "id": "ita-2025-f1-q038",
+   "prova_id": "ita-2025-f1",
+   "numero": 38,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Inglês",
+   "assunto": "Interpretação de texto",
+   "topicos": [
+    "Interpretação de texto"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "B",
+   "anulada": false,
+   "estimulos": [
+    "ita-2025-f1-e04"
+   ],
+   "dados": [],
+   "segmentos": [
+    {
+     "pagina": 15,
+     "bbox": [
+      53.88,
+      57.22,
+      541.56,
+      253.18
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 15,
+    "bbox": [
+     56.69,
+     59.29,
+     124.56,
+     71.41
+    ]
+   },
+   "texto_ocr": "Questão 38. No excerto retirado do segundo parágrafo do texto, “While most branches of\nscience have ascended in this era, the ﬁeld of astrophysics persistently rises to the top”, o\ntermo WHILE estabelece, entre as orações, a ideia de\nA (\n) similaridade.\nB (\n) contraste.\nC (\n) consequência.\nD (\n) simultaneidade.\nE (\n) proporcionalidade."
+  },
+  {
+   "id": "ita-2025-f1-q039",
+   "prova_id": "ita-2025-f1",
+   "numero": 39,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Inglês",
+   "assunto": "Interpretação de texto",
+   "topicos": [
+    "Interpretação de texto"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "D",
+   "anulada": false,
+   "estimulos": [
+    "ita-2025-f1-e04"
+   ],
+   "dados": [],
+   "segmentos": [
+    {
+     "pagina": 15,
+     "bbox": [
+      53.88,
+      284.1,
+      541.56,
+      480.06
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 15,
+    "bbox": [
+     56.69,
+     286.1,
+     125.26,
+     298.22
+    ]
+   },
+   "texto_ocr": "Questão 39. Na passagem do texto “The highest grossing ﬁlm of all time is by a famous\ndirector who set his story on a planet orbiting a distant star.”, a expressão sublinhada pode\nser traduzida como:\nA (\n) O ﬁlme mais comovente\nB (\n) O ﬁlme mais bem produzido\nC (\n) O ﬁlme de maior orçamento\nD (\n) O ﬁlme de maior bilheteria\nE (\n) O ﬁlme mais aclamado pela crı́tica"
+  },
+  {
+   "id": "ita-2025-f1-q040",
+   "prova_id": "ita-2025-f1",
+   "numero": 40,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Inglês",
+   "assunto": "Interpretação de texto",
+   "topicos": [
+    "Interpretação de texto"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "B",
+   "anulada": false,
+   "estimulos": [
+    "ita-2025-f1-e05"
+   ],
+   "dados": [],
+   "segmentos": [
+    {
+     "pagina": 16,
+     "bbox": [
+      53.88,
+      323.21,
+      541.56,
+      573.17
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 16,
+    "bbox": [
+     56.69,
+     325.21,
+     124.48,
+     337.33
+    ]
+   },
+   "texto_ocr": "Questão 40. According to the text, “the three-body problem” in astronomy and mathematics\ncan be described as\nA (\n) the plot of an epic sci-ﬁtrilogy characterised by the author’s attention to scientiﬁc\ndetail.\nB (\n) a difﬁculty in foreseeing the way celestial bodies will behave while moving around in\nspace into the future.\nC (\n) a group meeting of former students at the University of Oxford, known as “The Oxford\nFive”.\nD (\n) a theory which describes the events that takes place in a distant galaxy with three\nsuns.\nE (\n) a theory on how to measure the distances between three celestial bodies."
+  },
+  {
+   "id": "ita-2025-f1-q041",
+   "prova_id": "ita-2025-f1",
+   "numero": 41,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Inglês",
+   "assunto": "Interpretação de texto",
+   "topicos": [
+    "Interpretação de texto"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "D",
+   "anulada": false,
+   "estimulos": [
+    "ita-2025-f1-e05"
+   ],
+   "dados": [],
+   "segmentos": [
+    {
+     "pagina": 16,
+     "bbox": [
+      53.88,
+      594.13,
+      540.84,
+      786.49
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 16,
+    "bbox": [
+     56.69,
+     596.13,
+     124.47,
+     608.25
+    ]
+   },
+   "texto_ocr": "Questão 41. According to the text, the TV series mentioned\nA (\n) lacks scientiﬁc ideas in its screen adaptation.\nB (\n) is based on the entire epic sci-ﬁtrilogy, the Remembrance of Earth’s Past.\nC (\n) features an alien race who decide to come to Earth and support our rapid technological\nadvancement.\nD (\n) tells the story of a group of aliens that are determined to get control of the Earth.\nE (\n) focuses on the lives of “The Oxford Five” who are not qualiﬁed to deal with real-life\nscientiﬁc problems."
+  },
+  {
+   "id": "ita-2025-f1-q042",
+   "prova_id": "ita-2025-f1",
+   "numero": 42,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Inglês",
+   "assunto": "Vocabulário e gramática",
+   "topicos": [
+    "Vocabulário e gramática"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "A",
+   "anulada": false,
+   "estimulos": [
+    "ita-2025-f1-e05"
+   ],
+   "dados": [],
+   "segmentos": [
+    {
+     "pagina": 17,
+     "bbox": [
+      53.16,
+      57.29,
+      543.0,
+      307.25
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 17,
+    "bbox": [
+     56.69,
+     59.29,
+     125.11,
+     71.41
+    ]
+   },
+   "texto_ocr": "Questão 42. No excerto “The extraterrestrials’ home planet is situated in a solar system\nwith three suns, hence their name in the English translation of the book – the Trisolarans.\nThis three-sun system can be highly unstable, making conditions difﬁcult for life, hence the\ndesire to travel across the Universe in order to inhabit our relatively stable Solar System.”,\nretirado do 5º parágrafo, o termo HENCE pode ser substituı́do em ambas as ocorrências,\nsem alteração de sentido, por\nA (\n) and therefore.\nB (\n) and nevertheless.\nC (\n) and because of.\nD (\n) and although.\nE (\n) moreover."
+  },
+  {
+   "id": "ita-2025-f1-q043",
+   "prova_id": "ita-2025-f1",
+   "numero": 43,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Inglês",
+   "assunto": "Interpretação de texto",
+   "topicos": [
+    "Interpretação de texto"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "C",
+   "anulada": false,
+   "estimulos": [
+    "ita-2025-f1-e06"
+   ],
+   "dados": [],
+   "segmentos": [
+    {
+     "pagina": 18,
+     "bbox": [
+      53.88,
+      57.22,
+      541.56,
+      233.74
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 18,
+    "bbox": [
+     56.69,
+     59.29,
+     124.48,
+     71.41
+    ]
+   },
+   "texto_ocr": "Questão 43. De acordo com o texto, uma descoberta que causou surpresa aos usuários de\nradares durante a Segunda Guerra Mundial foi a capacidade do radar em detectar\nA (\n) caracterı́sticas geográﬁcas.\nB (\n) fenômenos atmosféricos.\nC (\n) grupos de aves.\nD (\n) grupos de insetos.\nE (\n) aeronaves e navios."
+  },
+  {
+   "id": "ita-2025-f1-q044",
+   "prova_id": "ita-2025-f1",
+   "numero": 44,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Inglês",
+   "assunto": null,
+   "topicos": [],
+   "tipo": "multipla_escolha",
+   "gabarito": "E",
+   "anulada": false,
+   "estimulos": [
+    "ita-2025-f1-e06"
+   ],
+   "dados": [],
+   "segmentos": [
+    {
+     "pagina": 18,
+     "bbox": [
+      53.88,
+      263.65,
+      540.84,
+      457.45
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 18,
+    "bbox": [
+     56.69,
+     265.65,
+     124.49,
+     277.77
+    ]
+   },
+   "texto_ocr": "Questão 44. No excerto “. . . puzzlingly from their perspective, when there was not a cloud\nin sight.”, retirado do 2º parágrafo, o termo PUZZLINGLY indica que os meteorologistas\nestavam diante de uma situação\nA (\n) alinhadaàs suas expectativas.\nB (\n) previsı́vel e lógica.\nC (\n) incomum, mas já observada.\nD (\n) nova, mas esperada.\nE (\n) inusitada e de difı́cil explicação."
+  },
+  {
+   "id": "ita-2025-f1-q045",
+   "prova_id": "ita-2025-f1",
+   "numero": 45,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Inglês",
+   "assunto": "Interpretação de texto",
+   "topicos": [
+    "Interpretação de texto"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "E",
+   "anulada": false,
+   "estimulos": [
+    "ita-2025-f1-e07"
+   ],
+   "dados": [],
+   "segmentos": [
+    {
+     "pagina": 19,
+     "bbox": [
+      53.88,
+      292.1,
+      541.56,
+      542.78
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 19,
+    "bbox": [
+     56.69,
+     294.1,
+     125.36,
+     306.23
+    ]
+   },
+   "texto_ocr": "Questão 45. According to the text, some publishers of scientiﬁc journals are concerned\nabout the\nA (\n) lack of policies regulating the production of ﬂuent and seemingly well-informed reports\nessays.\nB (\n) ﬂood of manuscripts written entirely by computer programs that is already on the\nmarket.\nC (\n) total ban that some publications have imposed on the publication of AI-generated\ntexts.\nD (\n) substantial number of authors who refuse to produce manuscripts having the ChatGPT\nas a co-author.\nE (\n) possibility of an increase in the number of articles containing considerable amount of\nAI-written text."
+  },
+  {
+   "id": "ita-2025-f1-q046",
+   "prova_id": "ita-2025-f1",
+   "numero": 46,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Inglês",
+   "assunto": "Interpretação de texto",
+   "topicos": [
+    "Interpretação de texto"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "B",
+   "anulada": false,
+   "estimulos": [
+    "ita-2025-f1-e07"
+   ],
+   "dados": [],
+   "segmentos": [
+    {
+     "pagina": 19,
+     "bbox": [
+      53.16,
+      568.76,
+      543.0,
+      786.32
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 19,
+    "bbox": [
+     56.69,
+     570.82,
+     124.47,
+     582.95
+    ]
+   },
+   "texto_ocr": "Questão 46. Considerando o teor do artigo, assinale a tradução mais coerente para o tı́tulo\n“As scientists explore AI-written text, journals hammer out policies”.\nA (\n) Assim como os cientistas exploram o texto gerado por IA, jornais elaboram polı́ticas.\n)À medida que os cientistas exploram o texto gerado por IA, periódicos deﬁnem\nB (\npolı́ticas.\nC (\n) Enquanto os cientistas exploram o texto gerado por IA, jornais golpeiam polı́ticas.\nD (\n) Da mesma forma como os cientistas exploram o texto gerado por IA, periódicos\nfecham acordos polı́ticos.\nE (\n) Tal como os cientistas exploram o texto gerado por IA, periódicos rompem com as\npolı́ticas."
+  },
+  {
+   "id": "ita-2025-f1-q047",
+   "prova_id": "ita-2025-f1",
+   "numero": 47,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Inglês",
+   "assunto": "Interpretação de texto",
+   "topicos": [
+    "Interpretação de texto"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "C",
+   "anulada": false,
+   "estimulos": [
+    "ita-2025-f1-e07"
+   ],
+   "dados": [],
+   "segmentos": [
+    {
+     "pagina": 20,
+     "bbox": [
+      53.88,
+      57.22,
+      543.0,
+      439.66
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 20,
+    "bbox": [
+     56.69,
+     59.29,
+     124.31,
+     71.41
+    ]
+   },
+   "texto_ocr": "Questão 47. Leia as asserções destacadas e, em seguida, assinale a alternativa CORRETA.\nI. Pesquisadores acostumados a ler artigos de periódicos médicos não conseguem\ncompreender um terço das publicações.\nII. Por ora, editores e revisores de publicações cientı́ﬁcas têm diﬁculdades para iden-\ntiﬁcar, de forma consistente, textos gerados por IA dada a escassez de softwares\nespecializados.\nIII. Responsáveis por publicações cientı́ﬁcas estão relutantes em coibir o uso de geradores\nde texto por computador, temendo uma potencial enxurrada de crı́ticas por parte da\ncomunidade acadêmica.\nIV. A publicação de prospectos gerados por IA, contendo novas versões de alguns artigos\ncientı́ﬁcos especı́ﬁcos, causou uma onda de choque na indústria editorial acadêmica.\nA (\n) Todas as asserções são verdadeiras.\nB (\n) Somente as asserções II e III são verdadeiras.\nC (\n) Apenas a asserção IIé verdadeira.\nD (\n) Somente as asserções III e IV são verdadeiras.\nE (\n) Nenhuma das asserçõesé verdadeira."
+  },
+  {
+   "id": "ita-2025-f1-q048",
+   "prova_id": "ita-2025-f1",
+   "numero": 48,
+   "banca": "ITA",
+   "instituicao": "Instituto Tecnológico de Aeronáutica",
+   "segmento": "vestibular-militar",
+   "ano": 2025,
+   "fase": "1ª fase",
+   "cargo": null,
+   "rotulo_fonte": "ITA 2025",
+   "disciplina": "Inglês",
+   "assunto": "Interpretação de texto",
+   "topicos": [
+    "Interpretação de texto"
+   ],
+   "tipo": "multipla_escolha",
+   "gabarito": "E",
+   "anulada": false,
+   "estimulos": [
+    "ita-2025-f1-e07"
+   ],
+   "dados": [],
+   "segmentos": [
+    {
+     "pagina": 20,
+     "bbox": [
+      53.88,
+      470.58,
+      541.56,
+      648.54
+     ]
+    }
+   ],
+   "rotulo": {
+    "pagina": 20,
+    "bbox": [
+     56.69,
+     472.64,
+     124.48,
+     484.77
+    ]
+   },
+   "texto_ocr": "Questão 48. No trecho doúltimo parágrafo do texto“... to explore its capabilities ...”, o termo\nITS refere-se a\nA (\n) AI developers.\nB (\n) scientiﬁc literature.\nC (\n) publishing industry.\nD (\n) scientists.\nE (\n) ChatGPT."
+  }
+ ]
+}

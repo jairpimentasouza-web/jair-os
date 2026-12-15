@@ -1,0 +1,5 @@
+# PDFs oficiais baixados (refazíveis a partir das URLs do catálogo)
+.cache/
+# cadernos e SQL gerados
+saida/
+__pycache__/

@@ -1,0 +1,29 @@
+# ITA — Vestibular, 1ª fase (objetiva). Fonte oficial: https://www.vestibular.ita.br/provas.htm
+# Layout: uma coluna, marcador "Questão N." no início da questão, provas com texto vetorizado (sem camada de texto).
+banca: ITA
+instituicao: Instituto Tecnológico de Aeronáutica
+segmento: vestibular-militar
+perfil_layout:
+  marcador: '^Quest[ãa]o$'      # palavra que abre a questão; o número vem logo depois
+  colunas: 1
+  cabecalho_pt: 0                # faixa fixa do topo a ignorar (pontos PDF); o número da página é detectado sozinho
+  rodape_pt: 0
+  alternativas: [A, B, C, D, E]
+# a matéria de cada questão vem do título da seção na própria prova (MATEMÁTICA, FÍSICA...),
+# porque a ordem muda de um ano para outro (2024 começa por Física e tem Português).
+provas:
+  - id: ita-2026-f1
+    ano: 2026
+    fase: 1ª fase
+    url_prova: https://www.vestibular.ita.br/provas/2026_fase1.pdf
+    url_gabarito: https://www.vestibular.ita.br/provas/gabarito_2026.pdf
+  - id: ita-2025-f1
+    ano: 2025
+    fase: 1ª fase
+    url_prova: https://www.vestibular.ita.br/provas/2025_fase1.pdf
+    url_gabarito: https://www.vestibular.ita.br/provas/gabarito_2025.pdf
+  - id: ita-2024-f1
+    ano: 2024
+    fase: 1ª fase
+    url_prova: https://www.vestibular.ita.br/provas/2024_fase1.pdf
+    url_gabarito: https://www.vestibular.ita.br/provas/gabarito_2024.pdf
