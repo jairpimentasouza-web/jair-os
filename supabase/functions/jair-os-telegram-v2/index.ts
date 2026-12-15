@@ -84,18 +84,10 @@ async function roster(classId: string) {
   return await sql`select number, official_name from jair_os.school_roster where class_id=${classId}::uuid and active order by number nulls last, official_name`;
 }
 const kindLabel = (k: string) => (k === "grade" ? "Notas" : k === "attendance" ? "Chamada" : "Diário");
-const wfFor = (school: string, k: string) => (school === "mater" ? (k === "grade" ? "MAT-WF-007" : k === "attendance" ? "MAT-WF-005" : "MAT-WF-006") : null);
-const DEST: Record<string, string> = { unimestre: "Unimestre (iMac)", activesoft: "ActiveSoft (iMac)", planilha: "planilha" };
+const wfFor = (_school: string, _k: string): string | null => null;
+const DEST: Record<string, string> = { planilha: "planilha" };
 // Regras de lançamento por escola, anexadas à tarefa do executor.
-function procedureFor(c: any, kind: string) {
-  const m = c.metadata || {};
-  if (c.school === "legacy" && kind === "grade") {
-    return `Legacy/ActiveSoft: Física (disciplina ${m.activesoft_disciplina_id ?? 11}), turma ${c.class_key}` +
-      `${m.activesoft_turma_id ? ` (turma_id ${m.activesoft_turma_id})` : ""}. Campos: AV1=NC01 (máx 8), AV2=NC02 (máx 10), EO=NC03 (máx 2); média=(AV1+AV2+EO)/2. ` +
-      `Aluno marcado "ausente" vai como -2 (segunda chamada, regra oficial do ActiveSoft). Use a grade do navegador no iMac (a nuvem recebe 502/403), ` +
-      `preserve as outras colunas e confira linha a linha depois de salvar.`;
-  }
-  if (c.school === "legacy") return `Legacy/ActiveSoft: turma ${c.class_key}. Registre no portal do professor pelo navegador do iMac e confira depois de salvar.`;
+function procedureFor(_c: any, _kind: string) {
   return "";
 }
 // o driver devolve colunas date como Date (meia-noite UTC); normaliza para AAAA-MM-DD
@@ -206,7 +198,7 @@ async function saveBatch(w: Who, a: any) {
     await sql`insert into jair_os.school_entries(batch_id,owner_id,official_name,spoken_name,value,present,match_status,note)
       values(${b.id}::uuid,${w.owner}::uuid,${String(e.official_name)},${e.spoken_name ? String(e.spoken_name).slice(0, 120) : null},
         ${kind === "grade" && e.value != null ? Number(e.value) : null},${kind === "attendance" ? e.present !== false : null},
-        ${e.match_status ? String(e.match_status) : null},${e.absent ? (c.school === "legacy" ? "ausente (-2 segunda chamada)" : "ausente") : e.note ? String(e.note).slice(0, 200) : null})`;
+        ${e.match_status ? String(e.match_status) : null},${e.absent ? "ausente" : e.note ? String(e.note).slice(0, 200) : null})`;
     // nome confirmado manualmente pelo Jair vira apelido salvo
     if (kind === "grade" && e.match_status === "confirmado" && e.spoken_name) {
       await sql`select jair_os.jos_confirm_roster_alias(${w.owner}::uuid, ${c.school}, ${c.class_key}, ${String(e.spoken_name)}, ${String(e.official_name)}, 'jair_telegram')`.catch((x) => console.error("alias", x));
@@ -291,7 +283,7 @@ async function editGrades(w: Who, a: any) {
   const max = b.max_value == null ? null : Number(b.max_value);
   const cur = await sql`select official_name, value, note from jair_os.school_entries where batch_id=${b.id}::uuid`;
   const byName = new Map(cur.map((e: any) => [String(e.official_name), e]));
-  const absentNote = b.school === "legacy" ? "ausente (-2 segunda chamada)" : "ausente";
+  const absentNote = "ausente";
   const seen = new Set<string>(); const changed: any[] = [];
   for (const e of Array.isArray(a.entries) ? a.entries : []) {
     const name = String(e.official_name || "");
@@ -393,7 +385,7 @@ async function selftest(req: Request) {
   const turmas = boot.turmas as any[];
   const porEscola: Record<string, number> = {};
   for (const t of turmas) porEscola[t.school] = (porEscola[t.school] || 0) + 1;
-  check("bootstrap traz turmas das duas escolas", Boolean(porEscola.mater && porEscola.legacy), porEscola);
+  check("bootstrap traz a lista de turmas", Array.isArray(turmas), porEscola);
   check("todas as turmas têm lista", turmas.every((t) => t.roster_count > 0), turmas.map((t) => `${t.school}/${t.class_key}:${t.roster_count}`));
   check("todas as turmas têm avaliações", turmas.every((t) => Array.isArray(t.assessments) && t.assessments.length > 0));
   check("datas da fila em formato ISO", (boot.fila as any[]).every((b) => /^\d{4}-\d{2}-\d{2}/.test(isoDay(b.occurred_on))));
@@ -415,7 +407,6 @@ async function selftest(req: Request) {
       created.push(g.batch_id);
       const det: any = await batchDetail(w, { batch_id: g.batch_id });
       check(`${tag}: rascunho de notas gravado e relido`, det.itens.length === entries.length && det.lote.status === "draft");
-      if (t.school === "legacy" && entries.some((e) => e.absent)) check(`${tag}: falta vira -2 (segunda chamada)`, det.itens.some((e: any) => String(e.note || "").includes("-2")));
       // alterar nota do rascunho (no lugar) + recusas
       const e0 = entries.find((e) => !e.absent) || entries[0];
       const nv = Number(e0.value) === 1 ? 0.5 : 1;

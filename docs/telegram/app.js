@@ -91,7 +91,7 @@
   const turma = (id) => allTurmas().find((t) => t.id === id);
   const md = (t) => (t && t.metadata) || {};
   const chipOf = (t) => md(t).chip || (/^\d$/.test(t.class_key) ? t.class_key + "ª" : t.class_key);
-  const SCHOOL_NAMES = { mater: "Mater", legacy: "Legacy", ceja: "CEJA" };
+  const SCHOOL_NAMES = { ceja: "CEJA" };
   const schoolName = (k) => { const t = allTurmas().find((x) => x.school === k); return md(t).school_label || SCHOOL_NAMES[k] || k; };
   const schools = () => [...new Set(allTurmas().map((t) => t.school))];
   const fila = () => ((state.data && state.data.fila) || []).filter((b) => !state.school || !b.school || b.school === state.school);
@@ -178,7 +178,7 @@
     if (!s.assess || !assess.find((x) => x.key === s.assess)) s.assess = assess[0] ? assess[0].key : null;
     const a = assess.find((x) => x.key === s.assess) || {};
     s.date = s.date || today();
-    const ta = h("textarea", { placeholder: `Toque no 🎤 do teclado e dite:\n“${t && t.school === "legacy" ? "AV1, Amir seis e meio, Sara cinco; Jean faltou" : "Sofia dois e meio, Ruan três; Yasmin um vírgula oito"}”\nTambém vale número de chamada: “12 - 2,5”`, value: s.text || "" });
+    const ta = h("textarea", { placeholder: `Toque no 🎤 do teclado e dite:\n“Sofia dois e meio, Ruan três; Yasmin um vírgula oito”\nTambém vale número de chamada: “12 - 2,5”`, value: s.text || "" });
     ta.addEventListener("input", () => { s.text = ta.value; });
     const wrap = h("div", { class: "fade" },
       h("h2", {}, "Notas"),

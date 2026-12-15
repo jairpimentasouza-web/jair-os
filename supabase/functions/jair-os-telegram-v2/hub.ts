@@ -67,7 +67,7 @@ const CAT_WORDS: Record<string, string[]> = {
   assinaturas: ["netflix", "spotify", "assinatura", "icloud", "chatgpt", "youtube premium", "prime", "disney", "globoplay", "google one", "canva"],
 };
 const INC_WORDS: Record<string, string[]> = {
-  salario: ["salario", "13o", "13º", "decimo terceiro", "ferias", "pagamento da escola", "pagamento do ceja", "pagamento da legacy", "pagamento do mater", "contracheque"],
+  salario: ["salario", "13o", "13º", "decimo terceiro", "ferias", "pagamento da escola", "pagamento do ceja", "contracheque"],
   aulas_particulares: ["aula particular", "aulas particulares", "particular"],
   aulas_extras: ["aula extra", "aulas extras", "reforco", "plantao"],
   freelance_projetos: ["freela", "projeto", "consultoria", "palestra", "correcao de redacao", "material vendido"],
