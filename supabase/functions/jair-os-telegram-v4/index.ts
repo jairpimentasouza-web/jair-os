@@ -7,7 +7,7 @@ import postgres from "npm:postgres@3.4.5";
 import { makeCentral, type Ctx } from "./central.ts";
 import { runSelftest } from "./selftest.ts";
 
-const VERSION = "2.0.1";
+const VERSION = "2.1.0";
 const GCID = Deno.env.get("GOOGLE_CLIENT_ID") || "", GCSEC = Deno.env.get("GOOGLE_CLIENT_SECRET") || "";
 const BOT = Deno.env.get("TELEGRAM_BOT_TOKEN") || "";
 const INTERNAL = Deno.env.get("JAIR_OS_INTERNAL_CHANNEL_SECRET") || "";
@@ -317,21 +317,39 @@ async function callback(cq: any) {
 }
 
 // ---------- check-in automático ao fim de cada aula ----------
+const CHECKIN_KB = (id: string) => kb([[{ t: "✅ Realizada", d: `ja:ok:${id}` }, { t: "💵 Realizada e paga", d: `ja:pg:${id}:pix` }], [{ t: "🙋 Faltou", d: `ja:ft:${id}` }, { t: "🚫 Desmarcou", d: `ja:cx:${id}` }, { t: "🔁 Remarcou", d: `ja:rm:${id}` }]]);
+const brHour = () => Number(new Date().toLocaleString("en-US", { timeZone: "America/Sao_Paulo", hour: "2-digit", hour12: false })) % 24;
 async function checkins() {
   const [idn] = await sql`select telegram_chat_id from jair_os.telegram_identities where owner_id=${OWNER}::uuid and active order by telegram_chat_id limit 1`;
-  if (!idn) return { sent: 0 };
-  const ls = await sql`select a.* from jair_os.pg_aulas a where not a.deleted and a.status_aula='agendada' and a.ends_at <= now() and a.ends_at > now() - interval '3 hours'
+  if (!idn) return { sent: 0, nudged: 0 };
+  // aulas que terminaram e nunca foram perguntadas (até 3 dias: cobre queda de cota do Firestore, deploy ou PC desligado)
+  const ls = await sql`select a.* from jair_os.pg_aulas a where not a.deleted and a.status_aula='agendada' and a.ends_at <= now() and a.ends_at > now() - interval '3 days'
     and not exists (select 1 from jair_os.pg_checkins c where c.aula_id=a.id) order by a.starts_at limit 5`;
   let sent = 0;
   for (const l of ls) {
     const [ins] = await sql`insert into jair_os.pg_checkins(aula_id, chat_id) values(${l.id}, ${idn.telegram_chat_id}) on conflict do nothing returning aula_id`;
     if (!ins) continue;
-    const msg = await tg("sendMessage", { chat_id: Number(idn.telegram_chat_id), text: `🎓 ${title(l.aluno_nome)} · ${hm(l.starts_at)}–${hm(l.ends_at)} · ${brl(l.valor)}\nComo foi?`,
-      reply_markup: kb([[{ t: "✅ Realizada", d: `ja:ok:${l.id}` }, { t: "💵 Realizada e paga", d: `ja:pg:${l.id}:pix` }], [{ t: "🙋 Faltou", d: `ja:ft:${l.id}` }, { t: "🚫 Desmarcou", d: `ja:cx:${l.id}` }, { t: "🔁 Remarcou", d: `ja:rm:${l.id}` }]]) });
+    const late = new Date(l.ends_at).getTime() < Date.now() - 3 * 3600_000;
+    const msg = await tg("sendMessage", { chat_id: Number(idn.telegram_chat_id), text: `🎓 ${title(l.aluno_nome)} · ${hm(l.starts_at)}–${hm(l.ends_at)} · ${brl(l.valor)}${late ? ` · ${dmw(l.starts_at)}` : ""}\nComo foi?`, reply_markup: CHECKIN_KB(l.id) });
     await sql`update jair_os.pg_checkins set message_id=${msg.message_id} where aula_id=${l.id}`;
     sent++;
   }
-  return { sent };
+  // lembrete único (entre 8h e 21h de Brasília) das aulas perguntadas há mais de 4h e ainda sem resposta
+  let nudged = 0;
+  const h = brHour();
+  if (h >= 8 && h < 21) {
+    const pend = await sql`select a.* from jair_os.pg_checkins c join jair_os.pg_aulas a on a.id=c.aula_id
+      where c.answer is null and c.nudged_at is null and c.asked_at < now() - interval '4 hours' and not a.deleted and a.status_aula='agendada' and a.ends_at > now() - interval '3 days'
+      order by a.starts_at limit 3`;
+    for (const l of pend) {
+      const [up] = await sql`update jair_os.pg_checkins set nudged_at=now() where aula_id=${l.id} and answer is null and nudged_at is null returning aula_id`;
+      if (!up) continue;
+      const msg = await tg("sendMessage", { chat_id: Number(idn.telegram_chat_id), text: `⏰ Ainda sem resposta:\n🎓 ${title(l.aluno_nome)} · ${dmw(l.starts_at)} ${hm(l.starts_at)}–${hm(l.ends_at)} · ${brl(l.valor)}\nA aula foi realizada?`, reply_markup: CHECKIN_KB(l.id) });
+      await sql`update jair_os.pg_checkins set message_id=${msg.message_id} where aula_id=${l.id}`;
+      nudged++;
+    }
+  }
+  return { sent, nudged };
 }
 
 Deno.serve(async (req) => {
@@ -341,7 +359,15 @@ Deno.serve(async (req) => {
   try {
     await auth(req);
     if (a.op === "capture") return out({ ok: true, ...(await capture({ chat: Number(a.chat), message_id: Number(a.message_id) || 0, text: String(a.text || "") })) });
-    if (a.op === "callback") { await callback(a.callback_query || {}); return out({ ok: true }); }
+    if (a.op === "callback") {
+      try { await callback(a.callback_query || {}); return out({ ok: true }); }
+      catch (e) {
+        const m = e instanceof Error ? e.message : String(e);
+        const text = /firestore_429/.test(m) ? "⚠️ O ProfGestor está sem cota do Firestore até 05:00 (Brasília). Nada foi gravado — toque de novo depois." : "⚠️ Não consegui gravar no ProfGestor. Nada foi alterado — tente de novo.";
+        if (a.callback_query?.id) await tg("answerCallbackQuery", { callback_query_id: a.callback_query.id, text, show_alert: true }).catch(() => {});
+        throw e;
+      }
+    }
     if (a.op === "checkins") return out({ ok: true, ...(await checkins()) });
     if (a.op === "agenda_daily") {
       const [idn] = await sql`select telegram_chat_id from jair_os.telegram_identities where owner_id=${OWNER}::uuid and active limit 1`;
