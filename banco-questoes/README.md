@@ -22,6 +22,33 @@ Nenhuma questão é digitada ou inventada.
    `revisao` da questão vale automática, revisada ou com_problema. Há busca textual, e o RLS deixa o
    acesso só para o service role.
 
+## Caderno comentado (resolução passo a passo)
+
+As resoluções ficam em `resolucoes/<prova>/<qNNN>.md`: um cabeçalho YAML (`resposta`, `assunto`, `nivel`
+de 1 a 5, `conceitos`, `revisao`) e o texto em Markdown, com fórmulas em `$...$` e `$$...$$` (KaTeX).
+Para escrever um cifrão, use `\$`. As caixas de destaque usam `:::ideia`, `:::atencao`, `:::dica` e
+`:::resumo`, fechadas com `:::`.
+
+Todas as resoluções seguem o mesmo roteiro, escrito para quem nunca estudou o assunto:
+
+1. O que a questão pede
+2. O que você precisa saber
+3. A estratégia
+4. Passo a passo
+5. Conferindo
+6. Por que as outras alternativas estão erradas
+7. Para levar para a prova
+
+O caderno **só é gerado se a resposta de cada resolução bater com o gabarito oficial**. A view
+`banco.resolucoes_divergentes` faz a mesma checagem no Supabase. No PDF, cada questão aparece em vetor,
+seguida da resolução.
+
+```bash
+cd render && npm install && cd ..      # KaTeX + markdown-it (o Chromium vem do Playwright)
+python3 bq.py comentado --disciplina Física --banca ITA --anos 2026 --ordem-prova \
+    --titulo "Física — ITA 2026 comentada" --docx --saida saida/fisica-ita-2026-comentada
+```
+
 ## Uso
 
 ```bash

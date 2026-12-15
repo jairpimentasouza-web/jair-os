@@ -240,3 +240,22 @@ def caderno_docx(questoes, estimulos, provas, caderno: Caderno, saida: pathlib.P
         linha[i % 6].text = f"{i + 1}. " + ("anulada" if q.get("anulada") else (q.get("gabarito") or "—"))
     d.save(saida)
     return saida
+
+
+def pdf_para_docx(pdf_path: pathlib.Path, saida: pathlib.Path, dpi: int = 220) -> pathlib.Path:
+    """DOCX a partir de um PDF pronto: uma imagem de alta resolução por página, sem margens extras."""
+    from docx import Document
+    from docx.shared import Cm
+
+    src = pymupdf.open(pdf_path)
+    d = Document()
+    sec = d.sections[0]
+    sec.page_height, sec.page_width = Cm(29.7), Cm(21.0)
+    sec.left_margin = sec.right_margin = sec.top_margin = sec.bottom_margin = Cm(0.5)
+    for i, pg in enumerate(src):
+        img = io.BytesIO(pg.get_pixmap(dpi=dpi).tobytes("png"))
+        p = d.add_paragraph()
+        p.paragraph_format.space_after = 0
+        p.add_run().add_picture(img, height=Cm(28.6))
+    d.save(saida)
+    return saida

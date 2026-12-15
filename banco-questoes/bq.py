@@ -76,6 +76,24 @@ def cmd_caderno(a):
         print(f"DOCX: {caderno_docx(qs, est, provas, cad, saida.with_suffix('.docx'))}")
 
 
+def cmd_comentado(a):
+    """Caderno comentado: questão oficial + resolução passo a passo (só questões já resolvidas)."""
+    from motor.comentado import caderno_comentado
+    qs, est, provas = carregar_questoes(_filtro(a))
+    qs.sort(key=lambda q: (q["disciplina"] or "", q["assunto"] or "", -q["ano"], q["numero"]))
+    if a.ordem_prova:
+        qs.sort(key=lambda q: (-q["ano"], q["prova_id"], q["numero"]))
+    saida = pathlib.Path(a.saida).with_suffix(".pdf")
+    pdf, faltam = caderno_comentado(qs, est, provas, a.titulo, a.subtitulo or "Questões oficiais resolvidas passo a passo",
+                                    saida, so_com_resolucao=not a.incluir_sem_resolucao)
+    print(f"PDF: {pdf}")
+    if faltam:
+        print(f"sem resolução ainda: {len(faltam)}")
+    if a.docx:
+        from motor.render import pdf_para_docx
+        print(f"DOCX: {pdf_para_docx(pdf, saida.with_suffix('.docx'))}")
+
+
 def cmd_resumo(_):
     qs, _, _ = carregar_questoes()
     print(f"{len(qs)} questões")
@@ -110,6 +128,20 @@ def linhas_carga(limite_texto: int = 4000, so: list[str] | None = None):
     return provas, est, qs
 
 
+def linhas_resolucoes(so: list[str] | None = None, com_texto: bool = True) -> list[dict]:
+    """Resoluções comentadas (resolucoes/<prova>/<qNNN>.md) no formato de banco.resolucoes."""
+    from motor.comentado import carregar_resolucoes
+    out = []
+    for qid, r in carregar_resolucoes().items():
+        if so and not any(qid.startswith(pid + "-") for pid in so):
+            continue
+        out.append({"questao_id": qid, "resposta": str(r.get("resposta", "")).upper(), "assunto": r.get("assunto"),
+                    "nivel": r.get("nivel"), "conceitos": r.get("conceitos") or [], "autor": r.get("autor"),
+                    "revisao": r.get("revisao", "pendente"), "arquivo": r["arquivo"],
+                    "conteudo_md": r["md"] if com_texto else None})
+    return out
+
+
 def sql_carga(limite_texto: int = 4000, so: list[str] | None = None) -> str:
     """SQL idempotente (upsert) com provas, textos/dados e questões dos manifestos."""
     import json as _json
@@ -123,9 +155,14 @@ def sql_carga(limite_texto: int = 4000, so: list[str] | None = None) -> str:
         sets = ",".join(f"{c}=excluded.{c}" for c in cols.split(",") if c != "id")
         return (f"insert into banco.{tab}({cols}) select {cols} from jsonb_populate_recordset(null::banco.{tab}, {lit(linhas)}) "
                 f"on conflict (id) do update set {sets};")
+    res = linhas_resolucoes(so, com_texto=limite_texto > 0)
+    cols_r = "questao_id,resposta,assunto,nivel,conceitos,autor,revisao,arquivo,conteudo_md"
+    sets_r = ",".join(f"{c}=excluded.{c}" for c in cols_r.split(",") if c != "questao_id" and (c != "conteudo_md" or limite_texto > 0))
+    sql_res = (f"insert into banco.resolucoes({cols_r}) select {cols_r} from jsonb_populate_recordset(null::banco.resolucoes, {lit(res)}) "
+               f"on conflict (questao_id) do update set atualizado_em=now(),{sets_r};") if res else ""
     return "\n".join([upsert("provas", cols_p, provas), upsert("estimulos", cols_e, est),
-                      upsert("questoes", cols_q, qs) .replace("do update set", "do update set atualizado_em=now(),"),
-                      "select (select count(*) from banco.provas) provas, (select count(*) from banco.estimulos) estimulos, (select count(*) from banco.questoes) questoes;"])
+                      upsert("questoes", cols_q, qs) .replace("do update set", "do update set atualizado_em=now(),"), sql_res,
+                      "select (select count(*) from banco.provas) provas, (select count(*) from banco.estimulos) estimulos, (select count(*) from banco.questoes) questoes, (select count(*) from banco.resolucoes) resolucoes;"])
 
 
 def cmd_sql(a):
@@ -141,7 +178,8 @@ def cmd_sincronizar(a):
     ids = a.provas or sorted(x.stem for x in DADOS.glob("*.json"))
     for pid in ids:  # uma prova por requisição, para o corpo ficar pequeno
         provas, est, qs = linhas_carga(a.limite_texto, [pid])
-        corpo = _json.dumps({"provas": provas, "estimulos": est, "questoes": qs}, ensure_ascii=False).encode()
+        corpo = _json.dumps({"provas": provas, "estimulos": est, "questoes": qs,
+                             "resolucoes": linhas_resolucoes([pid])}, ensure_ascii=False).encode()
         req = urllib.request.Request(url, data=corpo, method="POST",
                                      headers={"content-type": "application/json", "x-banco-token": token})
         with urllib.request.urlopen(req, timeout=120) as r:
@@ -166,6 +204,18 @@ def main():
     p.add_argument("--sem-dados", action="store_true", help="não incluir constantes/convenções das provas")
     p.add_argument("--incluir-anuladas", action="store_true")
     p.set_defaults(f=cmd_caderno)
+    p = sub.add_parser("comentado", help="caderno com resolução comentada passo a passo")
+    for campo in ("disciplina", "banca", "assunto", "segmento"):
+        p.add_argument(f"--{campo}", action="append")
+    p.add_argument("--anos", type=int, nargs="*")
+    p.add_argument("--titulo", default="Caderno comentado")
+    p.add_argument("--subtitulo")
+    p.add_argument("--saida", default=str(RAIZ / "saida" / "comentado"))
+    p.add_argument("--ordem-prova", action="store_true", help="na ordem da prova, em vez de por assunto")
+    p.add_argument("--incluir-sem-resolucao", action="store_true")
+    p.add_argument("--incluir-anuladas", action="store_true")
+    p.add_argument("--docx", action="store_true")
+    p.set_defaults(f=cmd_comentado)
     sub.add_parser("resumo").set_defaults(f=cmd_resumo)
     p = sub.add_parser("sql", help="gera o SQL de carga (upsert) para o schema banco do Supabase")
     p.add_argument("--saida", default=str(RAIZ / "saida" / "carga.sql")); p.add_argument("--limite-texto", type=int, default=4000)

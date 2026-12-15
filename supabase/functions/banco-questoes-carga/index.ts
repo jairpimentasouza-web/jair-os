@@ -8,7 +8,9 @@ const COLS: Record<string, string[]> = {
   provas: ["id", "banca", "instituicao", "segmento", "orgao", "cargo", "nivel", "ano", "fase", "url_prova", "url_gabarito", "fonte_sha256", "paginas", "processado_em", "avisos"],
   estimulos: ["id", "prova_id", "tipo", "titulo", "disciplina", "alcance", "segmentos", "rotulo", "texto_ocr"],
   questoes: ["id", "prova_id", "numero", "disciplina", "assunto", "topicos", "tipo", "gabarito", "anulada", "estimulos", "dados", "segmentos", "rotulo", "texto_ocr"],
+  resolucoes: ["questao_id", "resposta", "assunto", "nivel", "conceitos", "autor", "revisao", "arquivo", "conteudo_md"],
 };
+const CHAVE: Record<string, string> = { provas: "id", estimulos: "id", questoes: "id", resolucoes: "questao_id" };
 const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
 
@@ -38,14 +40,15 @@ Deno.serve(async (req) => {
   const contagem: Record<string, number> = {};
   try {
     await sql.begin(async (tx) => {
-      for (const tab of ["provas", "estimulos", "questoes"]) {
+      for (const tab of ["provas", "estimulos", "questoes", "resolucoes"]) {
         const linhas = Array.isArray(body[tab]) ? body[tab] : [];
         if (!linhas.length) continue;
         const cols = COLS[tab];
         const lista = cols.join(",");
-        const sets = cols.filter((c) => c !== "id").map((c) => `${c}=excluded.${c}`).join(",") + (tab === "questoes" ? ",atualizado_em=now()" : "");
+        const sets = cols.filter((c) => c !== CHAVE[tab]).map((c) => `${c}=excluded.${c}`).join(",") +
+          (tab === "questoes" || tab === "resolucoes" ? ",atualizado_em=now()" : "");
         const r = await tx.unsafe(
-          `insert into banco.${tab}(${lista}) select ${lista} from jsonb_populate_recordset(null::banco.${tab}, $1::jsonb) on conflict (id) do update set ${sets}`,
+          `insert into banco.${tab}(${lista}) select ${lista} from jsonb_populate_recordset(null::banco.${tab}, $1::jsonb) on conflict (${CHAVE[tab]}) do update set ${sets}`,
           [JSON.stringify(linhas)],
         );
         contagem[tab] = r.count;

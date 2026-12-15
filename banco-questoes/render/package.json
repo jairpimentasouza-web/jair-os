@@ -1,0 +1,10 @@
+{
+  "name": "banco-questoes-render",
+  "private": true,
+  "type": "module",
+  "description": "Monta o caderno comentado (HTML + KaTeX) e imprime em PDF pelo Chromium",
+  "dependencies": {
+    "katex": "^0.16.11",
+    "markdown-it": "^14.1.0"
+  }
+}

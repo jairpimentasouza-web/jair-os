@@ -3,3 +3,4 @@
 # cadernos e SQL gerados
 saida/
 __pycache__/
+render/node_modules/
