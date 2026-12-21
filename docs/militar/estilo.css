@@ -10,7 +10,7 @@ main{padding:26px 16px 56px}
 h1{font-size:clamp(28px,6vw,42px);line-height:1.05;font-weight:800;margin:0 0 12px}
 h2{font-size:clamp(24px,4vw,28px);line-height:1.2;font-weight:800;margin:0 0 14px}
 h3{font-size:20px;line-height:1.25;margin:26px 0 6px}
-p,ul{margin:0 0 12px}ul{padding-left:22px}
+p,ul,ol{margin:0 0 12px}ul,ol{padding-left:22px}
 a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -66,12 +66,23 @@ form{display:grid;gap:16px;max-width:560px}
 label,fieldset{display:grid;gap:6px;font-weight:600;font-size:16px}
 fieldset{border:0;padding:0;margin:0}
 legend{padding:0;margin-bottom:4px}
-input:not([type=checkbox]),select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);font-weight:400;font-size:17px}
+input:not([type=checkbox],[type=radio]),select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);font-weight:400;font-size:17px}
 textarea{line-height:1.5;resize:vertical}
 .dupla{display:grid;gap:16px}
 .marcar{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:400}
 .marcar input{width:22px;height:22px;accent-color:var(--mark)}
 .dica{color:var(--soft);font-size:15px;font-weight:400;margin:0}
+
+/* Planos e painel de vendas */
+.plano{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 14px;margin-top:8px;border:1.5px solid var(--fio);border-radius:10px;cursor:pointer}
+.plano:has(:checked){border-color:var(--mark)}
+.plano input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--mark)}
+.plano small{display:block;color:var(--soft);font-size:15px;font-weight:400}
+.plano b{flex:none;margin-left:auto;font-size:20px;font-weight:800;white-space:nowrap}
+.copia{display:flex;gap:8px}.copia input{flex:1}.copia button{padding:10px 16px}
+.longo{overflow-wrap:anywhere}.longo small{color:var(--soft)}
+.caixa{border:1.5px solid var(--fio);border-radius:10px;padding:16px;margin-top:12px}
+.aviso ul{margin:0}
 
 /* Tabelas do desempenho */
 .rolar{overflow-x:auto}

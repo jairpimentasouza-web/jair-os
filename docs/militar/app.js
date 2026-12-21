@@ -60,6 +60,7 @@ function md(s) {
 
 /* ───────── Estado ───────── */
 let cat = null;        // catálogo + perfil
+let vd = null;         // vendas: aberta, planos, vendedor e a assinatura de quem está logado
 let S = null;          // sessão de questões: {tipo:'treino'|'simulado', id, qs, i, marca, res, prazo, resumo}
 let ocupado = false, vista = '', relogio = 0, gravacoes = Promise.resolve(), inicio = Date.now();
 let novaSenha = false; // chegou pelo link de recuperar senha
@@ -70,6 +71,7 @@ const perfil = () => cat?.perfil || {};
 const letras = q => q.alternativas.map(a => a.letra);
 const opcoes = (lista, atual) => lista.map(([v, t, off]) =>
   `<option value="${esc(v)}" ${String(v) === String(atual) ? 'selected' : ''} ${off ? 'disabled' : ''}>${esc(t)}</option>`).join('');
+const reais = c => (c / 100).toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'});
 const data = d => new Date(d).toLocaleDateString('pt-BR', {day: '2-digit', month: '2-digit', year: 'numeric'});
 
 function pintar(html, foco) {
@@ -79,7 +81,8 @@ function pintar(html, foco) {
 }
 function menu() {
   const itens = [['treino', 'Treino'], ['simulados', 'Simulados'], ['desempenho', 'Desempenho']];
-  if (perfil().equipe) itens.push(['revisao', 'Revisão']);
+  if (vd?.aberta && !perfil().assinante) itens.push(['assinar', 'Assinar']);
+  if (perfil().equipe) itens.push(['revisao', 'Revisão'], ['vendas', 'Vendas']);
   itens.push(['conta', perfil().logado ? 'Conta' : 'Entrar']);
   const aqui = vista === 'simulado' ? 'simulados' : vista;
   $('menu').innerHTML = itens.map(([v, t]) => `<a href="#${v}" ${v === aqui ? 'aria-current="page"' : ''}>${t}</a>`).join('');
@@ -139,7 +142,7 @@ function sessao(foco) {
     pe = `<div class="correcao">${correcao(r)}</div>` + (fim
       ? `<h3>Você acertou ${feitas.filter(f => f.correta).length} de ${n}</h3>` +
         (perfil().logado ? '' : '<p>Crie uma conta grátis para guardar seus resultados e fazer simulados com tempo.</p>') +
-        `<div class="fila"><button type="button" class="acao" data-faz="sair">Novo treino</button>${perfil().logado ? '' : '<a class="acao leve" href="#conta">Criar conta</a>'}</div>`
+        `<div class="fila"><button type="button" class="acao" data-faz="sair">Novo treino</button>${perfil().logado ? vd.aberta && !perfil().assinante ? '<a class="acao leve" href="#assinar">Ver planos</a>' : '' : '<a class="acao leve" href="#conta">Criar conta</a>'}</div>`
       : `<div class="fila"><button type="button" class="acao" data-faz="proxima">Próxima questão</button><button type="button" class="texto" data-faz="sair">Encerrar treino</button></div>`);
   }
   const nota = S.resumo ? `<p class="nota" id="nota" tabindex="-1">Você acertou <strong>${S.resumo.acertos}</strong> de ${S.resumo.total}</p>` : '';
@@ -185,7 +188,8 @@ function telaTreino() {
   const assuntos = cat.assuntos.filter(a => !filtro.p_disciplina || a.disciplina_id === filtro.p_disciplina);
   pintar(`<h2 tabindex="-1" id="titulo">Monte seu treino</h2>
     <p>${p.assinante ? `Você tem acesso às ${plural(cat.total, 'questão publicada', 'questões publicadas')}.`
-      : `${plural(livres, 'questão está aberta', 'questões estão abertas')} para treinar${p.logado ? '' : ' sem conta'}. As outras ${cat.total - livres} são para assinantes, e as assinaturas ainda não abriram.`}</p>
+      : `${plural(livres, 'questão está aberta', 'questões estão abertas')} para treinar${p.logado ? '' : ' sem conta'}. As outras ${cat.total - livres} são para assinantes${vd.aberta ? '.' : ', e as assinaturas ainda não abriram.'}`}</p>
+    ${vd.aberta && !p.assinante ? '<p><a href="#assinar">Ver planos</a></p>' : ''}
     <form id="f-treino"><div class="dupla">
       <label>Matéria<select name="p_disciplina">${opcoes([['', 'Todas'], ...cat.disciplinas.map(d => [d.id, d.nome])], filtro.p_disciplina)}</select></label>
       <label>Assunto<select name="p_assunto">${opcoes([['', 'Todos'], ...assuntos.map(a => {
@@ -213,7 +217,7 @@ async function telaSimulados() {
   pintar(`<h2 tabindex="-1" id="titulo">Simulados</h2>` + (aberto
     ? `<div class="aviso"><p>Você tem um simulado aberto, com ${plural(aberto.total, 'questão', 'questões')}. Se houver tempo marcado, ele continua correndo.</p>
        <a class="acao" href="#simulado-${esc(aberto.id)}">Continuar simulado</a></div>`
-    : `<p>A correção só aparece depois de entregar. ${perfil().assinante ? '' : `Seu acesso inclui ${plural(livres, 'questão', 'questões')}.`}</p>
+    : `<p>A correção só aparece depois de entregar. ${perfil().assinante ? '' : `Seu acesso inclui ${plural(livres, 'questão', 'questões')}.${vd.aberta ? ' <a href="#assinar">Ver planos</a>' : ''}`}</p>
       <form id="f-simulado">
         <fieldset><legend>Matérias</legend>${cat.disciplinas.map(d => `<label class="marcar"><input type="checkbox" name="materia" value="${esc(d.id)}" checked>${esc(d.nome)}</label>`).join('')}</fieldset>
         <div class="dupla"><label>Quantidade de questões<input name="qtd" type="number" inputmode="numeric" min="1" max="${Math.min(60, livres)}" value="${Math.min(10, livres)}" required></label>
@@ -280,12 +284,12 @@ async function telaConta(aviso) {
     const {data: {session}} = await sb.auth.getSession();
     if (vista !== 'conta') return;
     return pintar(`<h2>Sua conta</h2>${ok}<p>${esc(session?.user?.email)}</p>
-      <form id="f-perfil"><label>Seu nome<input name="nome" maxlength="80" autocomplete="name" value="${esc(perfil().nome)}"></label>
+      <form id="f-perfil"><label>Seu nome<input name="nome" maxlength="80" autocomplete="name" value="${esc(perfil().nome || session?.user?.user_metadata?.name)}"></label>
       <label>Concurso que você vai prestar<select name="concurso">${opcoes([['', 'Ainda não sei'], ...cat.concursos.map(c => [c.id, c.nome])], perfil().concurso_alvo || '')}</select></label>
       <div><button class="acao">Salvar</button></div></form>
-      <h3>Plano</h3><p>${perfil().equipe ? 'Equipe: acesso a tudo, inclusive à revisão.' : perfil().assinante ? 'Assinatura ativa.' : `Gratuito, com ${plural(cat.gratuitas, 'questão', 'questões')}. As assinaturas ainda não abriram.`}</p>
+      <h3>Plano</h3>${meuPlano()}
       <div class="fila"><button type="button" class="acao leve" data-faz="logout">Sair da conta</button></div>
-      <h3>Excluir meus dados</h3><p class="dica">Apaga respostas, simulados e perfil deste site. Não dá para desfazer.</p>
+      <h3>Excluir meus dados</h3><p class="dica">Apaga respostas, simulados e perfil deste site. Não dá para desfazer. Para excluir também o login, veja a <a href="#privacidade">Política de privacidade</a>.</p>
       <button type="button" class="texto" data-faz="excluir">Excluir meus dados</button>`);
   }
   const t = {entrar: ['Entre na sua conta', 'Entrar'], criar: ['Crie sua conta grátis', 'Criar conta'], recuperar: ['Recupere sua senha', 'Enviar link']}[modo];
@@ -293,6 +297,7 @@ async function telaConta(aviso) {
     ${modo === 'criar' ? '<label>Seu nome<input name="nome" maxlength="80" autocomplete="name" required></label>' : ''}
     <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
     ${modo === 'recuperar' ? '' : `<label>Senha<input name="senha" type="password" minlength="${modo === 'criar' ? 8 : 1}" autocomplete="${modo === 'criar' ? 'new-password' : 'current-password'}" required>${modo === 'criar' ? '<span class="dica">Pelo menos 8 caracteres.</span>' : ''}</label>`}
+    ${modo === 'criar' ? '<p class="dica">Ao criar a conta, você concorda com os <a href="#termos">Termos de uso</a> e a <a href="#privacidade">Política de privacidade</a>.</p>' : ''}
     <div><button class="acao">${t[1]}</button></div></form>
     <div class="fila">${modo === 'entrar' ? '' : '<button type="button" class="texto" data-modo="entrar">Já tenho conta</button>'}
     ${modo === 'criar' ? '' : '<button type="button" class="texto" data-modo="criar">Criar conta grátis</button>'}
@@ -316,8 +321,136 @@ async function login(f) {
     if (error) throw error;
   }
   await carregar();
-  location.hash = 'treino';
+  location.hash = retomar() || 'treino';
 }
+
+/* ───────── Assinatura ───────── */
+// Quem cria a conta para assinar volta aos planos depois de confirmar o e-mail (pode ser em outra aba)
+const DEPOIS = 'militar-depois';
+function retomar() {
+  let v; try { v = localStorage.getItem(DEPOIS); localStorage.removeItem(DEPOIS); } catch { /* sem armazenamento */ }
+  return v === 'assinar' && vd.aberta && !perfil().assinante ? v : '';
+}
+const GERENCIAR = 'Para trocar o cartão ou cancelar, use o botão do e-mail “Pagamento de assinatura aprovado”, enviado pela Kiwify.';
+function meuPlano() {
+  const p = perfil(), a = vd.assinatura, planos = vd.aberta ? '<div class="fila"><a class="acao" href="#assinar">Ver planos</a></div>' : '';
+  if (p.equipe) return '<p>Equipe: acesso a tudo, inclusive à revisão e às vendas.</p>';
+  if (a?.vale) {
+    const fim = data(a.fim);
+    if (a.cortesia) return `<p>Acesso de cortesia até ${fim}.</p>${planos}`;
+    if (a.status === 'canceled') return `<p>Assinatura cancelada. Seu acesso continua até ${fim}.</p>${planos}`;
+    if (a.status === 'past_due') return `<p>A renovação não foi paga. Regularize pelo e-mail que a Kiwify enviou para não perder o acesso.</p>`;
+    return `<p>Assinatura ativa. Próxima renovação em ${fim}.</p><p class="dica">${GERENCIAR}</p>`;
+  }
+  return `<p>Gratuito, com ${plural(cat.gratuitas, 'questão', 'questões')}.${vd.aberta ? '' : ' As assinaturas ainda não abriram.'}</p>${planos}`;
+}
+function telaAssinar() {
+  S = null; cartao();
+  if (perfil().equipe && !vd.aberta) return pintar('<h2>Planos</h2><p>As vendas estão fechadas. Abra pela aba Vendas.</p>');
+  if (!vd.aberta || !vd.planos.length) return pintar(`<h2>Planos</h2><p>As assinaturas ainda não abriram.</p><div class="fila"><a class="acao" href="#treino">Treinar com ${plural(cat.gratuitas, 'questão grátis', 'questões grátis')}</a></div>`);
+  const a = vd.assinatura;
+  if (a?.vale && !a.cortesia && a.status !== 'canceled') return pintar(`<h2>Sua assinatura</h2>${meuPlano()}`);
+  const materias = cat.disciplinas.map(d => esc(d.nome)).join(' e ');
+  pintar(`<h2 tabindex="-1" id="titulo">Treine com todas as questões</h2>
+    <ul><li>${plural(cat.total, 'questão autoral', 'questões autorais')} de ${materias} no ar hoje, e as que publicarmos durante a assinatura</li>
+      <li>Resolução completa, com o motivo de cada alternativa errada</li><li>Simulados com tempo e nota</li><li>Desempenho por assunto e treino só dos seus erros</li></ul>
+    <form id="f-assinar"><fieldset><legend>Escolha o plano</legend>${vd.planos.map((p, i) => `<label class="plano">
+      <input type="radio" name="plano" value="${esc(p.id)}" ${i ? '' : 'checked'}><span><strong>${esc(p.nome)}</strong>
+      <small>${p.meses > 1 ? `equivale a ${reais(p.preco_centavos / p.meses)} por mês` : 'renova todo mês'}</small></span>
+      <b>${reais(p.preco_centavos)}</b></label>`).join('')}</fieldset>
+      <div><button class="acao">${perfil().logado ? 'Ir para o pagamento' : 'Criar conta e assinar'}</button></div></form>
+    <p style="margin-top:20px">O pagamento é feito na Kiwify. A assinatura renova no fim de cada período, e você cancela quando quiser. Desistiu em até 7 dias da compra? Peça a devolução do valor em <a href="${LEGAL.REEMBOLSO}" target="_blank" rel="noopener">reembolso.kiwify.com.br</a>.</p>
+    <p class="dica">Tem menos de 18 anos? A assinatura deve ser feita por quem é responsável por você. Ao assinar, você concorda com os <a href="#termos">Termos de uso</a>.</p>`);
+}
+async function assinar(plano) {
+  if (!perfil().logado) {
+    try { localStorage.setItem(DEPOIS, 'assinar'); } catch { /* segue sem lembrar */ }
+    modo = 'criar'; location.hash = 'conta'; return;
+  }
+  const {url, codigo} = await chamar('comprar', {p_plano: plano});
+  const {data: {session}} = await sb.auth.getSession(), u = new URL(url);
+  u.searchParams.set('email', session?.user?.email || '');
+  const nome = perfil().nome || session?.user?.user_metadata?.name;
+  if (nome) u.searchParams.set('name', nome);
+  u.searchParams.set('src', 'site'); u.searchParams.set('s1', codigo);   // s1 liga o pagamento a esta conta
+  location.href = u.href;
+}
+// Volta da Kiwify: espera o aviso de pagamento chegar ao banco
+let espera = 0;
+async function telaObrigado(vez = 0) {
+  S = null; cartao(); clearTimeout(espera);
+  if (vez) await carregar();
+  if (vista !== 'obrigado') return;
+  if (!perfil().logado) return pintar('<h2>Pagamento recebido?</h2><p>Entre na sua conta para usar a assinatura. Se ainda não tem conta, crie uma com o mesmo e-mail da compra.</p><div class="fila"><a class="acao" href="#conta">Entrar ou criar conta</a></div>');
+  if (perfil().assinante) return pintar('<h2 tabindex="-1" id="titulo">Assinatura ativa</h2><p>Todas as questões estão liberadas.</p><div class="fila"><a class="acao" href="#treino">Começar a treinar</a></div>', vez ? 'titulo' : null);
+  if (vez < 24) {
+    pintar('<h2>Confirmando seu pagamento</h2><p role="status">Costuma levar poucos minutos. Esta página atualiza sozinha.</p>');
+    espera = setTimeout(() => tentar(() => telaObrigado(vez + 1)), 5000); return;
+  }
+  pintar(`<h2>O pagamento ainda não foi confirmado</h2><p>Boleto pode levar até 3 dias úteis. O acesso abre sozinho nesta conta assim que a Kiwify confirmar.</p>
+    ${vd.vendedor.email ? `<p>Se você já recebeu o e-mail de pagamento aprovado, escreva para <a href="mailto:${esc(vd.vendedor.email)}">${esc(vd.vendedor.email)}</a>.</p>` : ''}
+    <div class="fila"><button type="button" class="acao" data-faz="verificar">Verificar de novo</button></div>`);
+}
+
+/* ───────── Vendas (equipe) ───────── */
+const SITUACAO = {active: 'ativa', past_due: 'renovação não paga', canceled: 'cancelada', refunded: 'devolvida'};
+async function telaVendas(aviso) {
+  S = null; cartao();
+  if (!perfil().equipe) return pintar('<h2>Vendas</h2><p>Esta área é só para a equipe.</p>');
+  const v = await chamar('vendas_painel');
+  if (vista !== 'vendas') return;
+  const copia = (rot, t) => `<label>${rot}<span class="copia"><input readonly value="${esc(t)}"><button type="button" class="acao leve" data-copia="${esc(t)}">Copiar</button></span></label>`;
+  const campo = (n, rot, dica = '', extra = '') => `<label>${rot}<input name="${n}" value="${esc(v[n])}" ${extra}>${dica ? `<span class="dica">${dica}</span>` : ''}</label>`;
+  pintar(`<h2 tabindex="-1" id="titulo">Vendas ${v.aberta ? 'abertas' : 'fechadas'}</h2>${aviso ? `<p class="aviso" role="status">${esc(aviso)}</p>` : ''}
+    <p>${plural(v.em_dia, 'assinatura em dia', 'assinaturas em dia')} · ${plural(v.alunos, 'aluno', 'alunos')} · ${plural(cat.total, 'questão publicada', 'questões publicadas')}</p>
+    ${v.pendencias.length ? `<div class="aviso"><p><strong>Falta para abrir:</strong></p><ul>${v.pendencias.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>` : ''}
+    <div class="fila">${v.aberta ? '<button type="button" class="acao leve" data-venda="fechar">Fechar vendas</button>'
+      : `<button type="button" class="acao" data-venda="abrir" ${v.pendencias.length ? 'disabled' : ''}>Abrir vendas</button>`}</div>
+
+    <h3>1. Produto na Kiwify</h3>
+    <ol><li>Em Produtos, crie um produto do tipo “Assinatura recorrente”, com entrega “Quero apenas aceitar pagamentos”.</li>
+      <li>Adicione os planos que quiser vender: mensal, semestral ou anual.</li>
+      <li>Em Configurações, cole a página de obrigado abaixo.</li></ol>
+    <form>${copia('Página de obrigado', volta() + '?obrigado')}</form>
+
+    <h3>2. Aviso de pagamento</h3>
+    <ol><li>Na Kiwify, abra Apps, depois Webhooks, e crie um webhook para esse produto com o endereço abaixo.</li>
+      <li>Marque compra aprovada, reembolso, chargeback e todos os eventos de assinatura.</li>
+      <li>Use o mesmo token nos dois lados e salve aqui antes de testar.</li>
+      <li>Toque em “Testar Webhook” na Kiwify e recarregue esta página: o aviso aparece no fim dela.</li></ol>
+    <form id="f-token">${copia('Endereço do webhook', URL_API + '/functions/v1/jair-os-public/militar-kiwify')}
+      <label>Token<span class="copia"><input name="token" autocomplete="off" spellcheck="false" minlength="8" maxlength="200" required placeholder="${v.token_salvo ? 'Já salvo. Preencha só para trocar' : ''}"><button type="button" class="acao leve" data-faz="gerar">Gerar</button></span>
+      <span class="dica">Copie antes de salvar: depois ele não aparece mais.</span></label>
+      <div><button class="acao">Salvar token</button></div></form>
+
+    <h3>3. Dados de quem vende</h3><p class="dica">A lei exige nome, CPF ou CNPJ, endereço e contato no site. Com exceção do ID do produto, tudo aqui fica público.</p>
+    <form id="f-dados" style="margin-top:14px">${campo('produto_id', 'ID do produto na Kiwify', 'É o código depois de “edit/” no endereço da página do produto.')}
+      ${campo('vendedor_nome', 'Nome ou razão social')}${campo('vendedor_documento', 'CPF ou CNPJ')}${campo('vendedor_endereco', 'Endereço')}
+      ${campo('contato_email', 'E-mail de atendimento', '', 'type="email"')}<div><button class="acao">Salvar dados</button></div></form>
+
+    <h3>4. Planos</h3><p class="dica">O preço daqui precisa ser igual ao do plano na Kiwify.</p>
+    ${v.planos.map(p => `<form class="caixa" data-plano="${esc(p.id)}"><strong>${esc(p.nome)}</strong>
+      <div class="dupla"><label>Preço (R$)<input name="preco" inputmode="decimal" value="${p.preco_centavos ? (p.preco_centavos / 100).toFixed(2).replace('.', ',') : ''}"></label>
+      <label>Link do checkout<input name="checkout_url" inputmode="url" value="${esc(p.checkout_url)}"></label></div>
+      <label class="marcar"><input type="checkbox" name="ativo" ${p.ativo ? 'checked' : ''}>Vender este plano</label><div><button class="acao leve">Salvar ${esc(p.nome.toLowerCase())}</button></div></form>`).join('')}
+
+    <h3>Dar acesso sem cobrança</h3><form id="f-cortesia"><div class="dupla"><label>E-mail da conta<input name="email" type="email" required></label>
+      <label>Dias de acesso<input name="dias" type="number" min="0" max="730" value="30" required></label></div><p class="dica">Use 0 para encerrar uma cortesia.</p><div><button class="acao leve">Dar acesso</button></div></form>
+
+    <h3>Assinaturas</h3>${v.assinaturas.length ? `<div class="rolar"><table><thead><tr><th>Assinatura</th><th class="n">Até</th></tr></thead><tbody>${v.assinaturas.map(a =>
+      `<tr><td class="longo">${esc(a.email)}<br><small>${a.cortesia ? 'cortesia' : `${esc(a.plano)}, ${SITUACAO[a.status]}`}${a.vale ? '' : ' (sem acesso)'}</small></td><td class="n">${data(a.fim)}</td></tr>`).join('')}</tbody></table></div>` : '<p>Nenhuma ainda.</p>'}
+    <h3>Últimos avisos da Kiwify</h3>${v.eventos.length ? `<div class="rolar"><table><thead><tr><th>Quando</th><th>Aviso</th></tr></thead><tbody>${v.eventos.map(k =>
+      `<tr><td>${new Date(k.recebido_em).toLocaleString('pt-BR', {dateStyle: 'short', timeStyle: 'short'})}</td><td class="longo">${esc(k.nota)}<br><small>${esc(k.tipo)}${k.email ? ` · ${esc(k.email)}` : ''}</small></td></tr>`).join('')}</tbody></table></div>` : '<p>Nenhum ainda.</p>'}`);
+}
+async function venda(acao, dados, aviso) {
+  await chamar('vendas_salvar', {p_acao: acao, p_dados: dados || {}});
+  vd = await chamar('vendas'); menu(); rodape();
+  if (vista === 'vendas') await telaVendas(aviso);
+}
+
+/* ───────── Páginas legais ───────── */
+const telaLegal = qual => { S = null; cartao(); pintar(LEGAL[qual](vd.vendedor)); };
+const rodape = () => { $('vendedor').textContent = ''; if (vd.vendedor.nome) $('vendedor').innerHTML = LEGAL.rodape(vd.vendedor); };
 
 /* ───────── Revisão (equipe) ───────── */
 async function telaRevisao(manter) {
@@ -374,6 +507,11 @@ $('palco').addEventListener('click', e => {
   if (d.modo) { modo = d.modo; falha(); return telaConta(); }
   if (d.assunto) return tentar(() => comecarTreino({...filtro, p_disciplina: d.materia, p_assunto: d.assunto, p_dificuldade: '', p_situacao: 'todas'}), b);
   if (d.pula) { rev.i += +d.pula; falha(); telaRevisao(true); return scrollTo({top: 0}); }
+  if (d.copia) return tentar(async () => { await navigator.clipboard.writeText(d.copia); b.textContent = 'Copiado'; setTimeout(() => { b.textContent = 'Copiar'; }, 2000); });
+  if (d.venda) {
+    if (!d.certeza) { d.certeza = 1; b.textContent = d.venda === 'abrir' ? 'Confirmar: abrir para o público' : 'Confirmar: fechar vendas'; return; }
+    return tentar(() => venda(d.venda, {}, d.venda === 'abrir' ? 'Vendas abertas. O botão de assinar já aparece no site.' : 'Vendas fechadas. Quem já assina continua com acesso.'), b);
+  }
   if (d.rev) return tentar(() => revisar(d.rev, d.rev === 'gratuita' ? {gratuita: !rev.qs[rev.i].gratuita} : {}), b);
   ({
     confirmar, seguinte: () => ir(S.i + 1),
@@ -387,6 +525,8 @@ $('palco').addEventListener('click', e => {
       return tentar(async () => { await chamar('excluir_meus_dados'); await carregar(); await telaConta('Seus dados foram excluídos.'); }, b); },
     editar: () => { rev.editando = true; telaRevisao(true); scrollTo({top: 0}); },
     cancelar: () => { rev.editando = false; falha(); telaRevisao(true); },
+    verificar: () => tentar(() => telaObrigado(1), b),
+    gerar: () => { const i = b.parentElement.querySelector('input'); i.value = [...crypto.getRandomValues(new Uint8Array(20))].map(x => x.toString(16).padStart(2, '0')).join(''); i.select(); },
     denovo: iniciar
   })[d.faz]?.();
 });
@@ -406,7 +546,12 @@ $('palco').addEventListener('change', e => {
 });
 $('palco').addEventListener('submit', e => {
   e.preventDefault();
-  const form = e.target, f = Object.fromEntries(new FormData(form)), b = form.querySelector('button.acao');
+  const form = e.target, f = Object.fromEntries(new FormData(form)), b = form.querySelector('button.acao:not([type=button])');
+  if (form.dataset.plano) {
+    const n = f.preco.trim() ? Math.round(parseFloat(f.preco.replace(/[^\d,.]/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.')) * 100) : null;
+    if (Number.isNaN(n)) return falha('Preço inválido. Use o formato 19,90.');
+    return tentar(() => venda('plano', {id: form.dataset.plano, preco_centavos: n, checkout_url: f.checkout_url, ativo: !!f.ativo}, 'Plano salvo.'), b);
+  }
   ({
     'f-treino': () => tentar(() => comecarTreino({...filtro, ...f}), b),
     'f-simulado': () => {
@@ -417,6 +562,10 @@ $('palco').addEventListener('submit', e => {
         location.hash = 'simulado-' + id;
       }, b);
     },
+    'f-assinar': () => tentar(() => assinar(f.plano), b),
+    'f-token': () => tentar(() => venda('token', {token: f.token}, 'Token salvo. Use o mesmo na Kiwify.'), b),
+    'f-dados': () => tentar(() => venda('dados', f, 'Dados salvos.'), b),
+    'f-cortesia': () => tentar(() => venda('cortesia', {email: f.email, dias: +f.dias}, 'Acesso atualizado.'), b),
     'f-login': () => tentar(() => login(f), b),
     'f-senha': () => tentar(async () => {
       const {error} = await sb.auth.updateUser({password: f.senha}); if (error) throw error;
@@ -440,23 +589,27 @@ async function rota() {
   if (!cat) return;
   const [, v, id] = location.hash.match(/^#([a-z]+)-?(.*)/) || [];
   const antes = vista;
-  vista = novaSenha ? 'conta' : ['treino', 'simulados', 'simulado', 'desempenho', 'conta', 'revisao'].includes(v) ? v : 'treino';
-  clearInterval(relogio); falha();
+  vista = novaSenha ? 'conta' : ['treino', 'simulados', 'simulado', 'desempenho', 'conta', 'revisao', 'assinar', 'obrigado', 'vendas', 'termos', 'privacidade'].includes(v) ? v : 'treino';
+  clearInterval(relogio); clearTimeout(espera); falha();
   if (S && S.tipo !== vista) S = null;
   menu();
   if (antes !== vista) scrollTo({top: 0});
-  if (['simulados', 'simulado', 'desempenho', 'revisao'].includes(vista)) { $('cartao').innerHTML = ''; pintar('<p>Carregando…</p>'); }
+  if (['simulados', 'simulado', 'desempenho', 'revisao', 'vendas'].includes(vista)) { $('cartao').innerHTML = ''; pintar('<p>Carregando…</p>'); }
   const ok = await tentar({treino: telaTreino, simulados: telaSimulados, simulado: () => abrirSimulado(id), desempenho: telaDesempenho,
-    conta: telaConta.bind(null, ''), revisao: () => telaRevisao()}[vista]);
+    conta: telaConta.bind(null, ''), revisao: () => telaRevisao(), assinar: telaAssinar, obrigado: () => telaObrigado(),
+    vendas: () => telaVendas(), termos: () => telaLegal('termos'), privacidade: () => telaLegal('privacidade')}[vista]);
   if (!ok && $('palco').textContent === 'Carregando…') pintar('<button type="button" class="acao" data-faz="denovo">Tentar de novo</button>');
 }
-async function carregar() { cat = await chamar('catalogo'); menu(); }
+async function carregar() { [cat, vd] = await Promise.all([chamar('catalogo'), chamar('vendas')]); menu(); rodape(); }
 async function iniciar() {
   if (window.PREVIA) { $('previa').textContent = window.PREVIA.aviso; $('previa').hidden = false; }
   const erroLink = /error_code=/.test(location.hash);
   await sb.auth.getSession();   // espera a sessão antes da primeira chamada
   if (!await tentar(carregar)) return pintar('<button type="button" class="acao" data-faz="denovo">Tentar de novo</button>');
   if (erroLink) { history.replaceState(null, '', '#conta'); await rota(); return falha('Este link expirou ou já foi usado. Entre com sua senha ou peça um novo link.'); }
+  const params = new URLSearchParams(location.search);
+  if (params.has('obrigado')) history.replaceState(null, '', location.pathname + '#obrigado');   // volta da Kiwify
+  else if (perfil().logado && !/^#[a-z]+(-|$)/.test(location.hash) && retomar()) history.replaceState(null, '', '#assinar');
   await rota();
 }
 sb.auth.onAuthStateChange(ev => {
