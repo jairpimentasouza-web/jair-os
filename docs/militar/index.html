@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treino EsPCEx</title>
+<meta name="claude:search" content="Quiz de Matemática e Física no estilo EsPCEx, com questões autorais de múltipla escolha. A pessoa marca uma alternativa em um cartão-resposta, confirma e vê a correção com a resolução comentada. Visual de cartão de prova impresso em rosa e preto. Também: simulado, questões, treino militar.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1013);--ink:light-dark(#17120f,#fbeef0);--card:light-dark(#fbd9dc,#43191f);--line:light-dark(#c8324a,#f0808f);--soft:light-dark(#5e4a4c,#d3b3b7);--mark:light-dark(#17120f,#fbeef0);--onmark:light-dark(#fff,#1b1013);--ok:light-dark(#0b5c8a,#8fd0f5);--okbg:light-dark(#dff0fa,#10303f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,Arial,sans-serif;overflow-x:clip}
+header{background:var(--card);padding:22px 0}
+header>div,main{max-width:860px;margin:auto}
+header>div{padding:0 16px}
+.junto{white-space:nowrap}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.05;font-weight:800;margin:0 0 18px}
+h2{font-size:20px;line-height:1.25;margin:26px 0 6px}
+main{padding:26px 16px 56px}
+p,ul{margin:0 0 12px}ul{padding-left:22px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+#cartao{display:grid;gap:4px;max-width:420px}
+#cartao button{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 10px;border:0;border-radius:6px;background:none;text-align:left}
+#cartao button[aria-current=true]{background:var(--bg)}
+#cartao b{width:22px;font-size:18px}
+#cartao small{margin-left:auto;font-size:14px;font-weight:600}
+.bola{flex:none;display:grid;place-items:center;width:27px;height:27px;border:1.5px solid var(--line);border-radius:50%;color:var(--line);font-size:14px;font-weight:600;line-height:1}
+.cheia{background:var(--mark);border-color:var(--mark);color:var(--onmark)}
+.certa{box-shadow:0 0 0 3px var(--ok)}
+.sobre{color:var(--soft);font-size:15px;margin-bottom:10px}
+#enunciado{font-size:19px}
+#alternativas{border:0;padding:0;margin:20px 0;display:grid;gap:8px}
+#alternativas button{display:flex;align-items:center;gap:14px;width:100%;min-height:54px;padding:8px 14px;background:none;border:1.5px solid color-mix(in srgb,var(--line) 45%,transparent);border-radius:10px;text-align:left}
+#alternativas button[aria-checked=true]{border-color:var(--mark)}
+#alternativas button.boa{border-color:var(--ok);background:var(--okbg)}
+#alternativas button:disabled{cursor:default;color:inherit}
+#alternativas .bola{width:32px;height:32px;font-size:16px}
+#alternativas small{margin-left:auto;font-size:14px;font-weight:600;text-align:right}
+.acao{min-height:50px;padding:10px 24px;border:0;border-radius:10px;background:var(--mark);color:var(--onmark);font-weight:600}
+.acao:disabled{opacity:.4;cursor:not-allowed}
+#correcao{border-top:3px solid var(--line);margin-top:26px;padding-top:4px}
+#correcao h2:first-child{font-size:28px;font-weight:800;margin-top:18px}
+.gato{background:var(--card);border-radius:10px;padding:14px 16px;margin:20px 0}
+.gato p{margin:0}
+.fila{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding-block:3px}
+.aviso{background:var(--card);border-radius:10px;padding:16px;overflow-wrap:anywhere}
+footer{color:var(--soft);font-size:14px;margin-top:44px}
+#previa{font-size:15px;font-weight:600;margin:-8px 0 14px}
+@media(min-width:640px){#cartao{max-width:none;grid-template-columns:1fr 1fr;column-gap:24px}}
+</style>
+</head>
+<body>
+<header><div>
+  <h1>Treino EsPCEx</h1>
+  <p id="previa" hidden></p>
+  <nav id="cartao" aria-label="Cartão-resposta"></nav>
+</div></header>
+<main>
+  <div id="palco" aria-live="polite"><p>Carregando as questões…</p></div>
+  <footer>Questões autorais, no estilo da EsPCEx. Não são questões de prova e não têm vínculo com o Exército.</footer>
+</main>
+<!--PREVIA-->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+{
+// Chave anon: pública por natureza. Quem protege os dados são as regras do banco (RLS e grants por coluna).
+const API = 'https://zfbcvoaxgswjsgbavobp.supabase.co/rest/v1/';
+const CHAVE = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpmYmN2b2F4Z3N3anNnYmF2b2JwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQ1Njc2MDQsImV4cCI6MjA4MDE0MzYwNH0.LY1G_wIi2xgsyB8D0cyXtjCW3dSm8p0h_x20kiDc5Dc';
+const NIVEL = {1: 'muito fácil', 2: 'fácil', 3: 'média', 4: 'difícil', 5: 'muito difícil'};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+
+async function chamar(caminho, corpo) {
+  const r = await fetch(API + caminho, {
+    method: corpo ? 'POST' : 'GET',
+    headers: {apikey: CHAVE, 'Accept-Profile': 'militar', 'Content-Profile': 'militar', 'Content-Type': 'application/json'},
+    body: corpo && JSON.stringify(corpo)
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(j.message || 'Erro ' + r.status), {code: j.code});
+  return j;
+}
+const banco = window.PREVIA || {
+  questoes: () => chamar('questoes?select=id,codigo,disciplina_id,dificuldade,enunciado_md,alternativas,assuntos(nome)' +
+    '&gratuita=is.true&tipo=eq.multipla_escolha&order=disciplina_id.desc,dificuldade,codigo'),
+  responder: (id, letra, seg) => chamar('rpc/responder', {p_questao_id: id, p_resposta: letra, p_tempo_seg: seg})
+};
+
+// Markdown mínimo (parágrafos, listas, negrito) + LaTeX. Todo texto é escapado.
+function tex(t, display) {
+  try { return katex.renderToString(t, {displayMode: display, throwOnError: false}); } catch { return esc(t); }
+}
+function linha(s) {
+  // Fórmula curta fica na mesma linha que a pontuação que vem depois dela.
+  return s.split(/(\$\$[\s\S]+?\$\$|(?<!\\)\$(?:\\.|[^$\\])+\$)/).map((p, i) => {
+    if (i % 2) return p.startsWith('$$') ? tex(p.slice(2, -2), true) : tex(p.slice(1, -1), false);
+    return esc(p).replace(/\\\$/g, '$');
+  }).map((h, i, v) => {
+    if (i % 2 && h.length < 1500 && /^[.,;:]/.test(v[i + 1])) { const c = v[i + 1][0]; v[i + 1] = v[i + 1].slice(1); return `<span class="junto">${h}${c}</span>`; }
+    return i % 2 ? h : v[i];
+  }).join('').replace(/\*\*([\s\S]+?)\*\*/g, '<strong>$1</strong>');
+}
+function md(s) {
+  return String(s ?? '').trim().split(/\n\s*\n/).map(b => /^- /.test(b)
+    ? '<ul>' + b.split(/\n(?=- )/).map(li => '<li>' + linha(li.slice(2)) + '</li>').join('') + '</ul>'
+    : b.trim().startsWith('$$') ? '<div>' + linha(b) + '</div>' : '<p>' + linha(b) + '</p>').join('');
+}
+
+let qs = [], ocupado = false, inicio = Date.now();
+let S = {i: 0, marca: {}, res: {}};   // questão atual, letra marcada, correção recebida
+const letras = q => q.alternativas.map(a => a.letra);
+
+function cartao() {
+  $('cartao').innerHTML = qs.map((q, i) => {
+    const r = S.res[q.id], m = S.marca[q.id];
+    return `<button id="ir-${i}" data-i="${i}" aria-current="${i === S.i}" aria-label="Questão ${i + 1}${r ? r.correta ? ', acertou' : ', errou' : ''}"><b>${i + 1}</b>` +
+      letras(q).map(l => `<span class="bola${m === l ? ' cheia' : ''}${r && r.gabarito === l ? ' certa' : ''}">${esc(l)}</span>`).join('') +
+      `<small>${r ? r.correta ? 'Acertou' : 'Errou' : ''}</small></button>`;
+  }).join('');
+}
+function correcao(r) {
+  if (!r) return '';
+  const x = r.resolucao || {}, erro = (x.erros_comuns || {})[r.resposta];
+  const feitas = Object.values(S.res), fim = feitas.length === qs.length;
+  return `<section id="correcao"><h2 tabindex="-1" id="veredito">${r.anulada ? 'Questão anulada' : r.correta ? 'Você acertou' : 'Resposta certa: ' + esc(r.gabarito)}</h2>` +
+    (erro ? `<p>Por que a ${esc(r.resposta)} engana: ${linha(erro)}</p>` : '') +
+    (x.conteudo_md ? `<h2>Resolução</h2>${md(x.conteudo_md)}` : '') +
+    (x.resumo ? `<div class="gato"><p><strong>Pulo do gato:</strong> ${linha(x.resumo)}</p></div>` : '') +
+    (fim ? `<h2>Você acertou ${feitas.filter(f => f.correta).length} de ${qs.length}</h2><div class="fila"><button class="acao" id="zerar">Refazer o treino</button></div>`
+         : '<div class="fila"><button class="acao" id="proxima">Próxima questão</button></div>') + '</section>';
+}
+function desenhar() {
+  cartao();
+  const q = qs[S.i], r = S.res[q.id], m = S.marca[q.id];
+  $('palco').innerHTML = `<p class="sobre">Questão ${S.i + 1} · ${q.disciplina_id === 'fisica' ? 'Física' : 'Matemática'} · ${esc(q.assuntos?.nome)} · ${NIVEL[q.dificuldade] || ''}</p>
+    <div id="enunciado">${md(q.enunciado_md)}</div>
+    <div id="alternativas" role="radiogroup" aria-label="Alternativas">` + q.alternativas.map(a =>
+      `<button role="radio" id="alt-${esc(a.letra)}" data-l="${esc(a.letra)}" aria-checked="${m === a.letra}" ${r ? 'disabled' : ''} class="${r && r.gabarito === a.letra ? 'boa' : ''}">
+        <span class="bola${m === a.letra ? ' cheia' : ''}">${esc(a.letra)}</span><span>${linha(a.texto_md)}</span>
+        <small>${r ? r.gabarito === a.letra ? 'Correta' : m === a.letra ? 'Sua resposta' : '' : ''}</small></button>`).join('') +
+    `</div>${r ? '' : `<button class="acao" id="confirmar" ${m && !ocupado ? '' : 'disabled'}>${ocupado ? 'Corrigindo…' : 'Confirmar resposta'}</button><p id="falha" role="alert"></p>`}${correcao(r)}`;
+}
+function ir(i) { S.i = i; inicio = Date.now(); desenhar(); scrollTo({top: 0}); }
+
+async function confirmar() {
+  const q = qs[S.i], l = S.marca[q.id];
+  if (!l || ocupado || S.res[q.id]) return;
+  ocupado = true; desenhar();
+  let falha = '';
+  try { S.res[q.id] = await banco.responder(q.id, l, Math.round((Date.now() - inicio) / 1000)); }
+  catch (e) { falha = 'Não foi possível corrigir agora. Verifique a conexão e tente de novo. (' + e.message + ')'; }
+  ocupado = false; desenhar();
+  if (falha) $('falha').textContent = falha;
+  else if (qs[S.i].id === q.id) $('veredito').focus();
+}
+$('cartao').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !ocupado) ir(+b.dataset.i); });
+$('palco').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || ocupado) return;
+  if (b.dataset.l) { S.marca[qs[S.i].id] = b.dataset.l; desenhar(); $('alt-' + b.dataset.l).focus(); }
+  else if (b.id === 'confirmar') confirmar();
+  else if (b.id === 'proxima') { const n = qs.length; let i = S.i; do i = (i + 1) % n; while (S.res[qs[i].id]); ir(i); }
+  else if (b.id === 'zerar') { S = {i: 0, marca: {}, res: {}}; ir(0); }
+  else if (b.id === 'denovo') comecar();
+});
+$('palco').addEventListener('keydown', e => {
+  const passo = {ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1}[e.key];
+  if (!passo || !e.target.dataset.l) return;
+  e.preventDefault();
+  const ls = letras(qs[S.i]); $('alt-' + ls[(ls.indexOf(e.target.dataset.l) + passo + ls.length) % ls.length]).click();
+});
+
+async function comecar(salvo) {
+  if (window.PREVIA) { $('previa').textContent = window.PREVIA.aviso; $('previa').hidden = false; }
+  try {
+    qs = await banco.questoes();
+    if (!qs.length) { $('palco').innerHTML = '<p class="aviso">Ainda não há questões abertas para treino.</p>'; return; }
+    if (salvo?.marca) S = salvo;
+    desenhar();
+  } catch (e) {
+    $('palco').innerHTML = '<p class="aviso" id="erro"></p><button class="acao" id="denovo">Tentar de novo</button>';
+    $('erro').textContent = e.code === 'PGRST106'
+      ? 'O banco ainda não está aberto para esta página. No Supabase, inclua “militar” em Settings → Data API → Exposed schemas e tente de novo.'
+      : 'Não foi possível carregar as questões. Verifique a conexão e tente de novo. (' + e.message + ')';
+  }
+}
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => S);
+hot?.ready ? hot.ready(comecar) : comecar(hot?.data);
+}
+</script>
+</body>
+</html>
