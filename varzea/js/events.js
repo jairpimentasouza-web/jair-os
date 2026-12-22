@@ -4,7 +4,7 @@ const moral = v => elenco(meu()).forEach(p => p.mo = clamp(p.mo + v, 5, 100));
 const caixa = (v, cat) => { W.caixa += v; W.fin[cat] = (W.fin[cat] || 0) + v; };
 const sorte = (at, base) => R() < base + W.tec.at[at] * .02;
 const ref$ = () => Math.max(120, folha() * .25); // valor de referência do clube
-const folha = () => sum(elenco(meu()).map(p => p.sal));
+const folha = () => sum(elenco(meu()).map(p => p.sal * pagoPor(p))) + sum(emprestados().map(p => p.sal * (1 - p.emp.s)));
 const nv = () => nivelDe(meu());
 const pj = f => { const l = elenco(meu()).filter(f || (() => true)); return l.length ? pick(l) : null; };
 

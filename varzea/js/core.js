@@ -101,7 +101,7 @@ function melhorXI(c, slots, filtro = apto) {
 const novaTatica = (f = '4-4-2') => ({ form: f, slots: FORMAS[f].map(s => s.slice()), estilo: 0, foco: 0, marc: 1, linha: 1, xi: [], res: [], pen: 0 });
 function escalaIA(c) { // escalação dos clubes do computador, com cache
   if (c._xi && c._xi.xi.every(i => W.jog[i] && (c.div.sel || W.jog[i].clube === c.id) && !W.jog[i].les)) return c._xi;
-  const f = Object.keys(FORMAS)[c.id * 7 % 7], t = novaTatica(f); Object.assign(t, melhorXI(c, t.slots, p => !p.les));
+  const f = Object.keys(FORMAS)[c.id * 7 % 7], t = novaTatica(f); Object.assign(t, melhorXI(c, t.slots, p => !p.les && !(p.emp && W.veto1 === c.id && p.emp.d === W.meu)));
   t.estilo = 0; t.foco = c.id % 3; Object.defineProperty(c, '_xi', { value: t, writable: true, enumerable: false, configurable: true });
   c._f = sum(t.xi.map((i, k) => W.jog[i] ? efet({ ...W.jog[i], en: 100 }, funcao(...t.slots[k]), t.slots[k][0]) : 0)) / 11;
   return t;

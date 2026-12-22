@@ -18,6 +18,7 @@ Abra `http://localhost:8000`. Não há dependências nem etapa de build.
 | `js/europa.js` | ligas, copas e clubes europeus, sorteio da fase de liga, acesso e queda |
 | `js/selecoes.js` | nacionalidades, seleções, convocação, eliminatórias, copas continentais e Copa do Mundo |
 | `js/estaduais.js` | nove estaduais: clubes, 1ª e 2ª divisões, copas e vagas nacionais |
+| `js/emprestimos.js` | empréstimos: pedir, ceder, opção de compra, evolução e volta |
 | `js/core.js` | jogadores, força, formações, competições, tabelas e simulação rápida |
 | `js/match.js` | motor da partida ao vivo, lance a lance |
 | `js/events.js` | decisões semanais do técnico |
