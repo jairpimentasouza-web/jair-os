@@ -59,6 +59,7 @@ section{margin-bottom:32px}
 .escada div.ja{background:var(--terra)}.escada div.eu{background:var(--sol)}
 .escada span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;font-weight:600;position:absolute;bottom:6px;white-space:nowrap;line-height:1}
 .escada .ja span{color:#241000}.escada .eu span{color:#1c1a00}
+@media(min-width:700px){.escada.eur span{writing-mode:horizontal-tb;transform:none;font-size:15px;bottom:12px}}
 
 /* barras */
 .bar{height:10px;background:var(--lin);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--mar)}

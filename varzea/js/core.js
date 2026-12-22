@@ -38,6 +38,7 @@ const salarioDe = f => nice(120 * Math.exp(f * .095));
 const valorDe = p => { const f = forca(p); return nice(600 * Math.exp(f * .125) * (p.a < 21 ? 1.35 : p.a < 25 ? 1.2 : p.a < 29 ? 1 : p.a < 32 ? .65 : p.a < 35 ? .32 : .12) * (1 + clamp((p.pot - f) * .025, 0, .6)) * (p.st ? 1.4 : 1)); };
 
 function nomeJogador(uf, amador) {
+  if (uf && PAISES[uf]) return nomeEuropeu(uf);
   if (uf && uf.length === 2 && 'AR UY CL PY CO EC PE BO VE'.includes(uf) && W && W._int) return pick(NOMES_ES) + ' ' + pick(SOBRE_ES);
   if (amador ? R() < .32 : R() < .07) return pick(APEL);
   return R() < .13 ? pick(NOMES) + ' ' + pick(NOMES) : pick(NOMES) + ' ' + pick(SOBRE);
@@ -54,8 +55,8 @@ function novoJogador(pos, f, a, opt = {}) {
     j: 0, g: 0, as: 0, nt: 0, ca: 0, cv: 0, ac: 0, susp: 0, les: 0, tot: { j: 0, g: 0 } };
   p.sal = salarioDe(f); W.jog[p.i] = p; return p;
 }
-const NIV = id => NIVEIS.findIndex(n => n.id === id);
-const nivelDe = c => c.div.br === 'RES' ? 7 : c.div.br ? NIV(c.div.br) : c.div.rj ? NIV(c.div.rj) : 7; // índice na escada
+const NIV = id => NIVEU[id] ? id[3] === '1' ? 10 : 9 : NIVEIS.findIndex(n => n.id === id);
+const nivelDe = c => c.div.eu ? c.div.eu[3] === '1' ? 10 : 9 : c.div.br === 'RES' ? 7 : c.div.br ? NIV(c.div.br) : c.div.rj ? NIV(c.div.rj) : 7; // índice na escada
 const amador = c => c.div.rj && c.div.rj.startsWith('AM') && !c.div.br;
 const fatorSal = c => { const n = nivelDe(c); return n < 2 ? .16 : n < 4 ? .55 : 1; }; // ajuda de custo no amador
 
@@ -140,8 +141,8 @@ function criaMundo() {
   add(DADOS.BRD.filter(naD), { br: 'BRD' }); add(DADOS.RES.concat(DADOS.BRD.filter(d => !naD(d))), { br: 'RES' });
   let falta = 96 - W.clubes.filter(c => c.div.br === 'BRD').length;
   for (const c of W.clubes) if (falta > 0 && c.div.br === 'RES') { c.div.br = 'BRD'; falta--; }
-  W._int = true; const ini = W.clubes.length; add(DADOS.INT, { int: 1 });
-  W.clubes.forEach(c => encheElenco(c)); delete W._int;
+  add(DADOS.INT, { int: 1 });
+  W.clubes.forEach(c => { W._int = c.div.int; encheElenco(c); }); delete W._int; poeEuropa();
   novosLivres(140);
 }
 function novosLivres(n) {
@@ -234,7 +235,7 @@ function montaTemporada() {
   const s64 = porForca([...ex]);
   etapaMata(c, 'Primeira fase', s64.slice(0, 32).map((a, i) => [s64[63 - i], a]), [meio(9)]);
   // Libertadores e Sul-Americana
-  const ints = W.clubes.filter(x => x.div.int).map(x => ({ id: x.id, v: x.s + gauss(0, 5) })).sort((a, b) => b.v - a.v).map(x => x.id);
+  const ints = W.clubes.filter(x => x.div.int === 1).map(x => ({ id: x.id, v: x.s + gauss(0, 5) })).sort((a, b) => b.v - a.v).map(x => x.id);
   const bra = W.camp.BRArank || div('br', 'BRA'); const lib = [...new Set([W.camp.CDB, W.camp.LIB, W.camp.SUL, ...bra].filter(i => i !== undefined && clube(i).div.br === 'BRA' || i !== undefined && i === W.camp.CDB))].slice(0, 7);
   const sul = bra.filter(i => !lib.includes(i) && clube(i).div.br === 'BRA').slice(0, 6);
   for (const [k, n, br, es] of [['LIB', 'Libertadores', lib, ints.slice(0, 32 - lib.length)], ['SUL', 'Sul-Americana', sul, ints.slice(32 - lib.length, 64 - lib.length - sul.length)]]) {
@@ -244,6 +245,7 @@ function montaTemporada() {
     etapaLiga(c, 'Fase de grupos', gs, 2, [14, 15, 19, 20, 24, 25].map(meio));
   }
   if (W.camp.BRA !== undefined && W.camp.CDB !== undefined) { c = novaComp('SUP', 'Supercopa Rei', 0.7); let b = W.camp.CDB; if (b === W.camp.BRA) b = (W.camp.BRArank || [])[1]; etapaMata(c, 'Final', [[W.camp.BRA, b]], [meio(2)], 1); }
+  montaEuropa();
 }
 
 /* O que vem depois de cada etapa. Devolve true quando a competição acabou. */
@@ -254,7 +256,7 @@ function avancaComp(c) {
   const V = e.ve, fim = (camp, vice) => { c.fim = { camp, vice }; return true; };
   const chave = v => { const o = []; for (let i = 0; i < v.length; i += 2) o.push([v[i], v[i + 1]]); return o; };
   const seg = (nome, slots, neutro) => { etapaMata(c, nome, chave(V), slots, neutro); return false; };
-  const k = c.id;
+  const k = c.id, eu = avancaEuropa(c, e, n, V, fim, seg); if (eu !== undefined) return eu;
   if (k === 'BRA' || k === 'AM1' || k === 'AM2') { const r = rank(e, 0); return fim(r[0], r[1]); }
   if (k === 'RJ1') {
     if (n === 1) {
