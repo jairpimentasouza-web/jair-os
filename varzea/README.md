@@ -17,7 +17,7 @@ Abra `http://localhost:8000`. Não há dependências nem etapa de build.
 | `js/data.js` | clubes reais por divisão (temporada 2027), licenças e nomes para gerar jogadores |
 | `js/europa.js` | ligas, copas e clubes europeus, sorteio da fase de liga, acesso e queda |
 | `js/selecoes.js` | nacionalidades, seleções, convocação, eliminatórias, copas continentais e Copa do Mundo |
-| `js/estaduais.js` | nove estaduais: clubes, 1ª e 2ª divisões, copas e vagas nacionais |
+| `js/estaduais.js` | os 26 estaduais fora do Rio: clubes, 1ª e 2ª divisões, copas e vagas nacionais |
 | `js/emprestimos.js` | empréstimos: pedir, ceder, opção de compra, evolução e volta |
 | `js/dupla.js` | dois técnicos no mesmo aparelho: troca de vez, negócios e jogos entre os dois |
 | `js/core.js` | jogadores, força, formações, competições, tabelas e simulação rápida |

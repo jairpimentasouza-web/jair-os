@@ -58,7 +58,7 @@ const PTEC = { LIB: [30, 15], SUL: [20, 10], CDB: [20, 7], BRA: [25, 10], BRB: [
 const PTIME = { LIB: [20, 15], SUL: [12, 10], CDB: [10, 7], BRA: [12, 10], BRB: [5, 3], BRC: [2, 1], BRD: [2, 1], SUP: [3, 0], RJ1: [5, 3] };
 for (const p in LIGAS) { const f = { ENG: 1.2, POR: .6, FRA: .9 }[p] || 1; PTEC[p + 1] = [Math.round(25 * f), Math.round(10 * f)]; PTIME[p + 1] = [Math.round(12 * f), Math.round(8 * f)]; PTEC[p + 2] = [5, 3]; PTIME[p + 2] = [4, 2]; PTEC['C' + p] = [10, 4]; PTIME['C' + p] = [6, 3]; }
 Object.assign(PTEC, { UCL: [32, 16], UEL: [20, 10], UEC: [12, 6], UES: [5, 0], MUN: [15, 5] }); Object.assign(PTIME, { UCL: [22, 15], UEL: [12, 8], UEC: [8, 5], UES: [3, 0], MUN: [10, 5] });
-for (const u in ESTADOS) { const f = u === 'SP' ? 1.2 : 'MGRS'.includes(u) ? 1 : .7; PREMIO[u + 1] = 8; PREMIO[u + 2] = PREMIO['CP' + u] = 3; PTEC[u + 1] = [Math.round(14 * f), 3]; PTIME[u + 1] = [Math.round(5 * f), 2]; PTEC[u + 2] = PTEC['CP' + u] = [4, 2]; }
+for (const u in ESTADOS) { const f = u === 'SP' ? 1.2 : 'MGRS'.includes(u) ? 1 : ESTADOS[u].m ? .5 : .7; PREMIO[u + 1] = 8; PREMIO[u + 2] = PREMIO['CP' + u] = 3; PTEC[u + 1] = [Math.round(14 * f), 3]; PTIME[u + 1] = [Math.round(5 * f), 2]; PTEC[u + 2] = PTEC['CP' + u] = [4, 2]; }
 function premia(c) {
   if (c.sel) return premiaSel(c);
   c.pago = 1; if (c.id === 'RJX' || c.id === 'REP' || c.id[0] === 'X') return; const a = clube(c.fim.camp), b = clube(c.fim.vice);
@@ -256,7 +256,7 @@ function novaTemporada(subs) {
   let k = 0; cada(() => { if (subs[k++]) meu().preco = ingressoDe(mediaDiv(meu()) * .5 + meu().s * .5); ajustaSel(); }); montaTemporada(); cada(() => { objetivo(); completa(); W.prop = []; });
 }
 let _md = {};
-function mediaDiv2(c) { if (c.div.int) return c.b ? c.b * .5 + c.s * .5 : c.s; if (c.div.eu) return BASEU[c.div.eu] * .35 + c.b * .65; if (c.div.es && !c.div.br) return ESTADOS[c.uf].b[c.div.es[2] - 1]; const id = DIV_N(c).id; const base = { BRA: 78, BRB: 66, BRC: 56, BRD: 44, RJ1: 48, RJ2: 41, RJ3: 33, RJ4: 26, RJ5: 21, AM1: 16, AM2: 11 }[c.div.br === 'RES' ? 'BRD' : id]; return base; }
+function mediaDiv2(c) { if (c.div.int) return c.b ? c.b * .5 + c.s * .5 : c.s; if (c.div.eu) return BASEU[c.div.eu] * .35 + c.b * .65; if (c.div.es && !c.div.br) return EST(c).b[c.div.es[2] - 1]; const id = DIV_N(c).id; const base = { BRA: 78, BRB: 66, BRC: 56, BRD: 44, RJ1: 48, RJ2: 41, RJ3: 33, RJ4: 26, RJ5: 21, AM1: 16, AM2: 11 }[c.div.br === 'RES' ? 'BRD' : id]; return base; }
 
 /* ---------- profissionalização ---------- */
 const custoProf = () => nice(folhaTip2(meu()) * 9);

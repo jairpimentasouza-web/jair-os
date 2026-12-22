@@ -1,6 +1,7 @@
-/* Outros estaduais: nove estados com 1ª e 2ª divisões e copa estadual.
+/* Outros estaduais: todos os estados menos o Rio, com 1ª divisão, 2ª (21 estados) e copa estadual.
    Linha só com o nome = clube que já existe nas listas nacionais; as outras: nome|cor1|cor2|força|estádio|capacidade|cidade.
-   f: fórmula da 1ª divisão. 'U' tabela única com r rodadas; 'C' dois grupos que se enfrentam. k: quantos avançam. d: vagas na Série D. */
+   f: fórmula da 1ª divisão. 'U' tabela única com r rodadas; 'C' dois grupos que se enfrentam. k: quantos avançam. d: vagas na Série D. q: quantos sobem e caem (2 se faltar).
+   m: estado da segunda leva (entra em jogos salvos antigos). O Amazonas usa a chave AZ, porque AM1 e AM2 são os amadores do Rio. */
 const ESTADOS = {
   SP: { n: 'São Paulo', n1: 'Paulista Série A1', n2: 'Paulista Série A2', cp: 'Copa Paulista', f: 'U', r: 8, k: 8, d: 5, b: [52, 46], t: [`
 Botafogo-SP
@@ -217,18 +218,302 @@ Caucaia|c8102e|0b3a8f|38|Raimundo de Oliveira|3000|Caucaia
 Crateús|c8102e|111111|37|Juvenal Melo|5000|Crateús
 Guarany de Sobral|c8102e|111111|40|Junco|10000|Sobral
 Guarani de Juazeiro|c8102e|ffffff|38|Romeirão|16000|Juazeiro do Norte`] },
+  PA: { n: 'Pará', n1: 'Paraense', n2: 'Paraense Série A2', cp: 'Copa Grão-Pará', f: 'C', k: 8, d: 4, m: 1, b: [43, 35], t: [`
+Águia de Marabá
+Castanhal
+Paysandu
+São Raimundo-PA|111111|ffffff|42|Colosso do Tapajós|17846|Santarém
+Tuna Luso
+Urumajó|00703c|ffffff|39|Diogão|3500|Augusto Corrêa
+Remo
+Cametá
+Capitão Poço|0b3a8f|f7c600|43|Rufinão|3000|Capitão Poço
+Santa Rosa|c8102e|ffffff|42|Abelardo Conduru|3000|Belém
+Amazônia Independente|00703c|f7c600|41|Colosso do Tapajós|17846|Santarém
+Izabelense|c8102e|0b3a8f|39|Abreuzão|3000|Santa Izabel do Pará`, `
+Bragantino-PA|0b3a8f|c8102e|40|Diogão|3500|Bragança
+São Francisco-PA|0b3a8f|ffffff|40|Colosso do Tapajós|17846|Santarém
+Caeté|0b7fc0|ffffff|37|Diogão|3500|Bragança
+Canaã-PA|f7c600|00703c|36|Estádio de Canaã|3000|Canaã dos Carajás
+Santos Athletico|111111|ffffff|33|Complexo Esportivo Castanhal|2000|Castanhal
+Atlético Marajó|c8102e|111111|33|Arena Marajó|2000|Ilha de Marajó
+Paragominas|00703c|ffffff|38|Arena Verde|10000|Paragominas
+Independente Tucuruí|00703c|f7c600|38|Navegantão|8200|Tucuruí
+União Paraense|0b3a8f|c8102e|35|Abelardo Conduru|3000|Belém
+Atlético Paraense|c8102e|0b3a8f|34|Rosenão|4000|Parauapebas
+Carajás|c8102e|ffffff|34|Rosenão|4000|Parauapebas
+Itupiranga|f7c600|0b3a8f|36|Crescenção|3000|Itupiranga`] },
+  MT: { n: 'Mato Grosso', n1: 'Mato-Grossense', n2: 'Mato-Grossense 2ª Divisão', cp: 'Copa FMF', f: 'U', r: 9, k: 8, d: 3, m: 1, b: [43, 34], t: [`
+Cuiabá
+Mixto
+Luverdense
+União Rondonópolis
+Operário VG
+Sport Sinop|f7c600|00703c|42|Gigante do Norte|13000|Sinop
+Nova Mutum|0b3a8f|f7c600|41|Valdir Doilho Wons|5000|Nova Mutum
+Chapada|00703c|ffffff|40|Dutrinha|7000|Chapada dos Guimarães
+Sinop|0b7fc0|f7c600|40|Gigante do Norte|13000|Sinop
+Cacerense|c8102e|111111|38|Geraldão|8000|Cáceres`, `
+Primavera-MT
+Sorriso
+Várzea Grande|0b3a8f|c8102e|38|Dito Souza|3000|Várzea Grande
+Atlético-MT|111111|ffffff|33|Dutrinha|7000|Cuiabá
+Ação|f0641e|111111|34|Dutrinha|7000|Cuiabá
+Campo Novo|00703c|f7c600|34|Estádio Ninho da Águia|3000|Campo Novo do Parecis
+Paulistano-MT|c8102e|ffffff|31|Dutrinha|7000|Cuiabá
+Santa Cruz-MT|c8102e|111111|32|Estádio de Santa Cruz|2000|Mato Grosso
+Sorriso EC|00703c|ffffff|33|Egídio Preima|4500|Sorriso
+Uirapuru|f7c600|111111|32|Dutrinha|7000|Cuiabá`] },
+  AL: { n: 'Alagoas', n1: 'Alagoano', n2: 'Alagoano Série B', cp: 'Copa Alagoas', f: 'U', r: 7, k: 4, d: 3, q: 1, m: 1, b: [43, 35], t: [`
+CRB
+CSA
+ASA
+Coruripe|00703c|ffffff|41|Gerson Amaral|6000|Coruripe
+Cruzeiro-AL|0b3a8f|ffffff|40|Coaracy da Mata Fonseca|14000|Arapiraca
+Murici|00703c|f7c600|43|José Gomes da Costa|4000|Murici
+Penedense|c8102e|ffffff|40|Alfredo Leahy|5000|Penedo
+Sporting Teotônio|00703c|111111|38|Estádio de Teotônio Vilela|3000|Teotônio Vilela`, `
+CSE
+Zumbi|c8102e|111111|36|Orlando Gomes de Barros|5000|União dos Palmares
+São Domingos-AL|c8102e|ffffff|34|Olival Elias|3000|Boca da Mata
+Desportivo Aliança|0b3a8f|c8102e|36|Rei Pelé|19105|Maceió
+Jaciobá|0b7fc0|ffffff|36|Elísio Maia|3000|Pão de Açúcar
+Dimensão Saúde|00703c|ffffff|34|Manoel Moreira|3000|Capela
+Miguelense|c8102e|0b3a8f|33|Ferreirão|3000|São Miguel dos Campos
+Comercial-AL|c8102e|ffffff|32|Estádio de Viçosa|3000|Viçosa`] },
+  AZ: { n: 'Amazonas', n1: 'Amazonense', n2: 'Amazonense Série B', cp: 'Copa Amazonas', f: 'U', r: 7, k: 4, d: 3, q: 1, m: 1, b: [42, 33], t: [`
+Amazonas
+Nacional-AM
+Manauara
+Manaus
+Princesa do Solimões
+Fast Clube|0b3a8f|c8102e|42|Carlos Zamith|6500|Manaus
+Itacoatiara|f7c600|0b3a8f|37|Floro de Mendonça|5000|Itacoatiara
+Parintins|c8102e|0b3a8f|39|Tupy Cantanhede|4000|Parintins`, `
+São Raimundo-AM|0b7fc0|ffffff|39|Colina|10000|Manaus
+Manicoré|00703c|ffffff|32|Bacurauzão|3000|Manicoré
+Clipper|0b7fc0|c8102e|31|Carlos Zamith|6500|Manaus
+Operário-AM|111111|ffffff|34|Gilbertão|15000|Manacapuru
+Penarol-AM|0b3a8f|ffffff|36|Floro de Mendonça|5000|Itacoatiara
+RB do Norte|c8102e|ffffff|31|Carlos Zamith|6500|Manaus
+Unidos do Alvorada|00703c|c8102e|33|Carlos Zamith|6500|Manaus
+Sete|f0641e|111111|34|Carlos Zamith|6500|Manaus`] },
+  PB: { n: 'Paraíba', n1: 'Paraibano', n2: 'Paraibano 2ª Divisão', cp: 'Copa Paraíba', f: 'U', r: 9, k: 4, d: 3, m: 1, b: [43, 33], t: [`
+Botafogo-PB
+Campinense
+Treze
+Sousa
+Serra Branca
+Atlético-PB|0b7fc0|ffffff|41|Perpetão|4000|Cajazeiras
+Nacional de Patos|00703c|ffffff|42|José Cavalcanti|11000|Patos
+Esporte de Patos|c8102e|ffffff|40|José Cavalcanti|11000|Patos
+Cruzeiro-PB|0b3a8f|ffffff|38|Zezão|3000|Itaporanga
+Atlético Santa Rita|c8102e|111111|37|Teixeirão|3000|Santa Rita`, `
+Auto Esporte-PB|c8102e|ffffff|38|Almeidão|19000|João Pessoa
+Confiança-PB|0b3a8f|c8102e|37|Toca do Papão|2500|Sapé
+Pombal|f7c600|0b3a8f|37|Pereirão|4000|Pombal
+Spartax|c8102e|111111|32|Almeidão|19000|João Pessoa
+Femar|0b7fc0|f7c600|30|Estádio de Umbuzeiro|2000|Umbuzeiro
+São Paulo Crystal|c8102e|111111|35|Carneirão|3000|Cruz do Espírito Santo
+Picuiense|00703c|f7c600|32|Amauri Sales|3000|Picuí
+Sport-PB|c8102e|111111|33|Amigão|19000|Campina Grande
+Desportiva Guarabira|0b3a8f|c8102e|34|Sílvio Porto|4000|Guarabira
+Serrano-PB|0b3a8f|ffffff|34|Feitosão|3000|Monteiro`] },
+  RN: { n: 'Rio Grande do Norte', n1: 'Potiguar', n2: 'Potiguar 2ª Divisão', cp: 'Copa RN', f: 'U', r: 7, k: 4, d: 3, m: 1, b: [42, 34], t: [`
+ABC
+América-RN
+Laguna
+Potiguar de Mossoró|c8102e|ffffff|44|Nogueirão|7500|Mossoró
+QFC|c8102e|111111|40|Barrettão|10000|Natal
+Santa Cruz-RN|c8102e|111111|41|Iberezão|4000|Natal
+Palmeira-RN|00703c|ffffff|38|Barrettão|10000|Goianinha
+Alecrim|00703c|ffffff|38|Ninho do Periquito|3000|Natal`, `
+Globo-RN|0b3a8f|c8102e|40|Barrettão|10000|Ceará-Mirim
+Baraúnas|00703c|c8102e|37|Nogueirão|7500|Mossoró
+Mossoró|0b3a8f|ffffff|35|Nogueirão|7500|Mossoró
+Visão Celeste|0b7fc0|ffffff|32|Tenente Luiz Gonzaga|2000|Parnamirim
+Parnamirim|f7c600|0b3a8f|33|Tenente Luiz Gonzaga|2000|Parnamirim
+Potyguar de Currais Novos|c8102e|ffffff|36|Coronel José Bezerra|5000|Currais Novos
+Força e Luz|0b3a8f|f7c600|33|Juvenal Lamartine|4000|Natal
+Riachuelo-RN|0b3a8f|ffffff|30|Juvenal Lamartine|4000|Natal`] },
+  MA: { n: 'Maranhão', n1: 'Maranhense', n2: 'Maranhense Série B', cp: 'Copa Maranhão', f: 'U', r: 7, k: 4, d: 3, q: 1, m: 1, b: [42, 33], t: [`
+Maranhão
+Sampaio Corrêa
+Moto Club
+Imperatriz
+IAPE
+Luminense|0b3a8f|f7c600|40|Nhozinho Santos|12000|Paço do Lumiar
+Olímpia-MA|c8102e|ffffff|38|Nhozinho Santos|12000|São Luís
+Lago Verde|00703c|ffffff|37|Pinheirão|2500|São Mateus do Maranhão`, `
+Tuntum|c8102e|0b3a8f|39|Rafael Seabra|4000|Tuntum
+ITZ Sport|f7c600|111111|38|Frei Epifânio|10100|Imperatriz
+Americano-MA|0b7fc0|c8102e|32|Nhozinho Santos|12000|São Luís
+Araioses|00703c|f7c600|31|Estádio de Araioses|2000|Araioses
+Expressinho|c8102e|ffffff|31|Nhozinho Santos|12000|São Luís
+São José-MA|0b3a8f|ffffff|35|Dário Santos|3000|São José de Ribamar
+São Luís|f7c600|c8102e|32|Nhozinho Santos|12000|São Luís
+Tupan|0b3a8f|c8102e|32|Nhozinho Santos|12000|São Luís
+Pinheiro|00703c|ffffff|35|Costa Rodrigues|3000|Pinheiro
+Cordino|0b3a8f|f7c600|36|Leandrão|3000|Barra do Corda
+Balsas|c8102e|111111|33|Cazuza Ribeiro|3000|Balsas
+Timon|0b7fc0|ffffff|34|Miguel Lima|3000|Timon`] },
+  DF: { n: 'Distrito Federal', n1: 'Candangão', n2: 'Candangão Série B', cp: 'Copa Brasília', f: 'U', r: 9, k: 4, d: 3, m: 1, b: [43, 34], t: [`
+Gama
+Brasiliense
+Capital-DF
+Ceilândia
+Sobradinho|111111|ffffff|42|Augustinho Lima|15000|Sobradinho
+Samambaia|00703c|ffffff|42|Rorizão|5000|Samambaia
+Real Brasília|0b3a8f|f7c600|42|Defelê|2000|Vila Planalto
+Paranoá|0b7fc0|ffffff|40|JK|3000|Paranoá
+Canaã-DF|f7c600|111111|38|Rorizão|5000|Brasília
+Taguatinga|0b3a8f|ffffff|38|Serejão|28000|Taguatinga`, `
+Brasília|c8102e|ffffff|38|Defelê|2000|Brasília
+Aruc|0b3a8f|ffffff|36|Estádio do Cruzeiro|2000|Cruzeiro
+Candango|f0641e|111111|32|Bezerrão|20310|Brasília
+Grêmio Valparaíso|0b3a8f|111111|34|Serra do Lago|21564|Valparaíso de Goiás
+Legião|00703c|f7c600|33|Bezerrão|20310|Brasília
+Luziânia|0b7fc0|ffffff|37|Serra do Lago|21564|Luziânia
+Planaltina|c8102e|111111|34|Adonir Guimarães|5000|Planaltina
+Santa Maria|f7c600|0b3a8f|33|Bezerrão|20310|Santa Maria`] },
+  PI: { n: 'Piauí', n1: 'Piauiense', n2: 'Piauiense Série B', cp: 'Copa Piauí', f: 'U', r: 7, k: 4, d: 3, m: 1, b: [42, 35], t: [`
+Altos
+Fluminense-PI
+Piauí
+Atlético-PI
+River-PI|c8102e|111111|43|Albertão|44200|Teresina
+Flamengo-PI|c8102e|111111|40|Lindolfo Monteiro|4000|Teresina
+Oeirense|00703c|ffffff|39|Gerson Campos|4000|Oeiras
+Teresina|0b3a8f|f7c600|39|Lindolfo Monteiro|4000|Teresina`, `
+Parnahyba
+Picos|f7c600|0b3a8f|38|Helvídio Nunes|5000|Picos
+4 de Julho|00703c|c8102e|39|Arena Ytacoatiara|3000|Piripiri
+Caiçara|0b7fc0|ffffff|34|Deusdeth de Melo|4000|Campo Maior
+Comercial-PI|c8102e|ffffff|34|Deusdeth de Melo|4000|Campo Maior
+Corisabbá|0b3a8f|ffffff|36|Tiberão|4000|Floriano
+Barras|00703c|f7c600|33|Juca Fortes|4000|Barras
+Cori-Oeiras|c8102e|0b3a8f|30|Gerson Campos|4000|Oeiras`] },
+  SE: { n: 'Sergipe', n1: 'Sergipano', n2: 'Sergipano Série A2', cp: 'Copa Sergipe', f: 'U', r: 9, k: 4, d: 3, m: 1, b: [43, 35], t: [`
+Confiança
+Itabaiana
+Sergipe
+Lagarto
+América de Propriá|c8102e|ffffff|40|Durval Feitosa|3000|Propriá
+Atlético Gloriense|0b3a8f|f7c600|41|Editon Oliveira|3000|Nossa Senhora da Glória
+Falcon|111111|f7c600|41|Batistão|15575|Aracaju
+Guarany-SE|00703c|ffffff|40|Caio Feitosa|3000|Porto da Folha
+Maruinense|0b7fc0|ffffff|38|Mendonção|3000|Maruim
+Freipaulistano|00703c|f7c600|39|Titão|3000|Frei Paulo`, `
+Desportiva Aracaju
+Dorense|c8102e|ffffff|38|Ariston Azevedo|3000|Nossa Senhora das Dores
+Estanciano|f7c600|00703c|37|Francão|5000|Estância
+Boca Júnior|0b3a8f|f7c600|35|Francão|5000|Cristinápolis
+Socorro|c8102e|0b3a8f|33|Wellington Elias|3000|Nossa Senhora do Socorro
+Canindé|00703c|ffffff|34|Andrezão|3000|Canindé de São Francisco
+Olímpico-SE|c8102e|ffffff|35|Souzão|3000|Itabaianinha
+Riachuelo-SE|0b3a8f|c8102e|32|Estádio de Riachuelo|2000|Riachuelo
+Rosário Central|0b3a8f|f7c600|32|Estádio de Rosário|2000|Rosário do Catete
+Barra-SE|0b7fc0|ffffff|32|Caio Lima|2000|Barra dos Coqueiros`] },
+  MS: { n: 'Mato Grosso do Sul', n1: 'Sul-Mato-Grossense', n2: 'Sul-Mato-Grossense Série B', cp: 'Copa MS', f: 'U', r: 9, k: 4, d: 3, m: 1, b: [41, 34], t: [`
+Operário-MS
+Bataguassu
+Ivinhema
+Dourados AC|00703c|ffffff|40|Douradão|30000|Dourados
+Naviraiense|f0641e|0b3a8f|40|Virotão|5000|Naviraí
+Corumbaense|111111|ffffff|39|Arthur Marinho|10000|Corumbá
+Pantanal|00703c|f7c600|39|Jacques da Luz|4500|Campo Grande
+Aquidauana|0b3a8f|ffffff|39|Noroeste|3000|Aquidauana
+Misto|111111|ffffff|38|Madrugadão|5000|Três Lagoas
+Comercial-MS|c8102e|ffffff|39|Jacques da Luz|4500|Campo Grande`, `
+Aquidauanense|0b7fc0|ffffff|38|Noroeste|3000|Aquidauana
+Taveirópolis|0b3a8f|c8102e|32|Jacques da Luz|4500|Campo Grande
+Campo Grande-MS|f7c600|0b3a8f|33|Jacques da Luz|4500|Campo Grande
+União ABC|c8102e|111111|34|Jacques da Luz|4500|Campo Grande
+São Gabriel|00703c|ffffff|33|Estádio de São Gabriel|3000|São Gabriel do Oeste
+Sete de Setembro-MS|c8102e|0b3a8f|34|Douradão|30000|Dourados
+Águia Negra|c8102e|111111|38|Ninho da Águia|3000|Rio Brilhante
+Costa Rica-MS|f7c600|00703c|37|Laertão|4000|Costa Rica`] },
+  ES: { n: 'Espírito Santo', n1: 'Capixaba', n2: 'Capixaba Série B', cp: 'Copa Espírito Santo', f: 'U', r: 9, k: 8, d: 3, m: 1, b: [42, 34], t: [`
+Vitória-ES
+Rio Branco-ES
+Real Noroeste
+Porto Vitória|00703c|0b3a8f|44|Kleber Andrade|21152|Vitória
+Serra|c8102e|ffffff|42|Robertão|3000|Serra
+Vilavelhense|0b3a8f|f7c600|40|Gil Bernardes|3000|Vila Velha
+Desportiva Ferroviária|5a1a22|ffffff|42|Engenheiro Araripe|7700|Cariacica
+Forte|c8102e|00703c|39|Almiro Ofranti|2000|Castelo
+Estrela do Norte|111111|ffffff|39|Sumaré|5000|Cachoeiro de Itapemirim
+Linhares|0b7fc0|ffffff|38|Guilhermão|3000|Linhares`, `
+Capixaba SC|0b7fc0|c8102e|38|Mário Monteiro|5000|Vila Velha
+Rio Branco-VN|111111|ffffff|38|Olímpio Perim|3000|Venda Nova do Imigrante
+Doze|0b3a8f|f7c600|33|Gil Bernardes|3000|Vila Velha
+CTE Colatina|00703c|ffffff|34|Justiniano de Mello|5000|Colatina
+GEL|0b3a8f|c8102e|32|Robertão|3000|Serra
+Audax-ES|c8102e|111111|33|Sernamby|4500|São Mateus
+Rive|c8102e|ffffff|32|Estádio de Alegre|2000|Alegre
+Tupy-ES|00703c|c8102e|31|Gil Bernardes|3000|Vila Velha
+Pinheiros-ES|f7c600|0b3a8f|32|Estádio de Pinheiros|2000|Pinheiros
+Sport-ES|c8102e|111111|32|Estádio do Sport|2000|Domingos Martins`] },
+  RR: { n: 'Roraima', n1: 'Roraimense', cp: 'Copa Roraima', f: 'U', r: 9, k: 4, d: 2, m: 1, b: [37], t: [`
+São Raimundo-RR
+Baré
+GAS
+Monte Roraima
+River-RR|0b7fc0|ffffff|37|Canarinho|4556|Boa Vista
+Rio Negro-RR|111111|ffffff|34|Canarinho|4556|Boa Vista
+Náutico-RR|c8102e|ffffff|34|Canarinho|4556|Boa Vista
+Progresso-RR|f7c600|00703c|33|Canarinho|4556|Mucajaí
+Atlético Roraima|c8102e|111111|33|Canarinho|4556|Boa Vista`] },
+  RO: { n: 'Rondônia', n1: 'Rondoniense', cp: 'Copa Rondônia', f: 'U', r: 7, k: 4, d: 2, m: 1, b: [37], t: [`
+Guaporé
+Gazin Porto Velho
+Ji-Paraná|0b3a8f|ffffff|38|Biancão|5000|Ji-Paraná
+Rondoniense|0b7fc0|ffffff|37|Aluizão|7000|Porto Velho
+Barcelona-RO|0b3a8f|c8102e|36|Aluizão|7000|Porto Velho
+Genus|f7c600|00703c|35|Aluizão|7000|Porto Velho
+União Cacoalense|00703c|f7c600|36|Aglair Tonelli|7000|Cacoal
+Real Ariquemes|c8102e|ffffff|35|Valerião|5000|Ariquemes`] },
+  AC: { n: 'Acre', n1: 'Acreano', cp: 'Copa Acre', f: 'U', r: 7, k: 4, d: 2, m: 1, b: [37], t: [`
+Independência
+Galvez
+Rio Branco-AC
+Humaitá
+Santa Cruz-AC|c8102e|111111|38|Florestão|10000|Rio Branco
+Atlético Acreano|0b7fc0|ffffff|37|Florestão|10000|Rio Branco
+Plácido de Castro|f7c600|00703c|35|Ferreirão|1200|Plácido de Castro
+ADESG|0b3a8f|f7c600|34|Naborzão|2000|Senador Guiomard`] },
+  AP: { n: 'Amapá', n1: 'Amapaense', cp: 'Copa Amapá', f: 'U', r: 7, k: 4, d: 2, m: 1, b: [36], t: [`
+Trem
+Oratório
+Santos-AP|111111|ffffff|39|Zerão|13680|Macapá
+São José-AP|0b3a8f|ffffff|37|Zerão|13680|Macapá
+Independente-AP|00703c|ffffff|37|Zerão|13680|Santana
+Ypiranga-AP|0b3a8f|111111|36|Zerão|13680|Macapá
+Macapá|0b7fc0|ffffff|34|Zerão|13680|Macapá
+Cristal|f0641e|ffffff|33|Zerão|13680|Macapá`] },
+  TO: { n: 'Tocantins', n1: 'Tocantinense', cp: 'Copa Tocantins', f: 'U', r: 7, k: 4, d: 2, m: 1, b: [38], t: [`
+Araguaína
+Tocantinópolis
+União-TO|c8102e|00703c|40|Mirandão|10000|Araguaína
+Gurupi|0b3a8f|ffffff|38|Resendão|3000|Gurupi
+Capital-TO|f7c600|0b3a8f|39|Nilton Santos|12000|Palmas
+Bela Vista-TO|00703c|f7c600|36|Estádio de Bela Vista|2000|São Miguel do Tocantins
+Batalhão|111111|f7c600|35|Nilton Santos|12000|Palmas
+Interporto|0b7fc0|ffffff|36|General Sampaio|3000|Porto Nacional`] }
 };
 const NIVES = {};
-for (const u in ESTADOS) { NIVES[u + 1] = { id: u + 1, n: ESTADOS[u].n1, cat: 'Estadual', lic: 3 }; NIVES[u + 2] = { id: u + 2, n: ESTADOS[u].n2, cat: 'Estadual', lic: 2 }; }
+for (const u in ESTADOS) { NIVES[u + 1] = { id: u + 1, n: ESTADOS[u].n1, cat: 'Estadual', lic: 3 }; if (ESTADOS[u].n2) NIVES[u + 2] = { id: u + 2, n: ESTADOS[u].n2, cat: 'Estadual', lic: 2 }; }
 const nac3 = c => ['BRA', 'BRB', 'BRC'].includes(c.div.br);
+const ufDe = u => u === 'AZ' ? 'AM' : u, EST = c => ESTADOS[c.uf === 'AM' ? 'AZ' : c.uf], sobeCai = E => E.n2 ? E.q || 2 : 0;
 const doEst = k => W.clubes.filter(c => c.div.es === k).map(c => c.id);
 
 /* põe a divisão estadual nos clubes que já existem e cria os que faltam (também em jogos salvos antigos) */
 function poeEstaduais() {
-  if (W.es) return; W.es = 1; const de = W.clubes.length, cor = x => '#' + x;
-  for (const u in ESTADOS) ESTADOS[u].t.forEach((t, k) => t.trim().split('\n').forEach(l => {
-    const [n, c1, c2, s, est, cap, cid] = l.split('|'); let c = W.clubes.find(x => x.uf === u && !x.div.int && x.n === n);
-    if (!c) c = novoClube({ n, uf: u, c1: cor(c1), c2: cor(c2), s: +s, est, cap: +cap, cid }, {});
+  if (W.es === 2) return; const velho = W.es, de = W.clubes.length, cor = x => '#' + x;
+  W.es = 2;
+  for (const u in ESTADOS) if (!velho || ESTADOS[u].m) ESTADOS[u].t.forEach((t, k) => t.trim().split('\n').forEach(l => {
+    const [n, c1, c2, s, est, cap, cid] = l.split('|'); let c = W.clubes.find(x => x.uf === ufDe(u) && !x.div.int && x.n === n);
+    if (!c) c = novoClube({ n, uf: ufDe(u), c1: cor(c1), c2: cor(c2), s: +s, est, cap: +cap, cid }, {});
     c.div.es = u + (k + 1); if (c.div.br === 'RES') delete c.div.br;
   }));
   W.clubes.slice(de).forEach(c => encheElenco(c));
@@ -243,21 +528,23 @@ const OITO = [[0, 7], [3, 4], [1, 6], [2, 5]];
 function montaEstaduais() {
   if (!W.es) return; let o = 1.3;
   for (const u in ESTADOS) {
-    const E = ESTADOS[u], A = doEst(u + 1), B = doEst(u + 2); let c = novaComp(u + 1, E.n1, o); o += .01;
+    const E = ESTADOS[u], cai = sobeCai(E), A = doEst(u + 1), B = doEst(u + 2); let c = novaComp(u + 1, E.n1, o); o += .004;
     if (E.f === 'C') {
       let g = metades(A); if (W.ano === 2027 && u !== 'RS') { const a = E.t[0].trim().split('\n').slice(0, 6).map(l => W.clubes.find(x => x.uf === u && x.n === l.split('|')[0])?.id); if (a.every(i => A.includes(i))) g = [shuffle(a), shuffle(A.filter(i => !a.includes(i)))]; }
       etapaLiga(c, 'Primeira fase', g, 1, faixa(1, 6), cruza(...g)); c.z = [4, 0]; c.leg = 'Marca verde: vai às quartas de final. Os dois piores na soma dos grupos caem.';
     } else {
-      const s = [...faixa(1, 6), ...{ 8: [3, 5], 9: [3, 4, 5] }[E.r].map(meio)].sort((a, b) => a - b);
-      etapaLiga(c, 'Primeira fase', [A], 1, s, turno(shuffle(A)).slice(0, E.r)); c.z = [E.k, 2]; c.leg = `Marca verde: vai ${E.k === 8 ? 'às quartas de final' : 'às semifinais'}. Marca vermelha: cai.`;
+      const s = [...faixa(1, 6), ...{ 7: [4], 8: [3, 5], 9: [3, 4, 5] }[E.r].map(meio)].sort((a, b) => a - b);
+      etapaLiga(c, 'Primeira fase', [A], 1, s, turno(shuffle(A)).slice(0, E.r)); c.z = [E.k, cai]; c.leg = `Marca verde: vai ${E.k === 8 ? 'às quartas de final' : 'às semifinais'}. ${cai ? 'Marca vermelha: cai.' : 'Ninguém cai.'}`;
     }
-    c = novaComp(u + 2, E.n2, o); o += .01; const s2 = [11, 13, 14, 15, 16, 19, 20, 21, 22, 24, 25].map(meio);
+    if (E.n2) {
+    c = novaComp(u + 2, E.n2, o); o += .004; const s2 = [11, 13, 14, 15, 16, 19, 20, 21, 22, 24, 25].map(meio);
     if (B.length > 12) { const g = metades(B); etapaLiga(c, 'Primeira fase', g, 1, s2, cruza(...g)); c.z = [2, 0]; } else { etapaLiga(c, 'Primeira fase', [B], 1, s2); c.z = [4, 0]; }
-    c.leg = 'Marca verde: vai às semifinais. Os dois finalistas sobem.';
+    c.leg = 'Marca verde: vai às semifinais. ' + (cai === 1 ? 'O campeão sobe.' : 'Os dois finalistas sobem.');
+    }
     // copa estadual: quem está fora das Séries A, B e C
-    const q = [...porForca(A), ...porForca(B)].filter(i => !nac3(clube(i))), n = Math.min(16, q.length - q.length % 4), G = n / 4, gs = Array.from({ length: G }, () => []);
-    c = novaComp('CP' + u, E.cp, o); o += .01; const v = porForca(q.slice(0, n)); for (let p = 0; p < 4; p++) shuffle(v.slice(p * G, p * G + G)).forEach((id, i) => gs[i].push(id));
-    etapaLiga(c, 'Fase de grupos', gs, 2, [32, 33, 34, 35, 36, 38].map(meio)); c.z = [2, 0]; c.leg = G === 3 ? 'Marca verde: avança. Os dois melhores terceiros também passam.' : 'Marca verde: avança.';
+    const q = [...porForca(A), ...porForca(B)].filter(i => !nac3(clube(i))), n = Math.min(16, q.length - q.length % 4); if (!n) continue; const G = n / 4, gs = Array.from({ length: G }, () => []);
+    c = novaComp('CP' + u, E.cp, o); o += .004; const v = porForca(q.slice(0, n)); for (let p = 0; p < 4; p++) shuffle(v.slice(p * G, p * G + G)).forEach((id, i) => gs[i].push(id));
+    etapaLiga(c, 'Fase de grupos', gs, 2, [32, 33, 34, 35, 36, 38].map(meio)); c.z = [G === 1 ? 4 : 2, 0]; c.leg = G === 3 ? 'Marca verde: avança. Os dois melhores terceiros também passam.' : 'Marca verde: avança.';
   }
 }
 
@@ -266,7 +553,7 @@ function avancaEst(c, e, n, V, fim, seg) {
   const k = c.id, cop = k.length === 4 && k.startsWith('CP') && ESTADOS[k.slice(2)], E = cop || NIVES[k] && ESTADOS[k.slice(0, 2)]; if (!E) return;
   const mata = (nome, p, s) => { etapaMata(c, nome, p, s); return false; }, acaba = () => fim(V[0], e.pe[0]);
   if (cop) {
-    if (n === 1) { const r = geral(e, 0).concat(geral(e, 1), geral(e, 2)); return e.g.length > 2 ? mata('Quartas de final', OITO.map(([a, b]) => [r[a], r[b]]), [40, 41].map(meio)) : mata('Semifinais', [[r[0], r[3]], [r[1], r[2]]], [42, 43].map(meio)); }
+    if (n === 1) { const r = e.g.length === 1 ? rank(e, 0) : geral(e, 0).concat(geral(e, 1), geral(e, 2)); return e.g.length > 2 ? mata('Quartas de final', OITO.map(([a, b]) => [r[a], r[b]]), [40, 41].map(meio)) : mata('Semifinais', [[r[0], r[3]], [r[1], r[2]]], [42, 43].map(meio)); }
     return V.length === 4 ? seg('Semifinais', [42, 43].map(meio)) : V.length === 2 ? seg('Final', [44, 46].map(meio)) : acaba();
   }
   if (k[2] === '2') {
@@ -288,11 +575,11 @@ function ordemEst(c) { const o = [c.fim.camp, c.fim.vice]; for (let i = c.et.len
 function viraEstaduais(desceu) {
   W.camp.esV = []; W.camp.esC = [];
   for (const u in ESTADOS) {
-    const a = compDe(u + 1), b = compDe(u + 2), cp = compDe('CP' + u); if (!a || !a.fim || !b || !b.fim) continue;
-    const caiu = tabGeral(a.et[0]).slice(-2), o = ordemEst(a).filter(i => !caiu.includes(i)), livre = i => !nac3(clube(i)), fila = [...new Set([o.find(livre), cp && cp.fim ? cp.fim.camp : undefined, ...o, b.fim.camp, b.fim.vice, ...tabGeral(b.et[0]), ...caiu])].filter(i => i !== undefined && livre(i));
-    caiu.forEach(i => clube(i).div.es = u + 2); [b.fim.camp, b.fim.vice].forEach(i => clube(i).div.es = u + 1);
+    const a = compDe(u + 1), b = compDe(u + 2), cp = compDe('CP' + u); E = ESTADOS[u], q = sobeCai(E); if (!a || !a.fim || q && !(b && b.fim)) continue;
+    const caiu = q ? tabGeral(a.et[0]).slice(-q) : [], sobem = q ? [b.fim.camp, b.fim.vice].slice(0, q) : [], o = ordemEst(a).filter(i => !caiu.includes(i)), livre = i => !nac3(clube(i)), fila = [...new Set([o.find(livre), cp && cp.fim ? cp.fim.camp : undefined, ...o, ...(q ? [b.fim.camp, b.fim.vice, ...tabGeral(b.et[0])] : []), ...caiu])].filter(i => i !== undefined && livre(i));
+    caiu.forEach(i => clube(i).div.es = u + 2); sobem.forEach(i => clube(i).div.es = u + 1);
     const vai = new Set([...fila.filter(i => !desceu.includes(i)).slice(0, ESTADOS[u].d), ...desceu]);
-    W.clubes.forEach(c => { if (c.div.es && c.uf === u && !nac3(c)) { if (vai.has(c.id)) c.div.br = 'BRD'; else delete c.div.br; } });
+    W.clubes.forEach(c => { if (c.div.es && c.uf === ufDe(u) && !nac3(c)) { if (vai.has(c.id)) c.div.br = 'BRD'; else delete c.div.br; } });
     W.camp.esV.push(a.fim.camp); if (cp && cp.fim) W.camp.esC.push(cp.fim.camp);
   }
 }
