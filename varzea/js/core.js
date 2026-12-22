@@ -107,7 +107,7 @@ function escalaIA(c) { // escalação dos clubes do computador, com cache
   return t;
 }
 function forcaClube(c) {
-  if (c.id === W.meu && W.tec.tat.xi.length === 11) { const t = W.tec.tat; return sum(t.xi.map((i, k) => W.jog[i] ? efet(W.jog[i], funcao(...t.slots[k]), t.slots[k][0]) : 2)) / 11; }
+  const h = tecDe(c.id); if (h && h.tat.xi.length === 11) { const t = h.tat; return sum(t.xi.map((i, k) => W.jog[i] ? efet(W.jog[i], funcao(...t.slots[k]), t.slots[k][0]) : 2)) / 11; }
   escalaIA(c); return c._f;
 }
 

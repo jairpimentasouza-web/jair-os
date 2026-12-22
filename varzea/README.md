@@ -19,13 +19,14 @@ Abra `http://localhost:8000`. Não há dependências nem etapa de build.
 | `js/selecoes.js` | nacionalidades, seleções, convocação, eliminatórias, copas continentais e Copa do Mundo |
 | `js/estaduais.js` | nove estaduais: clubes, 1ª e 2ª divisões, copas e vagas nacionais |
 | `js/emprestimos.js` | empréstimos: pedir, ceder, opção de compra, evolução e volta |
+| `js/dupla.js` | dois técnicos no mesmo aparelho: troca de vez, negócios e jogos entre os dois |
 | `js/core.js` | jogadores, força, formações, competições, tabelas e simulação rápida |
 | `js/match.js` | motor da partida ao vivo, lance a lance |
 | `js/events.js` | decisões semanais do técnico |
 | `js/game.js` | carreira, treino, finanças, mercado, base, virada de temporada e salvamento |
 | `js/campo.js` | escudos, capa e desenho do campo |
 | `js/ui.js` | telas e ações |
-| `test/simula.js` | joga carreiras sem interface: `node test/simula.js 5 "Realengo FC"` (3º argumento opcional: seleção, ex. `BRA`) |
+| `test/simula.js` | joga carreiras sem interface: `node test/simula.js 5 "Realengo FC"` (3º argumento opcional: seleção, ex. `BRA`; 4º e 5º: clube e seleção de um segundo técnico) |
 
 ## O que é real e o que é do jogo
 

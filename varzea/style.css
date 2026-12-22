@@ -23,6 +23,8 @@ label{display:block;font-weight:600;font-size:15px}label>*{margin-top:4px;font-w
 .lin{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.ent{justify-content:space-between}
 .esc{flex:none;display:block}
 
+.vez{display:inline-block;margin:0 0 12px;padding:4px 12px;border-radius:4px;background:var(--mar);color:#fff;font-size:15px}.topo small .tn{display:inline;font:inherit;font-weight:700}
+
 /* capa */
 .capa{position:relative;min-height:min(100vh,860px);display:flex;flex-direction:column;justify-content:flex-start;color:#fff;background:#0b5f63;overflow:hidden}
 .capa svg.cena{position:absolute;inset:0;width:100%;height:100%}

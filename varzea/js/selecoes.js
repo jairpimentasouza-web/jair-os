@@ -135,25 +135,25 @@ function convoca(c, idx = porNac()) {
 }
 function limpaSel(c) { c.el.forEach(i => { if (W.jog[i] && W.jog[i].clube === -3) delete W.jog[i]; }); c.el = []; c._xi = null; }
 function convocaTodas() {
-  const ids = new Set(); W.comps.forEach(c => { if (c.torneio) c.et[0].g.flat().forEach(i => ids.add(i)); }); const idx = porNac(), meus = [];
-  ids.forEach(i => { const c = clube(i); convoca(c, idx); if (W.clu === undefined && W.meu >= 0) c.el.forEach(j => { if (W.jog[j].clube === W.meu) { meus.push(`${W.jog[j].n} (${c.n})`); W.jog[j].mo = clamp(W.jog[j].mo + 6, 5, 100); } }); });
-  if (meus.length) noticia(`Convocados do clube: ${meus.join(', ')}.`, 'bom'); if (W.sel != null && ids.has(W.sel)) noticia('A lista final da seleção está pronta. Ajuste na aba Seleção.', 'bom');
+  const ids = new Set(); W.comps.forEach(c => { if (c.torneio) c.et[0].g.flat().forEach(i => ids.add(i)); }); const idx = porNac();
+  ids.forEach(i => convoca(clube(i), idx)); cada(() => { const meus = []; if (W.clu === undefined && W.meu >= 0) ids.forEach(i => { const c = clube(i); c.el.forEach(j => { if (W.jog[j].clube === W.meu) { meus.push(`${W.jog[j].n} (${c.n})`); W.jog[j].mo = clamp(W.jog[j].mo + 6, 5, 100); } }); });
+  if (meus.length) noticia(`Convocados do clube: ${meus.join(', ')}.`, 'bom'); if (W.sel != null && ids.has(W.sel)) noticia('A lista final da seleção está pronta. Ajuste na aba Seleção.', 'bom'); });
 }
 const minha = i => i === W.meu || W.sel != null && i === W.sel || W.noSel && i === W.clu;
 
 /* ---------- o técnico na seleção ---------- */
 const limiteSel = () => 46 + W.tec.rep * .58;
-const vagasSel = () => W.clubes.filter(c => c.div.sel && c.s <= limiteSel()).sort((a, b) => b.s - a.s).slice(0, 8);
+const vagasSel = () => W.clubes.filter(c => c.div.sel && !humano(c.id) && c.s <= limiteSel()).sort((a, b) => b.s - a.s).slice(0, 8);
 function assumeSel(id) {
-  const c = clube(id); W.sel = id; convoca(c); const tat = novaTatica(); Object.assign(tat, melhorXI(c, tat.slots, p => !p.les)); W.selT = { tat, rel: { diretoria: 60, torcida: 60, elenco: 60, imprensa: 50 }, entrosa: 45 }; W.selSusp = {}; W.tec.carreira.push({ a: W.ano, c: c.n, d: 'Seleção' });
+  const c = clube(id); limpaVaga(id); W.sel = id; convoca(c); const tat = novaTatica(); Object.assign(tat, melhorXI(c, tat.slots, p => !p.les)); W.selT = { tat, rel: { diretoria: 60, torcida: 60, elenco: 60, imprensa: 50 }, entrosa: 45 }; W.selSusp = {}; W.tec.carreira.push({ a: W.ano, c: c.n, d: 'Seleção' });
   if (W.comps.length && !W.comps.some(k => k.sel && k.et.some(e => e.j.some(m => !m.ok && (m.h === id || m.a === id) && !k.torneio)))) amistososSel(); noticia(`${W.tec.n} é o novo técnico da seleção: ${c.n}.`, 'tit'); return `Você agora também comanda a seleção: ${c.n}. Convoque na aba Seleção.`;
 }
-function deixaSel(t) { trocaCtx(0); const c = clube(W.sel); noticia(t || `${W.tec.n} deixou a seleção: ${c.n}.`, t ? 'ruim' : ''); W.comps.forEach(k => { if (k.id === 'AMS') k.et[0].j = k.et[0].j.filter(m => m.ok); }); refazCal(); if (W.dia < 100) limpaSel(c); W.sel = null; W.selT = null; }
+function deixaSel(t) { trocaCtx(0); const c = clube(W.sel); noticia(t || `${W.tec.n} deixou a seleção: ${c.n}.`, t ? 'ruim' : ''); W.comps.forEach(k => { if (k.id === 'AMS') k.et[0].j = k.et[0].j.filter(m => m.ok || m.h !== c.id && m.a !== c.id); }); refazCal(); if (W.dia < 100) limpaSel(c); W.sel = null; W.selT = null; }
 function conviteSel() { if (W.sel != null || W.pendEv || R() > .4) return; const l = vagasSel().slice(0, 5); if (!l.length) return; const c = pick(l); W.pendEv = { k: 'selecao', c: c.id, t: `A federação procurou você. A vaga é na seleção: ${c.n}, força ${Math.round(c.s)}. Dá para acumular com o clube.` }; }
 /* troca o "meu time" entre clube e seleção; tática, ambiente e suspensões são separados */
 function trocaCtx(sel) {
   if (W.soCopa || !!W.noSel === !!sel || sel && W.sel == null) return; const t = W.tec, x = W.selT; for (const k of ['tat', 'rel', 'entrosa']) [t[k], x[k]] = [x[k], t[k]];
-  if (sel) { W.clu = W.meu; W.meu = W.sel; W.noSel = 1; W.selP = {}; elenco(meu()).forEach(p => { W.selP[p.i] = [p.susp, p.fora, p.ct]; p.susp = W.selSusp[p.i] || 0; p.fora = 0; p.ct = Math.max(p.ct, 1); if (p.clube !== W.clu && W.dia < 100) p.en = 100; }); }
+  if (sel) { W.clu = W.meu; W.meu = W.sel; W.noSel = 1; W.selP = {}; elenco(meu()).forEach(p => { W.selP[p.i] = [p.susp, p.fora, p.ct]; p.susp = W.selSusp[p.i] || 0; p.fora = 0; p.ct = Math.max(p.ct, 1); if (!humano(p.clube) && W.dia < 100) p.en = 100; }); }
   else { for (const i in W.selP) { const p = W.jog[i]; if (p) { W.selSusp[i] = p.susp; [p.susp, p.fora, p.ct] = W.selP[i]; } } W.meu = W.clu; delete W.clu; delete W.noSel; delete W.selP; }
 }
 function chama(i) { const c = meu(); if (c.el.length >= 23) return 'A lista já tem 23. Corte alguém antes.'; const p = W.jog[i]; if (c.el.includes(i)) return 'Ele já está na lista.'; c.el.push(i); if (W.selP) { W.selP[i] = [p.susp, p.fora, p.ct]; p.susp = W.selSusp[i] || 0; p.fora = 0; p.ct = Math.max(p.ct, 1); } completa(); return `${p.n} foi convocado.`; }
@@ -180,10 +180,10 @@ function montaSelecoes() {
     c = novaSel('QNA', y === 1 ? 'Eliminatórias da Copa: América do Norte e Central' : 'Eliminatórias da Copa América', 43, [2, 0], `Os dois primeiros de cada grupo vão à ${y === 1 ? 'Copa' : 'Copa América'}.`); etapaLiga(c, 'Fase de grupos', sorteiaGrupos(doConf('N'), 3), 2, q6);
     if (y === 1) { c = novaSel('QAS', 'Eliminatórias da Copa: Ásia', 44, [2, 0], 'Os dois primeiros de cada grupo vão à Copa.'); etapaLiga(c, 'Fase de grupos', sorteiaGrupos(doConf('A'), 4), 2, q6); }
   } else if (y === 0) { const S = ordemConf('S'); torneio('SCA', 'Copa América', [...S, ...ordemConf('N').slice(0, 6)], 4); torneio('SEU', 'Eurocopa', ordemConf('E').slice(0, 24), 6); torneio('SAF', 'Copa Africana de Nações', ordemConf('F').slice(0, 16), 4); torneio('SAS', 'Copa da Ásia', ordemConf('A').slice(0, 16), 4); } else montaCopa();
-  if (W.sel != null && !W.comps.some(k => k.sel && !k.torneio && k.et[0].j.some(m => m.h === W.sel || m.a === W.sel))) amistososSel();
+  cada(() => { if (W.sel != null && !W.comps.some(k => k.sel && !k.torneio && k.et[0].j.some(m => m.h === W.sel || m.a === W.sel))) amistososSel(); });
 }
 function montaCopa() {
-  const L = {}; for (const f in CONF) L[f] = ordemConf(f); const casa = { 2030: ['ESP', 'POR', 'MAR', 'ARG', 'URU', 'PAR'], 2034: ['SAU'] }[W.ano] || []; if (W.soCopa) casa.push(clube(W.sel).nac);
+  const L = {}; for (const f in CONF) L[f] = ordemConf(f); const casa = { 2030: ['ESP', 'POR', 'MAR', 'ARG', 'URU', 'PAR'], 2034: ['SAU'] }[W.ano] || []; if (W.soCopa) cada(() => casa.push(clube(W.sel).nac));
   casa.forEach(k => { const c = selDe(k), l = L[c.div.sel]; l.unshift(...l.splice(l.indexOf(c.id), 1)); });
   const Q = { S: 6, E: 16, F: 9, A: 8, N: 6, O: 1 }, v = [], rep = []; for (const f in Q) { v.push(...L[f].slice(0, Q[f])); if ('SFAN'.includes(f)) rep.push(L[f][Q[f]]); } v.push(...rep.map(i => [i, clube(i).s + gauss(0, 4)]).sort((a, b) => b[1] - a[1]).slice(0, 2).map(x => x[0]));
   torneio('SWC', 'Copa do Mundo', v, 12);
@@ -191,7 +191,7 @@ function montaCopa() {
 const LEGT = { 12: 'Os dois primeiros de cada grupo e os oito melhores terceiros avançam.', 6: 'Os dois primeiros de cada grupo e os quatro melhores terceiros avançam.', 4: 'Os dois primeiros de cada grupo avançam.' };
 function torneio(id, n, ids, N) { const c = novaSel(id, n, id === 'SWC' ? 38 : 39, [2, 0], LEGT[N], 1), e = etapaLiga(c, 'Fase de grupos', sorteiaGrupos(ids, N), 1, [100, 101, 102]); e.j.forEach(m => m.neutro = 1); }
 function amistososSel() {
-  const c = clube(W.sel), l = W.clubes.filter(x => x.div.sel && x.id !== c.id && Math.abs(x.s - c.s) < 12), ds = [5, 8, 22, 32, 44].map(meio).filter(s => s >= W.dia); if (!ds.length) return; let k = compDe('AMS'); if (!k) { k = novaSel('AMS', 'Amistosos da seleção', 45, [0, 0], ''); k.et.push({ t: 'A', n: 'Amistosos', j: [] }); k.fim = { camp: 0, vice: 0 }; k.pago = 1; }
+  const c = clube(W.sel), l = W.clubes.filter(x => x.div.sel && !humano(x.id) && Math.abs(x.s - c.s) < 12), ds = [5, 8, 22, 32, 44].map(meio).filter(s => s >= W.dia); if (!ds.length) return; let k = compDe('AMS'); if (!k) { k = novaSel('AMS', 'Amistosos da seleção', 45, [0, 0], ''); k.et.push({ t: 'A', n: 'Amistosos', j: [] }); k.fim = { camp: 0, vice: 0 }; k.pago = 1; }
   shuffle(l).slice(0, ds.length).forEach((x, i) => { const m = i % 2 ? { h: x.id, a: c.id } : { h: c.id, a: x.id }; Object.assign(m, { s: ds[i], c: 'AMS', e: 0, r: 1 }); k.et[0].j.push(m); poeCal(m); });
 }
 const FASE = { 32: 'Fase de 32', 16: 'Oitavas de final', 8: 'Quartas de final', 4: 'Semifinais', 2: 'Final' };
@@ -211,17 +211,17 @@ function simSel(m) {
 function golSel(k, p, sel) { if (!k || !k.torneio) return; k.art = k.art || {}; const a = k.art[p.i] = k.art[p.i] || { n: p.n, s: sel, g: 0 }; a.g++; }
 const artSel = k => Object.values(k.art || {}).sort((a, b) => b.g - a.g);
 /* fim de jogo da seleção: sem dinheiro de clube, mas vale carreira */
-function encerraSel(P) {
+function encerraSel(P, seg) {
   const m = P.m, t = W.tec, k = compDe(m.c), O = P.s[1 - P.u].c; m.gh = P.pl[0]; m.ga = P.pl[1]; m.gols = P.gols.map(g => g.slice(0, 3)); m.ok = 1; m.pub = P.publico; if (P.pen) { m.ph = P.pen[0]; m.pa = P.pen[1]; }
   const gf = P.pl[P.u], gc = P.pl[1 - P.u], res = gf > gc ? 1 : gf === gc ? 0 : -1, am = m.c === 'AMS', passou = P.pen ? P.pen[P.u] > P.pen[1 - P.u] : res > 0; elenco(meu()).forEach(p => { if (p.susp && !am) p.susp--; });
-  for (const i of [0, 1]) for (const q of P.todos(i)) { const p = q.p; q.nota = clamp(q.nt + (i === P.u ? res : -res) * .35, 2, 10); for (let g = 0; g < q.g; g++) golSel(k, p, P.s[i].c.id); if (i === P.u) { p.en = q.en; if (q.verm && !am) { p.susp = 1; noticia(`${p.n} foi expulso e desfalca a seleção.`, 'ruim'); } } if (q.lesao) p.les = q.lesao; }
+  for (const i of [0, 1]) for (const q of P.todos(i)) { const p = q.p; q.nota = clamp(q.nt + (i === P.u ? res : -res) * .35, 2, 10); for (let g = 0; g < q.g && !seg; g++) golSel(k, p, P.s[i].c.id); if (i === P.u) { p.en = q.en; if (q.verm && !am) { p.susp = 1; noticia(`${p.n} foi expulso e desfalca a seleção.`, 'ruim'); } } if (q.lesao) p.les = q.lesao; }
   const dif = meu().s - O.s + (P.neutro ? 0 : P.u ? -3 : 3), esp = 1 / (1 + Math.exp(-dif * .12)), real = P.pen ? passou ? .75 : .3 : (res + 1) / 2, peso = am ? .5 : k.torneio ? 1.6 : 1.2;
   rel('diretoria', (real - esp) * 14 * peso); rel('torcida', (real - esp) * 14 * peso); rel('elenco', res * 2 * peso); t.entrosa = clamp(t.entrosa + 2, 0, 100);
-  if (!am) { t.j++; res > 0 ? t.v++ : res ? t.d++ : t.e++; t.xp += res > 0 ? 40 : res ? 10 : 20; t.rep = clamp(t.rep + (real - esp) * 2 * peso * (1 - t.rep / 130) + (res > 0 ? .3 : 0), 1, 100); } W.selVit = [res, ...(W.selVit || [])].slice(0, 6); subNivel(); completa(); if (!O.el.some(i => i) || !k.torneio) limpaSel(O); return { res, esp };
+  if (!am) { t.j++; res > 0 ? t.v++ : res ? t.d++ : t.e++; t.xp += res > 0 ? 40 : res ? 10 : 20; t.rep = clamp(t.rep + (real - esp) * 2 * peso * (1 - t.rep / 130) + (res > 0 ? .3 : 0), 1, 100); } W.selVit = [res, ...(W.selVit || [])].slice(0, 6); subNivel(); completa(); if (!humano(O.id) && (!O.el.some(i => i) || !k.torneio)) limpaSel(O); return { res, esp };
 }
 function premiaSel(c) {
-  c.pago = 1; if (!c.torneio) return; const a = clube(c.fim.camp), b = clube(c.fim.vice); a.tit.push([W.ano, c.n]); W.hist.push({ a: W.ano, c: c.n, camp: a.n, vice: b.n }); noticia(`${a.n} conquista a ${c.n} de ${W.ano}.`, a.id === W.sel ? 'tit' : '');
-  if (a.id === W.sel) { const wc = c.id === 'SWC'; W.tec.tit.push([W.ano, c.n, a.n]); W.tec.rep = clamp(W.tec.rep + (wc ? 20 : 10), 0, 100); W.tec.xp += wc ? 400 : 200; W.selT && (W.selT.rel.diretoria = 95); W.festa = { c: `${c.n} de ${W.ano}`, v: 0, sel: a.id }; }
+  c.pago = 1; if (!c.torneio) return; const a = clube(c.fim.camp), b = clube(c.fim.vice); a.tit.push([W.ano, c.n]); W.hist.push({ a: W.ano, c: c.n, camp: a.n, vice: b.n }); cada(() => { noticia(`${a.n} conquista a ${c.n} de ${W.ano}.`, a.id === W.sel ? 'tit' : '');
+  if (a.id === W.sel) { const wc = c.id === 'SWC'; W.tec.tit.push([W.ano, c.n, a.n]); W.tec.rep = clamp(W.tec.rep + (wc ? 20 : 10), 0, 100); W.tec.xp += wc ? 400 : 200; W.selT && (W.selT.rel.diretoria = 95); W.festa = { c: `${c.n} de ${W.ano}`, v: 0, sel: a.id }; } });
 }
 /* recuperação entre os jogos do torneio */
 function descansoSel(impar) { if (W.sel == null) return; elenco(clube(W.sel)).forEach(p => { p.en = clamp(p.en + 24, 0, 100); if (impar && p.les) p.les--; }); }
@@ -229,13 +229,15 @@ function descansoSel(impar) { if (W.sel == null) return; elenco(clube(W.sel)).fo
 function fechaAnoSel() {
   if (!W.sels) return; const Q = {}; for (const [id, f] of [['QUE', 'E'], ['QAF', 'F'], ['QNA', 'N'], ['QAS', 'A']]) { const c = compDe(id); if (c) Q[f] = [0, 1, 2, 3].flatMap(p => geral(c.et[0], p)); }
   const s = compDe('QSA'); if (s) { const T = tabela(s.et[0]); Q.S = T.map(l => l.id); W.selSA = Object.fromEntries(T.map(({ id, p, j, v, e, d, gp, gc }) => [id, { p, j, v, e, d, gp, gc }])); } if (W.ano % 4 === 1 || W.ano % 4 === 3) W.selQ = Q; else W.selQ = null;
-  if (W.sel != null && W.selT.rel.diretoria < 22) deixaSel(`A federação trocou o comando da seleção: ${clube(W.sel).n}.`);
-  for (const c of W.clubes) if (c.div.sel) { if (c.id !== W.sel) limpaSel(c); else c.el = c.el.filter(i => { const p = W.jog[i]; if (p && p.clube === -3 && ++p.a > 35) { delete W.jog[i]; return false; } return p; }); c.s = clamp(c.s + (c.b - c.s) * .3 + gauss(0, 1), 58, 94); }
-  if (W.sel != null) W.selT.rel.diretoria += (55 - W.selT.rel.diretoria) * .4; W.selSusp = {};
+  cada(() => { if (W.sel != null && W.selT.rel.diretoria < 22) deixaSel(`A federação trocou o comando da seleção: ${clube(W.sel).n}.`); });
+  for (const c of W.clubes) if (c.div.sel) { if (!humano(c.id)) limpaSel(c); else c.el = c.el.filter(i => { const p = W.jog[i]; if (p && p.clube === -3 && ++p.a > 35) { delete W.jog[i]; return false; } return p; }); c.s = clamp(c.s + (c.b - c.s) * .3 + gauss(0, 1), 58, 94); }
+  cada(() => { if (W.sel != null) W.selT.rel.diretoria += (55 - W.selT.rel.diretoria) * .4; W.selSusp = {}; });
 }
 /* depois da virada: jogador que sumiu do mundo sai da lista */
 function ajustaSel() { if (W.sel == null) return; const c = clube(W.sel); convoca(c); }
-/* modo só Copa: um técnico, uma seleção e o torneio inteiro */
-function iniciaCopa(id) {
-  const c = clube(id); Object.assign(W, { ano: 2030, dia: 100, soCopa: 1, sel: id, noSel: 1, clu: -1, comps: [], fin: {}, caixa: 0, prop: [], base: [], vit: [], selSusp: {}, meu: -1, obj: { t: 'Ir o mais longe possível', pos: 1 } }); CAL = []; montaCopa(); convocaTodas(); W.meu = id; W.tec.tat = novaTatica(); W.tec.entrosa = 50; W.tec.rep = 60; Object.assign(W.tec.tat, melhorXI(c, W.tec.tat.slots)); W.tec.carreira.push({ a: W.ano, c: c.n, d: 'Seleção' });
+/* modo só Copa: um ou dois técnicos, cada um com sua seleção, e o torneio inteiro */
+function iniciaCopa(id, id2, t2) {
+  const base = i => ({ sel: i, noSel: 1, clu: -1, meu: -1, fin: {}, caixa: 0, prop: [], base: [], vit: [], selSusp: {}, obj: { t: 'Ir o mais longe possível', pos: 1 } });
+  Object.assign(W, { ano: 2030, dia: 100, soCopa: 1, comps: [] }, base(id)); if (t2) { if (t2.n === W.tec.n) t2.n += ' 2'; W.outro = { ...base(id2), tec: t2, news: [] }; } CAL = []; montaCopa(); convocaTodas();
+  cada(() => { const c = clube(W.sel), t = W.tec; W.meu = W.sel; t.tat = novaTatica(); t.entrosa = 50; t.rep = 60; Object.assign(t.tat, melhorXI(c, t.tat.slots)); completa(); t.carreira.push({ a: W.ano, c: c.n, d: 'Seleção' }); });
 }

@@ -5,7 +5,7 @@ const metros = (dx, dy) => Math.hypot(dx * 1.05, dy * .68);
 
 class Partida {
   constructor(m, opt = {}) {
-    this.m = m; this.H = clube(m.h); this.A = clube(m.a); this.u = m.h === W.meu ? 0 : m.a === W.meu ? 1 : -1; this.neutro = !!m.neutro;
+    this.m = m; this.H = clube(m.h); this.A = clube(m.a); this.u = m.h === W.meu ? 0 : m.a === W.meu ? 1 : -1; this.neutro = !!m.neutro; this.duelo = !!tecDe(m.h) && !!tecDe(m.a);
     this.gram = this.H.gram; this.seg = 0; this.tempo = 1; this.acr = 0; this.fim = false; this.log = []; this.pl = [0, 0]; this.pend = null; this.auto = !!opt.auto;
     this.bola = { x: 50, y: 50 }; this.modo = 'saida'; this.pos = R() < .5 ? 0 : 1; this.ini = this.pos; this.gols = []; this.publico = opt.publico || 0;
     this.st = [0, 1].map(() => ({ fin: 0, alvo: 0, esc: 0, fal: 0, imp: 0, pas: 0, pok: 0, pos: 0, xg: 0, ama: 0, ver: 0, des: 0 }));
@@ -13,11 +13,11 @@ class Partida {
     this.formacao(); this.s.forEach(S => S.on.forEach(q => { q.x = q.tx; q.y = q.ty; })); this.dono = this.s[this.pos].on[9]; this.dono.x = 50; this.dono.y = 50;
   }
   montaLado(c, i) {
-    const eu = i === this.u, t = eu ? W.tec.tat : escalaIA(c);
-    const S = { c, i, eu, tat: { ...t, slots: t.slots.map(s => s.slice()) }, subs: 0, on: [], banco: t.res.slice(), saiu: [], boost: [], bon: 1, usado: [] };
-    if (eu) S.bon = 1 + W.tec.at.tatica * .0022 + (W.tec.entrosa - 50) * .0006;
+    const tec = tecDe(c.id), eu = !!tec, t = eu ? tec.tat : escalaIA(c);
+    const S = { c, i, eu, tec, tat: { ...t, slots: t.slots.map(s => s.slice()) }, subs: 0, on: [], banco: t.res.slice(), saiu: [], boost: [], bon: 1, usado: [] };
+    if (eu) S.bon = 1 + tec.at.tatica * .0022 + (tec.entrosa - 50) * .0006;
     else S.bon = 1 + (this.neutro ? 0 : i === 0 ? .012 : -.012);
-    if (eu) S.bon += this.neutro ? 0 : i === 0 ? .02 + .02 * W.tec.rel.torcida / 100 : -.012;
+    if (eu) S.bon += this.neutro ? 0 : i === 0 ? .02 + .02 * tec.rel.torcida / 100 : -.012;
     S.on = t.xi.map((id, k) => { const q = this.jog(S, W.jog[id], t.slots[k]); if (q) q.num = k + 1; return q; }).filter(Boolean); return S;
   }
   jog(S, p, slot, k) {
@@ -100,7 +100,7 @@ class Partida {
     if (R() < pc * .82) return this.chute(q, gol, press, false);
     if (press > .25 && R() < press * .36) { // duelo
       const def = this.at(m, 4) * .65 + this.at(m, 1) * .35 + mk * 2.2 + (this.tem(m, 'Desarme') ? 3 : 0) + (this.tem(m, 'Marcação') ? 2 : 0), ata = this.at(q, 6) * .6 + this.at(q, 1) * .4 + (this.tem(q, 'Drible') ? 5 : 0);
-      const disc = (O.eu ? 1 - W.tec.at.disc * .012 : 1) * (m.am ? .55 : 1), pf = [0, .17, .22, .27][mk] * disc * (this.gram > 2 ? 1.15 : 1) * (D > 84 && L > 21 && L < 79 ? .17 : 1);
+      const disc = (O.eu ? 1 - O.tec.at.disc * .012 : 1) * (m.am ? .55 : 1), pf = [0, .17, .22, .27][mk] * disc * (this.gram > 2 ? 1.15 : 1) * (D > 84 && L > 21 && L < 79 ? .17 : 1);
       if (R() < pf) return this.falta(q, m, D, L);
       if (R() < clamp(.45 + (def - ata) * .0065, .12, .85)) { m.des++; m.nt += .045; q.nt -= .02; this.st[O.i].des++; this.passa(m); return [1.6, 'roubo']; }
       q.nt += .04; const t = this.poe(S, clamp(L + rnd(-6, 6), 3, 97), Math.min(95, D + rnd(5, 11))); q.x = t.x; q.y = t.y; this.bola.x = q.x; this.bola.y = q.y; return [1.9, 'conduz'];
@@ -171,7 +171,7 @@ class Partida {
   }
   escanteio(S, conta) { this.st[S.i].esc++; this.modo = 'escanteio'; this.pos = S.i; this.parada = 20; const c = S.on.filter(q => q.role !== 'GOL' && q.role !== 'ZAG'), q = (c.length ? c : S.on).slice().sort((a, b) => this.at(b, 2) - this.at(a, 2))[0]; this.bola.x = S.i ? .5 : 99.5; this.bola.y = R() < .5 ? .8 : 99.2; q.x = this.bola.x; q.y = this.bola.y; this.dono = q; }
   falta(q, m, D, L) {
-    const S = q.S, O = m.S; this.st[O.i].fal++; m.nt -= .06; const area = D > 84 && L > 21 && L < 79, mk = O.tat.marc, disc = O.eu ? 1 - W.tec.at.disc * .012 : 1; this.parada = 16;
+    const S = q.S, O = m.S; this.st[O.i].fal++; m.nt -= .06; const area = D > 84 && L > 21 && L < 79, mk = O.tat.marc, disc = O.eu ? 1 - O.tec.at.disc * .012 : 1; this.parada = 16;
     const r = R();
     if (r < .004 * mk * disc) { this.expulsa(m, `Vermelho direto! ${m.p.n} entra forte em ${q.p.n}.`); }
     else if (r < ([0, .13, .145, .16][mk] + (area ? .2 : 0)) * disc) { m.am++; this.st[O.i].ama++; m.nt -= .2; if (m.am === 2) this.expulsa(m, `Segundo amarelo: ${m.p.n} está expulso!`); else this.narra(`Amarelo para ${m.p.n}, falta em ${q.p.n}.`, 'am', O.i); }
@@ -195,9 +195,9 @@ class Partida {
   cobraPenalti(canto) {
     const S = this.s[this.pos], O = this.s[1 - this.pos];
     if ((S.eu || O.eu) && !this.auto && canto === undefined && this.canto === undefined) { this.pend = { t: 'pen', S, atk: S.eu }; return null; }
-    const c = canto ?? this.canto; this.canto = undefined; this.pend = null;
+    const c = canto ?? this.canto, c2 = S.eu ? this.canto2 : c; this.canto = this.canto2 = undefined; this.pend = null;
     const q = S.on.find(x => x.p.i === (this.batedor || S.tat.pen)) || S.on.slice().sort((a, b) => this.at(b, 5) - this.at(a, 5))[0], gk = this.goleiro(O); this.batedor = 0;
-    this.modo = 'jogo'; const r = this.penalti(q, gk, S.eu ? c : undefined, O.eu ? c : undefined); this.st[S.i].fin++; this.st[S.i].xg += .76; this.ult = null; this.passa(q); this.lance = { x: S.i ? 0 : 100, y: 50 + [-4, 0, 4][r.c] };
+    this.modo = 'jogo'; const r = this.penalti(q, gk, S.eu ? c : undefined, O.eu ? c2 : undefined); this.st[S.i].fin++; this.st[S.i].xg += .76; this.ult = null; this.passa(q); this.lance = { x: S.i ? 0 : 100, y: 50 + [-4, 0, 4][r.c] };
     if (r.ok) { this.st[S.i].alvo++; this.gol(q, S, O, 0, 0, 11, 1); } else { q.nt -= .9; q.p.mo = clamp(q.p.mo - 8, 5, 100); this.narra(r.def ? `${gk.p.n} DEFENDE o pênalti de ${q.p.n}!` : `${q.p.n} isola o pênalti!`, 'pen', O.i); if (r.def) { gk.nt += 1; this.st[S.i].alvo++; } this.parada = 10; this.passa(gk); }
     return true;
   }
@@ -215,18 +215,18 @@ class Partida {
     if (S.subs >= 5) return false; const b = S.banco.map(i => W.jog[i]).filter(p => p && apto(p) && (sai.role === 'GOL') === (p.p === 'GOL')).sort((a, c) => efet(c, sai.role, sai.l) - efet(a, sai.role, sai.l))[0]; return b ? this.troca(S, sai, b.i) : false;
   }
   posiciona(S, slots) { S.on.forEach((q, i) => { if (!slots[i]) return; [q.l, q.d] = slots[i]; q.role = funcao(q.l, q.d); q.ad = adapt(q.p, q.role) * lado(q.p, q.l); }); }
-  grito(k) { // ordens de beira de campo; intervalo de 8 minutos entre elas
-    const S = this.s[this.u]; if (!S || (S.proxG || 0) > this.min) return null; S.proxG = this.min + 8; const f = 1 + W.tec.at.motiv * .0022, ate = this.min + 9; let t;
+  grito(k, i = this.u) { // ordens de beira de campo; intervalo de 8 minutos entre elas
+    const S = this.s[i]; if (!S || (S.proxG || 0) > this.min) return null; S.proxG = this.min + 8; const f = 1 + S.tec.at.motiv * .0022, ate = this.min + 9; let t;
     if (k === 'raca') { S.boost.push({ h: [1, 4], k: 1.035 * f, ate }); S.on.forEach(q => q.en = Math.max(8, q.en - 2)); t = 'O técnico cobra raça: o time aperta a marcação.'; }
     else if (k === 'calma') { S.boost.push({ h: [2, 6], k: 1.035 * f, ate }); t = 'O técnico pede calma: bola no chão.'; }
     else if (k === 'frente') { S.boost.push({ h: [5, 3], k: 1.045 * f, ate }); this.s[1 - S.i].boost.push({ h: [5], k: 1.025, ate }); t = 'O técnico manda o time para cima!'; }
-    else if (k === 'juiz') { const r = R(), m = W.tec.at.midia; if (r < .2 - m * .005) { S.boost.push({ h: [2, 6], k: .97, ate }); W.tec.susp = 0; t = 'O juiz não gosta e dá amarelo ao técnico. O time se desconcentra.'; } else { this.s[1 - S.i].boost.push({ h: [4], k: .96, ate }); t = 'A pressão no juiz funciona: o rival passa a dividir com cuidado.'; } }
+    else if (k === 'juiz') { const r = R(), m = S.tec.at.midia; if (r < .2 - m * .005) { S.boost.push({ h: [2, 6], k: .97, ate }); S.tec.susp = 0; t = 'O juiz não gosta e dá amarelo ao técnico. O time se desconcentra.'; } else { this.s[1 - S.i].boost.push({ h: [4], k: .96, ate }); t = 'A pressão no juiz funciona: o rival passa a dividir com cuidado.'; } }
     this.narra(t, 'ord', S.i); return t;
   }
-  conversa(k) { // preleção e intervalo
-    const S = this.s[this.u]; if (!S) return ''; const dif = this.pl[S.i] - this.pl[1 - S.i], m = W.tec.at.motiv, ate = this.min + 45, certo = { elogia: dif > 0 ? .8 : dif === 0 ? .45 : .2, bronca: dif < 0 ? .62 : dif === 0 ? .4 : .15, tatico: .6, confia: dif <= 0 ? .65 : .55 }[k] + m * .012;
+  conversa(k, i = this.u) { // preleção e intervalo
+    const S = this.s[i]; if (!S) return ''; const dif = this.pl[S.i] - this.pl[1 - S.i], m = S.tec.at.motiv, ate = this.min + 45, certo = { elogia: dif > 0 ? .8 : dif === 0 ? .45 : .2, bronca: dif < 0 ? .62 : dif === 0 ? .4 : .15, tatico: .6, confia: dif <= 0 ? .65 : .55 }[k] + m * .012;
     const ok = R() < certo, h = { elogia: [2, 5, 6], bronca: [1, 4], tatico: [2, 3, 4], confia: [1, 5, 6] }[k]; S.boost.push({ h, k: ok ? 1.035 + m * .0012 : .985, ate });
-    S.on.forEach(q => q.p.mo = clamp(q.p.mo + (ok ? 3 : k === 'bronca' ? -5 : -1), 5, 100)); W.tec.rel.elenco = clamp(W.tec.rel.elenco + (ok ? 1 : k === 'bronca' ? -2 : 0), 0, 100);
+    S.on.forEach(q => q.p.mo = clamp(q.p.mo + (ok ? 3 : k === 'bronca' ? -5 : -1), 5, 100)); S.tec.rel.elenco = clamp(S.tec.rel.elenco + (ok ? 1 : k === 'bronca' ? -2 : 0), 0, 100);
     return ok ? pick(['O grupo comprou a ideia. O time volta ligado.', 'Olho no olho, todo mundo concorda. Bom sinal.']) : pick(['A conversa não pegou. Uns olham para o chão.', 'O vestiário ouviu calado. Não mudou muito.']);
   }
   eventos() {
