@@ -119,3 +119,5 @@ dialog #toast{position:absolute}
 .prop{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--lin)}@media(max-width:520px){.prop{grid-template-columns:1fr}}
 .faixa{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;background:var(--pan);border-radius:6px;padding:12px 14px;margin-bottom:10px}
 .op:disabled{opacity:.55;cursor:default}
+.riv{display:grid;grid-template-columns:30px 1fr auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--lin)}
+.cartaz .info.cla{background:var(--sol);color:#1c1a00}

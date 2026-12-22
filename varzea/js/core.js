@@ -136,7 +136,7 @@ function criaMundo() {
   let falta = 96 - W.clubes.filter(c => c.div.br === 'BRD').length;
   for (const c of W.clubes) if (falta > 0 && c.div.br === 'RES') { c.div.br = 'BRD'; falta--; }
   add(DADOS.INT, { int: 1 });
-  W.clubes.forEach(c => { W._int = c.div.int; encheElenco(c); }); delete W._int; poeEuropa(); poeSelecoes(); poeEstaduais();
+  W.clubes.forEach(c => { W._int = c.div.int; encheElenco(c); }); delete W._int; poeEuropa(); poeSelecoes(); poeEstaduais(); poeRivais();
   novosLivres(140);
 }
 function novosLivres(n) {
@@ -314,7 +314,7 @@ function simRapida(m) {
   if (clube(m.h).div.sel) return simSel(m);
   const H = clube(m.h), A = clube(m.a), d = forcaClube(H) - forcaClube(A), n = m.neutro ? 1.24 : 0;
   m.gh = poisson(clamp((n || 1.42) * Math.exp(d * .045), .12, 7)); m.ga = poisson(clamp((n || 1.08) * Math.exp(-d * .045), .1, 6.5));
-  m.gols = [];
+  anotaR(m); m.gols = [];
   for (const [c, g, s] of [[H, m.gh, 0], [A, m.ga, 1]]) {
     const t = escalaIA(c), xi = t.xi.map(i => W.jog[i]).filter(Boolean), nota = clamp(6.3 + (s ? m.ga - m.gh : m.gh - m.ga) * .3, 4.5, 8);
     xi.forEach(p => { p.j++; p.nt += nota + gauss(0, .5); });

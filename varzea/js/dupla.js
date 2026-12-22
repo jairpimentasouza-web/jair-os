@@ -1,7 +1,7 @@
 /* Dois técnicos no mesmo jogo, um de cada vez no mesmo aparelho.
    Os campos de W listados em CTX são de quem está no comando; os do outro técnico ficam guardados em W.outro.
    passa() troca os dois de lugar, e o resto do mundo (clubes, jogadores, competições) é um só. */
-const CTX = ['meu', 'tec', 'caixa', 'fin', 'finAnt', 'base', 'obra', 'prop', 'vit', 'obj', 'prof', 'jogou', 'arrec', 'promessa', 'ultEv', 'pendEv', 'demitido', 'festa', 'news', 'sel', 'selT', 'selSusp', 'selVit', 'selP', 'noSel', 'clu', 'veto1', 'pronto', 'com', 'cat'];
+const CTX = ['meu', 'tec', 'caixa', 'fin', 'finAnt', 'base', 'obra', 'prop', 'vit', 'obj', 'prof', 'jogou', 'arrec', 'promessa', 'ultEv', 'pendEv', 'demitido', 'festa', 'news', 'sel', 'selT', 'selSusp', 'selVit', 'selP', 'noSel', 'clu', 'veto1', 'pronto', 'com', 'cat', 'cla'];
 let SEG = false; // verdadeiro na segunda passada de cada(): o que é do mundo só roda na primeira
 function guarda() { const n = {}; for (const k of CTX) if (W[k] !== undefined) { n[k] = W[k]; delete W[k]; } return n; }
 function passa() { const o = W.outro; if (!o) return; const n = guarda(); Object.assign(W, o); W.outro = n; }
@@ -32,7 +32,7 @@ function aceitaHum(k) {
   const cat = x.emp ? 'Empréstimos' : 'jogadores', e = x.emp && fichaEmp(p, x.s, x.op); if (x.v) caixa(x.v, x.emp ? cat : 'Venda de ' + cat); if (!x.emp && forca(p) > meu().s + 3) rel('torcida', -5);
   W.prop = W.prop.filter(q => q.p !== p.i); moveJog(p, b); p.susp = 0; p.mo = 80; if (e) { p.emp = e; p.ct = Math.max(p.ct, semRest() + 2); } else { p.sal = x.sal; p.ct = x.ct; }
   const de = meu().n; passa(); if (x.v) caixa(-x.v, x.emp ? cat : 'Compra de ' + cat); W.tec.entrosa = clamp(W.tec.entrosa - 2, 0, 100); noticia(`${p.n} (${p.p}, ${forca(p)}) ${x.emp ? 'chega emprestado pelo' : 'é reforço e vem do'} ${de}.`, 'bom'); completa(); passa();
-  return x.emp ? `${p.n} emprestado ao ${b.n} até o fim do ano.` : `${p.n} vendido ao ${b.n} por ${din(x.v)}.`;
+  return x.emp ? `${p.n} emprestado ao ${b.n} até o fim do ano.` : `${p.n} vendido ao ${b.n} por ${din(x.v)}.${negocioR(p, b.id)}`;
 }
 function recusaHum(x) { const p = W.jog[x.p], n = W.tec.n; passa(); noticia(`${n} recusou a proposta por ${p.n}.`, 'ruim'); passa(); }
 

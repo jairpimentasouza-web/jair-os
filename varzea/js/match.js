@@ -10,7 +10,7 @@ class Partida {
     this.bola = { x: 50, y: 50 }; this.modo = 'saida'; this.pos = R() < .5 ? 0 : 1; this.ini = this.pos; this.gols = []; this.publico = opt.publico || 0;
     this.st = [0, 1].map(() => ({ fin: 0, alvo: 0, esc: 0, fal: 0, imp: 0, pas: 0, pok: 0, pos: 0, xg: 0, ama: 0, ver: 0, des: 0 }));
     this.s = [this.H, this.A].map((c, i) => this.montaLado(c, i));
-    this.formacao(); this.s.forEach(S => S.on.forEach(q => { q.x = q.tx; q.y = q.ty; })); this.dono = this.s[this.pos].on[9]; this.dono.x = 50; this.dono.y = 50;
+    preparaR(this); this.formacao(); this.s.forEach(S => S.on.forEach(q => { q.x = q.tx; q.y = q.ty; })); this.dono = this.s[this.pos].on[9]; this.dono.x = 50; this.dono.y = 50;
   }
   montaLado(c, i) {
     const tec = tecDe(c.id), eu = !!tec, t = eu ? tec.tat : escalaIA(c);
@@ -171,7 +171,7 @@ class Partida {
   }
   escanteio(S, conta) { this.st[S.i].esc++; this.modo = 'escanteio'; this.pos = S.i; this.parada = 20; const c = S.on.filter(q => q.role !== 'GOL' && q.role !== 'ZAG'), q = (c.length ? c : S.on).slice().sort((a, b) => this.at(b, 2) - this.at(a, 2))[0]; this.bola.x = S.i ? .5 : 99.5; this.bola.y = R() < .5 ? .8 : 99.2; q.x = this.bola.x; q.y = this.bola.y; this.dono = q; }
   falta(q, m, D, L) {
-    const S = q.S, O = m.S; this.st[O.i].fal++; m.nt -= .06; const area = D > 84 && L > 21 && L < 79, mk = O.tat.marc, disc = O.eu ? 1 - O.tec.at.disc * .012 : 1; this.parada = 16;
+    const S = q.S, O = m.S; this.st[O.i].fal++; m.nt -= .06; const area = D > 84 && L > 21 && L < 79, mk = O.tat.marc, disc = (O.eu ? 1 - O.tec.at.disc * .012 : 1) * this.nervo; this.parada = 16;
     const r = R();
     if (r < .004 * mk * disc) { this.expulsa(m, `Vermelho direto! ${m.p.n} entra forte em ${q.p.n}.`); }
     else if (r < ([0, .13, .145, .16][mk] + (area ? .2 : 0)) * disc) { m.am++; this.st[O.i].ama++; m.nt -= .2; if (m.am === 2) this.expulsa(m, `Segundo amarelo: ${m.p.n} está expulso!`); else this.narra(`Amarelo para ${m.p.n}, falta em ${q.p.n}.`, 'am', O.i); }

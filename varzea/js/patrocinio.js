@@ -71,7 +71,7 @@ function semanaCom(sem) {
 /* este jogo passa na TV? devolve quanto o clube recebe (0 = passa sem pagar por jogo; null = não passa) */
 function tvDe(m) {
   if (m.c === 'AMI' || W.noSel || clube(m.h).div.sel || !parteTv(meu())) return null; const c = compDe(m.c), mata = c && c.et[m.e] && c.et[m.e].t === 'K', C = com();
-  const p = .36 + (clube(m.h).uf === clube(m.a).uf && muitos() ? .1 : 0) + (mata ? .25 : 0) + (C.tv === 'aberta' ? .25 : 0), h = (m.h * 31 + m.a * 57 + m.s * 7 + W.ano * 13) % 100 / 100;
+  const p = .36 + (rival(m.h, m.a) ? .2 : clube(m.h).uf === clube(m.a).uf && muitos() ? .1 : 0) + (mata ? .25 : 0) + (C.tv === 'aberta' ? .25 : 0), h = (m.h * 31 + m.a * 57 + m.s * 7 + W.ano * 13) % 100 / 100;
   return h >= p ? null : C.tv === 'bloco' ? nice(tvAno() * .3 / (muitos() ? 24 : 9) * (mata ? 1.5 : 1)) : 0;
 }
 function jogoCom(m, res, real, esp) {

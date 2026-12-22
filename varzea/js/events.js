@@ -9,6 +9,14 @@ const nv = () => nivelDe(meu());
 const pj = f => { const l = elenco(meu()).filter(f || (() => true)); return l.length ? pick(l) : null; };
 
 const EVENTOS = [
+  { id: 'zoeira', se: () => claRec(1), p: () => elenco(meu()).filter(p => p.p !== 'GOL').sort((a, b) => b.mo - a.mo)[0], t: x => `Depois da vitória no clássico, ${x.p.n} postou um vídeo zoando o ${clube(W.cla.ult.c).n}. O vídeo já rodou a cidade.`, o: [
+    ['Rir e compartilhar', () => { rel('torcida', 6); rel('imprensa', -3); const r = rival(W.meu, W.cla.ult.c); if (r) esquenta(r, 9); return 'A torcida foi à loucura. O rival guardou o vídeo para o próximo jogo.'; }],
+    ['Pedir para apagar', x => { x.p.mo = clamp(x.p.mo - 6, 5, 100); rel('imprensa', 4); return 'Vídeo apagado. Tarde demais, mas a imprensa gostou da postura.'; }],
+    ['Multar o jogador', x => { x.p.mo = clamp(x.p.mo - 14, 5, 100); caixa(nice(x.p.sal * .1), 'Elenco'); rel('diretoria', 3); rel('elenco', -3); return 'A diretoria aprovou. O vestiário achou exagero.'; }]] },
+  { id: 'cobranca', se: () => claRec(-1), t: () => `Dois dias depois da derrota para o ${clube(W.cla.ult.c).n}, a torcida estendeu uma faixa no portão: clássico não se perde.`, o: [
+    ['Ir ao portão conversar', () => { if (sorte('midia', .45)) { rel('torcida', 8); return 'Você ouviu tudo de cabeça erguida e ganhou respeito.'; } rel('torcida', -3); return 'A conversa virou bate-boca.'; }],
+    ['Prometer troco no próximo clássico', () => { rel('torcida', 5); const r = rival(W.meu, W.cla.ult.c); if (r) esquenta(r, 8); return 'A torcida aplaudiu. O próximo encontro vai pegar fogo.'; }],
+    ['Blindar o elenco', () => { moral(4); rel('torcida', -3); return 'O grupo se fechou e treinou melhor.'; }]] },
   { id: 'comercial', se: () => !!mestre(), p: () => elenco(meu()).filter(p => !p.les && !p.emp).sort((a, b) => forca(b) - forca(a))[0], t: x => `${mestre()?.n || 'O patrocinador'} quer ${x.p.n} num comercial, no dia do treino mais forte da semana.`, o: [
     ['Liberar o craque', x => { const o = mestre(), v = nice((o ? o.v : ref$() * 12) * .035); caixa(v, 'Patrocínio'); if (o) o.hu = clamp(o.hu + 12, 0, 100); x.p.en = clamp(x.p.en - 18, 0, 100); return `O comercial ficou ótimo e rendeu ${din(v)}. ${x.p.n} voltou cansado.`; }],
     ['Mandar o elenco reserva', () => { const o = mestre(); if (sorte('midia', .4)) { if (o) o.hu = clamp(o.hu + 5, 0, 100); return 'Eles toparam e a turma se divertiu.'; } if (o) o.hu = clamp(o.hu - 6, 0, 100); return 'O patrocinador queria o craque e saiu contrariado.'; }],

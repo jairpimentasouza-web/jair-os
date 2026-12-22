@@ -22,6 +22,7 @@ Abra `http://localhost:8000`. Não há dependências nem etapa de build.
 | `js/dupla.js` | dois técnicos no mesmo aparelho: troca de vez, negócios e jogos entre os dois |
 | `js/patrocinio.js` | patrocínios da camisa, propostas, pacotes de TV, bônus e placas do campo |
 | `js/base.js` | base: sub-15, sub-17 e sub-20, campeonatos, copa sub-20 comandada, peneiras, contratos, técnicos e centro de formação |
+| `js/rivais.js` | clássicos reais, rivalidades, semana do clássico, retrospecto e efeitos no jogo |
 | `js/core.js` | jogadores, força, formações, competições, tabelas e simulação rápida |
 | `js/match.js` | motor da partida ao vivo, lance a lance |
 | `js/events.js` | decisões semanais do técnico |
