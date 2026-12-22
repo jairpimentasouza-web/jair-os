@@ -10,6 +10,15 @@ function escudo(c, t = 40) {
 }
 const camisa = (a, b, n) => `<svg viewBox="0 0 40 38" aria-hidden="true"><path d="M13 3 2 9l4 9 5-2v20h18V16l5 2 4-9L27 3c-2 4-12 4-14 0Z" fill="${a}" stroke="${lum(a) > .7 ? '#333' : '#fff'}" stroke-width="1.3"/><path d="M20 6v30h9V16l5 2 4-9L27 3c-1 2-4 3-7 3Z" fill="#000" opacity=".12"/><text x="20" y="26" text-anchor="middle" font-weight="700" font-size="13" font-family="Barlow,sans-serif" fill="${lum(a) > .55 ? '#111' : '#fff'}">${n}</text></svg>`;
 
+/* camisa grande com as marcas: frente e costas */
+function camisao(c, ct) {
+  const a = c.c1, b = c.c2, t = lum(a) > .55 ? '#111' : '#fff', tm = lum(b) > .55 ? '#111' : '#fff', d = 'M62 14 14 38l16 40 20-9v103h100V69l20 9 16-40-48-24c-6 14-70 14-76 0Z';
+  const tx = (s, x, y, f, l, cor, r) => `<text x="${x}" y="${y}" ${r ? `transform="rotate(${r} ${x} ${y})"` : ''} text-anchor="middle" font-family="Barlow,sans-serif" font-weight="700" font-size="${Math.min(f, l / Math.max(1, s.length) * 1.75).toFixed(1)}" fill="${cor}">${esc(s)}</text>`, vago = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="none" stroke="${t}" stroke-dasharray="4 3" opacity=".6"/>`;
+  const quebra = s => { const w = s.split(' '); return w.length < 2 ? [s] : w.length === 2 ? w : [w.slice(0, -1).join(' '), w[w.length - 1]]; }, corpo = `<path d="${d}" fill="${a}" stroke="${lum(a) > .7 ? '#333' : '#fff'}" stroke-width="2"/><path d="M62 14 14 38l4 10 34-17ZM138 14l48 24-4 10-34-17Z" fill="${b}"/>`;
+  const f = (n, s) => `<svg viewBox="0 0 200 182" role="img" aria-label="${n}">${corpo}${s}</svg>`, L = ct.mas ? quebra(ct.mas.n) : [], mg = ct.man ? quebra(ct.man.n)[0] : '';
+  return `<div class="camis">${f('Frente da camisa', (ct.mas ? L.map((s, i) => tx(s.toUpperCase(), 100, 92 + i * 19 - (L.length - 1) * 6, 19, 92, t)).join('') : vago(58, 72, 84, 34)) + (ct.mat ? tx(ct.mat.n, 74, 52, 8, 40, t) : vago(58, 44, 30, 12)) + (ct.man ? tx(mg, 37, 63, 8, 23, t, -24) + tx(mg, 163, 63, 8, 23, t, 24) : ''))}${f('Costas da camisa', (ct.cos ? tx(ct.cos.n.toUpperCase(), 100, 54, 13, 92, t) : vago(58, 42, 84, 17)) + `<text x="100" y="134" text-anchor="middle" font-family="Passion One,Impact,sans-serif" font-weight="700" font-size="74" fill="${t}">10</text>`)}</div>`;
+}
+
 const CENA = `<svg class="cena" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <defs><linearGradient id="ceu" x2="0" y2="1"><stop stop-color="#0b6f78"/><stop offset=".55" stop-color="#4fb0a5"/><stop offset="1" stop-color="#ffdf8a"/></linearGradient><linearGradient id="chao" x2="0" y2="1"><stop stop-color="#d08a4e"/><stop offset="1" stop-color="#a65f2d"/></linearGradient></defs>
 <path fill="url(#ceu)" d="M0 0h1200v800H0z"/><circle cx="905" cy="330" r="62" fill="#fff0b8"/>
@@ -43,7 +52,8 @@ class Campo {
     const prof = P.H.cap > 1500; x.fillStyle = prof ? '#2c3d44' : '#0b5f63'; x.fillRect(0, 0, W0, ar); if (prof) for (let i = 1; i < 4; i++) { x.fillStyle = 'rgba(255,255,255,.09)'; x.fillRect(0, ar * i / 4, W0, 2); }
     const lot = clamp(P.publico / Math.max(P.H.cap, 1), .03, 1), s = Math.max(4, W0 / 230), cores = [P.H.c1, P.H.c2, P.H.c1, '#e8c39e', P.A.c1];
     for (let yy = s; yy < ar - s; yy += s * 1.5) for (let xx = s; xx < W0; xx += s * 1.45) if (R() < lot * (prof ? 1 : .7)) { x.fillStyle = pick(cores); x.fillRect(xx, yy, s, s * 1.1); x.fillStyle = pick(['#6b4326', '#c98f64', '#3d2616']); x.fillRect(xx + s * .2, yy - s * .55, s * .6, s * .6); }
-    x.fillStyle = '#e9e2d0'; x.fillRect(0, ar - 3, W0, 4);
+    const ph = Math.max(9, ar * .36), pw = W0 / 5; if (!P.H.div.sel) placas(P.H).slice(0, 5).forEach((t, i) => { x.fillStyle = ['#f4f1e6', '#ffd31a', '#0b5f63', '#f4f1e6', '#c8102e'][i]; x.fillRect(i * pw, ar - ph, pw - 1, ph); x.fillStyle = i === 2 || i === 4 ? '#fff' : '#14302f'; x.font = `700 ${ph * .74}px Barlow,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(t.toUpperCase(), (i + .5) * pw, ar - ph / 2 + 1, pw * .92); });
+    x.fillStyle = '#e9e2d0'; x.fillRect(0, ar - 1, W0, 3);
     this.ox = W0 * .035; this.w = W0 - this.ox * 2; this.h = this.w * 68 / 105; this.oy = ar + (H0 - ar - this.h) / 2; pintaGrama(x, W0, H0 - ar - 1, P.gram, 0, ar + 1); linhas(x, this.ox, this.oy, this.w, this.h);
   }
   X(v) { return this.ox + v / 100 * this.w; } Y(v) { return this.oy + v / 100 * this.h; }

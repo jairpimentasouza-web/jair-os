@@ -14,7 +14,7 @@ const DIV_N = c => c.div.sel ? { id: 'SEL', n: 'Seleção', lic: 0 } : c.div.eu 
 const mediaDiv = c => { const n = DIV_N(c).id, l = W.clubes.filter(x => DIV_N(x) && !x.div.int && DIV_N(x).id === n); return sum(l.map(x => x.s)) / l.length; };
 
 function assume(id, novo) {
-  const c = clube(id); limpaVaga(id); W.meu = id; const t = W.tec; W.caixa = nice(folhaTip(c) * (novo ? 3 : 2.5)); W.fin = {}; W.finAnt = W.finAnt || null; W.base = []; W.obra = null; W.prop = []; W.vit = [];
+  const c = clube(id); limpaVaga(id); W.meu = id; const t = W.tec; W.caixa = nice(folhaTip(c) * (novo ? 3 : 2.5)); W.fin = {}; W.finAnt = W.finAnt || null; W.base = []; W.obra = null; W.prop = []; W.vit = []; W.com = { novo: !!novo };
   c.preco = ingressoDe(c.s); c._xi = null; t.rel = { diretoria: 60, torcida: 55, elenco: 60, imprensa: t.rel.imprensa }; t.entrosa = 40; t.sal = nice(folhaTip(c) * .06 + 300);
   t.tat = novaTatica(); t.treino = { foco: 'principais', int: 1 }; Object.assign(t.tat, melhorXI(c, t.tat.slots)); t.carreira.push({ a: W.ano, c: c.n, d: DIV_N(c).n }); peneira(6); objetivo();
   elenco(c).forEach(p => { p.ct = Math.max(p.ct, ri(26, 90)); });
@@ -71,7 +71,7 @@ function premia(c) {
 /* ---------- a semana do clube ---------- */
 function semana() {
   const c = meu(), t = W.tec, sem = Math.floor(W.dia / 2), el = elenco(c);
-  caixa(patrocinio(c) / 50, 'Patrocínio'); caixa(-folha() / 4.33, 'Salários'); caixa(-folhaTip2(c) * .045, 'Manutenção'); t.din += t.sal / 4.33;
+  semanaCom(sem); caixa(-folha() / 4.33, 'Salários'); caixa(-folhaTip2(c) * .045, 'Manutenção'); t.din += t.sal / 4.33;
   if (W.caixa < 0) { rel('diretoria', W.caixa < -folhaTip2(c) ? -3 : -1); if (sem % 4 === 0) { noticia('Caixa no vermelho: a diretoria está preocupada.', 'ruim'); moral(-2); } }
   // treino
   const T = t.treino, k = (.5 + t.at.treino * .045) * [.6, 1, 1.35][T.int];
@@ -184,7 +184,7 @@ function encerra(P, seg) { // seg: segunda conta, quando os dois técnicos se en
   let meuR = m.h === W.meu ? (copa ? renda / 2 : renda) : copa || amist ? renda / 2 : 0; if (meuR) caixa(Math.round(meuR), 'Bilheteria'); m.renda = Math.round(meuR);
   const dif = forcaClube(meu()) - O.c.s + (P.neutro ? 0 : P.u === 0 ? 3 : -3), esp = 1 / (1 + Math.exp(-dif * .12)), real = (res + 1) / 2, peso = amist ? .25 : 1;
   rel('diretoria', (real - esp) * 11 * peso); rel('torcida', ((real - esp) * 12 + (gf >= 3 && res > 0 ? 2 : 0)) * peso); rel('elenco', res * 1.5 * peso); rel('imprensa', (real - esp) * 5 * peso); delete W.veto1;
-  if (W.promessa === 1) { rel('torcida', res > 0 ? 6 : -12); W.promessa = 0; } t.entrosa = clamp(t.entrosa + .8, 0, 100);
+  jogoCom(m, res, real, esp); if (W.promessa === 1) { rel('torcida', res > 0 ? 6 : -12); W.promessa = 0; } t.entrosa = clamp(t.entrosa + .8, 0, 100);
   if (!amist) { t.j++; res > 0 ? t.v++ : res ? t.d++ : t.e++; const pt = res > 0 ? 1 + Math.round(nv() / 3) + (P.u ? 1 : 0) : 0; t.ptr += pt; meu().pt += pt; t.xp += res > 0 ? 26 : res === 0 ? 13 : 7; t.rep = clamp(t.rep + (real - esp) * 1.1 * (1 - t.rep / 130) + (res > 0 ? .12 : 0), 1, clamp(20 + nv() * 9, 20, 100)); W.vit.unshift(res); W.vit.length = Math.min(W.vit.length, 6); }
   subNivel(); completa(); return { res, esp };
 }
@@ -201,7 +201,7 @@ function emergencia(m) { // garante um time mínimo em campo
 
 /* ---------- fim de temporada ---------- */
 function fimTemporada() {
-  cada(() => trocaCtx(0));
+  cada(() => { trocaCtx(0); fechaCom(); });
   const cor = compDe('BRA').et[0], r = id => { const c = compDe(id); return rank(c.et[0], 0); }, N = {}; NIVEIS.concat(Object.values(NIVEU), Object.values(NIVES)).forEach(n => N[n.id] = n.n);
   const antes = [], br = {}, rj = {};
   cada(() => antes.push(DIV_N(meu()).id)); W.camp.BRArank = rank(cor, 0);
@@ -253,7 +253,7 @@ function novaTemporada(subs) {
   }
   const dl = new Set(shuffle(W.livres).slice(0, Math.max(0, W.livres.length - 90))); dl.forEach(i => delete W.jog[i]); W.livres = W.livres.filter(i => !dl.has(i)); W.livres.forEach(i => { W.jog[i].a++; }); W.livres = W.livres.filter(i => { if (W.jog[i].a > 37) { delete W.jog[i]; return false; } return true; }); novosLivres(60);
   cada(() => { W.base.forEach(i => W.jog[i].a++); W.base = W.base.filter(i => { if (W.jog[i].a > 21) { noticia(`${W.jog[i].n} passou da idade e deixou a base.`); delete W.jog[i]; return false; } return true; }); peneira(5); noticia('A peneira trouxe garotos novos para a base.', 'bom'); });
-  let k = 0; cada(() => { if (subs[k++]) meu().preco = ingressoDe(mediaDiv(meu()) * .5 + meu().s * .5); ajustaSel(); }); montaTemporada(); cada(() => { objetivo(); completa(); W.prop = []; });
+  let k = 0; cada(() => { if (subs[k++]) meu().preco = ingressoDe(mediaDiv(meu()) * .5 + meu().s * .5); ajustaSel(); }); montaTemporada(); cada(() => { objetivo(); completa(); W.prop = []; viraCom(); });
 }
 let _md = {};
 function mediaDiv2(c) { if (c.div.int) return c.b ? c.b * .5 + c.s * .5 : c.s; if (c.div.eu) return BASEU[c.div.eu] * .35 + c.b * .65; if (c.div.es && !c.div.br) return EST(c).b[c.div.es[2] - 1]; const id = DIV_N(c).id; const base = { BRA: 78, BRB: 66, BRC: 56, BRD: 44, RJ1: 48, RJ2: 41, RJ3: 33, RJ4: 26, RJ5: 21, AM1: 16, AM2: 11 }[c.div.br === 'RES' ? 'BRD' : id]; return base; }

@@ -9,6 +9,16 @@ const nv = () => nivelDe(meu());
 const pj = f => { const l = elenco(meu()).filter(f || (() => true)); return l.length ? pick(l) : null; };
 
 const EVENTOS = [
+  { id: 'comercial', se: () => !!mestre(), p: () => elenco(meu()).filter(p => !p.les && !p.emp).sort((a, b) => forca(b) - forca(a))[0], t: x => `${mestre()?.n || 'O patrocinador'} quer ${x.p.n} num comercial, no dia do treino mais forte da semana.`, o: [
+    ['Liberar o craque', x => { const o = mestre(), v = nice((o ? o.v : ref$() * 12) * .035); caixa(v, 'Patrocínio'); if (o) o.hu = clamp(o.hu + 12, 0, 100); x.p.en = clamp(x.p.en - 18, 0, 100); return `O comercial ficou ótimo e rendeu ${din(v)}. ${x.p.n} voltou cansado.`; }],
+    ['Mandar o elenco reserva', () => { const o = mestre(); if (sorte('midia', .4)) { if (o) o.hu = clamp(o.hu + 5, 0, 100); return 'Eles toparam e a turma se divertiu.'; } if (o) o.hu = clamp(o.hu - 6, 0, 100); return 'O patrocinador queria o craque e saiu contrariado.'; }],
+    ['Treino é treino', () => { const o = mestre(); if (o) o.hu = clamp(o.hu - 12, 0, 100); rel('elenco', 3); return 'O grupo gostou da firmeza. O patrocinador, nem tanto.'; }]] },
+  { id: 'atraso', se: () => !!mestre() && W.dia > 20, t: () => `${mestre()?.n || 'O patrocinador'} atrasou o pagamento do mês e pede compreensão.`, o: [
+    ['Dar mais prazo', () => { const o = mestre(); caixa(-nice((o ? o.v : 0) / 24), 'Patrocínio'); if (o) o.hu = clamp(o.hu + 10, 0, 100); return 'Metade do mês ficou para trás, mas a parceria saiu mais forte.'; }],
+    ['Cobrar com firmeza', () => { const o = mestre(); if (sorte('negoc', .4)) return 'Pagaram no mesmo dia.'; if (o) { caixa(-nice(o.v / 24), 'Patrocínio'); o.hu = clamp(o.hu - 10, 0, 100); } return 'Pagaram só metade e não gostaram do tom.'; }]] },
+  { id: 'bone', se: () => !!mestre() && nv() > 3, t: () => `Na entrevista você apareceu sem o boné do patrocinador. ${mestre()?.n || 'A marca'} reclamou.`, o: [
+    ['Pedir desculpas e gravar um vídeo', () => { const o = mestre(); if (o) o.hu = clamp(o.hu + 6, 0, 100); return 'O vídeo viralizou e a marca adorou.'; }],
+    ['Dizer que futebol vem primeiro', () => { const o = mestre(); if (o) o.hu = clamp(o.hu - 8, 0, 100); rel('torcida', 4); return 'A torcida aplaudiu. A marca ficou de cara feia.'; }]] },
   { id: 'plantao', se: () => nv() < 3, p: () => pj(p => !p.les), t: x => `${x.p.n} avisa: pegou plantão no trabalho e não sabe se consegue jogar o fim de semana.`, o: [
     ['Ligar para o chefe dele', x => { if (sorte('negoc', .35)) { rel('elenco', 3); return 'O chefe também é torcedor. Liberado!'; } x.p.fora = 1; return 'O chefe não quis conversa. Ele desfalca o time na próxima.'; }],
     ['Pagar a diária dele', x => { caixa(-nice(ref$() * .3), 'Elenco'); x.p.mo = clamp(x.p.mo + 8, 0, 100); return 'Você cobriu a diária. Ele vem, e vem agradecido.'; }],

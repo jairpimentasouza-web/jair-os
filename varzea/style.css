@@ -114,3 +114,6 @@ dialog #toast{position:absolute}
 @media(max-width:860px){.duo,.duo2,.tat,.arena{grid-template-columns:minmax(0,1fr);gap:22px}.escada{height:180px}}
 @media(max-width:600px){.topo .cx{flex-wrap:nowrap;gap:9px}.topo b{font-size:19px}.topo .din b{font-size:17px!important}.topo small{font-size:13px;line-height:1.2;display:block}.topo .esc{width:30px;height:36px}.topo .b{padding:8px 11px;font-size:15px;flex:none}table{font-size:14px}.x{display:none}td,th{padding-inline:4px}.cam{width:60px}.topo .din{margin-left:auto;text-align:right;flex:none;white-space:nowrap}.escada{gap:2px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.camis{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:var(--pan);border-radius:6px;padding:16px}.camis svg{width:100%;height:auto}
+.esp{padding-bottom:16px;border-bottom:1px solid var(--lin);margin-bottom:16px}.esp h3{margin:0 0 8px}.esp h3 small{font:500 14px Barlow,sans-serif}.esp .bar{margin-top:8px}
+.prop{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--lin)}@media(max-width:520px){.prop{grid-template-columns:1fr}}

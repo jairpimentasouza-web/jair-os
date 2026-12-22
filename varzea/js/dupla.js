@@ -1,7 +1,7 @@
 /* Dois técnicos no mesmo jogo, um de cada vez no mesmo aparelho.
    Os campos de W listados em CTX são de quem está no comando; os do outro técnico ficam guardados em W.outro.
    passa() troca os dois de lugar, e o resto do mundo (clubes, jogadores, competições) é um só. */
-const CTX = ['meu', 'tec', 'caixa', 'fin', 'finAnt', 'base', 'obra', 'prop', 'vit', 'obj', 'prof', 'jogou', 'arrec', 'promessa', 'ultEv', 'pendEv', 'demitido', 'festa', 'news', 'sel', 'selT', 'selSusp', 'selVit', 'selP', 'noSel', 'clu', 'veto1', 'pronto'];
+const CTX = ['meu', 'tec', 'caixa', 'fin', 'finAnt', 'base', 'obra', 'prop', 'vit', 'obj', 'prof', 'jogou', 'arrec', 'promessa', 'ultEv', 'pendEv', 'demitido', 'festa', 'news', 'sel', 'selT', 'selSusp', 'selVit', 'selP', 'noSel', 'clu', 'veto1', 'pronto', 'com'];
 let SEG = false; // verdadeiro na segunda passada de cada(): o que é do mundo só roda na primeira
 function guarda() { const n = {}; for (const k of CTX) if (W[k] !== undefined) { n[k] = W[k]; delete W[k]; } return n; }
 function passa() { const o = W.outro; if (!o) return; const n = guarda(); Object.assign(W, o); W.outro = n; }
