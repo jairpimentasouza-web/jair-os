@@ -260,7 +260,7 @@ Leme FC Zona Sul|RJ|f7c600|0b7fc0|10||200|Leme`),
 Bahia de Feira|BA|0b3a8f|c8102e|41
 Santo André|SP|0b3a8f|ffffff|46
 Paraná Clube|PR|0b3a8f|c8102e|43
-Vila Nova-MG|MG|c8102e|ffffff|42
+Villa Nova-MG|MG|c8102e|ffffff|42|Castor Cifuentes|5160|Nova Lima
 Princesa do Solimões|AM|c8102e|ffffff|38
 Rio Branco-AC|AC|c8102e|ffffff|38
 Sorriso|MT|0b3a8f|f7c600|37

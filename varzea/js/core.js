@@ -49,8 +49,8 @@ function novoJogador(pos, f, a, opt = {}) {
     j: 0, g: 0, as: 0, nt: 0, ca: 0, cv: 0, ac: 0, susp: 0, les: 0, tot: { j: 0, g: 0 } };
   p.sal = salarioDe(f); W.jog[p.i] = p; return p;
 }
-const NIV = id => NIVEU[id] ? id[3] === '1' ? 10 : 9 : NIVEIS.findIndex(n => n.id === id);
-const nivelDe = c => c.div.eu ? c.div.eu[3] === '1' ? 10 : 9 : c.div.br === 'RES' ? 7 : c.div.br ? NIV(c.div.br) : c.div.rj ? NIV(c.div.rj) : 7; // índice na escada
+const NIV = id => NIVES[id] ? id[2] === '1' ? 6 : 5 : NIVEU[id] ? id[3] === '1' ? 10 : 9 : NIVEIS.findIndex(n => n.id === id);
+const nivelDe = c => c.div.eu ? c.div.eu[3] === '1' ? 10 : 9 : c.div.br === 'RES' ? 7 : c.div.br ? NIV(c.div.br) : c.div.rj ? NIV(c.div.rj) : c.div.es ? NIV(c.div.es) : 7; // índice na escada
 const amador = c => c.div.rj && c.div.rj.startsWith('AM') && !c.div.br;
 const fatorSal = c => { const n = nivelDe(c); return n < 2 ? .16 : n < 4 ? .55 : 1; }; // ajuda de custo no amador
 
@@ -136,7 +136,7 @@ function criaMundo() {
   let falta = 96 - W.clubes.filter(c => c.div.br === 'BRD').length;
   for (const c of W.clubes) if (falta > 0 && c.div.br === 'RES') { c.div.br = 'BRD'; falta--; }
   add(DADOS.INT, { int: 1 });
-  W.clubes.forEach(c => { W._int = c.div.int; encheElenco(c); }); delete W._int; poeEuropa(); poeSelecoes();
+  W.clubes.forEach(c => { W._int = c.div.int; encheElenco(c); }); delete W._int; poeEuropa(); poeSelecoes(); poeEstaduais();
   novosLivres(140);
 }
 function novosLivres(n) {
@@ -224,8 +224,8 @@ function montaTemporada() {
   etapaLiga(c, 'Fase de grupos', gd, 2, faixa(13, 22));
   // Copa do Brasil: 64 clubes
   c = novaComp('CDB', 'Copa do Brasil', 0.4);
-  const base = [...div('br', 'BRA'), ...div('br', 'BRB'), ...porForca(div('br', 'BRC')).slice(0, 12)], ex = new Set(base);
-  for (const i of [W.camp.CPR, W.camp.CPA, W.camp.RJ2, ...(W.camp.rj1top || porForca(t1)), ...porForca(div('br', 'BRD'))]) if (i !== undefined && ex.size < 64) ex.add(i);
+  const base = [...div('br', 'BRA'), ...div('br', 'BRB')], ex = new Set(base); // depois: copas estaduais, campeões estaduais, Série C e Série D
+  for (const i of [W.camp.CPR, W.camp.CPA, W.camp.RJ2, ...(W.camp.rj1top || porForca(t1).filter(i => !ex.has(i))).slice(0, 4), ...(W.camp.esC || []), ...(W.camp.esV || []), ...porForca(div('br', 'BRC')), ...porForca(div('br', 'BRD'))]) if (i !== undefined && ex.size < 64) ex.add(i);
   const s64 = porForca([...ex]);
   etapaMata(c, 'Primeira fase', s64.slice(0, 32).map((a, i) => [s64[63 - i], a]), [meio(9)]);
   // Libertadores e Sul-Americana
@@ -239,7 +239,7 @@ function montaTemporada() {
     etapaLiga(c, 'Fase de grupos', gs, 2, [14, 15, 19, 20, 24, 25].map(meio));
   }
   if (W.camp.BRA !== undefined && W.camp.CDB !== undefined) { c = novaComp('SUP', 'Supercopa Rei', 0.7); let b = W.camp.CDB; if (b === W.camp.BRA) b = (W.camp.BRArank || [])[1]; etapaMata(c, 'Final', [[W.camp.BRA, b]], [meio(2)], 1); }
-  montaEuropa(); montaSelecoes();
+  montaEstaduais(); montaEuropa(); montaSelecoes();
 }
 
 /* O que vem depois de cada etapa. Devolve true quando a competição acabou. */
@@ -250,7 +250,7 @@ function avancaComp(c) {
   const V = e.ve, fim = (camp, vice) => { c.fim = { camp, vice }; return true; };
   const chave = v => { const o = []; for (let i = 0; i < v.length; i += 2) o.push([v[i], v[i + 1]]); return o; };
   const seg = (nome, slots, neutro) => { etapaMata(c, nome, chave(V), slots, neutro); return false; };
-  const k = c.id, sel = avancaSel(c, e, n, V, fim, seg); if (sel !== undefined) return sel; const eu = avancaEuropa(c, e, n, V, fim, seg); if (eu !== undefined) return eu;
+  const k = c.id, sel = avancaSel(c, e, n, V, fim, seg); if (sel !== undefined) return sel; const es = avancaEst(c, e, n, V, fim, seg); if (es !== undefined) return es; const eu = avancaEuropa(c, e, n, V, fim, seg); if (eu !== undefined) return eu;
   if (k === 'BRA' || k === 'AM1' || k === 'AM2') { const r = rank(e, 0); return fim(r[0], r[1]); }
   if (k === 'RJ1') {
     if (n === 1) {
