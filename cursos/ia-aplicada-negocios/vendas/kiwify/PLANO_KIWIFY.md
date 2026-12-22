@@ -160,7 +160,8 @@ Tudo configurado, **nada publicado para venda**: o Jair revisa e publica.
 
 O lançamento usa ofertas com preço exato em vez de cupom. Basta divulgar o link "Lançamento" nos 7 primeiros dias e depois desativar a oferta.
 
+Feito em 22/12/2026: a descrição da Formação foi corrigida e conferida depois de recarregar a página. Agora diz "181 videoaulas disponíveis (mais 19 liberadas em etapas)". A Kiwify aceita no máximo 500 caracteres; o texto tem 495. Os logs e capturas de tela do cadastro foram apagados do Asus.
+
 Pendências para o Jair:
-1. Corrigir a descrição da Formação: hoje diz "200 videoaulas legendadas". O texto exato é "181 videoaulas já disponíveis (as 19 restantes dos Módulos 3 e 4 são liberadas em etapas)".
-2. Upsell de 1 clique: a Kiwify exige uma página de obrigado própria (URL). Até lá, mandar o link da oferta "Upsell" (R$ 47) no e-mail ou na página de obrigado.
-3. Dados bancários e CPF da conta, a página de vendas real (hoje kiwify.com.br) e a publicação dos produtos.
+1. Upsell de 1 clique: a Kiwify exige uma página de obrigado própria (URL). Até lá, mandar o link da oferta "Upsell" (R$ 47) no e-mail ou na página de obrigado.
+2. Dados bancários e CPF da conta, a página de vendas real (hoje kiwify.com.br) e a publicação dos produtos.
