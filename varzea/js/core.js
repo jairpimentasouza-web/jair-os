@@ -37,12 +37,6 @@ const efet = (p, role, l = 50) => forcaEm(p.h, role) * adapt(p, role) * lado(p, 
 const salarioDe = f => nice(120 * Math.exp(f * .095));
 const valorDe = p => { const f = forca(p); return nice(600 * Math.exp(f * .125) * (p.a < 21 ? 1.35 : p.a < 25 ? 1.2 : p.a < 29 ? 1 : p.a < 32 ? .65 : p.a < 35 ? .32 : .12) * (1 + clamp((p.pot - f) * .025, 0, .6)) * (p.st ? 1.4 : 1)); };
 
-function nomeJogador(uf, amador) {
-  if (uf && PAISES[uf]) return nomeEuropeu(uf);
-  if (uf && uf.length === 2 && 'AR UY CL PY CO EC PE BO VE'.includes(uf) && W && W._int) return pick(NOMES_ES) + ' ' + pick(SOBRE_ES);
-  if (amador ? R() < .32 : R() < .07) return pick(APEL);
-  return R() < .13 ? pick(NOMES) + ' ' + pick(NOMES) : pick(NOMES) + ' ' + pick(SOBRE);
-}
 function novoJogador(pos, f, a, opt = {}) {
   f = clamp(f, 3, 97);
   const h = PESO[pos].map((w, i) => i === 0 ? (pos === 'GOL' ? f + gauss(0, 2) : clamp(gauss(4, 2), 1, 12)) : clamp(f * (w >= .2 ? 1.02 : w >= .1 ? .97 : .72) + gauss(0, 2 + f * .06), 2, 99));
@@ -50,7 +44,7 @@ function novoJogador(pos, f, a, opt = {}) {
   for (let i = 0; i < 7; i++) if (i || pos === 'GOL') h[i] = Math.round(clamp(h[i] * k, 1, 99) * 10) / 10;
   const cs = shuffle(pos === 'GOL' ? CARGOL : CARPOS[pos].concat(R() < .15 ? [pick(CARS)] : [])), c = [cs[0]];
   if (R() < .82 && cs[1] !== cs[0]) c.push(cs[1]);
-  const p = { i: ++W.pid, n: opt.n || nomeJogador(opt.uf, opt.am), a, p: pos, s: pick(pos === 'LAT' ? ['E', 'D'] : ['E', 'D', 'D', 'A']), h, c,
+  const nac = opt.nac || sorteiaNac(opt.uf), p = { i: ++W.pid, n: opt.n || nomeNac(nac, opt.am), nac, a, p: pos, s: pick(pos === 'LAT' ? ['E', 'D'] : ['E', 'D', 'D', 'A']), h, c,
     pot: Math.round(clamp(f + Math.max(0, (27 - a)) * rnd(.3, 2.6) + rnd(0, 2), f, 98)), en: 100, mo: ri(60, 85), sal: 0, ct: ri(20, 96), clube: opt.clube ?? -1,
     j: 0, g: 0, as: 0, nt: 0, ca: 0, cv: 0, ac: 0, susp: 0, les: 0, tot: { j: 0, g: 0 } };
   p.sal = salarioDe(f); W.jog[p.i] = p; return p;
@@ -106,7 +100,7 @@ function melhorXI(c, slots, filtro = apto) {
 }
 const novaTatica = (f = '4-4-2') => ({ form: f, slots: FORMAS[f].map(s => s.slice()), estilo: 0, foco: 0, marc: 1, linha: 1, xi: [], res: [], pen: 0 });
 function escalaIA(c) { // escalação dos clubes do computador, com cache
-  if (c._xi && c._xi.xi.every(i => W.jog[i] && W.jog[i].clube === c.id && !W.jog[i].les)) return c._xi;
+  if (c._xi && c._xi.xi.every(i => W.jog[i] && (c.div.sel || W.jog[i].clube === c.id) && !W.jog[i].les)) return c._xi;
   const f = Object.keys(FORMAS)[c.id * 7 % 7], t = novaTatica(f); Object.assign(t, melhorXI(c, t.slots, p => !p.les));
   t.estilo = 0; t.foco = c.id % 3; Object.defineProperty(c, '_xi', { value: t, writable: true, enumerable: false, configurable: true });
   c._f = sum(t.xi.map((i, k) => W.jog[i] ? efet({ ...W.jog[i], en: 100 }, funcao(...t.slots[k]), t.slots[k][0]) : 0)) / 11;
@@ -142,11 +136,11 @@ function criaMundo() {
   let falta = 96 - W.clubes.filter(c => c.div.br === 'BRD').length;
   for (const c of W.clubes) if (falta > 0 && c.div.br === 'RES') { c.div.br = 'BRD'; falta--; }
   add(DADOS.INT, { int: 1 });
-  W.clubes.forEach(c => { W._int = c.div.int; encheElenco(c); }); delete W._int; poeEuropa();
+  W.clubes.forEach(c => { W._int = c.div.int; encheElenco(c); }); delete W._int; poeEuropa(); poeSelecoes();
   novosLivres(140);
 }
 function novosLivres(n) {
-  for (let k = 0; k < n; k++) { const f = 6 + 62 * R() ** 1.5, p = novoJogador(pick(PLANTEL), f, ri(18, 37), { am: f < 26 }); p.ct = 0; W.livres.push(p.i); }
+  for (let k = 0; k < n; k++) { const f = 6 + 62 * R() ** 1.5, p = novoJogador(pick(PLANTEL), f, ri(18, 37), { am: f < 26, nac: f > 40 && R() < .3 ? nacFora() : 'BRA' }); p.ct = 0; W.livres.push(p.i); }
 }
 
 /* ---------- Competições ----------
@@ -185,7 +179,7 @@ function refazCal() { CAL = []; W.comps.forEach(c => c.et.forEach(e => e.j.forEa
 const compDe = id => W.comps.find(c => c.id === id);
 
 function tabela(e, gi = 0) {
-  const t = {}; e.g[gi].forEach(id => t[id] = { id, p: 0, j: 0, v: 0, e: 0, d: 0, gp: 0, gc: 0, f: [] });
+  const t = {}; e.g[gi].forEach(id => t[id] = { id, p: 0, j: 0, v: 0, e: 0, d: 0, gp: 0, gc: 0, ...(e.ini && e.ini[id]), f: [] });
   for (const m of e.j) if (m.ok) {
     const h = t[m.h], a = t[m.a];
     if (h) { h.j++; h.gp += m.gh; h.gc += m.ga; if (m.gh > m.ga) { h.v++; h.p += 3; h.f.push('V'); } else if (m.gh === m.ga) { h.e++; h.p++; h.f.push('E'); } else { h.d++; h.f.push('D'); } }
@@ -245,7 +239,7 @@ function montaTemporada() {
     etapaLiga(c, 'Fase de grupos', gs, 2, [14, 15, 19, 20, 24, 25].map(meio));
   }
   if (W.camp.BRA !== undefined && W.camp.CDB !== undefined) { c = novaComp('SUP', 'Supercopa Rei', 0.7); let b = W.camp.CDB; if (b === W.camp.BRA) b = (W.camp.BRArank || [])[1]; etapaMata(c, 'Final', [[W.camp.BRA, b]], [meio(2)], 1); }
-  montaEuropa();
+  montaEuropa(); montaSelecoes();
 }
 
 /* O que vem depois de cada etapa. Devolve true quando a competição acabou. */
@@ -256,7 +250,7 @@ function avancaComp(c) {
   const V = e.ve, fim = (camp, vice) => { c.fim = { camp, vice }; return true; };
   const chave = v => { const o = []; for (let i = 0; i < v.length; i += 2) o.push([v[i], v[i + 1]]); return o; };
   const seg = (nome, slots, neutro) => { etapaMata(c, nome, chave(V), slots, neutro); return false; };
-  const k = c.id, eu = avancaEuropa(c, e, n, V, fim, seg); if (eu !== undefined) return eu;
+  const k = c.id, sel = avancaSel(c, e, n, V, fim, seg); if (sel !== undefined) return sel; const eu = avancaEuropa(c, e, n, V, fim, seg); if (eu !== undefined) return eu;
   if (k === 'BRA' || k === 'AM1' || k === 'AM2') { const r = rank(e, 0); return fim(r[0], r[1]); }
   if (k === 'RJ1') {
     if (n === 1) {
@@ -317,6 +311,7 @@ function precisaPen(m, gh, ga) {
 /* ---------- Simulação rápida ---------- */
 const poisson = l => { let k = 0, p = 1; const L = Math.exp(-l); do { k++; p *= R(); } while (p > L); return k - 1; };
 function simRapida(m) {
+  if (clube(m.h).div.sel) return simSel(m);
   const H = clube(m.h), A = clube(m.a), d = forcaClube(H) - forcaClube(A), n = m.neutro ? 1.24 : 0;
   m.gh = poisson(clamp((n || 1.42) * Math.exp(d * .045), .12, 7)); m.ga = poisson(clamp((n || 1.08) * Math.exp(-d * .045), .1, 6.5));
   m.gols = [];

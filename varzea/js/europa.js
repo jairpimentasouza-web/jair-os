@@ -340,15 +340,11 @@ const POOL = {
 };
 for (const k in POOL) POOL[k] = POOL[k].map(s => s.split(','));
 const LINGUA = { ENG: 'en', ESC: 'en', GIB: 'en', ESP: 'es', AND: 'es', ITA: 'it', ALE: 'de', AUT: 'de', SUI: 'de', FRA: 'fr', POR: 'pt', BEL: 'nl', HOL: 'nl', NOR: 'no', DIN: 'no', SUE: 'no', FIN: 'no', TUR: 'tr', AZE: 'tr', GRE: 'gr', CHP: 'gr' };
-function nomeEuropeu(pais) {
-  if (R() < (LIGAS[pais] ? .3 : .22)) { if (R() < .3) return pick(NOMES) + ' ' + pick(SOBRE); if (R() < .3) return pick(NOMES_ES) + ' ' + pick(SOBRE_ES); pais = pick(Object.keys(LINGUA)); }
-  const q = POOL[LINGUA[pais] || 'sl']; return pick(q[0]) + ' ' + pick(q[1]);
-}
 
 /* ---------- criação e temporada ---------- */
 function poeEuropa() {
   if (W.eu) return; W.eu = 1;
-  const de = W.clubes.length; for (const k in EU) for (const d of EU[k]) { const c = novoClube(d, k === 'EUX' ? { int: 2 } : { eu: k }); c.b = d.s; if (d.b2) c.b2 = 1; c.tecn = nomeEuropeu(c.uf); }
+  const de = W.clubes.length; for (const k in EU) for (const d of EU[k]) { const c = novoClube(d, k === 'EUX' ? { int: 2 } : { eu: k }); c.b = d.s; if (d.b2) c.b2 = 1; c.tecn = nomeNac(sorteiaNac(c.uf)); }
   W.clubes.slice(de).forEach(c => encheElenco(c));
 }
 const daLiga = k => W.clubes.filter(c => c.div.eu === k).map(c => c.id);

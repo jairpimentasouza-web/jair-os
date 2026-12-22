@@ -16,13 +16,14 @@ Abra `http://localhost:8000`. Não há dependências nem etapa de build.
 |---|---|
 | `js/data.js` | clubes reais por divisão (temporada 2027), licenças e nomes para gerar jogadores |
 | `js/europa.js` | ligas, copas e clubes europeus, sorteio da fase de liga, acesso e queda |
+| `js/selecoes.js` | nacionalidades, seleções, convocação, eliminatórias, copas continentais e Copa do Mundo |
 | `js/core.js` | jogadores, força, formações, competições, tabelas e simulação rápida |
 | `js/match.js` | motor da partida ao vivo, lance a lance |
 | `js/events.js` | decisões semanais do técnico |
 | `js/game.js` | carreira, treino, finanças, mercado, base, virada de temporada e salvamento |
 | `js/campo.js` | escudos, capa e desenho do campo |
 | `js/ui.js` | telas e ações |
-| `test/simula.js` | joga carreiras sem interface: `node test/simula.js 5 "Realengo FC"` |
+| `test/simula.js` | joga carreiras sem interface: `node test/simula.js 5 "Realengo FC"` (3º argumento opcional: seleção, ex. `BRA`) |
 
 ## O que é real e o que é do jogo
 
@@ -32,4 +33,5 @@ Abra `http://localhost:8000`. Não há dependências nem etapa de build.
 - Os clubes amadores são reais; a liga amadora em duas divisões foi criada para o jogo.
 - Europa: 1ª e 2ª divisões de Inglaterra, Espanha, Itália, Alemanha, França e Portugal, e os 108 participantes das copas da UEFA de 2026/27.
 - Simplificações na Europa: temporada de janeiro a dezembro; sem queda na 2ª divisão; copas nacionais com 32 clubes; playoffs de acesso no formato 3º a 8º (Inglaterra e Itália), 3º a 6º (Espanha) ou 3º contra o antepenúltimo da 1ª (Alemanha, França e Portugal). O Mundial é uma final única entre os campeões da Champions e da Libertadores.
+- Seleções: 91 países, ciclo de quatro anos. Formato e número de vagas das eliminatórias são simplificados; as copas acontecem em dezembro, depois das ligas.
 - Jogadores e técnicos são fictícios. Força, finanças e cores são estimativas. Os escudos são desenhos genéricos.

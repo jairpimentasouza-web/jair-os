@@ -10,7 +10,7 @@ const ORIGENS = {
 };
 const novoTecnico = (n, or) => { const at = { tatica: 5, motiv: 5, treino: 5, negoc: 5, olho: 5, disc: 5, midia: 5 }; for (const k in ORIGENS[or][2]) at[k] += ORIGENS[or][2][k]; return { n, or, id: 38, at, xp: 0, nivel: 1, pts: 4, lic: 0, curso: 0, rep: 5, din: 800, sal: 0, rel: { diretoria: 60, torcida: 55, elenco: 60, imprensa: 50 }, entrosa: 40, tat: novaTatica(), tit: [], j: 0, v: 0, e: 0, d: 0, ptr: 0, carreira: [] }; };
 const noticia = (t, k = '') => { W.news.unshift({ a: W.ano, s: Math.floor(W.dia / 2), t, k }); if (W.news.length > 80) W.news.length = 80; };
-const DIV_N = c => c.div.eu ? NIVEU[c.div.eu] : NIVEIS[nivelDe(c)];
+const DIV_N = c => c.div.sel ? { id: 'SEL', n: 'Seleção', lic: 0 } : c.div.eu ? NIVEU[c.div.eu] : NIVEIS[nivelDe(c)];
 const mediaDiv = c => { const n = DIV_N(c).id, l = W.clubes.filter(x => DIV_N(x) && !x.div.int && DIV_N(x).id === n); return sum(l.map(x => x.s)) / l.length; };
 
 function assume(id, novo) {
@@ -29,28 +29,28 @@ const patrocinio = c => folhaTip2(c) * 12 * .62;
 const folhaTip2 = c => 21 * salarioDe(mediaDiv(c) * .5 + c.s * .5) * fatorSal(c);
 
 /* ---------- calendário ---------- */
-const jogosMeus = s => (CAL[s] || []).filter(m => !m.ok && (m.h === W.meu || m.a === W.meu));
-function proximo() { for (let s = W.dia; s < SLOTS; s++) { const l = jogosMeus(s); if (l.length) return l[0]; } return null; }
-const dataDe = s => { const d = new Date(W.ano, 0, 3 + Math.floor(s / 2) * 7 + (s % 2 ? 6 : 3)); d.setDate(d.getDate() - (new Date(W.ano, 0, 3).getDay())); return d; };
+const jogosMeus = s => (CAL[s] || []).filter(m => !m.ok && (minha(m.h) || minha(m.a)));
+function proximo() { for (let s = W.dia; s < fimAno(); s++) { const l = jogosMeus(s).filter(m => !W.noSel || m.h === W.meu || m.a === W.meu); if (l.length) return l[0]; } return null; }
+const dataDe = s => { if (s >= 100) return new Date(W.ano, 11, 13 + Math.floor((s - 100) * 2.4)); const d = new Date(W.ano, 0, 3 + Math.floor(s / 2) * 7 + (s % 2 ? 6 : 3)); d.setDate(d.getDate() - (new Date(W.ano, 0, 3).getDay())); return d; };
 const dataTxt = s => dataDe(s).toLocaleDateString('pt-BR', { day: 'numeric', month: 'short' }).replace('.', '');
 
 /* Anda no calendário até ter algo para o técnico resolver. Devolve {t:'jogo'|'evento'|'fim'|...} */
 function avanca(umaSemana) {
-  let guard = 0;
+  let guard = 0; trocaCtx(0);
   while (guard++ < 130) {
     if (W.pendEv) return { t: 'evento' };
     if (W.demitido) return { t: 'demitido' };
-    if (W.dia >= SLOTS) return { t: 'fim' };
+    if (W.dia >= fimAno()) return { t: 'fim' };
     const mm = jogosMeus(W.dia)[0]; if (mm) return { t: 'jogo', m: mm };
     const sem = W.dia % 2 === 1; fechaSlot(); if (sem && umaSemana) return W.pendEv ? { t: 'evento' } : { t: 'semana' };
   }
 }
-function rodada(menos) { (CAL[W.dia] || []).forEach(m => { if (!m.ok && m !== menos && m.h !== W.meu && m.a !== W.meu) simRapida(m); }); }
+function rodada(menos) { (CAL[W.dia] || []).forEach(m => { if (!m.ok && m !== menos && !minha(m.h) && !minha(m.a)) simRapida(m); }); }
 function fechaSlot() {
   rodada();
   if (jogosMeus(W.dia).length) return;
-  W.comps.slice().forEach(c => { let g = 0; while (avancaComp(c) === false && g++ < 1 && 0); if (c.fim && !c.pago) premia(c); }); marcaMundial(); (CAL[W.dia] || []).forEach(m => { if (m.h !== W.meu && m.a !== W.meu) delete m.gols; });
-  const sem = W.dia % 2 === 1; W.dia++; if (sem && W.meu >= 0) semana();
+  W.comps.slice().forEach(c => { let g = 0; while (avancaComp(c) === false && g++ < 1 && 0); if (c.fim && !c.pago) premia(c); }); marcaMundial(); (CAL[W.dia] || []).forEach(m => { if (!minha(m.h) && !minha(m.a)) delete m.gols; });
+  const sem = W.dia % 2 === 1; W.dia++; if (sem && W.meu >= 0 && W.dia <= 100) semana(); if (W.dia === 100 && fimAno() > 100) convocaTodas(); if (W.dia > 100) descansoSel(sem);
 }
 const PREMIO = { LIB: 60, CDB: 40, SUL: 25, BRA: 45, BRB: 14, BRC: 8, BRD: 5, SUP: 8, RJ1: 8, CPR: 3, RJ2: 3, RJ3: 2.4, RJ4: 2.4, RJ5: 2.4, AM1: 5, AM2: 4, CPA: 5 }; // em semanas de folha
 for (const p in LIGAS) { PREMIO[p + 1] = 45; PREMIO[p + 2] = 14; PREMIO['C' + p] = 14; } Object.assign(PREMIO, { UCL: 60, UEL: 30, UEC: 18, UES: 8, MUN: 25 });
@@ -59,6 +59,7 @@ const PTIME = { LIB: [20, 15], SUL: [12, 10], CDB: [10, 7], BRA: [12, 10], BRB: 
 for (const p in LIGAS) { const f = { ENG: 1.2, POR: .6, FRA: .9 }[p] || 1; PTEC[p + 1] = [Math.round(25 * f), Math.round(10 * f)]; PTIME[p + 1] = [Math.round(12 * f), Math.round(8 * f)]; PTEC[p + 2] = [5, 3]; PTIME[p + 2] = [4, 2]; PTEC['C' + p] = [10, 4]; PTIME['C' + p] = [6, 3]; }
 Object.assign(PTEC, { UCL: [32, 16], UEL: [20, 10], UEC: [12, 6], UES: [5, 0], MUN: [15, 5] }); Object.assign(PTIME, { UCL: [22, 15], UEL: [12, 8], UEC: [8, 5], UES: [3, 0], MUN: [10, 5] });
 function premia(c) {
+  if (c.sel) return premiaSel(c);
   c.pago = 1; if (c.id === 'RJX' || c.id === 'REP' || c.id[0] === 'X') return; const a = clube(c.fim.camp), b = clube(c.fim.vice);
   a.tit.push([W.ano, c.n]); W.camp[c.id] = a.id; const p = PTEC[c.id] || [1, 0], q = PTIME[c.id] || [1, 0]; a.pt += p[0]; b.pt += p[1]; a.tt += q[0]; b.tt += q[1];
   W.hist.push({ a: W.ano, c: c.n, camp: a.n, vice: b.n }); if (a.id === W.meu || !a.div.eu && a.div.int !== 2 || W.meu >= 0 && meu().div.eu || ['UCL', 'MUN'].includes(c.id) || LIGAS[c.id.slice(0, 3)] && c.id[3] === '1') noticia(`${a.n} é campeão: ${c.n} ${W.ano}.`, a.id === W.meu ? 'tit' : '');
@@ -99,14 +100,15 @@ function semana() {
   mercadoIA(sem); if (W.promessa === 2) W.promessa = 0;
   if (!W.pendEv && R() < .42) sorteiaEvento();
   if (t.rel.diretoria < 8 && !W.demitido && W.dia > 8) demite();
-  else if (!W.pendEv && sem % 6 === 0) convite(false);
+  else if (!W.pendEv && sem % 6 === 0) convite(false); else if (sem % 6 === 3) conviteSel();
+  if (W.sel != null) t.din += salarioDe(clube(W.sel).s) * .3 / 4.33;
 }
 const xpDe = n => 60 + n * 45;
 function subNivel() { const t = W.tec; while (t.xp >= xpDe(t.nivel)) { t.xp -= xpDe(t.nivel); t.nivel++; t.pts += 2; noticia(`Você subiu para o nível ${t.nivel} de técnico: 2 pontos para distribuir.`, 'bom'); } }
 function sorteiaEvento() {
   const l = shuffle(EVENTOS.filter(e => e.id !== W.ultEv && e.se())); for (const e of l) { let p = null; if (e.p) { p = e.p(); if (!p) continue; } W.pendEv = { id: e.id, p: p ? p.i : 0 }; W.pendEv.t = e.t({ p }); W.ultEv = e.id; return; }
 }
-function respondeEvento(k) { const v = W.pendEv; W.pendEv = null; if (v.k === 'convite') return k === 0 ? aceitaConvite(v.c) : 'Você agradeceu e ficou.'; const e = EVENTOS.find(x => x.id === v.id); return e.o[k][1]({ p: W.jog[v.p] }); }
+function respondeEvento(k) { const v = W.pendEv; W.pendEv = null; if (v.k === 'selecao') return k === 0 ? assumeSel(v.c) : 'Você agradeceu e recusou a seleção.'; if (v.k === 'convite') return k === 0 ? aceitaConvite(v.c) : 'Você agradeceu e ficou.'; const e = EVENTOS.find(x => x.id === v.id); return e.o[k][1]({ p: W.jog[v.p] }); }
 function convite(demit) {
   const t = W.tec, cap = W.meu >= 0 ? meu().s : 0, alvo = 9 + t.rep * .8, naEu = W.meu >= 0 && !!meu().div.eu, trocaCont = R() < (naEu ? .25 : .35), l = W.clubes.filter(c => !c.div.int && !c.b2 && (!c.div.eu || t.rep >= 45) && (demit || !!c.div.eu === (naEu !== trocaCont)) && c.div.br !== 'RES' && c.id !== W.meu && DIV_N(c).lic <= t.lic && c.s < alvo + 6 && (demit || c.s > cap + 1.5)).sort((a, b) => b.s - a.s);
   if (demit && naEu) { const q = W.clubes.filter(c => c.div.eu && !c.b2 && c.id !== W.meu && c.s <= Math.max(meu().s - 2, 63)).sort((a, b) => b.s - a.s).slice(0, 20); return shuffle(q).slice(0, 3); }
@@ -150,7 +152,7 @@ function mercadoIA(sem) {
 function vende(k) { const x = W.prop[k], p = W.jog[x.p], c = clube(x.c); if (meu().el.length <= 16) return 'Elenco curto demais: mantenha pelo menos 16 jogadores.'; caixa(x.v, 'Venda de jogadores'); tiraDoElenco(p.i); c.el.push(p.i); c._xi = null; p.clube = c.id; p.avenda = 0; p.sal = nice(salarioDe(forca(p)) * fatorSal(c)); p.ct = 100; W.prop.splice(k, 1); if (forca(p) > meu().s + 3) rel('torcida', -5); return `${p.n} vendido ao ${c.n} por ${din(x.v)}.`; }
 
 /* ---------- base ---------- */
-function peneira(n) { const c = meu(); for (let k = 0; k < n && W.base.length < 18; k++) { const q = W.tec.at.olho * .35 + gauss(0, 7) + (R() < .06 ? 16 : 0), a = ri(15, 18), pot = clamp(c.s + 5 + q, 12, 96), p = novoJogador(pick(PLANTEL), clamp(c.s * .5 + rnd(0, 6), 4, 60), a, { am: c.s < 30, clube: -2 }); p.pot = Math.round(Math.max(pot, forca(p) + 2)); p.ct = 0; W.base.push(p.i); } }
+function peneira(n) { const c = meu(); for (let k = 0; k < n && W.base.length < 18; k++) { const q = W.tec.at.olho * .35 + gauss(0, 7) + (R() < .06 ? 16 : 0), a = ri(15, 18), pot = clamp(c.s + 5 + q, 12, 96), p = novoJogador(pick(PLANTEL), clamp(c.s * .5 + rnd(0, 6), 4, 60), a, { am: c.s < 30, clube: -2, uf: c.uf }); p.pot = Math.round(Math.max(pot, forca(p) + 2)); p.ct = 0; W.base.push(p.i); } }
 const cpe = p => { const e = 9 - W.tec.at.olho * .4, v = (p.i * 9301 % 1000 / 1000 - .5) * 2 * Math.max(1, e); return Math.round(clamp(p.pot + v, forca(p), 99)); };
 function promove(id) { const p = W.jog[id]; W.base.splice(W.base.indexOf(id), 1); p.clube = W.meu; p.ct = 104; p.sal = nice(salPedido(p) * .7); meu().el.push(id); return `${p.n} subiu para o profissional.`; }
 
@@ -159,12 +161,13 @@ const custoLugar = c => nice(clamp(12 * Math.exp(c.s * .062), 25, 4000));
 function obra(t, v) { const c = meu(); if (W.obra) return 'Já existe uma obra em andamento.'; const custo = t === 'cap' ? v * custoLugar(c) : custoGram(c); if (custo > W.caixa) return 'Falta dinheiro em caixa.'; caixa(-custo, 'Obras'); W.obra = { t, v, sem: t === 'cap' ? clamp(Math.round(v / c.cap * 14) + 3, 3, 26) : 3 }; return `Obra contratada: fica pronta em ${W.obra.sem} semanas.`; }
 const custoGram = c => nice(folhaTip2(c) * .9);
 function publico(m) {
-  const H = clube(m.h), A = clube(m.a), pr = m.h === W.meu ? H.preco : ingressoDe(H.s), ideal = ingressoDe(H.s), c = compDe(m.c), dec = c && c.et[m.e].t === 'K' ? 1.35 : 1, tf = m.h === W.meu ? .55 + W.tec.rel.torcida / 100 : 1;
+  const H = clube(m.h), A = clube(m.a), pr = m.h === W.meu && H.preco ? H.preco : ingressoDe(H.s), ideal = ingressoDe(H.s), c = compDe(m.c), dec = c && c.et[m.e].t === 'K' ? 1.35 : 1, tf = m.h === W.meu ? .55 + W.tec.rel.torcida / 100 : 1;
   return Math.round(clamp(H.tor * tf * dec * clamp(.75 + A.s / Math.max(H.s, 8) * .3, .7, 1.7) * Math.pow(ideal / Math.max(pr, 1), 1.15) * rnd(.85, 1.15), 12, H.cap));
 }
 
 /* ---------- depois do jogo ---------- */
 function encerra(P) {
+  if (clube(P.m.h).div.sel) return encerraSel(P);
   const m = P.m, t = W.tec, S = P.s[P.u], O = P.s[1 - P.u], amist = m.c === 'AMI'; m.gh = P.pl[0]; m.ga = P.pl[1]; m.gols = P.gols.map(g => g.slice(0, 3)); m.ok = 1; m.pub = P.publico; if (P.pen) { m.ph = P.pen[0]; m.pa = P.pen[1]; }
   const gf = P.pl[P.u], gc = P.pl[1 - P.u], res = gf > gc ? 1 : gf === gc ? 0 : -1; W.jogou = [];
   const eraSusp = elenco(meu()).filter(p => p.susp); if (!amist) eraSusp.forEach(p => p.susp--); elenco(meu()).forEach(p => p.fora = 0);
@@ -183,16 +186,18 @@ function encerra(P) {
 }
 /* corrige a escalação: tira quem não pode jogar e completa */
 function completa() {
-  const c = meu(), t = W.tec.tat, us = new Set(); t.xi = t.xi.map(i => { const p = W.jog[i]; if (p && p.clube === W.meu && apto(p) && !us.has(i)) { us.add(i); return i; } return 0; }); t.res = t.res.filter(i => { const p = W.jog[i]; if (p && p.clube === W.meu && apto(p) && !us.has(i)) { us.add(i); return true; } return false; });
+  const c = meu(), t = W.tec.tat, us = new Set(); t.xi = t.xi.map(i => { const p = W.jog[i]; if (p && (W.noSel ? meu().el.includes(i) : p.clube === W.meu) && apto(p) && !us.has(i)) { us.add(i); return i; } return 0; }); t.res = t.res.filter(i => { const p = W.jog[i]; if (p && (W.noSel ? meu().el.includes(i) : p.clube === W.meu) && apto(p) && !us.has(i)) { us.add(i); return true; } return false; });
   const livres = elenco(c).filter(p => apto(p) && !us.has(p.i)); t.xi.forEach((i, k) => { if (i) return; const [l, d] = t.slots[k], ro = funcao(l, d), cand = livres.concat(t.res.map(x => W.jog[x])).sort((a, b) => efet(b, ro, l) - efet(a, ro, l))[0]; if (!cand) return; t.xi[k] = cand.i; const a = livres.indexOf(cand); if (a >= 0) livres.splice(a, 1); else t.res.splice(t.res.indexOf(cand.i), 1); });
   livres.sort((a, b) => forca(b) - forca(a)); if (!t.res.some(i => W.jog[i].p === 'GOL')) { const g = livres.findIndex(p => p.p === 'GOL'); if (g >= 0) t.res.unshift(livres.splice(g, 1)[0].i); } while (t.res.length < 9 && livres.length) t.res.push(livres.shift().i);
 }
 function emergencia() { // garante um time mínimo em campo
+  if (meu().div.sel) { if (elenco(meu()).filter(apto).length < 14) convoca(meu()); return completa(); }
   const c = meu(), l = elenco(c).filter(apto); let n = 0; while (l.length + n < 13 || !l.some(p => p.p === 'GOL') && n < 1) { const p = novoJogador(!l.some(p => p.p === 'GOL') && n === 0 ? 'GOL' : pick(PLANTEL), c.s * .75, ri(18, 30), { clube: c.id, am: 1 }); p.sal = nice(salarioDe(c.s * .7) * fatorSal(c) * .6); p.ct = 26; c.el.push(p.i); n++; } if (n) noticia(`Faltou gente: ${n} jogador${n > 1 ? 'es' : ''} da vizinhança completou o elenco.`); completa();
 }
 
 /* ---------- fim de temporada ---------- */
 function fimTemporada() {
+  trocaCtx(0);
   const cor = compDe('BRA').et[0], r = id => { const c = compDe(id); return rank(c.et[0], 0); }, mov = [], N = {}; NIVEIS.concat(Object.values(NIVEU)).forEach(n => N[n.id] = n.n);
   const antes = DIV_N(meu()).id, br = {}, rj = {};
   W.camp.BRArank = rank(cor, 0);
@@ -214,7 +219,7 @@ function fimTemporada() {
   const pr = premios(), depois = DIV_N(meu()).id, sub = ordN[depois] - ordN[antes], res = { ano: W.ano, mov, pr, sub, para: N[depois], veto: W.veto, de: N[antes], pos: posicao(antes) };
   if (sub > 0) { rel('diretoria', 25); rel('torcida', 25); W.tec.rep = clamp(W.tec.rep + 7, 0, 100); W.tec.xp += 100; } else if (sub < 0) { rel('diretoria', -28); rel('torcida', -25); W.tec.rep = clamp(W.tec.rep - 5, 1, 100); }
   else if (res.pos && W.obj) { const ok = res.pos[0] / res.pos[1] <= W.obj.pos; rel('diretoria', ok ? 10 : -12); res.obj = ok; }
-  W.tec.carreira.push({ a: W.ano, c: meu().n, d: N[antes], p: res.pos && res.pos[0] }); novaTemporada(sub); return res;
+  W.tec.carreira.push({ a: W.ano, c: meu().n, d: N[antes], p: res.pos && res.pos[0] }); fechaAnoSel(); novaTemporada(sub); return res;
 }
 function posicao(div) { const c = compDe(div); if (!c) return null; for (let g = 0; g < c.et[0].g.length; g++) { const l = rank(c.et[0], g), k = l.indexOf(W.meu); if (k >= 0) return [k + 1, l.length]; } return null; }
 function equilibraRJ() { // mantém o tamanho de cada divisão estadual
@@ -228,7 +233,7 @@ function premios() {
 function novaTemporada(sub) {
   W.finAnt = W.fin; W.fin = {}; W.ano++; W.dia = 0; W.prof = nv() >= 2 ? 1 : W.prof; W.tec.id++;
   for (const c of W.clubes) {
-    const eu = c.id === W.meu, n = nivelDe(c), al = eu ? 0 : mediaDiv2(c);
+    if (c.div.sel) continue; const eu = c.id === W.meu, n = nivelDe(c), al = eu ? 0 : mediaDiv2(c);
     if (!eu) { c.s = clamp(c.s + (al - c.s) * .22 + gauss(0, 1.3), 5, c.div.eu ? 95 : 91); if (c.div.int) c.s = clamp(c.s + gauss(0, .8), 50, 86); if (c.b2) c.s = Math.min(c.s, 64); }
     for (const p of elenco(c)) {
       p.a++; p.tot.j += p.j; p.tot.g += p.g; Object.assign(p, { j: 0, g: 0, as: 0, nt: 0, ca: 0, cv: 0, ac: 0 }); if (eu) { p.en = 100; continue; }
@@ -239,7 +244,7 @@ function novaTemporada(sub) {
   }
   const dl = new Set(shuffle(W.livres).slice(0, Math.max(0, W.livres.length - 90))); dl.forEach(i => delete W.jog[i]); W.livres = W.livres.filter(i => !dl.has(i)); W.livres.forEach(i => { W.jog[i].a++; }); W.livres = W.livres.filter(i => { if (W.jog[i].a > 37) { delete W.jog[i]; return false; } return true; }); novosLivres(60);
   W.base.forEach(i => W.jog[i].a++); W.base = W.base.filter(i => { if (W.jog[i].a > 21) { noticia(`${W.jog[i].n} passou da idade e deixou a base.`); delete W.jog[i]; return false; } return true; }); peneira(5); noticia('A peneira trouxe garotos novos para a base.', 'bom');
-  if (sub) meu().preco = ingressoDe(mediaDiv(meu()) * .5 + meu().s * .5); montaTemporada(); objetivo(); completa(); W.prop = [];
+  if (sub) meu().preco = ingressoDe(mediaDiv(meu()) * .5 + meu().s * .5); ajustaSel(); montaTemporada(); objetivo(); completa(); W.prop = [];
 }
 let _md = {};
 function mediaDiv2(c) { if (c.div.int) return c.b ? c.b * .5 + c.s * .5 : c.s; if (c.div.eu) return BASEU[c.div.eu] * .35 + c.b * .65; const id = DIV_N(c).id; const base = { BRA: 78, BRB: 66, BRC: 56, BRD: 44, RJ1: 48, RJ2: 41, RJ3: 33, RJ4: 26, RJ5: 21, AM1: 16, AM2: 11 }[c.div.br === 'RES' ? 'BRD' : id]; return base; }
@@ -263,4 +268,4 @@ const texto = () => JSON.stringify(W);
 async function salva(slot) { try { const b = await BD(); await new Promise((ok, no) => { const t = b.transaction('s', 'readwrite'); t.objectStore('s').put({ w: texto(), em: Date.now(), r: `${W.tec.n}, ${W.meu >= 0 ? meu().n : 'sem clube'}, ${W.ano}` }, slot); t.oncomplete = ok; t.onerror = () => no(t.error); }); return true; } catch (e) { return false; } }
 async function leSlots() { try { const b = await BD(), o = {}; await new Promise((ok, no) => { const t = b.transaction('s').objectStore('s').openCursor(); t.onsuccess = () => { const c = t.result; if (c) { o[c.key] = c.value; c.continue(); } else ok(); }; t.onerror = no; }); return o; } catch (e) { return {}; } }
 function carrega(txt) { const w = JSON.parse(txt, (k, v) => typeof v === 'string' ? v.replace(/[<>"]/g, '') : v); if (!w || !Array.isArray(w.clubes) || !w.jog || !w.tec) throw Error('arquivo inválido'); for (const c of w.clubes) { for (const k of ['c1', 'c2']) if (!/^#[0-9a-f]{6}$/i.test(c[k])) c[k] = '#888888'; if (c.img && !/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(c.img)) delete c.img; }
-  W = w; poeEuropa(); refazCal(); }
+  W = w; poeEuropa(); poeSelecoes(); refazCal(); }
