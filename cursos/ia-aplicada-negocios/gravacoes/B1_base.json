@@ -1,0 +1,139 @@
+{
+ "id": "B1",
+ "url": "https://claude.ai/new",
+ "perfil": "perfil",
+ "espera_inicial": 7000,
+ "passos": [
+  {
+   "acoes": [
+    {
+     "mover": [
+      788,
+      380
+     ]
+    }
+   ]
+  },
+  {
+   "acoes": [
+    {
+     "passar": "css=a[data-action=new]"
+    },
+    {
+     "passar": "css=[data-nav-item=projects]"
+    },
+    {
+     "mover": [
+      150,
+      600
+     ]
+    }
+   ]
+  },
+  {
+   "acoes": [
+    {
+     "passar": "css=[data-testid=chat-input-attach]"
+    },
+    {
+     "passar": "css=[data-testid=model-selector-dropdown]"
+    },
+    {
+     "mover": [
+      788,
+      380
+     ]
+    }
+   ]
+  },
+  {
+   "acoes": [
+    {
+     "digitar": "Sou dona da Loja Bella Moda, de roupas femininas. Escreva um e-mail curto e profissional para uma cliente atacadista, apresentando a coleção nova de vestidos de linho e convidando para uma visita à loja. Responda aqui na conversa, em até 120 palavras.",
+     "em": "css=[data-testid=\"chat-input\"]"
+    }
+   ]
+  },
+  {
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar": 2
+    },
+    {
+     "esperar_parar": 90
+    }
+   ]
+  },
+  {
+   "acoes": [
+    {
+     "mover": [
+      700,
+      380
+     ]
+    },
+    {
+     "rolar": 300
+    }
+   ]
+  },
+  {
+   "acoes": [
+    {
+     "digitar": "Agora transforme esse e-mail numa mensagem curta de WhatsApp, com no máximo 2 emojis.",
+     "em": "css=[data-testid=\"chat-input\"]"
+    }
+   ]
+  },
+  {
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar": 2
+    },
+    {
+     "esperar_parar": 60
+    },
+    {
+     "rolar": 500
+    }
+   ]
+  },
+  {
+   "acoes": [
+    {
+     "clicar": "css=a[data-action=new]"
+    },
+    {
+     "esperar": 3
+    }
+   ]
+  },
+  {
+   "acoes": [
+    {
+     "digitar": "Sou do Escritório Contábil Exato. Explique para um cliente leigo, em linguagem simples, o que é pró-labore. Responda aqui na conversa, em até 5 tópicos curtos.",
+     "em": "css=[data-testid=\"chat-input\"]"
+    }
+   ]
+  },
+  {
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar": 2
+    },
+    {
+     "esperar_parar": 90
+    }
+   ]
+  }
+ ]
+}
