@@ -45,9 +45,17 @@ const EVENTOS = [
     ['Receber os líderes', () => { if (sorte('midia', .4)) { rel('torcida', 9); return 'Conversa dura, mas terminou em abraço.'; } rel('torcida', -3); return 'Os ânimos esquentaram.'; }],
     ['Fechar o portão', () => { rel('torcida', -7); rel('elenco', 4); return 'O elenco agradeceu. A torcida, não.'; }],
     ['Prometer vitória', () => { rel('torcida', 5); W.promessa = 1; return 'Promessa feita. Se não vencer o próximo jogo, a cobrança dobra.'; }]] },
-  { id: 'joia', se: () => W.base.length > 0, t: () => { return 'Um empresário quer levar a maior promessa da base para um clube maior.'; }, o: [
-    ['Ouvir a proposta', () => { const j = W.base.slice().sort((a, b) => W.jog[b].pot - W.jog[a].pot)[0], p = W.jog[j], v = nice(valorDe(p) * rnd(2, 4)); caixa(v, 'Venda de jogadores'); W.base.splice(W.base.indexOf(j), 1); delete W.jog[j]; return `${p.n} foi vendido por ${din(v)}.`; }],
-    ['Recusar', () => { rel('torcida', 3); return 'A joia fica. A torcida aprovou.'; }]] },
+  { id: 'joia', se: () => 1, p: () => garotos().filter(p => p.a > 15 && p.fc).sort((a, b) => b.pot - a.pot)[0], t: x => `Um empresário quer levar ${x.p.n}, ${x.p.a} anos, a maior promessa da base, para um clube maior.`, o: [
+    ['Ouvir a proposta', x => { const v = nice(valorDe(x.p) * rnd(2, 4)), n = x.p.n; caixa(v, 'Venda de jogadores'); tiraBase(x.p.i); rel('torcida', -2); return `${n} foi vendido por ${din(v)}.`; }],
+    ['Recusar', x => { rel('torcida', 3); return `${x.p.n} fica. A torcida aprovou.`; }]] },
+  { id: 'escola', se: () => 1, p: () => pick(garotos().filter(p => p.a < 18)), t: x => `${x.p.n}, do ${CATS[catDe(x.p)]}, foi mal na escola. A mãe quer tirar o garoto do treino.`, o: [
+    ['Liberar um mês para estudar', x => { x.p.pot = Math.min(97, x.p.pot + 1); rel('torcida', 1); return 'As notas subiram, a família confiou no clube e ele voltou com a cabeça boa.'; }],
+    ['Conseguir um professor de reforço', x => { const v = nice(ref$() * .12); caixa(-v, 'Base'); x.p.pot = Math.min(97, x.p.pot + 2); return `O reforço custou ${din(v)} e o garoto não perdeu treino.`; }],
+    ['Convencer a família a insistir', x => { if (sorte('midia', .35)) return 'A mãe deu mais uma chance.'; const n = x.p.n; tiraBase(x.p.i); return `A família tirou ${n} da base.`; }]] },
+  { id: 'pai', se: () => 1, p: () => garotos().filter(p => p.a > 15).sort((a, b) => forca(b) - forca(a))[0], t: x => `O pai de ${x.p.n} apareceu no treino: diz que o filho, de ${x.p.a} anos, já devia estar no profissional.`, o: [
+    ['Subir o garoto agora', x => promove(x.p.i)],
+    ['Mostrar o plano para ele', x => { if (sorte('motiv', .45)) { x.p.pot = Math.min(97, x.p.pot + 1); return 'O pai entendeu e o garoto voltou treinando mais.'; } return 'O pai foi embora resmungando.'; }],
+    ['Barrar o pai no portão', x => { rel('imprensa', -3); if (!x.p.fc && R() < .5) { const n = x.p.n; tiraBase(x.p.i); return `Sem contrato, ${n} foi embora com o pai.`; } return 'Sossego no treino, reclamação no jornal do bairro.'; }]] },
   { id: 'aumento', p: () => pj(p => p.sal < salarioDe(forca(p)) * fatorSal(meu()) * .9), se: () => 1, t: x => `${x.p.n} acha que ganha pouco pelo que joga e pede aumento.`, o: [
     ['Dar o aumento', x => { x.p.sal = nice(x.p.sal * 1.25); x.p.mo = clamp(x.p.mo + 15, 0, 100); return `Salário novo: ${din(x.p.sal)} por mês.`; }],
     ['Prometer para depois', x => { if (sorte('negoc', .4)) return 'Ele aceitou esperar.'; x.p.mo -= 12; return 'Ele não gostou nem um pouco.'; }],
