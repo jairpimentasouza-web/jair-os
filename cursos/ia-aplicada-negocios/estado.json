@@ -342,7 +342,8 @@
     "Padrão de vídeo das trilhas de IA (06/12): igual ao vídeo de referência do CEJA OS — interface real dentro de janela arredondada sobre fundo em degradê, chip + título no topo, legenda grande embaixo (pipeline/moldura.py + compor.py). Usar a conta do Jair no perfil do curso (gravacao_claude\\perfil): o Jair roda LOGIN_UMA_VEZ.cmd no Asus e entra nas 6 IAs uma vez; a máscara (mascara.json no Asus) troca nome/e-mail por \"Conta do curso\" e borra foto/histórico antes de gravar. Modo convidado do ChatGPT mostrou tela de login do Google com parte do e-mail (06/12) — gravação apagada; não gravar mais como convidado onde houver convite de login.",
     "Máscara v3 (06/12, Asus mascara.json + comum.js): troca nome por \"Conta do curso\"; borra foto, avatares, histórico e projetos (Claude, ChatGPT, Gemini, Grok), cards de artefatos do Claude; ESCONDE sugestões personalizadas da home do ChatGPT e tooltips (um tooltip de sugestão mostrou tema pessoal — gravação apagada). Elementos borrados ficam sem ponteiro. Conferido em prints: nada pessoal visível. Copilot: não está logado (tela 'Entre no Copilot') — Jair precisa entrar no perfil do curso. Grok: recusados e-mails de marketing e cookies opcionais. As gravações criam conversas reais no histórico do Jair (ex.: 'Legenda vestidos linho', 'Escrever resposta para remarcar'); podem ser apagadas depois.",
     "07/12: ligar o Asus (DESKTOP-B2ISRUM) com o Desktop Commander aberto — sem ele nenhuma gravação de tela real anda. Entrar, no perfil do curso (LOGIN_UMA_VEZ.cmd), no Copilot e nas ferramentas das trilhas I/V/S que tiver conta (Canva, Adobe Firefly, Midjourney/Ideogram, Runway, CapCut, HeyGen, ElevenLabs; Veo via Gemini).",
-    "KIT2 (12/12): escolher preços (Formação, módulo avulso e premium) e condições da proposta institucional; preencher instituição/contato na proposta; publicar a Formação só depois das gravações de tela pendentes (fila_tela)."
+    "KIT2 (12/12): escolher preços (Formação, módulo avulso e premium) e condições da proposta institucional; preencher instituição/contato na proposta; publicar a Formação só depois das gravações de tela pendentes (fila_tela).",
+    "B2 (Criando sua conta gratuita) no padrão novo: a tela de cadastro exige login, aceite de termos e verificação humana. Jair decide: fazer o cadastro ele mesmo para a gravação, ou manter o vídeo atual. Fora da fila até lá."
   ],
   "notas_tecnicas": [
     "Gravação real (01/12): sonda feita. Sem login funcionam ChatGPT, Gemini, Grok e Perplexity (gravar como convidado). Claude e Copilot exigem conta. Cadastro do Claude iniciado com jairpimenta.souza+cursoia@gmail.com via controle.js (Asus, comandos em cmd.txt, log em log.txt); o clique em 'Continuar com e-mail' deu timeout e a foto travou — retomar: reiniciar controle.js, usar 'tecla Enter' no campo de e-mail, ler o código no Gmail e digitá-lo. Scripts: gravar.js (roteiro JSON com marcas de tempo), sondar.js, comum.js (cursor visível, 1920x1080).",
@@ -398,7 +399,6 @@
     "A117: juntar no Asus com juntar_videos.ps1 A117 3 6485647 'M*dulo 3*' 'A117 - Webhooks'. A118 (Chamando uma IA por API) movida para fila_tela."
   ],
   "fila_tela": [
-    "B2",
     "B3",
     "B4",
     "B5",
