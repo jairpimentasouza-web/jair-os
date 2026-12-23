@@ -245,10 +245,10 @@
   "fila": [],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "B2",
-    "titulo": "Criando sua conta gratuita no Claude (tela real)",
-    "duracao": "3:03",
-    "qa": "98.0%",
+    "id": "aula-claude-primeiros-passos",
+    "titulo": "Claude: primeiros passos (6 blocos, padrão aprovado)",
+    "duracao": "7:49",
+    "arquivo": "Videos\\CursoIA\\Aula_Claude_primeiros_passos_v4.mp4 (Asus)",
     "data": "2026-12-23"
   },
   "drive_pendente": [
@@ -398,6 +398,8 @@
     "A117: juntar no Asus com juntar_videos.ps1 A117 3 6485647 'M*dulo 3*' 'A117 - Webhooks'. A118 (Chamando uma IA por API) movida para fila_tela."
   ],
   "fila_tela": [
+    "B1",
+    "B2",
     "B3",
     "B4",
     "B5",
