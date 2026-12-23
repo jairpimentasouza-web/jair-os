@@ -54,7 +54,10 @@ for ci, c in enumerate(P["cenas"]):
             ln = dr[i] + (D_SCENE if i == n - 1 else 0.0)
             if v > 1.6 * ln:  # espera longa: corta o trecho final parado (mantém 1 s do resultado pronto)
                 pz = parado_desde(src, m["ini"], v)
-                if pz is not None and pz + 1.0 < v: log.write(f"cena {ci} passo {p}: parado desde {pz:.1f}s de {v:.1f}s\n"); v = max(pz + 1.0, 0.5)
+                if pz is not None and pz + 1.0 < v:
+                    log.write(f"cena {ci} passo {p}: parado desde {pz:.1f}s de {v:.1f}s\n"); v = max(pz + 1.0, 0.5)
+                    # corta até 2,5 s de "pensando" no começo, para a resposta já estar na tela quando a narração a comenta
+                    pula = min(2.5, max(0.0, pz - 2.5)); m = dict(m, ini=m["ini"] + pula); v = max(v - pula, 0.5)
             if v > ln: f = f"setpts=PTS*{ln / v:.5f}"
             else: f = f"tpad=stop_mode=clone:stop_duration={ln - v + 0.2:.3f}"
             log.write(f"cena {ci} passo {p}: gravacao {v:.1f}s narracao {ln:.1f}s fator {v / ln:.2f}\n")
