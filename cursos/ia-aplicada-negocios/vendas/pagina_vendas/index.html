@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formação em IA Aplicada a Negócios</title>
+<meta name="claude:search" content="Página de vendas de um curso online de inteligência artificial aplicada a pequenos negócios, com quatro módulos, aulas bônus, apostilas e certificado. O visitante lê o que vai aprender, compara a Formação completa com os módulos avulsos e segue para o checkout. Layout editorial branco com vermelho e azul-ardósia, como uma landing page de curso.">
+<meta name="description" content="Do primeiro prompt à implantação num negócio real: atendimento, dados, marketing, automação e agentes de IA para pequenos negócios. Garantia de 7 dias.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef2f4);--mut:light-dark(#4a5560,#a9b6bf);--red:#e3120b;--slate:light-dark(#2e6f8e,#7db8d4);--pan:light-dark(#e3ecf0,#18262d);--rule:light-dark(#d5dde2,#2a3a43);--btn:#e3120b;--btnink:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(34px,5.4vw,54px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:21px;line-height:1.2}
+p{margin:0 0 1em}a{color:var(--slate)}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:64px 0;border-top:1px solid var(--rule)}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:14px;padding:6px 12px;margin-bottom:18px}
+.hero{padding:40px 0 56px;border:0}
+.hg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:44px;align-items:center}
+.lead{font-size:19px;color:var(--mut);max-width:60ch}
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:22px 0 6px}
+.price s{color:var(--mut);font-size:20px}.price b{font-family:"Source Serif 4",serif;font-size:48px;line-height:1}
+.price span{font-size:15px;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;background:var(--btn);color:var(--btnink);font-weight:700;font-size:17px;text-decoration:none;border-radius:6px}
+.btn:hover{filter:brightness(1.08)}.btn:focus-visible{outline:3px solid var(--slate);outline-offset:3px}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.small{font-size:14px;color:var(--mut)}
+.fig{background:var(--pan);border-radius:10px;padding:18px}
+.fig svg{display:block;width:100%;height:auto}
+.nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:3px solid var(--ink);margin-top:44px}
+.nums div{padding:16px 14px 0 0;border-right:1px solid var(--rule)}.nums div:last-child{border:0}
+.nums b{display:block;font-family:"Source Serif 4",serif;font-size:36px;line-height:1.1}.nums span{font-size:14px;color:var(--mut)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+ul.ok,ul.no{list-style:none;padding:0;margin:0}
+ul.ok li,ul.no li{padding:10px 0 10px 32px;border-bottom:1px solid var(--rule);position:relative}
+ul.ok li::before{content:"";position:absolute;left:4px;top:17px;width:12px;height:7px;border-left:3px solid var(--slate);border-bottom:3px solid var(--slate);transform:rotate(-45deg)}
+ul.no li::before{content:"";position:absolute;left:6px;top:21px;width:14px;height:3px;background:var(--red)}
+.mods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.mod{background:var(--pan);border-radius:10px;padding:20px;display:flex;flex-direction:column}
+.mod .n{font-weight:700;color:var(--red);font-size:14px}.mod p{font-size:15px;color:var(--mut)}
+.mod .cert{font-size:14px;border-top:1px solid var(--rule);padding-top:10px;margin-top:auto}
+.mod .buy{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.mod .buy b{font-size:20px}.mod .buy a{font-weight:600;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:24px;counter-reset:s}
+.steps div{border-top:3px solid var(--slate);padding-top:14px}
+.bon{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+.bon div{border-left:3px solid var(--red);padding:2px 0 2px 14px}.bon b{display:block;font-size:28px;font-family:"Source Serif 4",serif}
+.cmp{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:stretch;margin-top:24px}
+.offer{border:3px solid var(--ink);border-radius:12px;padding:28px}
+.offer.side{border-width:1px;border-color:var(--rule)}
+.bar{height:14px;border-radius:7px;background:var(--rule);margin:6px 0 2px;overflow:hidden}.bar i{display:block;height:100%;background:var(--slate)}
+.bar.r i{background:var(--red)}
+.guar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;background:var(--pan);border-radius:12px;padding:28px}
+.seal{width:96px;height:96px;border-radius:50%;border:4px solid var(--slate);display:grid;place-items:center;text-align:center;font-weight:700;color:var(--slate);line-height:1.1}
+.seal b{font-size:30px;display:block;font-family:"Source Serif 4",serif}
+details{border-bottom:1px solid var(--rule);padding:14px 0}
+summary{cursor:pointer;font-weight:600;font-size:18px;min-height:32px;list-style-position:outside}
+details p{margin:10px 0 0;color:var(--mut)}
+.final{background:var(--ink);color:var(--bg);text-align:center;border:0}
+.final .lead{color:inherit;opacity:.8;margin:0 auto 10px}
+.final .btn.alt{color:var(--bg);border-color:var(--bg)}
+footer{padding:28px 0;font-size:14px;color:var(--mut)}
+@media(max-width:900px){.hg,.two,.cmp{grid-template-columns:minmax(0,1fr)}.mods,.bon{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(3,minmax(0,1fr))}.nums div{border-right:0;padding-bottom:12px}}
+@media(max-width:520px){.mods,.bon{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.guar{grid-template-columns:minmax(0,1fr)}.btn{width:100%}}
+@media(prefers-reduced-motion:no-preference){.btn{transition:filter .15s}}
+</style>
+</head>
+<body>
+
+<section class="hero"><div class="w">
+ <div class="hg">
+  <div>
+   <span class="tab" id="tag">Preço de lançamento</span>
+   <h1>Coloque a inteligência artificial para trabalhar num negócio de verdade</h1>
+   <p class="lead">Atendimento, dados, marketing, automação e agentes de IA para pequenos negócios: do primeiro prompt à solução funcionando num cliente, com o resultado medido. Sem precisar programar no início.</p>
+   <div class="price"><s id="pf-de">R$ 97</s><b id="pf">R$ 67</b><span>Formação completa · 4 módulos</span></div>
+   <div class="cta"><a class="btn" id="cta1" href="#">Quero a Formação completa</a><a class="btn alt" href="#modulos">Ver os módulos avulsos</a></div>
+   <p class="small" style="margin-top:12px">Garantia incondicional de 7 dias · pagamento seguro pela Kiwify</p>
+  </div>
+  <div class="fig" aria-label="Exemplo de automação que você aprende a montar">
+   <svg viewBox="0 0 560 400" role="img" aria-labelledby="ft">
+    <title id="ft">Fluxo: formulário do cliente, planilha, IA escreve a resposta, uma pessoa aprova e a mensagem sai no WhatsApp</title>
+    <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+    <g font-family="Inter,sans-serif" font-size="15" fill="currentColor" style="color:var(--ink)">
+     <g stroke="currentColor" stroke-width="2" fill="none" marker-end="url(#a)" opacity=".55">
+      <path d="M150 70H210"/><path d="M350 70H405"/><path d="M475 108V160"/><path d="M405 205H350"/><path d="M210 205H150"/><path d="M85 245V300"/>
+     </g>
+     <g>
+      <rect x="20" y="35" width="130" height="70" rx="10" fill="var(--bg)" stroke="var(--rule)"/><text x="85" y="66" text-anchor="middle" font-weight="700">Formulário</text><text x="85" y="88" text-anchor="middle" font-size="13" fill="var(--mut)">pedido do cliente</text>
+      <rect x="210" y="35" width="140" height="70" rx="10" fill="var(--bg)" stroke="var(--rule)"/><text x="280" y="66" text-anchor="middle" font-weight="700">Planilha</text><text x="280" y="88" text-anchor="middle" font-size="13" fill="var(--mut)">registro automático</text>
+      <rect x="405" y="35" width="140" height="72" rx="10" fill="var(--slate)"/><text x="475" y="66" text-anchor="middle" font-weight="700" fill="#fff">IA</text><text x="475" y="88" text-anchor="middle" font-size="13" fill="#fff">escreve a resposta</text>
+      <rect x="405" y="165" width="140" height="80" rx="10" fill="var(--bg)" stroke="var(--red)" stroke-width="2"/><text x="475" y="198" text-anchor="middle" font-weight="700">Base do negócio</text><text x="475" y="220" text-anchor="middle" font-size="13" fill="var(--mut)">preços, regras, FAQ</text>
+      <rect x="210" y="165" width="140" height="80" rx="10" fill="var(--red)"/><text x="280" y="198" text-anchor="middle" font-weight="700" fill="#fff">Aprovação</text><text x="280" y="220" text-anchor="middle" font-size="13" fill="#fff">uma pessoa confere</text>
+      <rect x="20" y="165" width="130" height="80" rx="10" fill="var(--bg)" stroke="var(--rule)"/><text x="85" y="198" text-anchor="middle" font-weight="700">WhatsApp</text><text x="85" y="220" text-anchor="middle" font-size="13" fill="var(--mut)">mensagem enviada</text>
+      <rect x="20" y="300" width="525" height="70" rx="10" fill="var(--bg)" stroke="var(--rule)"/>
+      <text x="40" y="330" font-weight="700">Antes × depois medido</text><text x="40" y="352" font-size="13" fill="var(--mut)">tempo de resposta, pedidos atendidos, horas economizadas</text>
+     </g>
+    </g>
+   </svg>
+   <p class="small" style="margin:8px 4px 0">Exemplo de solução que você monta e mede nos Módulos 3 e 4.</p>
+  </div>
+ </div>
+ <div class="nums">
+  <div><b>4</b><span>módulos de 300 h</span></div>
+  <div><b>181</b><span>videoaulas disponíveis, mais 19 liberadas em etapas</span></div>
+  <div><b>39</b><span>aulas bônus de ferramentas</span></div>
+  <div><b>4</b><span>apostilas em PDF</span></div>
+  <div><b>1.200 h</b><span>certificado final de curso livre</span></div>
+ </div>
+</div></section>
+
+<section><div class="w two">
+ <div>
+  <h2>O que você vai saber fazer</h2>
+  <ul class="ok">
+   <li>Usar as principais IAs com método (Método BAIRRO) e conferir o que elas entregam antes de usar.</li>
+   <li>Analisar planilhas, montar painéis e produzir conteúdo de marketing com IA, com ética.</li>
+   <li>Automatizar processos sem código, integrar sistemas por API e criar assistentes de atendimento para WhatsApp.</li>
+   <li>Criar bases de conhecimento e agentes de IA com aprovação humana nos pontos de risco.</li>
+   <li>Vender, precificar e implantar uma solução num negócio real, medindo o antes e o depois.</li>
+  </ul>
+ </div>
+ <div>
+  <h2>Para quem é</h2>
+  <ul class="ok">
+   <li>Quem quer trabalhar com IA aplicada: como funcionário, prestador de serviço ou MEI.</li>
+   <li>Donos e equipes de pequenos negócios que querem automatizar o atendimento e o escritório.</li>
+   <li>Profissionais de atendimento, administrativo, marketing e vendas em busca de uma nova competência.</li>
+  </ul>
+  <h3 style="margin-top:28px">Não é para</h3>
+  <ul class="no">
+   <li>Quem procura dinheiro fácil ou resultado garantido.</li>
+   <li>Quem quer só uma lista de ferramentas, sem método.</li>
+  </ul>
+ </div>
+</div></section>
+
+<section id="modulos"><div class="w">
+ <h2>Os 4 módulos</h2>
+ <p class="lead">Cada módulo tem 50 videoaulas legendadas (nos Módulos 3 e 4, parte delas é liberada em etapas), apostila em PDF, desafio aplicado em cada aula e certificado de 300 horas. Comece por um módulo ou leve a Formação completa.</p>
+ <div class="mods" id="mods"></div>
+</div></section>
+
+<section><div class="w">
+ <h2>Três projetos que viram o seu portfólio</h2>
+ <div class="steps">
+  <div><h3>Projeto I · Diagnóstico</h3><p>Você entrevista o dono de um negócio, mapeia os processos e escreve o Diagnóstico de IA, com horas e dinheiro que dá para economizar.</p></div>
+  <div><h3>Projeto II · Protótipo</h3><p>Você constrói um protótipo de automação com critérios de aceite, testa com um usuário real e calcula o custo mensal e os riscos.</p></div>
+  <div><h3>Projeto III · Implantação</h3><p>A solução fica em uso por 4 semanas. Você mede o antes e o depois e entrega um relatório de resultado: o caso principal do seu portfólio.</p></div>
+ </div>
+</div></section>
+
+<section><div class="w">
+ <h2>39 aulas bônus com as ferramentas do mercado</h2>
+ <p class="lead">Planos, cadastro e rotinas de uso das IAs mais usadas, e trilhas de imagem, vídeo e voz para marketing.</p>
+ <div class="bon">
+  <div><b>25</b>Assistentes de IA: Claude, ChatGPT, Gemini, Copilot, Perplexity e Grok</div>
+  <div><b>6</b>Imagem para marketing: Gemini, ChatGPT, Canva, Adobe Firefly, Midjourney e Ideogram</div>
+  <div><b>6</b>Vídeo para marketing: Google Veo, Runway, CapCut e um reel com IA</div>
+  <div><b>2</b>Voz e áudio: narração com IA, transcrição e áudio para WhatsApp</div>
+ </div>
+</div></section>
+
+<section id="oferta"><div class="w">
+ <h2>Formação completa ou módulo avulso</h2>
+ <div class="cmp">
+  <div class="offer">
+   <span class="tab" style="margin-bottom:10px">Mais vantajoso</span>
+   <h3>Formação completa</h3>
+   <p class="small">4 módulos, 4 apostilas, 39 aulas bônus, 3 projetos, certificado por módulo e certificado final de 1.200 horas.</p>
+   <div class="price"><s id="pf-de2">R$ 97</s><b id="pf2">R$ 67</b></div>
+   <p class="small" id="eco"></p>
+   <div id="bars"></div>
+   <div class="cta"><a class="btn" id="cta2" href="#">Quero a Formação completa</a></div>
+  </div>
+  <div class="offer side">
+   <h3>Só quero começar</h3>
+   <p>O Módulo 1 cobre os fundamentos, o Método BAIRRO e a IA no escritório, sem programação. Na compra, você pode adicionar o Módulo 2 com desconto.</p>
+   <div class="price"><s id="m1-de">R$ 27</s><b id="m1" style="font-size:38px">R$ 19,90</b></div>
+   <div class="cta"><a class="btn alt" id="cta-m1" href="#">Começar pelo Módulo 1</a></div>
+  </div>
+ </div>
+</div></section>
+
+<section><div class="w">
+ <div class="guar">
+  <div class="seal"><div><b>7</b>dias</div></div>
+  <div><h2 style="margin-bottom:.3em">Garantia incondicional de 7 dias</h2><p style="margin:0">Se não gostar, peça o reembolso pela própria Kiwify em até 7 dias após a compra, sem precisar explicar o motivo.</p></div>
+ </div>
+</div></section>
+
+<section><div class="w" style="max-width:860px">
+ <h2>Perguntas frequentes</h2>
+ <details><summary>Preciso saber programar?</summary><p>Não para começar. O Módulo 1 é sem programação. No Módulo 2 você aprende lógica com Python assistido por IA, do zero.</p></details>
+ <details><summary>Todas as aulas já estão disponíveis?</summary><p>Hoje são 181 videoaulas disponíveis. As 19 restantes, dos Módulos 3 e 4, são liberadas em etapas, sem custo adicional para quem já comprou.</p></details>
+ <details><summary>Preciso pagar ferramentas?</summary><p>O curso indica opções gratuitas sempre que possível. Algumas automações e APIs cobram por uso: as aulas mostram como estimar e limitar o gasto. Confira os preços no site oficial de cada ferramenta.</p></details>
+ <details><summary>As aulas têm legenda?</summary><p>Sim. Todas as videoaulas têm legenda em português.</p></details>
+ <details><summary>O certificado vale como diploma técnico?</summary><p>Não. São certificados de curso livre: um por módulo (300 horas) e o certificado final da Formação (1.200 horas).</p></details>
+ <details><summary>Vou sair pronto para trabalhar?</summary><p>Você sai com três projetos e um portfólio com resultado medido. O curso não promete emprego nem faturamento: ensina o que você controla, que é método, entrega e medição honesta.</p></details>
+ <details><summary>E se as ferramentas mudarem?</summary><p>O método continua valendo. As aulas bônus são revisadas quando as telas e os planos das ferramentas mudam.</p></details>
+</div></section>
+
+<section class="final"><div class="w">
+ <h2>Comece hoje a aplicar IA num negócio de verdade</h2>
+ <p class="lead" id="final-txt">Formação completa por R$ 67 no preço de lançamento. Garantia de 7 dias.</p>
+ <div class="cta" style="justify-content:center"><a class="btn" id="cta3" href="#">Quero a Formação completa</a><a class="btn alt" href="#modulos">Ver os módulos</a></div>
+</div></section>
+
+<footer><div class="w">Formação Profissional em IA Aplicada a Negócios: Agentes e Automação · Prof. Jair Gabriel Pimenta de Souza · Pagamento e entrega pela Kiwify. Preços em reais; confira o valor final no checkout.</div></footer>
+
+<script>
+{
+// Troque LANCAMENTO para false quando o preço de lançamento acabar: preços e links passam ao valor padrão.
+const LANCAMENTO = true;
+const brl = v => 'R$ ' + v.toFixed(2).replace('.', ',').replace(',00', '');
+const F = { pad: 97, lan: 67, lp: 'https://pay.kiwify.com.br/NEgnmyb', ll: 'https://pay.kiwify.com.br/mpOXggI' };
+const M = [
+ { n: 'Módulo 1', t: 'Fundamentos e IA no escritório', d: 'Fundamentos de IA, engenharia de prompt, produtividade, matemática e estatística, processos e atendimento, ética e LGPD.', c: 'Assistente de IA para Rotinas Administrativas', pad: 27, lan: 19.9, lp: 'https://pay.kiwify.com.br/MrMPRx5', ll: 'https://pay.kiwify.com.br/7x4Y2OR' },
+ { n: 'Módulo 2', t: 'Dados e marketing com IA', d: 'Planilhas e análise de dados, painéis e indicadores, marketing e conteúdo, lógica com Python assistido por IA, Projeto I.', c: 'Assistente de Marketing e Dados com IA', pad: 37, lan: 27, lp: 'https://pay.kiwify.com.br/XnsHxaB', ll: 'https://pay.kiwify.com.br/DrQ81j9' },
+ { n: 'Módulo 3', t: 'Automação e atendimento inteligente', d: 'Automação sem código, APIs e webhooks, assistentes para WhatsApp, bases de conhecimento, Projeto II.', c: 'Operador de Automação e Atendimento com IA', pad: 37, lan: 27, lp: 'https://pay.kiwify.com.br/6RhkTX0', ll: 'https://pay.kiwify.com.br/Cn83EV9' },
+ { n: 'Módulo 4', t: 'Implantação, gestão e carreira', d: 'Agentes de IA, segurança e monitoramento, IA por setor, gestão e venda de projetos, MEI e carreira, Projeto III.', c: 'Certificado final da Formação (1.200 h)', pad: 37, lan: 27, lp: 'https://pay.kiwify.com.br/XOKzOum', ll: 'https://pay.kiwify.com.br/zXhSjT8' }
+];
+const pr = o => LANCAMENTO ? o.lan : o.pad, ln = o => LANCAMENTO ? o.ll : o.lp;
+const $ = id => document.getElementById(id);
+document.getElementById('mods').innerHTML = M.map(m => `<div class="mod"><span class="n">${m.n}</span><h3>${m.t}</h3><p>${m.d}</p><div class="cert">Certificação: ${m.c}</div><div class="buy"><b>${brl(pr(m))}</b><a href="${ln(m)}">Comprar este módulo</a></div></div>`).join('');
+for (const id of ['cta1', 'cta2', 'cta3']) $(id).href = ln(F);
+$('cta-m1').href = ln(M[0]);
+for (const id of ['pf', 'pf2']) $(id).textContent = brl(pr(F));
+for (const id of ['pf-de', 'pf-de2']) { $(id).textContent = brl(F.pad); $(id).hidden = !LANCAMENTO; }
+$('m1').textContent = brl(pr(M[0])); $('m1-de').textContent = brl(M[0].pad); $('m1-de').hidden = !LANCAMENTO;
+const soma = M.reduce((s, m) => s + pr(m), 0), f = pr(F);
+$('eco').textContent = `Os 4 módulos avulsos somam ${brl(soma)}. Na Formação você economiza ${brl(soma - f)} e ainda ganha o certificado final de 1.200 horas.`;
+$('bars').innerHTML = `<div class="small">4 módulos avulsos · ${brl(soma)}</div><div class="bar"><i style="width:100%"></i></div><div class="small">Formação completa · ${brl(f)}</div><div class="bar r"><i style="width:${(f / soma * 100).toFixed(0)}%"></i></div>`;
+$('tag').hidden = !LANCAMENTO;
+$('final-txt').textContent = `Formação completa por ${brl(f)}${LANCAMENTO ? ' no preço de lançamento' : ''}. Garantia de 7 dias.`;
+}
+</script>
+</body>
+</html>

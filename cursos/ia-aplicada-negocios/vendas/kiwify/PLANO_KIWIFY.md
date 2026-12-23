@@ -165,3 +165,10 @@ Feito em 22/12/2026: a descrição da Formação foi corrigida e conferida depoi
 Pendências para o Jair:
 1. Upsell de 1 clique: a Kiwify exige uma página de obrigado própria (URL). Até lá, mandar o link da oferta "Upsell" (R$ 47) no e-mail ou na página de obrigado.
 2. Dados bancários e CPF da conta, a página de vendas real (hoje kiwify.com.br) e a publicação dos produtos.
+
+## 8. Página de vendas (22/12/2026)
+
+`vendas/pagina_vendas/index.html`: página única com a promessa, os 4 módulos, os 3 projetos, as 39 aulas bônus, a comparação Formação × módulos avulsos, a garantia e as perguntas frequentes. Os botões já levam aos checkouts da seção 7.
+- No topo do script, `LANCAMENTO = true` usa os preços e links de lançamento; troque para `false` quando o lançamento acabar.
+- Não tem depoimentos nem números inventados. Quando houver alunos, acrescentar depoimentos reais, com autorização.
+- Falta o Jair hospedar a página (por exemplo, no GitHub Pages ou num domínio próprio) e colar o endereço em "Página de vendas" nos 5 produtos da Kiwify (hoje está kiwify.com.br).
