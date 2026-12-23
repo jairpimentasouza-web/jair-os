@@ -1,0 +1,120 @@
+{
+ "id": "B2",
+ "url": "https://claude.ai/new",
+ "perfil": "perfil",
+ "espera_inicial": 7000,
+ "passos": [
+  {
+   "acoes": [
+    {
+     "mover": [
+      788,
+      380
+     ]
+    }
+   ],
+   "segura": 10.9,
+   "narracao_s": 11.4
+  },
+  {
+   "acoes": [
+    {
+     "passar": "css=[data-testid=\"chat-input\"]"
+    },
+    {
+     "mover": [
+      900,
+      440
+     ]
+    },
+    {
+     "passar": "css=[data-testid=user-menu-button]"
+    }
+   ],
+   "segura": 4.6,
+   "narracao_s": 8.7
+  },
+  {
+   "acoes": [
+    {
+     "digitar": "Sou atendente da Loja Bella Moda, loja de roupas femininas do bairro. Escreva uma mensagem de WhatsApp para clientes antigas anunciando 20% de desconto na coleção de verão, válido até sábado. Tom animado, até 4 linhas, sem prometer entrega. Termine convidando para visitar a loja.",
+     "em": "css=[data-testid=\"chat-input\"]",
+     "atraso": 28
+    }
+   ],
+   "segura": 1.0,
+   "narracao_s": 11.6
+  },
+  {
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar": 2
+    },
+    {
+     "esperar_parar": 90
+    }
+   ],
+   "segura": 1.5,
+   "narracao_s": 9.6
+  },
+  {
+   "acoes": [
+    {
+     "digitar": "Deixe mais curto, em até 2 linhas.",
+     "em": "css=[data-testid=\"chat-input\"]"
+    }
+   ],
+   "segura": 4.3,
+   "narracao_s": 7.4
+  },
+  {
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar": 2
+    },
+    {
+     "esperar_parar": 60
+    },
+    {
+     "rolar": 600
+    }
+   ],
+   "segura": 1.5,
+   "narracao_s": 6.5
+  },
+  {
+   "acoes": [
+    {
+     "digitar": "Agora escreva 3 versões diferentes, cada uma com um tom, curtas.",
+     "em": "css=[data-testid=\"chat-input\"]"
+    }
+   ],
+   "segura": 1.6,
+   "narracao_s": 6.1
+  },
+  {
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar": 2
+    },
+    {
+     "esperar_parar": 90
+    },
+    {
+     "rolar": 600
+    }
+   ],
+   "segura": 1.5,
+   "narracao_s": 6.3
+  }
+ ]
+}

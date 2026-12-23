@@ -245,10 +245,10 @@
   "fila": [],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "B1",
-    "titulo": "Por que começar pelo Claude (tela real)",
-    "duracao": "3:43",
-    "qa": "95.1%",
+    "id": "B2",
+    "titulo": "Criando sua conta gratuita no Claude (tela real)",
+    "duracao": "3:03",
+    "qa": "98.0%",
     "data": "2026-12-23"
   },
   "drive_pendente": [
@@ -398,7 +398,6 @@
     "A117: juntar no Asus com juntar_videos.ps1 A117 3 6485647 'M*dulo 3*' 'A117 - Webhooks'. A118 (Chamando uma IA por API) movida para fila_tela."
   ],
   "fila_tela": [
-    "B2",
     "B3",
     "B4",
     "B5",
