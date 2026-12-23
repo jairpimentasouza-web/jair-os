@@ -245,11 +245,11 @@
   "fila": [],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "B1",
-    "titulo": "Por que começar pelo Claude (tela real, padrão aprovado)",
-    "duracao": "4:32",
+    "id": "B3",
+    "titulo": "Navegando no Claude (tela real, padrão aprovado)",
+    "duracao": "4:33",
     "data": "2026-12-23",
-    "arquivo": "Videos\\CursoIA\\Aula_Claude_B1_por_que_comecar_v2.mp4 (Asus) e Drive, pasta Bônus Assistentes"
+    "arquivo": "Videos\\CursoIA\\Aula_Claude_B3_navegando_no_Claude_v2.mp4 (Asus) e Drive, pasta Bônus Assistentes"
   },
   "drive_pendente": [
     "A107",
@@ -399,7 +399,6 @@
     "A117: juntar no Asus com juntar_videos.ps1 A117 3 6485647 'M*dulo 3*' 'A117 - Webhooks'. A118 (Chamando uma IA por API) movida para fila_tela."
   ],
   "fila_tela": [
-    "B3",
     "B4",
     "B5",
     "B6",
