@@ -1,6 +1,7 @@
 # Rotina automática — Formação em IA Aplicada a Negócios (Prof. Jair Pimenta)
 
 Disparada pela tarefa agendada (de hora em hora, das 5h56 às 22h56, horário de Brasília) e **encadeada**: ao concluir um item com sucesso, chamar `fire_trigger` (trig_01GSPkCfVUhnsF3rWu7w9rBa) para produzir o próximo em seguida, até o limite de uso esgotar. **Um item por disparo.** Econômico em tokens, sem explicações longas.
+**PRIMEIRO: se existir `tela/PENDENTE.md`, concluir esse item antes de qualquer outro (apagar o arquivo ao terminar).**
 **PADRÃO VIGENTE DE VÍDEO COM IA: `PADRAO_VIDEO_TELA.md` (vale acima de tudo que estiver abaixo; não produzir no formato com slides). B1 e B2 entregues em 23/12 estão fora do padrão e precisam ser refeitos.**
 
 Autoria de tudo: Jair Gabriel Pimenta de Souza. Nunca citar o CEJA nos materiais do curso.
