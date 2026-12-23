@@ -1,0 +1,24 @@
+# B1 — Por que começar pelo Claude. Mesmo formato de roteiro_primeiros_passos.py (caixas em px da gravação 1364x532).
+import json, sys
+BLOCOS={1:"1. Por que o Claude",2:"2. Um e-mail e uma mensagem",3:"3. Explicando em linguagem simples",4:"4. Lendo uma planilha",5:"5. Uma fórmula e o desafio"}
+C=[]
+def c(t,b,v,f,h=()): C.append({"t":t,"b":b,"v":[list(x) if len(x)==4 else [x[0],x[1],x[0],x[1]] for x in v],"f":f,"h":[list(x) for x in h]})
+c(1,11,[("tela",0.2)],["Olá! Nesta aula, você vai ver por que vale a pena começar pelo Claude.","O Claude é o assistente de inteligência artificial da empresa Anthropic.","Ele conversa em português, como nesta tela, que está no modo anônimo."],[(2,"anônimo",16,11,118,31)])
+c(1,11,[("modelo",-1.0,"modelo",0.2)],["É nesta caixa que você escreve o pedido.","Embaixo aparece o modelo que vai responder."],[(0,"caixa",323,346,720,116),(1,"modelo",777,471,153,31)])
+c(1,11,[("precos",-0.5,"precos",0.5),("planos",-0.5,"planos",0.3)],["Dá para começar sem pagar.","Na página oficial de preços, que está em inglês, o plano gratuito custa zero reais.","Há planos pagos, como o Pro. Os preços mudam, então confira no site."],[(1,"zero",100,348,80,34),(2,"Pro",724,348,90,34)])
+c(2,12,[("inicio",0.3,"email_pedido",0.2)],["Vamos a um texto de trabalho.","O exemplo é a Loja Bella Moda, um negócio fictício.","Peço um e-mail ao fornecedor sobre o novo prazo da coleção de verão.","Repare: eu digo quem sou, para quem é, o que quero e o tamanho."])
+c(2,12,[("email_enviado",-0.5,"email_enviado",2.0),("email",0.3)],["Envio, e o Claude escreve a resposta.","Veio com assunto, saudação e um pedido claro.","Os colchetes são para você preencher com os nomes."],[(1,"assunto",281,170,420,28)])
+c(2,12,[("email_fim",0.3)],["Leia tudo antes de enviar.","Este ícone copia o texto."],[(1,"copia",276,245,26,26)])
+c(2,12,[("zap_pedido",-3.5,"zap_pedido",0.2)],["Agora um ajuste, na mesma conversa.","Peço uma mensagem curta de WhatsApp, com no máximo dois emojis."])
+c(2,12,[("zap_enviado",-0.5,"zap_enviado",1.5),("zap",0.3)],["Pronto. O mesmo pedido, em formato de mensagem.","O Claude lembra do que já foi dito. Você não precisa explicar de novo."],[(0,"mensagem",278,208,810,105)])
+c(3,13,[("inicio",0.3,"prolabore_pedido",0.2)],["Outro uso: explicar um assunto difícil.","Para um escritório contábil fictício, peço uma explicação de pró-labore para um cliente leigo."])
+c(3,13,[("prolabore_enviado",-0.5,"prolabore_enviado",1.5),("prolabore",0.3)],["Ele responde em tópicos curtos.","Primeiro: é o salário do sócio que trabalha na empresa.","Depois: não é a mesma coisa que lucro.","E tem descontos, como o I N S S."],[(1,"salário",284,226,760,50),(2,"lucro",284,276,760,50),(3,"descontos",284,326,760,50)])
+c(3,13,[("prolabore_fim",0.3)],["Essa contribuição conta para a aposentadoria.","E o pró-labore não traz direitos da C L T, como décimo terceiro e férias.","Em assunto de imposto e de lei, o contador confere antes de enviar ao cliente."],[(0,"aposentadoria",262,140,790,46),(1,"direitos",262,190,790,46)])
+c(4,14,[("menu",-2.0,"menu",0.2)],["O Claude também lê arquivos.","Clico no mais e depois em Fazer upload."],[(1,"mais",332,421,31,31),(1,"upload",339,267,212,31)])
+c(4,14,[("anexo",-1.5,"anexo",0.2),("vendas_pedido",-3.0,"vendas_pedido",0.2)],["Anexei uma planilha de vendas fictícias da loja.","Pergunto qual peça vendeu mais unidades, e qual trouxe mais dinheiro."],[(0,"planilha",337,361,213,70)])
+c(4,14,[("vendas_enviado",-0.5,"vendas_enviado",1.5),("vendas",0.3)],["A resposta vem com uma tabela.","A blusa de algodão lidera em unidades, com oitenta.","Já o vestido de linho trouxe mais dinheiro: onze mil, novecentos e vinte e cinco reais.","Vender mais peças e faturar mais podem ser coisas diferentes."],[(0,"tabela",283,245,805,122),(1,"blusa",283,327,805,40),(2,"vestido",283,285,805,40)])
+c(4,14,[("vendas_fim",0.3)],["No fim está o total das três semanas: duzentas e onze peças.","Antes de decidir, compare com a sua planilha."],[(0,"total",283,147,805,41)])
+c(5,15,[("inicio",0.3,"formula_pedido",0.2)],["Ele também ajuda com fórmulas.","Pergunto qual fórmula do Excel calcula o total vendido, com quantidade e preço."])
+c(5,15,[("formula_enviado",-0.5,"formula_enviado",1.5),("formula",0.3)],["A resposta é a função somar produto.","Copie para a sua planilha e teste primeiro com poucos números."],[(0,"somar",278,142,290,30)])
+c(5,15,[("desafio",-3.5,"desafio",0.3)],["Então, por que começar pelo Claude?","Porque em uma conversa ele escreve, explica, lê arquivos e ajuda com fórmulas, em português.","O seu desafio: faça um pedido sobre o seu negócio.","Diga quem você é, para quem é o texto e o tamanho.","Até a próxima aula!"])
+json.dump({"plataforma":"Claude","tema":"B1_por_que_comecar","blocos":BLOCOS,"cenas":C},sys.stdout,ensure_ascii=False)
