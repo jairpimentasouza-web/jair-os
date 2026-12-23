@@ -245,11 +245,11 @@
   "fila": [],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "B4",
-    "titulo": "Planos do Claude (tela real, preços oficiais em 23/12)",
-    "duracao": "3:22",
+    "id": "B5",
+    "titulo": "Como assinar, pagar e cancelar o Claude (tela real, páginas oficiais)",
+    "duracao": "2:46",
     "data": "2026-12-23",
-    "arquivo": "Videos\\CursoIA\\Aula_Claude_B4_planos_v2.mp4 (Asus) e Drive, pasta Bônus Assistentes"
+    "arquivo": "Videos\\CursoIA\\Aula_Claude_B5_assinar_e_cancelar_v2.mp4 (Asus) e Drive, pasta Bônus Assistentes"
   },
   "drive_pendente": [
     "A107",
@@ -399,7 +399,6 @@
     "A117: juntar no Asus com juntar_videos.ps1 A117 3 6485647 'M*dulo 3*' 'A117 - Webhooks'. A118 (Chamando uma IA por API) movida para fila_tela."
   ],
   "fila_tela": [
-    "B5",
     "B6",
     "C2",
     "C3",
