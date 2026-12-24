@@ -245,11 +245,11 @@
   "fila": [],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "C3",
-    "titulo": "ChatGPT sob medida: instruções e projetos (tela real; GPTs descontinuados)",
-    "duracao": "2:25",
-    "data": "2026-12-24",
-    "arquivo": "Videos\\CursoIA\\Aula_ChatGPT_C3_instrucoes_e_projetos_v2.mp4 (Asus) e Drive, pasta Bônus Assistentes"
+    "id": "C4",
+    "titulo": "Planos do ChatGPT: preços, cancelamento e reembolso (tela real)",
+    "duracao": "2:33",
+    "data": "2026-12-23",
+    "arquivo": "Videos\\CursoIA\\Aula_ChatGPT_C4_planos_cancelar_e_reembolso_v2.mp4 (Asus) e Drive, pasta Bônus Assistentes"
   },
   "drive_pendente": [
     "A107",
@@ -400,7 +400,6 @@
     "A117: juntar no Asus com juntar_videos.ps1 A117 3 6485647 'M*dulo 3*' 'A117 - Webhooks'. A118 (Chamando uma IA por API) movida para fila_tela."
   ],
   "fila_tela": [
-    "C4",
     "C5",
     "G1",
     "G2",
