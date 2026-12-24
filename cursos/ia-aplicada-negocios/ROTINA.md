@@ -2,6 +2,7 @@
 
 Disparada pela tarefa agendada (de hora em hora, das 5h56 às 22h56, horário de Brasília) e **encadeada**: ao concluir um item com sucesso, chamar `fire_trigger` (trig_01GSPkCfVUhnsF3rWu7w9rBa) para produzir o próximo em seguida, até o limite de uso esgotar. **Um item por disparo.** Econômico em tokens, sem explicações longas.
 **PRIMEIRO: se existir `tela/PENDENTE.md`, concluir esse item antes de qualquer outro (apagar o arquivo ao terminar).**
+**AULAS NOVAS EM TELA REAL: usar o padrão Tutor de Tela v1.0 (tarjas com símbolo e humor leve), última seção de `PADRAO_VIDEO_TELA.md`; roteiro no formato de `tela/roteiro_modelo_v1.py`. Item já gravado ou em montagem termina no padrão em que começou.**
 **PADRÃO VIGENTE DE VÍDEO COM IA: `PADRAO_VIDEO_TELA.md` (vale acima de tudo que estiver abaixo; não produzir no formato com slides). B1 já foi refeito no padrão; o B2 entregue em 23/12 ainda precisa ser refeito.**
 
 Autoria de tudo: Jair Gabriel Pimenta de Souza. Nunca citar o CEJA nos materiais do curso.

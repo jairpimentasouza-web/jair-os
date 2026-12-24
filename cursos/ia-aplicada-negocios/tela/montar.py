@@ -2,11 +2,16 @@
 import asyncio, hashlib, json, os, re, subprocess, sys, wave
 import edge_tts
 from alinhar import alinhar
-from PIL import Image, ImageDraw, ImageFont
-B = os.path.dirname(os.path.abspath(__file__)); V = os.path.join(B, 'videos'); W = os.path.join(B, 'montagem'); os.makedirs(W, exist_ok=True)
-FF = os.path.join(os.environ['LOCALAPPDATA'], r'Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.1-full_build\bin')
-FFMPEG = os.path.join(FF, 'ffmpeg.exe')
-R = json.load(open(sys.argv[1], encoding='utf-8'))
+from PIL import Image, ImageDraw
+from tarja import desenhar, fonte
+from validar import validar
+B = os.path.dirname(os.path.abspath(__file__)); V = os.environ.get('TELA_VIDEOS') or os.path.join(B, 'videos'); W = os.environ.get('TELA_MONTAGEM') or os.path.join(B, 'montagem'); os.makedirs(W, exist_ok=True)
+FF = os.path.join(os.environ.get('LOCALAPPDATA', ''), r'Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.1-full_build\bin')
+FFMPEG = os.environ.get('FFMPEG') or os.path.join(FF, 'ffmpeg.exe')
+R = json.load(open(sys.argv[1], encoding='utf-8')); NOVO = R.get('padrao') == '1.0'  # roteiros antigos continuam montando como antes
+if NOVO:
+    erros = validar(R)
+    if erros: raise SystemExit('\n'.join('PADRAO: ' + x for x in erros))
 FPS = 30; CROP = 'crop=1364:532:0:96'; SW, SH, SY = 1920, 748, 166
 VOZ = 'pt-BR-ThalitaMultilingualNeural'
 def ff(*a): subprocess.run([FFMPEG, '-y', '-loglevel', 'error', *a], check=True)
@@ -18,7 +23,8 @@ def bloco(n):
     if n not in blocos:
         j = json.load(open(os.path.join(V, f'bloco{n}.json'), encoding='utf-8'))
         raw = subprocess.run([FFMPEG, '-loglevel', 'error', '-t', '15', '-i', j['video'], '-vf', f'fps={FPS},{CROP},scale=1:1:flags=area', '-f', 'rawvideo', '-pix_fmt', 'rgb24', 'pipe:1'], capture_output=True, check=True).stdout
-        ini = next(i for i in range(len(raw) // 3) if raw[3*i] > 200 and raw[3*i+1] < 70 and raw[3*i+2] > 200)
+        ini = next((i for i in range(len(raw) // 3) if raw[3*i] > 200 and raw[3*i+1] < 70 and raw[3*i+2] > 200), None)
+        if ini is None: ini = int(4.5 * FPS); print(f'AVISO bloco {n}: sem marca de sincronismo, uso 4.5 s e alinhamento por imagem')
         j['vsync'] = ini / FPS; j['m'] = alinhar(j, V, FFMPEG, CROP, n)
         blocos[n] = j
         print('bloco', n, 'sync', round(j['vsync'], 2))
@@ -39,13 +45,31 @@ async def falar(txt):
     return dur, pcm, json.load(open(wj, encoding='utf-8'))
 
 # ---- artes
-F1 = ImageFont.truetype(r'C:\Windows\Fonts\segoeuib.ttf', 52); F2 = ImageFont.truetype(r'C:\Windows\Fonts\segoeui.ttf', 32)
+F1 = fonte(52, True); F2 = fonte(32)
 def fundo(t):
     p = os.path.join(W, f'fundo{t}.png'); im = Image.new('RGB', (1920, 1080), '#101418'); d = ImageDraw.Draw(im)
     d.text((60, 83), R['blocos'][str(t)], font=F1, fill='#ffffff', anchor='lm'); d.text((60, 997), f"{R['plataforma']} na tela", font=F2, fill='#9aa0a6', anchor='lm'); im.save(p); return p
-def destaque(nome, x, y, w, h):
+def caixa(x, y, w, h):
     kx, ky = SW / 1364, SH / 532; x0, y0, x1, y1 = x * kx - 7, SY + y * ky - 7, (x + w) * kx + 7, SY + (y + h) * ky + 7
-    x0, x1 = max(6, x0), min(1913, x1); y0, y1 = max(SY + 4, y0), min(SY + SH - 4, y1)
+    return max(6, x0), max(SY + 4, y0), min(1913, x1), min(SY + SH - 4, y1)
+def com_tarja(nome, tela, t, h):
+    q = os.path.join(W, nome + '_q.png'); ff('-ss', f'{t:.2f}', '-i', tela, '-frames:v', '1', q)
+    p = os.path.join(W, nome + '.png'); desenhar(caixa(*h[2:6]), *h[6:9], Image.open(q), SY, SW, SH, p); return p
+def quando(c, falas):
+    """instante de cada destaque na cena"""
+    return [falas[h[0]][0] + next(o for p, o in falas[h[0]][1] if norm(h[1]) in norm(p)) - 0.05 for h in c['h']]
+async def ensaio():
+    """padrão 1.0: confere, antes de renderizar, se toda tarja fica tempo de ler"""
+    ruins = []
+    for i, c in enumerate(R['cenas']):
+        t = 0.35; falas = []
+        for k, frase in enumerate(c['f']):
+            dur, _, pal = await falar(frase); t += 0.6 if k else 0; falas.append((t, pal)); t += dur
+        q = quando(c, falas) + [t + 0.6]
+        ruins += [f'PADRAO: cena {i}, "{h[1]}": tarja fica só {q[k+1] - q[k]:.1f} s (mínimo 1.8); afaste os destaques ou aumente a fala' for k, h in enumerate(c['h']) if q[k+1] - q[k] < 1.9]
+    if ruins: raise SystemExit('\n'.join(ruins))
+def destaque(nome, x, y, w, h):
+    x0, y0, x1, y1 = caixa(x, y, w, h)
     im = Image.new('RGBA', (1920, 1080)); d = ImageDraw.Draw(im)
     d.rounded_rectangle([x0 - 4, y0 - 4, x1 + 4, y1 + 4], radius=16, outline='#ffffff', width=13)
     d.rounded_rectangle([x0, y0, x1, y1], radius=13, outline='#e5231b', width=6)
@@ -64,6 +88,7 @@ def destaque(nome, x, y, w, h):
     p = os.path.join(W, nome + '.png'); im.save(p); return p
 
 async def main():
+    if NOVO: await ensaio()
     partes, audios, lista_h, t_global = [], [], [], 0.0
     for i, c in enumerate(R['cenas']):
         j = bloco(c['b'])
@@ -94,13 +119,13 @@ async def main():
         ff(*ins, '-filter_complex', ';'.join(flt), '-map', '[tela]', '-frames:v', str(n), '-r', str(FPS), '-c:v', 'libx264', '-crf', '12', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', tela)
         ins = ['-loop', '1', '-framerate', str(FPS), '-i', fundo(c['t']), '-i', tela]
         flt = [f'[0:v][1:v]overlay=0:{SY}[v0]']; ult = 'v0'; idx = 2
-        for k, (s, palavra, x, y, w, h) in enumerate(c['h']):
+        for k, (s, palavra, x, y, w, h, *cartao) in enumerate(c['h']):
             ini, pal = falas[s]
             off = next(o for p, o in pal if norm(palavra) in norm(p))
             a = ini + off - 0.05; z = min(a + 4.5, dur_cena)
             if k + 1 < len(c['h']):
                 s2, p2 = c['h'][k + 1][0], c['h'][k + 1][1]; z = min(z, max(a + 0.8, falas[s2][0] + next(o for p, o in falas[s2][1] if norm(p2) in norm(p)) - 0.1))
-            ins += ['-i', destaque(f'h{i}_{k}', x, y, w, h)]
+            ins += ['-i', com_tarja(f'h{i}_{k}', tela, min(a + 0.3, dur_cena - 0.1), c['h'][k]) if cartao else destaque(f'h{i}_{k}', x, y, w, h)]
             flt.append(f"[{ult}][{idx}:v]overlay=0:0:enable='between(t,{a:.2f},{z:.2f})'[v{k+1}]"); ult = f'v{k+1}'; idx += 1
             lista_h.append({'cena': i, 'palavra': palavra, 't': t_global + min(a + 1.0, z - 0.1)})
         saida = os.path.join(W, f'cena{i:02d}.mp4')
@@ -115,7 +140,7 @@ async def main():
     med = subprocess.run([FFMPEG, '-i', os.path.join(W, 'voz.wav'), '-af', alvo + ':print_format=json', '-f', 'null', '-'], capture_output=True, text=True, encoding='utf-8', errors='ignore').stderr
     m = json.loads(med[med.rindex('{'):med.rindex('}') + 1])
     af = alvo + f":measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true,aresample=48000"
-    pasta = os.path.join(os.environ['USERPROFILE'], 'Videos', 'CursoIA'); v = 1
+    pasta = os.environ.get('TELA_SAIDA') or os.path.join(os.environ['USERPROFILE'], 'Videos', 'CursoIA'); v = 1
     while os.path.exists(os.path.join(pasta, f"Aula_{R['plataforma']}_{R['tema']}_v{v}.mp4")): v += 1
     final = os.path.join(pasta, f"Aula_{R['plataforma']}_{R['tema']}_v{v}.mp4")
     ff('-i', os.path.join(W, 'mudo.mp4'), '-i', os.path.join(W, 'voz.wav'), '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', af, '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-movflags', '+faststart', final)

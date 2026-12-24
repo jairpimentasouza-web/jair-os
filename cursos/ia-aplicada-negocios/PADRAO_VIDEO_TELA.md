@@ -48,3 +48,20 @@ Imagens a cada 2 s (dados pessoais, cortes, textos); cada destaque conferido um 
 - Conferir as caixas sobre quadros do vídeo, não sobre os prints (a rolagem pode diferir).
 - Menu que fecha depois do clique: o trecho do vídeo deve terminar com o menu ainda aberto, porque o último quadro é congelado.
 - A barra lateral do claude.ai pode abrir sozinha ao carregar um chat normal: varrer o vídeo final quadro a quadro, não só a cada 2 s.
+
+## Padrão Tutor de Tela v1.0 (aprovado pelo Jair em 24/12/2026) — vale para toda aula NOVA; as prontas ficam como estão
+O que muda: **tarja com símbolo em cada destaque** e **humor leve**. Todo o resto acima continua igual.
+
+**Roteiro:** copiar o formato de `tela/roteiro_modelo_v1.py`. O JSON leva `"padrao":"1.0"`; sem isso a montagem sai no padrão antigo.
+- Destaque: `(fala, "palavra", x, y, largura, altura, "símbolo", "Nome", "função")`. Nome até 4 palavras; função até 8, em português simples. Símbolos em `tela/simbolos/`: o mesmo desenho sempre quer dizer a mesma coisa.
+- Falas leves: último item de `c(...)`, com o número das falas bem-humoradas da cena.
+- Frases de até 22 palavras. Destaques seguidos com pelo menos 2 s entre as palavras, para dar tempo de ler.
+
+**Tom:** informal e acolhedor, como um colega que sabe explicar.
+- Humor de situação da vida de quem trabalha: boleto, reunião que podia ser e-mail, planilha, café, cliente apressado.
+- Pelo menos uma leveza por bloco, no máximo 4 em cada 10 falas, nunca 10 falas seguidas sem respiro.
+- A piada vem depois da explicação ou como ponte. Nunca no lugar dela, nem em cima de preço ou número importante.
+- Nunca rir do aluno, de quem tem dificuldade nem de grupo nenhum. Não repetir piada de aula anterior.
+- Abrir com gancho, dar uma vitória rápida cedo, fechar com desafio e curiosidade sobre a próxima aula. Sem promessa falsa.
+
+**Conferência:** `montar.py` recusa o roteiro fora dessas regras (`validar.py`) e avisa em `PADRAO:` o que corrigir. Corrigir a aula, nunca a regra. Na folha `dest_*`, olhar também se a tarja não cobre o que está sendo explicado.
