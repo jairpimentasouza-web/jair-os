@@ -362,7 +362,7 @@
      }
     },
     {
-     "texto": "O A zero um já tem oito e sete, quinze pontos. Só precisa de três.",
+     "texto": "O primeiro da lista já tem oito e sete, quinze pontos. Só precisa de três.",
      "conferido": "8 + 7 = 15; 18 − 15 = 3"
     },
     {
@@ -636,7 +636,7 @@
      }
     },
     {
-     "texto": "O A zero quatro precisa de onze. Não existe onze, então a terceira prova sozinha não resolve.",
+     "texto": "O quarto da lista precisa de onze. Não existe onze, então a terceira prova sozinha não resolve.",
      "conferido": "18 − 3 − 4 = 11",
      "destaque": {
       "palavra": "precisa",
@@ -655,7 +655,7 @@
      "texto": "Melhor saber disso agora do que no conselho. Ainda dá tempo de planejar a recuperação."
     },
     {
-     "texto": "Agora, olhe o A zero três: são oito faltas. E com notas nove e seis, parecia tudo tranquilo.",
+     "texto": "Agora, repare no terceiro da lista: são oito faltas. E com notas nove e seis, parecia tudo tranquilo.",
      "conferido": "linha 4: 9, 6 e 8 faltas",
      "destaque": {
       "palavra": "faltas",

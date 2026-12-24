@@ -1,6 +1,6 @@
 # Aula 8: Quem precisa de ajuda antes do fim do bimestre
 
-**Situação:** roteiro pronto em 24/12/2026, falta gravar. Planilhas Google e Gemini gratuito. Duração prevista: cerca de 4 minutos.
+**Situação:** gravada em 24/12/2026, aguardando aval. Planilhas Google e Gemini gratuito. Duração: 4min29s.
 
 **Ao final, o professor consegue:** ver na planilha, com duas notas lançadas, quem precisa de ajuda, e pedir ao Gemini um plano curto por dificuldade.
 
@@ -17,14 +17,14 @@
 - Esta é a planilha da aula passada, copiada para o bimestre novo. Saíram duas notas, e falta a terceira.
 - Repare: ela diz Falta nota para todo mundo. Está certa, mas não ajuda em nada. *(tarja: Falta nota — igual para todos)*
 - É o colega que responde: depende.
-- Então criamos três colunas: faltas, quanto precisa tirar e um sinal. *(tarja: Três colunas novas — faltas, quanto precisa e sinal)*
+- Então criamos três colunas novas: as faltas, quanto o aluno precisa tirar e um sinal. *(tarja: Três colunas novas — faltas, quanto precisa e sinal)*
 - As faltas você digita. O resto a planilha calcula.
 
 ### 3. A pergunta certa
 
 - Não pergunte quem está mal. Pergunte quanto falta para cada um chegar ao seis.
 - Para média seis em três notas, o aluno precisa somar dezoito pontos. *(tarja: Conta da meta — 3 notas × 6 = 18)*
-- O A zero um já tem oito e sete, quinze pontos. Só precisa de três.
+- O primeiro da lista já tem oito e sete, quinze pontos. Só precisa de três.
 - Esse já pode ajudar a apagar o quadro.
 
 ### 4. O pedido das fórmulas
@@ -32,26 +32,28 @@
 - No Gemini, eu explico as colunas e a regra. Nota de aluno, nenhuma.
 - O sinal tem uma regra simples: precisa tirar mais do que a melhor nota que já tirou? Ajuda agora. *(tarja: Regra do sinal — compara com a melhor nota)*
 - E cinco faltas ou mais viram um aviso separado, mesmo com nota boa. *(tarja: Aviso de faltas — troque pelo limite que você usa)*
-- Vieram duas fórmulas. Copie, cole na linha dois e puxe até o último aluno. *(tarja: Fórmula do sinal — cole em K2)*
+- Vieram duas fórmulas. A primeira diz quanto falta tirar, e a segunda dá o sinal de cada aluno. *(tarja: Fórmula do sinal — cole em K2)*
+- Copie, cole cada uma na linha dois e puxe as duas até o último aluno.
 - O quadradinho azul continua sendo o melhor estagiário da escola.
 
 ### 5. O que a planilha contou
 
 - Agora, sim. Três alunos com Ajuda agora, um com Ver faltas e dois em dia. *(tarja: Sinal — quem precisa de você primeiro)*
-- O A zero quatro precisa de onze. Não existe onze, então a terceira prova sozinha não resolve. *(tarja: Precisa de 11 — a prova sozinha não resolve)*
+- O quarto da lista precisa de onze. Não existe onze, então a terceira prova sozinha não resolve. *(tarja: Precisa de 11 — a prova sozinha não resolve)*
 - Melhor saber disso agora do que no conselho. Ainda dá tempo de planejar a recuperação.
-- E olhe o A zero três: notas nove e seis, parece tranquilo. Mas são oito faltas. *(tarja: Nota boa, 8 faltas — a média não mostrava)*
+- Agora, repare no terceiro da lista: são oito faltas. E com notas nove e seis, parecia tudo tranquilo. *(tarja: Nota boa, 8 faltas — a média não mostrava)*
 - A média é ótima, mas não faz chamada.
 - A planilha mostra o que aconteceu, não o motivo. O motivo você descobre conversando.
 
 ### 6. Do sinal ao plano
 
-- Volto ao Gemini com o código e a dificuldade de cada um. Quem sabe isso é você, que corrigiu a prova. *(tarja: Código e dificuldade — sem nome, nota ou laudo)*
+- Volto ao Gemini para montar o plano. Aqui vão só o código e a dificuldade de cada um. *(tarja: Código e dificuldade — sem nome, nota ou laudo)*
+- Quem sabe a dificuldade é você, que corrigiu a prova.
 - Peço para juntar quem tem a mesma dificuldade e criar atividades de quinze minutos.
 - Também escrevo: não invente motivos. Dificuldade em fração não é preguiça nem diagnóstico. *(tarja: Não invente motivos — a IA não conhece o aluno)*
-- Pronto: dois grupos, duas atividades para cada um e uma pergunta para saber se funcionou. *(tarja: Plano por grupo — cabe em 15 minutos)*
+- Pronto: um plano para cada grupo, com duas atividades e uma pergunta para saber se funcionou. *(tarja: Plano por grupo — atividades de 15 minutos)*
 - Agora, confira se o plano chega aonde a prova chega.
-- Nos meus testes, quase sempre ele treinou só denominadores iguais. Se a prova cobra diferentes, peça mais uma atividade. *(tarja: Confira o alcance — denominadores iguais ou diferentes?)*
+- Repare: para a soma, ele treinou só denominadores iguais. Se a prova cobra diferentes, peça mais uma atividade.
 - A IA adora parar na parte fácil. Conheço gente assim em dia de faxina.
 
 ### 7. Grátis ou pago?
@@ -102,18 +104,13 @@ As colunas D a H são as da aula 7. Sem a terceira nota, E, G e H mostram “Fal
 
 - **Fórmulas:** 4 respostas completas do Gemini gratuito, todas certas em 14 alunos fictícios, inclusive nota zero, nota faltando, faltas no limite e aluno que já passou. Outras 2 conversas não terminaram no tempo do teste.
 - **Plano:** 4 respostas. Todas juntaram A02 e A06, separaram A04 e não inventaram motivo. Em 3 das 4, o plano treinou só denominadores iguais. Por isso a aula manda conferir se ele chega ao que a prova cobra. Uma quinta conversa não terminou.
-- As contas foram feitas no LibreOffice, com as funções traduzidas. Falta repetir no Planilhas Google.
+- As contas dos testes foram feitas no LibreOffice. Na gravação, as fórmulas do Gemini rodaram no Planilhas Google e deram os valores da tabela acima.
+- O plano gravado também treinou só denominadores iguais na soma de frações, como a fala diz.
 
 ## Grátis ou pago: conferido em 24/12/2026
 
 - **Grátis:** as duas ferramentas fazem a aula inteira.
 - **Pago:** AI Plus, R$ 24,99 por mês, com limite 2x maior que o gratuito ([página de planos](https://gemini.google/br/subscriptions/?hl=pt-BR)). Só vale se o limite travar com frequência.
-
-## A confirmar no ensaio, no Planilhas Google
-
-- As duas fórmulas funcionam coladas direto.
-- As 11 colunas cabem na tela, com letra que dê para ler.
-- O plano que o Gemini der na gravação. A fala sobre denominadores acompanha o que aparecer.
 
 ## Cuidados
 
