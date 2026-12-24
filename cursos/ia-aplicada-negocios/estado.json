@@ -245,11 +245,11 @@
   "fila": [],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "P1",
-    "titulo": "Pesquisa com fontes (Perplexity)",
-    "duracao": "3:20",
+    "id": "P2",
+    "titulo": "Planos, conta e rotina de pesquisa (Perplexity)",
+    "duracao": "3:23",
     "data": "2026-12-24",
-    "arquivo": "Aula_Perplexity_P1_pesquisa_com_fontes_v1.mp4"
+    "arquivo": "Aula_Perplexity_P2_planos_e_rotina_v1.mp4"
   },
   "drive_pendente": [
     "A107",
@@ -345,8 +345,7 @@
     "KIT2 (12/12): escolher preços (Formação, módulo avulso e premium) e condições da proposta institucional; preencher instituição/contato na proposta; publicar a Formação só depois das gravações de tela pendentes (fila_tela).",
     "B2 (Criando sua conta gratuita) no padrão novo: a tela de cadastro exige login, aceite de termos e verificação humana. Jair decide: fazer o cadastro ele mesmo para a gravação, ou manter o vídeo atual. Fora da fila até lá.",
     "GPTs personalizados foram descontinuados pela OpenAI em 11/12/2026 (FAQ help.openai.com, artigo 20001519). O C3 foi refeito sobre instruções e projetos, mas mantém o nome antigo no Drive. Ainda citam GPTs: vídeo C1, trilhas_ferramentas.md (C2, C3), vendas/KIT1_kit_de_vendas.md (linha 42) e vendas/kiwify/M1_estrutura_kiwify.csv (C2, C3). Decidir se ajusto título e materiais de venda.",
-    "Gems do Gemini estão virando 'habilidades' nas contas pessoais desde novembro de 2026 (support.google.com/gemini/answer/18560919). O G2 já ensina habilidades. Ainda citam Gems: trilhas_ferramentas.md (G2) e vendas/kiwify/M1_estrutura_kiwify.csv (G2). Decidir junto com a troca de GPTs. No G5, usar 'habilidade' em vez de Gem.",
-    "Copilot (M1, M2, M3): o perfil do curso não está conectado à Microsoft e sem conta o Copilot só mostra a tela de entrada. Jair precisa entrar com a conta Microsoft no perfil do curso, no Asus; depois devolver M1, M2 e M3 à fila_tela. Os vídeos atuais continuam no lugar."
+    "Gems do Gemini estão virando 'habilidades' nas contas pessoais desde novembro de 2026 (support.google.com/gemini/answer/18560919). O G2 já ensina habilidades. Ainda citam Gems: trilhas_ferramentas.md (G2) e vendas/kiwify/M1_estrutura_kiwify.csv (G2). Decidir junto com a troca de GPTs. No G5, usar 'habilidade' em vez de Gem."
   ],
   "notas_tecnicas": [
     "Gravação real (01/12): sonda feita. Sem login funcionam ChatGPT, Gemini, Grok e Perplexity (gravar como convidado). Claude e Copilot exigem conta. Cadastro do Claude iniciado com jairpimenta.souza+cursoia@gmail.com via controle.js (Asus, comandos em cmd.txt, log em log.txt); o clique em 'Continuar com e-mail' deu timeout e a foto travou — retomar: reiniciar controle.js, usar 'tecla Enter' no campo de e-mail, ler o código no Gmail e digitá-lo. Scripts: gravar.js (roteiro JSON com marcas de tempo), sondar.js, comum.js (cursor visível, 1920x1080).",
@@ -402,7 +401,9 @@
     "A117: juntar no Asus com juntar_videos.ps1 A117 3 6485647 'M*dulo 3*' 'A117 - Webhooks'. A118 (Chamando uma IA por API) movida para fila_tela."
   ],
   "fila_tela": [
-    "P2",
+    "M1",
+    "M2",
+    "M3",
     "X3",
     "I1",
     "I2",
@@ -589,6 +590,8 @@
     "X2 (24/12): primeira aula no padrão Tutor de Tela v1.0. Blocos 121 (Grok sem conta, perfil_vazio; faixa 120+), 103 e 104 (bate-papo privado).",
     "X4 (24/12): blocos 122 (grok.com/plans sem conta), 106 (aviso real de limite) e 103. Preços: Plus R$40,90; Premium R$5,90 por 1 semana, depois R$154,90/mês; Super R$519,90; Ultra R$999,90; Plus anual R$409.",
     "X3 em andamento: bloco 105 gravado e bom; o limite gratuito do Grok acabou em 24/12 ~13h30. Quando renovar, gravar os pedidos dos blocos 106 e 107 com números novos (108 e 109), pois o 106 é usado no X4. Fontes do 105 conferidas; o Grok rotulou como notícia uma retrospectiva do ano (usar para ensinar).",
-    "24/12/2026: P1 regravada em tela real (Perplexity, perfil do curso em navegação anônima, blocos 141-142; ppx.js prepara a tela). Sem conta o Perplexity não serve: o convite de cadastro cobre a resposta. O cartão 'Faça upgrade para o Pro' é ocultado na gravação. Resoluções CFO 196/2019 e 271/2025 conferidas em fontes secundárias (CROs), não no texto oficial."
+    "24/12/2026: P1 regravada em tela real (Perplexity, perfil do curso em navegação anônima, blocos 141-142; ppx.js prepara a tela). Sem conta o Perplexity não serve: o convite de cadastro cobre a resposta. O cartão 'Faça upgrade para o Pro' é ocultado na gravação. Resoluções CFO 196/2019 e 271/2025 conferidas em fontes secundárias (CROs), não no texto oficial.",
+    "24/12/2026: P2 regravada em tela real (blocos 133, 143, 144). Preços na página oficial, cobrança anual, por mês: gratuito US$ 0, Pro US$ 17, Max US$ 167, Enterprise Pro US$ 34 por licença, Enterprise Max US$ 271. Conferir se apostilas e materiais de venda citam os preços antigos.",
+    "24/12/2026: Jair entrou com a conta Microsoft no perfil do curso; Copilot liberado. Gravar só em chat temporário, com cop.js cobrindo histórico e conta (blocos 151-159). Se surgir verificação humana, parar e chamar o Jair."
   ]
 }
