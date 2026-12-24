@@ -1,11 +1,11 @@
 {
  "agente": "tutor-de-tela",
  "versao": "1.0.0",
- "aula": "A prova que entrega o jogo: gabarito comentado com IA",
- "video": "Aula_Gemini_prova_com_gabarito_v2.mp4",
- "sha256": "967711dfbb647704477d471b50c5ed31f3618ae658c282590e75bed99757eb4a",
- "duracao_s": 240.6,
- "data": "2026-12-24T16:05:38",
+ "aula": "Prova com gabarito comentado, e o domingo de volta",
+ "video": "Aula_Gemini_prova_com_gabarito_v1.mp4",
+ "sha256": "5006a270a819e887cfaff12884598e6d215d9658c871413c7edcc1466300c760",
+ "duracao_s": 285.3,
+ "data": "2026-12-24T16:14:37",
  "tecnico": "APROVADO",
  "criterios": [
   {
@@ -33,7 +33,7 @@
    "codigo": "A4",
    "criterio": "volume padrão (−16 ±1 LUFS, pico até −1 dB)",
    "ok": true,
-   "medida": "-16.0 LUFS, pico -1.5 dB",
+   "medida": "-16.0 LUFS, pico -1.4 dB",
    "falhas": []
   },
   {
@@ -54,7 +54,7 @@
    "codigo": "V2",
    "criterio": "ritmo calmo (palavras por minuto)",
    "ok": true,
-   "medida": "122",
+   "medida": "125",
    "falhas": []
   },
   {
@@ -68,7 +68,7 @@
    "codigo": "D1",
    "criterio": "contorno e tarja visíveis no vídeo",
    "ok": true,
-   "medida": "11 destaques, contorno mínimo 100%",
+   "medida": "14 destaques, contorno mínimo 100%",
    "falhas": []
   },
   {
@@ -96,7 +96,7 @@
    "codigo": "D5",
    "criterio": "mínimo de 6 destaques",
    "ok": true,
-   "medida": "11",
+   "medida": "14",
    "falhas": []
   },
   {
@@ -124,14 +124,14 @@
    "codigo": "C4",
    "criterio": "o que foi digitado deu o resultado prometido (prova lida na página)",
    "ok": true,
-   "medida": "9 provas",
+   "medida": "10 provas",
    "falhas": []
   },
   {
    "codigo": "T1",
    "criterio": "humor bem distribuído, sem tomar o lugar do conteúdo",
    "ok": true,
-   "medida": "18% das falas",
+   "medida": "17% das falas",
    "falhas": []
   },
   {
@@ -159,26 +159,29 @@
    "codigo": "V4",
    "criterio": "fala compreensível (transcrição independente)",
    "ok": true,
-   "medida": "99.4%",
+   "medida": "98.7%",
    "falhas": [],
    "diferencas": [
-    " => o",
     "gemini => zemini",
     "newtons => noutons",
-    "newtons => neutons"
+    "newtons => neutons",
+    "a => ",
+    "embaralhe as => em baralhas",
+    "senao => se nao",
+    "plus => plaz"
    ]
   },
   {
    "codigo": "D6",
    "criterio": "tarja sincronizada com a voz ouvida",
    "ok": true,
-   "medida": "11/11 conferidas pelo áudio",
+   "medida": "13/14 conferidas pelo áudio",
    "falhas": []
   }
  ],
  "revisao_visual": {
   "data": "2026-12-24",
-  "nota": "11 tarjas e 3 folhas gerais olhadas; contas das versões A e B refeitas; aviso de login do Gemini aparece na tela, sem cobrir os alvos"
+  "nota": "14 tarjas e 4 folhas gerais olhadas; contas das versões A e B refeitas; aviso de login do Gemini aparece na tela e encobre só a última palavra da coluna de erros"
  },
  "aval_humano": null,
  "situacao": "aguardando aval do Jair"

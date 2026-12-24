@@ -1,9 +1,17 @@
 # IA para Professores — projeto do curso
 
-**Promessa:** o professor automatiza o trabalho repetitivo e sobe o nível das aulas, gastando zero ou pouco.
+**Promessa:** o professor automatiza a rotina (provas, trabalhos, notas, acompanhamento de alunos) e ganha tempo de vida: família, descanso, lazer. Gastando zero ou o mínimo possível.
 **Público:** professores da educação básica, iniciantes em IA. **Autor:** Prof. Jair Pimenta.
 **Formato:** vídeos de 4 a 6 min em tela real, no padrão [Tutor de Tela](../../agentes/tutor-de-tela/PADRAO.md): humor, leveza e um desafio por aula.
-**Regra do curso:** toda tarefa tem primeiro o caminho gratuito. A opção paga só entra se resolver um limite real, sempre a mais barata que serve.
+**Regra do curso:** toda aula mostra os dois modos.
+1. **Modo grátis:** a tarefa inteira feita sem pagar.
+2. **Modo pago econômico:** a assinatura mais barata que resolve, o que ela acrescenta e quando não vale a pena.
+
+**Fecho de toda aula:** o professor marca quanto tempo levou, contando a conferência, e compara com o jeito antigo. O curso não promete número de horas: cada um mede o seu.
+**Proteção do aluno:** nome e laudo nunca vão para a IA, e nota nunca vai junto com o nome. Para notas e acompanhamento, a IA recebe só códigos (A01, A02); a lista com os nomes fica na planilha do professor. O lançamento no sistema da escola é feito e conferido pelo professor.
+
+## Onde fica tudo
+Base do curso no Google Drive, pasta [IA para Professores — Jair Pimenta](https://drive.google.com/drive/folders/1-7V0xHtotRkcrzPyJGFkjazMms2m7_Yt): 00 Gestão, 01 Apostila, 02 Videoaulas, 03 Atividades e Modelos Prontos, 04 Roteiros e Certificados. Toda aula nova entra lá com vídeo, legenda e roteiro. O conector aceita até cerca de 7 MB por arquivo: o vídeo vai em cópia comprimida, 1080p.
 
 ## Vídeo 1 — Grátis e pagas que cabem no bolso (gravado e certificado em 24/12/2026)
 - **Bloco 1, grátis:** Gemini (com plano de aula feito ao vivo), Gemini Notebook, Claude, Canva para Educação.
@@ -23,20 +31,27 @@ Roteiro: `agentes/tutor-de-tela/aulas/ia-professores-01-gratis-e-pagas/roteiro.j
 
 Preço no site pode diferir do preço na loja de aplicativos. A App Store lista os valores sem dizer o período; "por mês" no ChatGPT vem de guias de terceiros. O ChatGPT gratuito para professores vale só nos EUA, segundo as notícias encontradas. **Reconferir na semana da publicação.**
 
-## Próximas aulas (proposta)
-| Nº | Aula | Ferramenta | Sai pronto |
-|---|---|---|---|
-| 2 | Prova com gabarito comentado, sem pegadinha da IA | Gemini | avaliação conferida (gravada em 24/12/2026, aguardando aval) |
-| 3 | O pedido perfeito: quem sou, para quem, o quê, formato | Gemini e ChatGPT | modelo reutilizável |
-| 4 | Sua apostila vira resumo em áudio e mapa mental | Gemini Notebook | material de revisão |
-| 5 | Slides bonitos em 10 minutos | Canva para Educação | apresentação |
-| 6 | Lista em três níveis de dificuldade | ChatGPT | lista diferenciada |
-| 7 | Adaptar atividade para inclusão, sem expor o aluno | Claude | versão adaptada |
-| 8 | Recado para a família em 1 minuto | Gemini | banco de mensagens |
-| 9 | Notas e planilhas sem sofrimento | Gemini e Planilhas | média e gráfico |
-| 10 | Quando a IA erra: caça aos erros com a turma | todas | aula pronta |
-| 11 | Sua rotina automática da semana | todas | checklist semanal |
-| 12 | Vale a pena pagar? Teste de 7 dias | todas | decisão com números |
+## Trilha (proposta)
+| Nº | Aula | Modo grátis | Modo pago econômico | Tempo que devolve |
+|---|---|---|---|---|
+| **Módulo 1** | **Provas e trabalhos** | | | |
+| 2 | Prova com gabarito comentado e versão B (gravada em 24/12/2026, aguardando aval) | Gemini | Google AI Plus | montar prova |
+| 3 | O pedido perfeito: um modelo para o ano inteiro | Gemini | ChatGPT Go | repetir pedidos |
+| 4 | Trabalho com roteiro, etapas e rubrica de correção | ChatGPT | ChatGPT Go | criar e explicar trabalho |
+| 5 | Lista em três níveis e versão adaptada, sem expor aluno | Claude | Claude Pro, só se o limite travar | diferenciar atividade |
+| **Módulo 2** | **Correção, notas e acompanhamento** | | | |
+| 6 | Corrigir mais rápido: prova objetiva que se corrige sozinha | Formulários Google | Google AI Plus | corrigir |
+| 7 | Lançar nota: planilha que calcula média e recuperação | Planilhas Google, com fórmulas pedidas ao Gemini | Google AI Plus | somar e conferir notas |
+| 8 | Acompanhar aluno: quem precisa de ajuda, usando códigos | Planilhas Google e Gemini | Google AI Plus | montar relatório |
+| 9 | Recado para a família e devolutiva em 1 minuto | Gemini | Google AI Plus | escrever mensagens |
+| **Módulo 3** | **Aulas prontas** | | | |
+| 10 | A apostila vira áudio, resumo e mapa mental | Gemini Notebook | Google AI Plus | preparar revisão |
+| 11 | Slides bonitos em poucos minutos | Canva para Educação | Canva Pro | fazer slides |
+| **Módulo 4** | **Tempo de volta** | | | |
+| 12 | A semana no automático: uma hora marcada, tudo pronto | todas | uma assinatura só | planejar a semana |
+| 13 | Vale a pena pagar? Teste de 7 dias com o seu relógio | todas | a que ganhou o teste | decidir sem gastar à toa |
+
+O que cada plano pago acrescenta em Planilhas e Formulários ainda precisa ser conferido na página oficial antes de gravar as aulas 6 a 9.
 
 As aulas com conta logada (Canva, ChatGPT, Gemini Notebook, Claude) precisam ser gravadas no Asus, com o perfil de gravação.
 

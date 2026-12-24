@@ -1,7 +1,7 @@
 {
  "plataforma": "Gemini",
  "tema": "prova_com_gabarito",
- "titulo": "A prova que entrega o jogo: gabarito comentado com IA",
+ "titulo": "Prova com gabarito comentado, e o domingo de volta",
  "url": "https://gemini.google.com/app?hl=pt-BR",
  "rodape": "IA para Professores · aula 2",
  "preparo": [
@@ -15,7 +15,8 @@
   "3": "3. O gabarito comentado",
   "4": "4. Conferir antes de imprimir",
   "5": "5. Versão B em um pedido",
-  "6": "6. Seu desafio"
+  "6": "6. Grátis ou pago?",
+  "7": "7. Seu desafio"
  },
  "cenas": [
   {
@@ -23,14 +24,14 @@
    "papel": "gancho",
    "falas": [
     {
-     "texto": "Fazer prova é fácil. Difícil é inventar a alternativa errada que parece certa."
+     "texto": "Prova para montar no domingo, e a família já no portão, esperando. Conhece essa cena?"
     },
     {
-     "texto": "E o gabarito comentado? Esse a gente promete todo bimestre. Igual à dieta.",
+     "texto": "Eu também: a gente leva a prova para o churrasco, e ela volta sem uma questão.",
      "leve": true
     },
     {
-     "texto": "Hoje a inteligência artificial faz o rascunho, e você dá a palavra final."
+     "texto": "Hoje a inteligência artificial faz o rascunho, você confere, e o domingo volta para casa."
     }
    ]
   },
@@ -220,8 +221,8 @@
    ],
    "falas": [
     {
-     "texto": "Vieram mais duas: uma com forças opostas, e outra que pede primeiro a aceleração.",
-     "conferido": "textos.txt"
+     "texto": "Vieram mais duas: uma com o dobro da força, e outra com um drone subindo.",
+     "conferido": "textos.txt, questões 2 e 3"
     },
     {
      "texto": "Nenhuma pergunta o nome do cachorro do Newton. Já é um avanço.",
@@ -365,7 +366,7 @@
     },
     {
      "texto": "Refiz as três questões, e todas bateram. Faça o mesmo com a sua prova.",
-     "conferido": "10/2=5; (18-6)/4=3; 1,5*12/4=4,5: contas refeitas sobre textos.txt"
+     "conferido": "10/2=5; 2x2=4; 4x2,5=10 e 10+40=50: contas refeitas sobre textos.txt"
     },
     {
      "texto": "Achou erro? Escreva qual foi e peça a correção."
@@ -448,6 +449,14 @@
       "nome": "Versão B conferida",
       "funcao": "12 dividido por 4 dá 3"
      }
+    },
+    {
+     "texto": "Mas olha a pegadinha: mudaram os números, e as letras do gabarito ficaram iguais.",
+     "conferido": "textos.txt: B, C, A nas duas versões",
+     "sem_destaque": "as letras estão na mesma tabela já destacada"
+    },
+    {
+     "texto": "Então peça também: embaralhe as alternativas. Senão, a cola continua valendo."
     }
    ]
   },
@@ -490,6 +499,68 @@
   },
   {
    "bloco": 6,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://gemini.google/br/subscriptions/?hl=pt-BR"
+      },
+      {
+       "esperar": 4
+      },
+      {
+       "js": "scrollTo(0,560)"
+      },
+      {
+       "esperar": 1.2
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "/24,99/.test(document.body.innerText)&&/2x maiores/.test(document.body.innerText)"
+   ],
+   "falas": [
+    {
+     "texto": "E quanto custou tudo isso? Zero.",
+     "conferido": "gemini.google/br/subscriptions: R$ 0 BRL / mês; gravação sem login",
+     "destaque": {
+      "palavra": "Zero",
+      "alvo": "[class*=cardPricingTitle]:has-text('R$ 0')",
+      "simbolo": "resultado",
+      "nome": "Modo grátis",
+      "funcao": "fez a aula inteira"
+     }
+    },
+    {
+     "texto": "Se o limite acabar no meio das suas turmas, o pago mais barato é o Plus.",
+     "destaque": {
+      "palavra": "Plus",
+      "alvo": "[class*=cardPricingTitle]:has-text('24,99')",
+      "simbolo": "resultado",
+      "nome": "Modo pago econômico",
+      "funcao": "R$ 24,99 por mês"
+     }
+    },
+    {
+     "texto": "São vinte e quatro reais e noventa e nove centavos por mês, com o dobro do uso.",
+     "conferido": "mesma página: R$ 24,99 BRL / mês; limites de uso 2x maiores",
+     "destaque": {
+      "palavra": "dobro",
+      "alvo": "text=/limites de uso 2x maiores/",
+      "simbolo": "dica",
+      "nome": "O que muda",
+      "funcao": "o dobro do limite de uso"
+     }
+    },
+    {
+     "texto": "Meu conselho: fique no grátis até ele reclamar. Ele reclama menos que muita turma.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 7,
    "papel": "desafio",
    "acoes": [
     {
@@ -521,7 +592,7 @@
      "conferido": "orientação do desafio"
     },
     {
-     "texto": "Confira tudo e anote quantas você aproveitou sem mexer."
+     "texto": "Marque no relógio quanto tempo levou, contando a conferência, e compare com o de sempre."
     },
     {
      "texto": "E nada de nome ou nota de aluno no pedido, combinado?",
@@ -536,11 +607,14 @@
    ]
   },
   {
-   "bloco": 6,
+   "bloco": 7,
    "papel": "despedida",
    "falas": [
     {
-     "texto": "Na próxima aula, a gente transforma um pedido bom em um modelo para usar o ano inteiro."
+     "texto": "Essa diferença não é para corrigir mais prova. É para a família, o descanso e o que faz bem."
+    },
+    {
+     "texto": "Na próxima aula, um pedido bom vira modelo para o ano inteiro."
     },
     {
      "texto": "Até lá! E que a sua pilha de provas emagreça antes de você.",
