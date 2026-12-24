@@ -110,6 +110,24 @@ Sou professor de [Matemática] do [7º ano]. [Três] alunos precisam de ajuda em
 
 **Confira:** o plano treina o mesmo que a sua prova cobra?
 
+## Aula 9: recado para a família e devolutiva
+
+**Pedido 1, o recado:**
+
+Sou professor de [matéria] do [série]. Escreva um recado para a família de um aluno, para eu enviar pelo aplicativo da escola. Fatos: [o que vai bem] e [o fato, com número e data]. Objetivo: [combinar uma conversa de 10 minutos]. Comece pelo que vai bem, conte o fato sem julgar e termine com o convite. Use até 60 palavras, em linguagem simples. Deixe [NOME] e [DIA E HORA] escritos assim, entre colchetes. Não invente motivos nem fatos.
+
+**Pedido 2, a boa notícia**, na mesma conversa:
+
+Agora escreva o recado de boa notícia, com até 40 palavras. Fato: [o que o aluno conseguiu]. Não compare com outros alunos.
+
+**Confira:** cada frase é verdade? Troque [NOME] só no aplicativo da escola.
+
+**Pedido 3, as devolutivas**, em uma conversa nova:
+
+Sou professor de [matéria] do [série]. Escreva devolutivas para [3] trabalhos sobre [assunto]. A01: [acerto], mas [o que falta]. A02: [acerto], mas [o que falta]. A03: [acerto], mas [o que falta]. Faça uma tabela com código e devolutiva. Cada devolutiva tem um acerto, um ponto a melhorar e um próximo passo que o aluno faça em 10 minutos. Use até 40 palavras em cada uma e fale direto com o aluno. Não dê nota e não invente fatos.
+
+**Confira:** o próximo passo combina com o que o seu trabalho pedia?
+
 ## Quando achar um erro
 
 Na questão [número], [o que está errado]. Corrija a questão e o gabarito.

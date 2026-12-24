@@ -1,6 +1,6 @@
 # Aula 9: Recado para a família e devolutiva, sem susto
 
-**Situação:** gravada em 24/12/2026, aguardando aval. Só Gemini gratuito, sem login. Duração: 3min47s.
+**Situação:** certificada em 24/12/2026, com aval do Jair. Só Gemini gratuito, sem login. Duração: 3min47s.
 
 **Ao final, o professor consegue:** pedir um recado curto e respeitoso para a família, uma boa notícia e devolutivas que o aluno usa, sem dar à IA nome, nota ou laudo.
 
