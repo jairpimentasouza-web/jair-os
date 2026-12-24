@@ -315,7 +315,9 @@
     },
     {
      "arrastar": [
-      "(()=>{const r=[...document.querySelectorAll('.autofill-cover')].map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.x>0).pop();return [r.x-0,r.y-0,r.width+0,r.height+0]})()",
+      {
+       "js": "(()=>{const r=[...document.querySelectorAll('.autofill-cover')].map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.x>0).pop();return [r.x-0,r.y-0,r.width+0,r.height+0]})()"
+      },
       [
        676.8,
        368.5,
@@ -644,7 +646,9 @@
     },
     {
      "arrastar": [
-      "(()=>{const r=[...document.querySelectorAll('.autofill-cover')].map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.x>0).pop();return [r.x-0,r.y-0,r.width+0,r.height+0]})()",
+      {
+       "js": "(()=>{const r=[...document.querySelectorAll('.autofill-cover')].map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.x>0).pop();return [r.x-0,r.y-0,r.width+0,r.height+0]})()"
+      },
       [
        676.8,
        368.5,
@@ -671,7 +675,9 @@
     },
     {
      "arrastar": [
-      "(()=>{const r=[...document.querySelectorAll('.autofill-cover')].map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.x>0).pop();return [r.x-0,r.y-0,r.width+0,r.height+0]})()",
+      {
+       "js": "(()=>{const r=[...document.querySelectorAll('.autofill-cover')].map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.x>0).pop();return [r.x-0,r.y-0,r.width+0,r.height+0]})()"
+      },
       [
        1133.3999999999999,
        368.5,
@@ -700,7 +706,9 @@
      "conferido": "tela",
      "destaque": {
       "palavra": "último",
-      "alvo": "(()=>{const r=[...document.querySelectorAll('.autofill-cover')].map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.x>0).pop();return [r.x-8,r.y-8,r.width+16,r.height+16]})()",
+      "alvo": {
+       "js": "(()=>{const r=[...document.querySelectorAll('.autofill-cover')].map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.x>0).pop();return [r.x-8,r.y-8,r.width+16,r.height+16]})()"
+      },
       "simbolo": "clicar",
       "nome": "Alça",
       "funcao": "puxe para baixo"
