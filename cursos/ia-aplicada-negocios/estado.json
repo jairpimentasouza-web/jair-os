@@ -245,11 +245,11 @@
   "fila": [],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "G5",
-    "titulo": "Primeiros 7 dias com o Gemini (tela real)",
-    "duracao": "2:44",
+    "id": "X1",
+    "titulo": "O que é o Grok",
+    "duracao": "2:30",
     "data": "2026-12-24",
-    "arquivo": "Videos\\CursoIA\\Aula_Gemini_G5_primeiros_7_dias_v1.mp4 (Asus) e Drive, pasta Bônus Assistentes"
+    "arquivo": "Aula_Grok_X1_o_que_e_e_para_que_serve_v1.mp4"
   },
   "drive_pendente": [
     "A107",
@@ -401,7 +401,6 @@
     "A117: juntar no Asus com juntar_videos.ps1 A117 3 6485647 'M*dulo 3*' 'A117 - Webhooks'. A118 (Chamando uma IA por API) movida para fila_tela."
   ],
   "fila_tela": [
-    "X1",
     "X2",
     "X3",
     "X4",
@@ -590,6 +589,7 @@
     "Páginas de ajuda: usar artT(url, nome, [títulos]) do extra.js, que para em cada título e espera; as caixas batem com o print. O aviso de satisfação da Ajuda aparece após ~1 min na mesma sessão: esconder ou gravar em blocos curtos.",
     "Asus, gravacao_claude: conferir.ps1 N1 N2 (erros e trechos pretos), monta.ps1 id (confere rótulos e monta), entregar.ps1 id arquivo dia (troca no Drive guardando a versão antiga). semAviso() no extra.js esconde a pesquisa de satisfação da Ajuda.",
     "G4 mostra preços do Google de 24/12/2026 (Plus R$ 24,99; Pro R$ 96,99; Ultra desde R$ 779,90; Workspace Starter R$ 32,72 em promoção e Standard R$ 81,80 por usuário, contrato anual). Rever se mudarem.",
-    "Trilha do Gemini (G1 a G5) completa em tela real em 24/12/2026. Blocos 81 a 99 = Gemini sem conta."
+    "Trilha do Gemini (G1 a G5) completa em tela real em 24/12/2026. Blocos 81 a 99 = Gemini sem conta.",
+    "X1 (24/12): Grok gravado no perfil do curso, em bate-papo privado com a lateral fechada (grok.js; blocos 101-119 no Asus). O Grok sem conta não responde; x.ai e help.x.com bloqueiam acesso automático (não contornar). Copilot sem conta só mostra a página de entrada."
   ]
 }
