@@ -485,7 +485,7 @@
      ]
     },
     {
-     "js": "(()=>{const ve=e=>e.checkVisibility({visibilityProperty:true})&&e.getBoundingClientRect().height>0,cx=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};const e=[...document.querySelectorAll(\"[role=listitem] input[value=\\\"60%\\\"],input[value=\\\"R$ 64,00\\\"]\")].filter(ve).pop();e.scrollIntoView({block:'center',behavior:'smooth'})})()"
+     "js": "(()=>{const ve=e=>e.checkVisibility({visibilityProperty:true})&&e.getBoundingClientRect().height>0,cx=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};const e=[...document.querySelectorAll('div,span')].filter(e=>ve(e)&&!e.children.length&&e.innerText.trim()===\"Uma camiseta que custava R$ 80,00 recebeu um desconto de 20%. Qual é o novo preço?\").pop();e.scrollIntoView({block:'center',behavior:'smooth'})})()"
     },
     {
      "esperar": 1.5
