@@ -245,11 +245,11 @@
   "fila": [],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "X2",
-    "titulo": "Criando a conta e navegando no Grok",
-    "duracao": "3:15",
+    "id": "X4",
+    "titulo": "Planos do Grok",
+    "duracao": "3:24",
     "data": "2026-12-24",
-    "arquivo": "Aula_Grok_X2_conta_e_navegacao_v1.mp4"
+    "arquivo": "Aula_Grok_X4_planos_e_cancelamento_v1.mp4"
   },
   "drive_pendente": [
     "A107",
@@ -401,13 +401,12 @@
     "A117: juntar no Asus com juntar_videos.ps1 A117 3 6485647 'M*dulo 3*' 'A117 - Webhooks'. A118 (Chamando uma IA por API) movida para fila_tela."
   ],
   "fila_tela": [
-    "X3",
-    "X4",
     "M1",
     "M2",
     "M3",
     "P1",
     "P2",
+    "X3",
     "I1",
     "I2",
     "I3",
@@ -590,6 +589,8 @@
     "G4 mostra preços do Google de 24/12/2026 (Plus R$ 24,99; Pro R$ 96,99; Ultra desde R$ 779,90; Workspace Starter R$ 32,72 em promoção e Standard R$ 81,80 por usuário, contrato anual). Rever se mudarem.",
     "Trilha do Gemini (G1 a G5) completa em tela real em 24/12/2026. Blocos 81 a 99 = Gemini sem conta.",
     "X1 (24/12): Grok gravado no perfil do curso, em bate-papo privado com a lateral fechada (grok.js; blocos 101-119 no Asus). O Grok sem conta não responde; x.ai e help.x.com bloqueiam acesso automático (não contornar). Copilot sem conta só mostra a página de entrada.",
-    "X2 (24/12): primeira aula no padrão Tutor de Tela v1.0. Blocos 121 (Grok sem conta, perfil_vazio; faixa 120+), 103 e 104 (bate-papo privado)."
+    "X2 (24/12): primeira aula no padrão Tutor de Tela v1.0. Blocos 121 (Grok sem conta, perfil_vazio; faixa 120+), 103 e 104 (bate-papo privado).",
+    "X4 (24/12): blocos 122 (grok.com/plans sem conta), 106 (aviso real de limite) e 103. Preços: Plus R$40,90; Premium R$5,90 por 1 semana, depois R$154,90/mês; Super R$519,90; Ultra R$999,90; Plus anual R$409.",
+    "X3 em andamento: bloco 105 gravado e bom; o limite gratuito do Grok acabou em 24/12 ~13h30. Quando renovar, gravar os pedidos dos blocos 106 e 107 com números novos (108 e 109), pois o 106 é usado no X4. Fontes do 105 conferidas; o Grok rotulou como notícia uma retrospectiva do ano (usar para ensinar)."
   ]
 }
