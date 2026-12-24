@@ -1,10 +1,10 @@
-// Grava a tela real de um site seguindo o roteiro. Uso: node gravar.js aulas/<aula>/roteiro.json <saida> [--perfil PASTA] [--visivel] [--canal chrome]
+// Grava a tela real de um site seguindo o roteiro. Uso: node gravar.js aulas/<aula>/roteiro.json <saida> [--perfil PASTA | --conectar http://127.0.0.1:9333] [--visivel] [--canal chrome]
 // Saída: sessao.mp4 (só a página, 1920x750) + gravacao.json (tempos, caixas dos alvos lidas da página, varredura de dados pessoais).
 const fs = require('fs'), os = require('os'), path = require('path'), { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
 const P = JSON.parse(fs.readFileSync(path.join(__dirname, 'padrao.json'), 'utf8')), CAP = P.captura;
 const [, , arqRoteiro, saida, ...resto] = process.argv;
-if (!saida) { console.error('uso: node gravar.js roteiro.json pasta_saida [--perfil PASTA] [--visivel] [--canal chrome]'); process.exit(2); }
+if (!saida) { console.error('uso: node gravar.js roteiro.json pasta_saida [--perfil PASTA | --conectar http://127.0.0.1:9333] [--visivel] [--canal chrome]'); process.exit(2); }
 const opc = n => { const i = resto.indexOf(n); return i < 0 ? null : resto[i + 1]; };
 const R = JSON.parse(fs.readFileSync(arqRoteiro, 'utf8'));
 const dorme = s => new Promise(r => setTimeout(r, s * 1000)), agora = () => Date.now() / 1000;
@@ -59,10 +59,12 @@ function varre({ termos, mascaras, permitidos }) { // dados pessoais visíveis; 
   const ctxOpc = { viewport: { width: CAP.largura_css, height: CAP.altura_css }, deviceScaleFactor: CAP.escala, locale: 'pt-BR', timezoneId: 'America/Sao_Paulo' };
   const lanca = { headless: !resto.includes('--visivel'), args: [`--force-device-scale-factor=${CAP.escala}`, '--hide-scrollbars'], ...(opc('--canal') ? { channel: opc('--canal') } : {}) };
   let nav, ctx;
-  if (opc('--perfil')) ctx = await chromium.launchPersistentContext(opc('--perfil'), { ...lanca, ...ctxOpc });
+  if (opc('--conectar')) { nav = await chromium.connectOverCDP(opc('--conectar'), { timeout: 60000 }); ctx = nav.contexts()[0]; } // Chrome comum já aberto e logado: no Mac, reabrir o perfil pelo Playwright apaga o login
+  else if (opc('--perfil')) ctx = await chromium.launchPersistentContext(opc('--perfil'), { ...lanca, ...ctxOpc });
   else { nav = await chromium.launch(lanca); ctx = await nav.newContext(ctxOpc); }
   await ctx.addInitScript(naPagina, { mascaras: R.mascaras });
-  const p = ctx.pages()[0] || await ctx.newPage(); p.setDefaultTimeout(20000);
+  const p = opc('--conectar') ? await ctx.newPage() : ctx.pages()[0] || await ctx.newPage(); p.setDefaultTimeout(20000);
+  if (opc('--conectar')) { await p.setViewportSize(ctxOpc.viewport); await (await ctx.newCDPSession(p)).send('Emulation.setDeviceMetricsOverride', { ...ctxOpc.viewport, deviceScaleFactor: CAP.escala, mobile: false }); }
   let pos = [CAP.largura_css / 2, CAP.altura_css / 2], cortes = [];
   const poe = (c = false) => p.evaluate(([x, y, c]) => window.__ttCursor?.(x, y, c), [...pos, c]).catch(() => {});
   async function vai(x, y) {
@@ -114,7 +116,7 @@ function varre({ termos, mascaras, permitidos }) { // dados pessoais visíveis; 
     const fim = agora(); await dorme(0.25);
     cenas.push({ ini, fim, cortes, destaques, provas }); for (const x of provas) if (!x.ok) console.log('  PROVA FALHOU:', x.prova); console.log(`cena ${i} ${(fim - ini).toFixed(1)}s ${destaques.length} destaque(s)`);
   }
-  await cdp.send('Page.stopScreencast'); const ult = agora(), url = p.url(); await ctx.close(); await nav?.close();
+  await cdp.send('Page.stopScreencast'); const ult = agora(), url = p.url(); if (opc('--conectar')) await p.close(); else await ctx.close(); await nav?.close();
   const t0 = fr[0][1], dur = i => Math.max(0.001, (i + 1 < fr.length ? fr[i + 1][1] : Math.max(ult, fr[i][1] + 0.1)) - fr[i][1]);
   fs.writeFileSync(path.join(quadros, 'lista.txt'), 'ffconcat version 1.0\n' + fr.map(([n], i) => `file ${n}\nduration ${dur(i).toFixed(4)}\n`).join('') + `file ${fr[fr.length - 1][0]}\n`);
   execFileSync(process.env.FFMPEG || 'ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-i', path.join(quadros, 'lista.txt'), '-vf', `fps=${P.video.fps},scale=1920:${P.video.tela_h}:flags=lanczos,format=yuv420p`, '-c:v', 'libx264', '-crf', '12', '-preset', 'veryfast', '-g', '15', path.join(saida, 'sessao.mp4')]);
