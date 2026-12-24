@@ -1,0 +1,489 @@
+{
+ "plataforma": "Gemini",
+ "tema": "lista_em_tres_niveis",
+ "titulo": "Lista em três níveis, sem expor o aluno",
+ "url": "https://gemini.google.com/app?hl=pt-BR",
+ "rodape": "IA para Professores · aula 5",
+ "preparo": [
+  {
+   "esperar": 5
+  }
+ ],
+ "blocos": {
+  "1": "1. Uma turma, três ritmos",
+  "2": "2. Confira as respostas",
+  "3": "3. A folha sem rótulo",
+  "4": "4. A versão mais clara",
+  "5": "5. Grátis ou pago?",
+  "6": "6. Seu desafio"
+ },
+ "cenas": [
+  {
+   "bloco": 1,
+   "papel": "gancho",
+   "falas": [
+    {
+     "texto": "Na mesma turma, um aluno termina em cinco minutos, outro ainda está copiando o cabeçalho.",
+     "conferido": "cena de exemplo, não é dado"
+    },
+    {
+     "texto": "E o que terminou já está ensinando a carteira a virar bateria.",
+     "leve": true
+    },
+    {
+     "texto": "Hoje você cria uma lista em três níveis de uma vez só. Sem passar a noite nisso, e sem expor ninguém.",
+     "conferido": "texto do pedido na tela ou contagem do próprio roteiro"
+    }
+   ]
+  },
+  {
+   "bloco": 1,
+   "acoes": [
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "digitar": "Sou professor de Matemática. Crie uma lista sobre equação do 1º grau para o 7º ano, em uma tabela com nível, exercício e resposta. "
+    }
+   ],
+   "acao_na_fala": 1,
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"nível, exercício e resposta\")"
+   ],
+   "falas": [
+    {
+     "texto": "Continuo no Gemini gratuito, com as cinco peças de sempre.",
+     "conferido": "texto do pedido na tela ou contagem do próprio roteiro"
+    },
+    {
+     "texto": "Matemática, sétimo ano, equação do primeiro grau.",
+     "conferido": "pedido na tela: 7º ano, 1º grau"
+    },
+    {
+     "texto": "E o formato: uma tabela com nível, exercício e resposta."
+    }
+   ]
+  },
+  {
+   "bloco": 1,
+   "acoes": [
+    {
+     "digitar": "São 3 níveis, básico, médio e desafio, com 2 exercícios em cada um. Escreva tudo em texto, para eu imprimir."
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"3 níveis\")"
+   ],
+   "falas": [
+    {
+     "texto": "São três níveis: básico, médio e desafio, com dois exercícios em cada um.",
+     "conferido": "texto do pedido na tela ou contagem do próprio roteiro"
+    },
+    {
+     "texto": "E peço tudo em texto, para imprimir. Senão, às vezes ele inventa um joguinho de clicar."
+    },
+    {
+     "texto": "Joguinho é ótimo. Mas ninguém consegue clicar em papel.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 2,
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar_por": "table"
+    },
+    {
+     "esperar_parar": 90
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "js": "(()=>{const a=document.querySelectorAll('table')[0];let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-70})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelectorAll('table').length===1",
+    "document.querySelectorAll('table')[0].rows.length===7",
+    "/desafio/i.test(document.querySelectorAll('table')[0].innerText)"
+   ],
+   "falas": [
+    {
+     "texto": "Enviei, e a lista chegou com os níveis separados.",
+     "destaque": {
+      "palavra": "níveis",
+      "alvo": {
+       "js": "(()=>{const u=L=>{const r=L.map(e=>e.getBoundingClientRect()),x=Math.min(...r.map(a=>a.left)),y=Math.max(50,Math.min(...r.map(a=>a.top))),X=Math.max(...r.map(a=>a.right)),Y=Math.min(368,Math.max(...r.map(a=>a.bottom)));if(Y-y<14)throw new Error('alvo fora da tela');return [x,y,X-x,Y-y]};return u([...document.querySelectorAll('table')[0].rows].map(r=>r.cells[0]))})()"
+      },
+      "simbolo": "tabela",
+      "nome": "Três níveis",
+      "funcao": "básico, médio e desafio"
+     }
+    },
+    {
+     "texto": "Antes de imprimir, confira a coluna da resposta.",
+     "destaque": {
+      "palavra": "resposta",
+      "alvo": {
+       "js": "(()=>{const u=L=>{const r=L.map(e=>e.getBoundingClientRect()),x=Math.min(...r.map(a=>a.left)),y=Math.max(50,Math.min(...r.map(a=>a.top))),X=Math.max(...r.map(a=>a.right)),Y=Math.min(368,Math.max(...r.map(a=>a.bottom)));if(Y-y<14)throw new Error('alvo fora da tela');return [x,y,X-x,Y-y]};return u([...document.querySelectorAll('table')[0].rows].map(r=>r.cells[2]))})()"
+      },
+      "simbolo": "atencao",
+      "nome": "Respostas",
+      "funcao": "refaça antes de imprimir"
+     }
+    },
+    {
+     "texto": "Em equação é rápido: coloque a resposta no lugar do xis. Os dois lados ficaram iguais? Está certa.",
+     "conferido": "texto do pedido na tela ou contagem do próprio roteiro"
+    }
+   ]
+  },
+  {
+   "bloco": 2,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "js": "(()=>{const a=document.querySelectorAll('table')[0];let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;const v=a.getBoundingClientRect();if(e)e.scrollTop+=v.bottom-345})()"
+      },
+      {
+       "esperar": 1.2
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "(()=>{const r=document.querySelectorAll('table')[0].rows,b=r[r.length-1].getBoundingClientRect();return b.bottom<370&&b.bottom>100})()"
+   ],
+   "falas": [
+    {
+     "texto": "Fiz isso até o desafio: as seis respostas estão certas.",
+     "conferido": "as 6 equações da tela foram refeitas à mão na revisão"
+    },
+    {
+     "texto": "E pergunte também: o desafio desafia mesmo, ou é só um básico de gravata?",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 3,
+   "acoes": [
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "digitar": "Agora faça a folha do aluno, sem as respostas. Troque os nomes dos níveis por Lista Sol, Lista Lua e Lista Estrela."
+    }
+   ],
+   "acao_na_fala": 1,
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"Lista Estrela\")"
+   ],
+   "falas": [
+    {
+     "texto": "Agora, o cuidado que muda tudo. Aluno nenhum quer receber uma folha escrito básico."
+    },
+    {
+     "texto": "Então peço a folha sem respostas, com nomes neutros: Lista Sol, Lista Lua e Lista Estrela."
+    },
+    {
+     "texto": "Só você sabe qual é qual. E o aluno pode mudar de lista a qualquer momento."
+    }
+   ]
+  },
+  {
+   "bloco": 3,
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar_por": "table >> nth=1"
+    },
+    {
+     "esperar_parar": 90
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "js": "(()=>{const a=document.querySelectorAll('table')[1];let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-70})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "['Sol','Lua','Estrela'].every(x=>document.querySelectorAll('table')[1].innerText.includes('Lista '+x))",
+    "!/básico|médio|desafio/i.test(document.querySelectorAll('table')[1].innerText)",
+    "![...document.querySelectorAll('table')[1].querySelectorAll('td')].some(c=>/^x=-?\\d+$/.test(c.innerText.replace(/\\s/g,'')))"
+   ],
+   "falas": [
+    {
+     "texto": "Pronto. A folha saiu sem gabarito e sem rótulo.",
+     "destaque": {
+      "palavra": "folha",
+      "alvo": {
+       "js": "(()=>{const u=L=>{const r=L.map(e=>e.getBoundingClientRect()),x=Math.min(...r.map(a=>a.left)),y=Math.max(50,Math.min(...r.map(a=>a.top))),X=Math.max(...r.map(a=>a.right)),Y=Math.min(368,Math.max(...r.map(a=>a.bottom)));if(Y-y<14)throw new Error('alvo fora da tela');return [x,y,X-x,Y-y]};return u([document.querySelectorAll('table')[1]])})()"
+      },
+      "simbolo": "privado",
+      "nome": "Folha sem rótulo",
+      "funcao": "nomes neutros, sem respostas"
+     }
+    },
+    {
+     "texto": "Confira de novo se nenhuma resposta escapou."
+    },
+    {
+     "texto": "Porque, se escapar, a turma inteira vira gênio em trinta segundos.",
+     "leve": true,
+     "conferido": "piada; não é dado"
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "acoes": [
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "digitar": "Reescreva a Lista Sol com frases curtas, uma instrução por vez, um exemplo resolvido no começo e espaço para a conta. Mantenha o nome Lista Sol e não escreva que é uma versão adaptada."
+    }
+   ],
+   "acao_na_fala": 1,
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"uma instrução por vez\")"
+   ],
+   "falas": [
+    {
+     "texto": "E quem precisa de um enunciado mais claro? Dá para adaptar também."
+    },
+    {
+     "texto": "Repare: eu descrevo a folha, e nunca o aluno. Nada de nome, nada de laudo."
+    },
+    {
+     "texto": "Peço frases curtas, uma instrução por vez, um exemplo resolvido e espaço para a conta."
+    },
+    {
+     "texto": "E que não escreva, na folha, que ela é adaptada."
+    },
+    {
+     "texto": "O conteúdo é o mesmo. Só sai aquele enunciado que parece contrato de aluguel.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar_por": "message-content >> nth=2"
+    },
+    {
+     "esperar_parar": 90
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "js": "(()=>{const a=[...[...document.querySelectorAll('message-content')].pop().querySelectorAll('p,h1,h2,h3,h4,li')].filter(e=>e.getBoundingClientRect().height).find(e=>/^\\s*exemplo/i.test(e.innerText));let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-90})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "[...document.querySelectorAll('message-content')].pop().innerText.length>200",
+    "/lista sol/i.test([...document.querySelectorAll('message-content')].pop().innerText)&&!/adaptad/i.test([...document.querySelectorAll('message-content')].pop().innerText)",
+    "!![...[...document.querySelectorAll('message-content')].pop().querySelectorAll('p,h1,h2,h3,h4,li')].filter(e=>e.getBoundingClientRect().height).find(e=>/^\\s*exemplo/i.test(e.innerText))&&!![...[...document.querySelectorAll('message-content')].pop().querySelectorAll('p,h1,h2,h3,h4,li')].filter(e=>e.getBoundingClientRect().height).find(e=>/^\\s*exerc/i.test(e.innerText))"
+   ],
+   "falas": [
+    {
+     "texto": "Olhe como ficou: primeiro vem o exemplo resolvido, passo a passo.",
+     "destaque": {
+      "palavra": "exemplo",
+      "alvo": {
+       "js": "(()=>{const a=[...[...document.querySelectorAll('message-content')].pop().querySelectorAll('p,h1,h2,h3,h4,li')].filter(e=>e.getBoundingClientRect().height).find(e=>/^\\s*exemplo/i.test(e.innerText)).getBoundingClientRect(),b=[...[...document.querySelectorAll('message-content')].pop().querySelectorAll('p,h1,h2,h3,h4,li')].filter(e=>e.getBoundingClientRect().height).find(e=>/^\\s*exerc/i.test(e.innerText)).getBoundingClientRect(),y=a.top-4,Y=Math.min(b.top-6,470);if(y<45||Y-y<60)throw new Error('exemplo fora da tela');return [a.left-8,y,Math.min(a.width,720)+16,Y-y]})()"
+      },
+      "simbolo": "dica",
+      "nome": "Exemplo resolvido",
+      "funcao": "o aluno vê antes de fazer"
+     }
+    },
+    {
+     "texto": "O aluno enxerga o caminho antes de começar."
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "js": "(()=>{const a=[...[...document.querySelectorAll('message-content')].pop().querySelectorAll('p,h1,h2,h3,h4,li')].filter(e=>e.getBoundingClientRect().height).find(e=>/^\\s*exerc/i.test(e.innerText));let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-80})()"
+      },
+      {
+       "esperar": 1.2
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "(()=>{const r=[...[...document.querySelectorAll('message-content')].pop().querySelectorAll('p,h1,h2,h3,h4,li')].filter(e=>e.getBoundingClientRect().height).find(e=>/^\\s*exerc/i.test(e.innerText)).getBoundingClientRect();return r.top>50&&r.top<330})()"
+   ],
+   "falas": [
+    {
+     "texto": "Só depois vêm os exercícios, com espaço para a conta. Isso ajuda a turma toda."
+    },
+    {
+     "texto": "Se o aluno tem um plano individual, siga o plano e a equipe da escola. A máquina só arruma o texto."
+    }
+   ]
+  },
+  {
+   "bloco": 5,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://claude.com/pricing"
+      },
+      {
+       "esperar": 4
+      },
+      {
+       "js": "scrollTo(0,330)"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "/\\$17/.test(document.body.innerText.replace(/\\s/g,''))"
+   ],
+   "falas": [
+    {
+     "texto": "Fiz tudo no gratuito. Estes pedidos são só texto, e você pode levar também para o Claude gratuito."
+    },
+    {
+     "texto": "Se o limite dele travar, o Claude Pro custa vinte dólares por mês, ou dezessete no plano anual.",
+     "conferido": "claude.com/pricing: $17 anual, $20 mensal (lido na página)",
+     "destaque": {
+      "palavra": "dólares",
+      "alvo": {
+       "js": "(()=>{const e=[...document.querySelectorAll('*')].filter(e=>e.textContent.replace(/\\s/g,'')==='$17'&&e.getBoundingClientRect().height>5).pop().getBoundingClientRect();return [e.x-6,e.y-88,276,e.height+140]})()"
+      },
+      "simbolo": "resultado",
+      "nome": "Claude Pro",
+      "funcao": "US$ 20 no mensal, 17 no anual"
+     }
+    },
+    {
+     "texto": "É em dólar, e sem os impostos. Para esta tarefa, o gratuito resolveu."
+    },
+    {
+     "texto": "Guarde os dólares para o café. Professor funciona a café, não a assinatura.",
+     "leve": true,
+     "sem_destaque": "piada; o preço já foi destacado na fala anterior"
+    }
+   ]
+  },
+  {
+   "bloco": 6,
+   "papel": "desafio",
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://gemini.google.com/app?hl=pt-BR"
+      },
+      {
+       "esperar": 5
+      }
+     ]
+    },
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "digitar": "Sou professor de [matéria]. Crie uma lista sobre [assunto] para o [série], em uma tabela com nível, exercício e resposta. São 3 níveis, com 2 exercícios em cada um."
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"[assunto]\")"
+   ],
+   "falas": [
+    {
+     "texto": "Seu desafio: escolha um assunto em que a sua turma se divide, e monte a lista em três níveis.",
+     "conferido": "texto do pedido na tela ou contagem do próprio roteiro"
+    },
+    {
+     "texto": "Use este modelo, confira as respostas e dê nomes neutros às folhas.",
+     "destaque": {
+      "palavra": "modelo",
+      "alvo": "[contenteditable=true]",
+      "simbolo": "dica",
+      "nome": "Modelo da lista",
+      "funcao": "troque só os colchetes"
+     }
+    },
+    {
+     "texto": "Depois, marque quanto tempo você ganhou, e gaste com alguém de quem você gosta."
+    }
+   ]
+  },
+  {
+   "bloco": 6,
+   "papel": "despedida",
+   "falas": [
+    {
+     "texto": "Fechamos o módulo de provas e trabalhos. Na próxima aula, a prova que se corrige sozinha."
+    },
+    {
+     "texto": "Até lá! E avise a caneta vermelha: ela vai tirar férias.",
+     "leve": true
+    }
+   ]
+  }
+ ]
+}
