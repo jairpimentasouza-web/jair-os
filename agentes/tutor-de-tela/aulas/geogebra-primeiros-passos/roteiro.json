@@ -1,0 +1,441 @@
+{
+ "plataforma": "GeoGebra",
+ "tema": "primeiros_passos",
+ "titulo": "GeoGebra: a parábola sem susto",
+ "url": "https://www.geogebra.org/graphing?lang=pt_BR",
+ "preparo": [
+  {
+   "esperar_por": ".algebraView"
+  },
+  {
+   "esperar": 3
+  },
+  {
+   "clicar": ".closeTabbedKeyboardButton"
+  },
+  {
+   "esperar": 0.8
+  }
+ ],
+ "mascaras": [],
+ "blocos": {
+  "1": "1. Conhecendo a tela",
+  "2": "2. A primeira parábola",
+  "3": "3. Raízes e vértice",
+  "4": "4. Guardar e praticar"
+ },
+ "cenas": [
+  {
+   "bloco": 1,
+   "papel": "gancho",
+   "falas": [
+    {
+     "texto": "Oi! Hoje a parábola vai parar de assustar você.",
+     "leve": true
+    },
+    {
+     "texto": "Em três minutinhos, o GeoGebra desenha tudo, de graça e sem cadastro.",
+     "conferido": "duração do vídeo medida pelo certificador; uso sem login visto na gravação"
+    },
+    {
+     "texto": "Ele não cansa, não reclama e nunca esquece a régua em casa.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 1,
+   "falas": [
+    {
+     "texto": "Primeiro, um passeio pela tela."
+    },
+    {
+     "texto": "Aqui na Álgebra é onde você escreve a conta.",
+     "destaque": {
+      "palavra": "Álgebra",
+      "alvo": "button.tabButton:has-text(\"Álgebra\")",
+      "simbolo": "calculo",
+      "nome": "Álgebra",
+      "funcao": "é onde você escreve a função"
+     }
+    },
+    {
+     "texto": "As Ferramentas servem para desenhar com o mouse, tipo ponto e reta.",
+     "destaque": {
+      "palavra": "Ferramentas",
+      "alvo": "button.tabButton:has-text(\"Ferramentas\")",
+      "simbolo": "ferramentas",
+      "nome": "Ferramentas",
+      "funcao": "desenha pontos, retas e formas"
+     }
+    },
+    {
+     "texto": "E a Tabela mostra os valores, para quem adora uma lista organizada.",
+     "leve": true,
+     "destaque": {
+      "palavra": "Tabela",
+      "alvo": "button.tabButton:has-text(\"Tabela\")",
+      "simbolo": "tabela",
+      "nome": "Tabela",
+      "funcao": "mostra os valores da função"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 1,
+   "falas": [
+    {
+     "texto": "Do lado direito moram as lupas. Esta aproxima o gráfico.",
+     "destaque": {
+      "palavra": "aproxima",
+      "alvo": "button[aria-label=Ampliar]",
+      "simbolo": "ampliar",
+      "nome": "Ampliar",
+      "funcao": "chega mais perto do gráfico"
+     }
+    },
+    {
+     "texto": "E esta outra afasta, para você ver mais espaço.",
+     "destaque": {
+      "palavra": "outra",
+      "alvo": "button[aria-label=Reduzir]",
+      "simbolo": "reduzir",
+      "nome": "Reduzir",
+      "funcao": "afasta e mostra mais espaço"
+     }
+    },
+    {
+     "texto": "E este botão é o de tela cheia: some tudo e sobra só o gráfico.",
+     "destaque": {
+      "palavra": "botão",
+      "alvo": "button[aria-label^='Botão de tela cheia']",
+      "simbolo": "enquadrar",
+      "nome": "Tela cheia",
+      "funcao": "deixa só o gráfico na tela"
+     }
+    },
+    {
+     "texto": "Queria um desses para as reuniões de segunda-feira.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 2,
+   "acoes": [
+    {
+     "clicar": [
+      140,
+      82,
+      180,
+      40
+     ]
+    },
+    {
+     "digitar": "f(x)=x^2"
+    },
+    {
+     "tecla": "ArrowRight"
+    },
+    {
+     "digitar": "-4x+3"
+    },
+    {
+     "esperar": 0.4
+    },
+    {
+     "tecla": "Enter"
+    },
+    {
+     "mover": [
+      330,
+      420,
+      20,
+      20
+     ]
+    }
+   ],
+   "falas": [
+    {
+     "texto": "Bora colocar a mão na massa!"
+    },
+    {
+     "texto": "Eu clico no campo de entrada e escrevo a função: xis ao quadrado, menos quatro xis, mais três.",
+     "sem_destaque": "a digitação aparece ao vivo; a tarja vem na frase seguinte",
+     "conferido": "f(x)=x²−4x+3 lida no GeoGebra"
+    },
+    {
+     "texto": "Repare: a função aparece aqui, bonitinha, do jeito que a gente escreve no caderno.",
+     "destaque": {
+      "palavra": "aqui",
+      "alvo": ".algebraView .avItem >> nth=0",
+      "simbolo": "digitar",
+      "nome": "Sua função",
+      "funcao": "escrita como no caderno"
+     }
+    }
+   ],
+   "verificar": [
+    "ggbApplet.getValueString('f')==='f(x) = x² - 4x + 3'"
+   ],
+   "acao_na_fala": 1
+  },
+  {
+   "bloco": 2,
+   "falas": [
+    {
+     "texto": "E olha ela aí: a famosa parábola.",
+     "destaque": {
+      "palavra": "parábola",
+      "alvo": {
+       "js": "[934,66,254,330]"
+      },
+      "simbolo": "grafico",
+      "nome": "Parábola",
+      "funcao": "o gráfico da função do segundo grau"
+     }
+    },
+    {
+     "texto": "Parece um sorriso. Coincidência? Eu acho que ela gostou de você.",
+     "leve": true
+    },
+    {
+     "texto": "Ela abre para cima porque o número que acompanha o xis ao quadrado é positivo."
+    },
+    {
+     "texto": "Se fosse negativo, o sorriso virava carinha triste.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 3,
+   "acoes": [
+    {
+     "clicar": [
+      140,
+      131,
+      180,
+      30
+     ]
+    },
+    {
+     "digitar": "Raiz(f)"
+    },
+    {
+     "esperar": 0.5
+    },
+    {
+     "tecla": "Enter"
+    },
+    {
+     "mover": [
+      330,
+      470,
+      20,
+      20
+     ]
+    }
+   ],
+   "falas": [
+    {
+     "texto": "Agora, a pergunta que cai na prova: onde ela corta o eixo xis?"
+    },
+    {
+     "texto": "Esses pontos são as raízes. E não, não precisa de pá para achar.",
+     "leve": true
+    },
+    {
+     "texto": "Eu escrevo Raiz, abro parênteses, efe, e aperto Enter."
+    },
+    {
+     "texto": "Prontinho! O ponto A está em xis igual a um.",
+     "conferido": "GeoGebra: A=(1,0); 1−4+3=0",
+     "destaque": {
+      "palavra": "A",
+      "alvo": {
+       "js": "(()=>{const v=JSON.parse(ggbApplet.getViewProperties(1)),x=v.left+(1-v.xMin)/v.invXscale,y=v.top+v.height-(0-v.yMin)/v.invYscale;return [x-16,y-16,32,32]})()"
+      },
+      "simbolo": "ponto",
+      "nome": "Raiz A",
+      "funcao": "corta o eixo em x = 1"
+     }
+    },
+    {
+     "texto": "E o ponto B está em xis igual a três.",
+     "conferido": "GeoGebra: B=(3,0); 9−12+3=0",
+     "destaque": {
+      "palavra": "B",
+      "alvo": {
+       "js": "(()=>{const v=JSON.parse(ggbApplet.getViewProperties(1)),x=v.left+(3-v.xMin)/v.invXscale,y=v.top+v.height-(0-v.yMin)/v.invYscale;return [x-16,y-16,32,32]})()"
+      },
+      "simbolo": "ponto",
+      "nome": "Raiz B",
+      "funcao": "corta o eixo em x = 3"
+     }
+    }
+   ],
+   "verificar": [
+    "ggbApplet.getValueString('A')==='A = (1, 0)'",
+    "ggbApplet.getValueString('B')==='B = (3, 0)'"
+   ],
+   "acao_na_fala": 2
+  },
+  {
+   "bloco": 3,
+   "falas": [
+    {
+     "texto": "Quer conferir se o computador não está inventando moda?",
+     "leve": true
+    },
+    {
+     "texto": "Troque o xis por um: um, menos quatro, mais três. Dá zero!",
+     "conferido": "1−4+3=0"
+    },
+    {
+     "texto": "Conferiu, confiou. Essa é a regra de ouro."
+    }
+   ]
+  },
+  {
+   "bloco": 3,
+   "acoes": [
+    {
+     "digitar": "Extremo(f)"
+    },
+    {
+     "esperar": 0.5
+    },
+    {
+     "tecla": "Enter"
+    },
+    {
+     "mover": [
+      330,
+      500,
+      20,
+      20
+     ]
+    }
+   ],
+   "falas": [
+    {
+     "texto": "Falta o fundo do poço da parábola, que tem nome chique: vértice.",
+     "leve": true
+    },
+    {
+     "texto": "Escrevo Extremo, de novo com o efe entre parênteses, e Enter."
+    },
+    {
+     "texto": "O vértice é este ponto: xis igual a dois, ípsilon igual a menos um.",
+     "conferido": "GeoGebra: C=(2,−1); 4−8+3=−1",
+     "destaque": {
+      "palavra": "ponto",
+      "alvo": {
+       "js": "(()=>{const v=JSON.parse(ggbApplet.getViewProperties(1)),x=v.left+(2-v.xMin)/v.invXscale,y=v.top+v.height-(-1-v.yMin)/v.invYscale;return [x-16,y-16,32,32]})()"
+      },
+      "simbolo": "ponto",
+      "nome": "Vértice",
+      "funcao": "o ponto mais baixo da curva: (2, −1)"
+     }
+    },
+    {
+     "texto": "Repare que ele fica bem no meio das duas raízes. A parábola é simétrica.",
+     "conferido": "(1+3)/2=2"
+    }
+   ],
+   "verificar": [
+    "ggbApplet.getValueString('C')==='C = (2, -1)'",
+    "ggbApplet.getValueString('A')==='A = (1, 0)'"
+   ],
+   "acao_na_fala": 1
+  },
+  {
+   "bloco": 4,
+   "falas": [
+    {
+     "texto": "Quer guardar a sua obra de arte? Abra o menu, no canto.",
+     "destaque": {
+      "palavra": "menu",
+      "alvo": "button.menuBtn",
+      "simbolo": "menu",
+      "nome": "Menu principal",
+      "funcao": "abrir, salvar e exportar"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "acoes": [
+    {
+     "clicar": "button.menuBtn"
+    },
+    {
+     "esperar": 0.6
+    }
+   ],
+   "falas": [
+    {
+     "texto": "Clicou, abriu a gaveta. Tem coisa boa aqui.",
+     "leve": true
+    },
+    {
+     "texto": "Em Exportar Imagem, você baixa o gráfico para usar na prova ou no trabalho.",
+     "destaque": {
+      "palavra": "Exportar",
+      "alvo": "text=Exportar Imagem",
+      "simbolo": "imagem",
+      "nome": "Exportar imagem",
+      "funcao": "baixa o gráfico como figura"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "papel": "desafio",
+   "acoes": [
+    {
+     "tecla": "Escape"
+    },
+    {
+     "mover": [
+      330,
+      500,
+      20,
+      20
+     ]
+    }
+   ],
+   "falas": [
+    {
+     "texto": "Agora é com você! Desenhe xis ao quadrado, menos seis xis, mais cinco.",
+     "conferido": "enunciado do desafio"
+    },
+    {
+     "texto": "Ache as raízes e o vértice, e só depois confira na mão."
+    },
+    {
+     "texto": "Se der certo, pode comemorar. Se der errado, também: errar faz parte do treino.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "papel": "despedida",
+   "falas": [
+    {
+     "texto": "Na próxima aula, você vai mover a parábola com um controle deslizante, igual a videogame.",
+     "leve": true
+    },
+    {
+     "texto": "Até lá, e cuidado: gráfico vicia!",
+     "leve": true
+    }
+   ]
+  }
+ ]
+}

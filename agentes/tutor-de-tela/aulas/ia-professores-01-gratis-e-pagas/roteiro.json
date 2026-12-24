@@ -1,0 +1,667 @@
+{
+ "plataforma": "IA para Professores",
+ "tema": "01_gratis_e_pagas",
+ "titulo": "IA do professor: grátis e pagas que cabem no bolso",
+ "rodape": "IA para Professores · preços vistos em 24/12/2026",
+ "url": "https://gemini.google.com/app?hl=pt-BR",
+ "preparo": [
+  {
+   "esperar_por": "[contenteditable=true]"
+  },
+  {
+   "esperar": 4
+  }
+ ],
+ "mascaras": [],
+ "blocos": {
+  "1": "Bloco 1 · Grátis: Gemini",
+  "2": "Bloco 1 · Grátis: Gemini Notebook",
+  "3": "Bloco 1 · Grátis: Claude e Canva",
+  "4": "Bloco 2 · Pagas: Google",
+  "5": "Bloco 2 · Pagas: ChatGPT, Canva e Claude",
+  "6": "Qual escolher?"
+ },
+ "cenas": [
+  {
+   "bloco": 1,
+   "papel": "gancho",
+   "falas": [
+    {
+     "texto": "Professor, professora: quantos domingos a escola já levou de você?"
+    },
+    {
+     "texto": "Hoje a gente começa a pegar esses domingos de volta.",
+     "leve": true
+    },
+    {
+     "texto": "Primeiro, as inteligências artificiais de graça."
+    },
+    {
+     "texto": "Depois, as pagas que não assustam o seu bolso.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 1,
+   "falas": [
+    {
+     "texto": "Este é o Gemini, do Google. Já dá para usar, mesmo sem login."
+    },
+    {
+     "texto": "Nesta caixa você escreve o pedido, como quem fala com um estagiário muito rápido.",
+     "leve": true,
+     "destaque": {
+      "palavra": "caixa",
+      "alvo": "[contenteditable=true]",
+      "simbolo": "digitar",
+      "nome": "Caixa de pedido",
+      "funcao": "escreva aqui o que você precisa"
+     }
+    },
+    {
+     "texto": "E aqui você escolhe o modo. No automático, ele decide sozinho.",
+     "destaque": {
+      "palavra": "aqui",
+      "alvo": "button[aria-label^='Abrir seletor de modo']",
+      "simbolo": "ia",
+      "nome": "Modo",
+      "funcao": "escolhe como ele responde"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 1,
+   "acao_na_fala": 1,
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes('Use só materiais baratos')"
+   ],
+   "acoes": [
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "digitar": "Sou professor de Física. Crie um plano de aula de 50 minutos sobre a primeira lei de Newton para o 1º ano, em uma tabela com tempo, atividade e material. Use só materiais baratos."
+    }
+   ],
+   "falas": [
+    {
+     "texto": "Agora, o segredo de um bom pedido."
+    },
+    {
+     "texto": "Eu digo quem sou, o que quero, para qual turma e em qual formato."
+    },
+    {
+     "texto": "E aviso: só material barato. O orçamento da escola a gente conhece.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 1,
+   "verificar": [
+    "!!document.querySelector('table') && /Newton/.test(document.body.innerText)",
+    "/moeda/i.test(document.querySelector('table').innerText)&&/copo/i.test(document.querySelector('table').innerText)"
+   ],
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar_por": "table"
+    },
+    {
+     "esperar_parar": 90
+    },
+    {
+     "fora": [
+      {
+       "js": "document.querySelector('table').scrollIntoView({block:'start'})"
+      },
+      {
+       "esperar": 0.6
+      },
+      {
+       "js": "(()=>{let e=document.querySelector('table');while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;e&&e.scrollBy(0,-75)})()"
+      },
+      {
+       "esperar": 0.8
+      }
+     ]
+    }
+   ],
+   "falas": [
+    {
+     "texto": "Enviei. Em poucos segundos, chega o plano de aula."
+    },
+    {
+     "texto": "Veja a tabela: tempo, atividade e material, cada um no seu lugar.",
+     "destaque": {
+      "palavra": "tabela",
+      "alvo": {
+       "js": "(()=>{const r=document.querySelector('table').getBoundingClientRect();return [r.x,Math.max(r.y,64),r.width,Math.min(r.bottom,372)-Math.max(r.y,64)]})()"
+      },
+      "simbolo": "tabela",
+      "nome": "Plano em tabela",
+      "funcao": "tempo, atividade e material"
+     }
+    },
+    {
+     "texto": "Tem até experimento com copo, cartão e moeda. Depois, devolva a moeda.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 1,
+   "falas": [
+    {
+     "texto": "Agora vem a parte que ninguém tira de você: conferir."
+    },
+    {
+     "texto": "Eu somei os tempos da tabela: deu cinquenta minutos certinhos.",
+     "conferido": "soma da coluna Tempo lida na página (verificar da cena)"
+    },
+    {
+     "texto": "A inteligência artificial erra com a maior cara de pau. O próprio site avisa, aqui embaixo.",
+     "leve": true,
+     "destaque": {
+      "palavra": "embaixo",
+      "alvo": "text=/pode cometer erros|can make mistakes/",
+      "simbolo": "atencao",
+      "nome": "Aviso oficial",
+      "funcao": "a IA pode errar: confira sempre"
+     }
+    },
+    {
+     "texto": "E nunca coloque nome, nota ou laudo de aluno no pedido. Isso é sagrado."
+    }
+   ],
+   "verificar": [
+    "(()=>{const v=[...document.querySelectorAll('table tr')].slice(1).map(l=>{const t=l.cells[0].innerText,a=t.match(/(\\d+)\\s*(?:–|-|a|—)\\s*(\\d+)/);return a?a[2]-a[1]:+(t.match(/\\d+/)||[0])[0]});return v.length>2&&v.reduce((a,b)=>a+b,0)===50})()"
+   ],
+   "acao_na_fala": 1,
+   "acoes": [
+    {
+     "mover": [
+      900,
+      300,
+      20,
+      20
+     ]
+    },
+    {
+     "rolar": 330
+    },
+    {
+     "esperar": 1.2
+    },
+    {
+     "rolar": 330
+    },
+    {
+     "esperar": 1.2
+    },
+    {
+     "rolar": -660
+    },
+    {
+     "esperar": 0.4
+    }
+   ]
+  },
+  {
+   "bloco": 2,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://notebooklm.google.com/"
+      },
+      {
+       "esperar": 5
+      }
+     ]
+    }
+   ],
+   "falas": [
+    {
+     "texto": "A segunda ferramenta gratuita é o Gemini Notebook, que antes se chamava NotebookLM."
+    },
+    {
+     "texto": "Ele responde com base nos seus materiais, e não no que ouviu na fila do pão.",
+     "leve": true,
+     "destaque": {
+      "palavra": "materiais",
+      "alvo": "p:has-text('Seu parceiro de pesquisa')",
+      "simbolo": "arquivo",
+      "nome": "Usa as suas fontes",
+      "funcao": "apostila, capítulo ou artigo que você enviar"
+     }
+    },
+    {
+     "texto": "A apostila pode virar slides, mapa mental e até resumo em áudio."
+    },
+    {
+     "texto": "Dá para lavar a louça ouvindo a própria aula. Que fase!",
+     "leve": true
+    },
+    {
+     "texto": "Para entrar, use a sua conta Google, neste botão.",
+     "destaque": {
+      "palavra": "botão",
+      "alvo": "a:has-text('Faça login no Gemini Notebook')",
+      "simbolo": "conta",
+      "nome": "Fazer login",
+      "funcao": "entra com a conta Google"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 3,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://claude.com/pricing"
+      },
+      {
+       "esperar": 4
+      },
+      {
+       "js": "scrollTo(0,330)"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "falas": [
+    {
+     "texto": "O Claude também tem plano gratuito."
+    },
+    {
+     "texto": "A página está em inglês, mas o zero é universal.",
+     "leve": true,
+     "conferido": "claude.com/pricing: Free $0",
+     "destaque": {
+      "palavra": "zero",
+      "alvo": {
+       "js": "(()=>{const e=[...document.querySelectorAll('*')].filter(e=>e.textContent.replace(/\\s/g,'')==='$0'&&e.getBoundingClientRect().height>5).pop().getBoundingClientRect();return [e.x-6,e.y-88,276,e.height+118]})()"
+      },
+      "simbolo": "resultado",
+      "nome": "Plano gratuito",
+      "funcao": "zero para começar a usar"
+     }
+    },
+    {
+     "texto": "De graça, ele conversa, pesquisa na web e cria arquivos. Só tem limite de uso.",
+     "destaque": {
+      "palavra": "limite",
+      "alvo": "li:has-text('Limited usage')",
+      "simbolo": "atencao",
+      "nome": "Limite de uso",
+      "funcao": "por 5 horas e também por semana"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 3,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://apps.apple.com/br/app/canva/id897446215"
+      },
+      {
+       "esperar": 4
+      },
+      {
+       "js": "document.body.style.zoom=1.6"
+      },
+      {
+       "esperar": 0.8
+      },
+      {
+       "js": "document.querySelectorAll('button').forEach(e=>/^\\s*mais\\s*$/.test(e.innerText)&&e.click())"
+      },
+      {
+       "esperar": 1
+      },
+      {
+       "js": "(()=>{const r=(()=>{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();){const i=n.data.indexOf('CANVA PARA EDUCAÇÃO');if(i<0)continue;const g=document.createRange();g.setStart(n,i);const f=n.data.indexOf('colaborativo.',i);g.setEnd(n,f>0?f+13:Math.min(n.data.length,i+19));const r=g.getBoundingClientRect();if(r.height)return [r.x,r.y,r.width,r.height]}})();scrollBy(0,r[1]-250)})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "falas": [
+    {
+     "texto": "E para deixar tudo bonito, existe o Canva para Educação.",
+     "destaque": {
+      "palavra": "Educação",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();){const i=n.data.indexOf('CANVA PARA EDUCAÇÃO');if(i<0)continue;const g=document.createRange();g.setStart(n,i);const f=n.data.indexOf('colaborativo.',i);g.setEnd(n,f>0?f+13:Math.min(n.data.length,i+19));const r=g.getBoundingClientRect();if(r.height)return [r.x,r.y,r.width,r.height]}})()"
+      },
+      "simbolo": "imagem",
+      "nome": "Canva para Educação",
+      "funcao": "para professores e alunos da educação básica"
+     }
+    },
+    {
+     "texto": "É gratuito para quem dá aula na educação básica e comprova isso."
+    },
+    {
+     "texto": "Infelizmente, olheira de professor ainda não vale como comprovante.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://gemini.google/br/subscriptions/?hl=pt-BR"
+      },
+      {
+       "esperar": 4
+      },
+      {
+       "js": "scrollTo(0,560)"
+      },
+      {
+       "esperar": 1.2
+      }
+     ]
+    }
+   ],
+   "falas": [
+    {
+     "texto": "Bloco dois: as pagas. Respira, que começa leve.",
+     "leve": true,
+     "conferido": "número do bloco"
+    },
+    {
+     "texto": "O Google AI Plus custa vinte e quatro reais e noventa e nove centavos por mês.",
+     "conferido": "gemini.google/br/subscriptions: R$ 24,99 BRL / mês",
+     "destaque": {
+      "palavra": "Plus",
+      "alvo": "[class*=cardPricingTitle]:has-text('24,99')",
+      "simbolo": "resultado",
+      "nome": "Google AI Plus",
+      "funcao": "R$ 24,99 por mês"
+     }
+    },
+    {
+     "texto": "Ele dá o dobro do limite de uso do plano gratuito.",
+     "conferido": "mesma página: limites de uso 2x maiores",
+     "destaque": {
+      "palavra": "dobro",
+      "alvo": "text=/limites de uso 2x maiores/",
+      "simbolo": "dica",
+      "nome": "O que muda",
+      "funcao": "o dobro de uso do gratuito"
+     }
+    },
+    {
+     "texto": "Já o Pro custa noventa e seis e noventa e nove.",
+     "conferido": "mesma página: R$ 96,99 BRL / mês",
+     "destaque": {
+      "palavra": "Pro",
+      "alvo": "[class*=cardPricingTitle]:has-text('96,99')",
+      "simbolo": "atencao",
+      "nome": "Google AI Pro",
+      "funcao": "R$ 96,99 por mês"
+     }
+    },
+    {
+     "texto": "Esse é para quem usa o dia inteiro. Senão, vira academia: a gente paga e não vai.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 5,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://apps.apple.com/br/app/chatgpt/id6448311069"
+      },
+      {
+       "esperar": 4
+      },
+      {
+       "js": "document.body.style.zoom=1.6"
+      },
+      {
+       "esperar": 0.8
+      },
+      {
+       "js": "[...document.querySelectorAll('summary,button')].find(e=>/^\\s*Sim\\s*$/.test(e.innerText)).click()"
+      },
+      {
+       "esperar": 0.8
+      },
+      {
+       "js": "[...document.querySelectorAll('*')].filter(e=>!e.children.length&&/^Compras dentro/.test(e.textContent.trim())&&e.getBoundingClientRect().height).pop().scrollIntoView({block:'center'});scrollBy(0,70)"
+      },
+      {
+       "esperar": 0.8
+      }
+     ]
+    }
+   ],
+   "falas": [
+    {
+     "texto": "O ChatGPT tem versão gratuita e um plano mais em conta, chamado Go."
+    },
+    {
+     "texto": "Na loja da Apple, o Go sai por trinta e nove reais e noventa centavos.",
+     "conferido": "App Store Brasil: ChatGPT Go R$ 39,90",
+     "destaque": {
+      "palavra": "Go",
+      "alvo": {
+       "js": "(()=>{const L=[...document.querySelectorAll('span,div,li,p,dd,dt,td')].filter(e=>e.getBoundingClientRect().height).map(e=>[e.textContent.replace(/\\s+/g,' ').trim(),e.getBoundingClientRect()]);for(const [t,v] of L)if(t==='R$ 39,90')for(const [u,n] of L)if(u==='ChatGPT Go'&&Math.abs(n.y-v.y)<4)return [n.x,n.y,v.right-n.x,n.height];throw new Error('linha de preço não encontrada')})()"
+      },
+      "simbolo": "resultado",
+      "nome": "ChatGPT Go",
+      "funcao": "R$ 39,90 na loja da Apple"
+     }
+    },
+    {
+     "texto": "O Plus custa noventa e nove e noventa. Mais que o dobro!",
+     "conferido": "App Store Brasil: ChatGPT Plus R$ 99,90; 99,90/39,90=2,5",
+     "destaque": {
+      "palavra": "Plus",
+      "alvo": {
+       "js": "(()=>{const L=[...document.querySelectorAll('span,div,li,p,dd,dt,td')].filter(e=>e.getBoundingClientRect().height).map(e=>[e.textContent.replace(/\\s+/g,' ').trim(),e.getBoundingClientRect()]);for(const [t,v] of L)if(t==='R$ 99,90')for(const [u,n] of L)if(u==='ChatGPT Plus'&&Math.abs(n.y-v.y)<4)return [n.x,n.y,v.right-n.x,n.height];throw new Error('linha de preço não encontrada')})()"
+      },
+      "simbolo": "atencao",
+      "nome": "ChatGPT Plus",
+      "funcao": "R$ 99,90 na loja da Apple"
+     }
+    },
+    {
+     "texto": "Para planejar aula e montar lista, comece pelo gratuito, sem culpa."
+    }
+   ]
+  },
+  {
+   "bloco": 5,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://apps.apple.com/br/app/canva/id897446215"
+      },
+      {
+       "esperar": 4
+      },
+      {
+       "js": "document.body.style.zoom=1.6"
+      },
+      {
+       "esperar": 0.8
+      },
+      {
+       "js": "[...document.querySelectorAll('summary,button')].find(e=>/^\\s*Sim\\s*$/.test(e.innerText)).click()"
+      },
+      {
+       "esperar": 0.8
+      },
+      {
+       "js": "[...document.querySelectorAll('*')].filter(e=>!e.children.length&&/^Compras dentro/.test(e.textContent.trim())&&e.getBoundingClientRect().height).pop().scrollIntoView({block:'center'});scrollBy(0,70)"
+      },
+      {
+       "esperar": 0.8
+      }
+     ]
+    }
+   ],
+   "falas": [
+    {
+     "texto": "O Canva Pro custa trinta e quatro reais e noventa centavos por mês.",
+     "conferido": "App Store Brasil: Canva Pro - Mensal R$ 34,90",
+     "destaque": {
+      "palavra": "Pro",
+      "alvo": {
+       "js": "(()=>{const L=[...document.querySelectorAll('span,div,li,p,dd,dt,td')].filter(e=>e.getBoundingClientRect().height).map(e=>[e.textContent.replace(/\\s+/g,' ').trim(),e.getBoundingClientRect()]);for(const [t,v] of L)if(t==='R$ 34,90')for(const [u,n] of L)if(u==='Canva Pro - Mensal'&&Math.abs(n.y-v.y)<4)return [n.x,n.y,v.right-n.x,n.height];throw new Error('linha de preço não encontrada')})()"
+      },
+      "simbolo": "resultado",
+      "nome": "Canva Pro mensal",
+      "funcao": "R$ 34,90 por mês"
+     }
+    },
+    {
+     "texto": "No plano anual, dá uns vinte e quatro reais por mês.",
+     "conferido": "289,90/12 = 24,16",
+     "destaque": {
+      "palavra": "anual",
+      "alvo": {
+       "js": "(()=>{const L=[...document.querySelectorAll('span,div,li,p,dd,dt,td')].filter(e=>e.getBoundingClientRect().height).map(e=>[e.textContent.replace(/\\s+/g,' ').trim(),e.getBoundingClientRect()]);for(const [t,v] of L)if(t==='R$ 289,90')for(const [u,n] of L)if(u==='Canva Pro - Anual'&&Math.abs(n.y-v.y)<4)return [n.x,n.y,v.right-n.x,n.height];throw new Error('linha de preço não encontrada')})()"
+      },
+      "simbolo": "dica",
+      "nome": "Canva Pro anual",
+      "funcao": "R$ 289,90 por ano"
+     }
+    },
+    {
+     "texto": "Mas, se você conseguiu o Canva para Educação, guarde esse dinheiro. Compre café.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 5,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://claude.com/pricing"
+      },
+      {
+       "esperar": 4
+      },
+      {
+       "js": "scrollTo(0,330)"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "falas": [
+    {
+     "texto": "E o Claude Pro custa vinte dólares por mês, ou dezessete no plano anual.",
+     "conferido": "claude.com/pricing: $17 anual, $20 if billed monthly",
+     "destaque": {
+      "palavra": "dólares",
+      "alvo": {
+       "js": "(()=>{const e=[...document.querySelectorAll('*')].filter(e=>e.textContent.replace(/\\s/g,'')==='$17'&&e.getBoundingClientRect().height>5).pop().getBoundingClientRect();return [e.x-6,e.y-88,276,e.height+140]})()"
+      },
+      "simbolo": "resultado",
+      "nome": "Claude Pro",
+      "funcao": "US$ 20 no mensal, 17 no anual"
+     }
+    },
+    {
+     "texto": "É em dólar e sem os impostos, então faça a conta antes de se empolgar."
+    },
+    {
+     "texto": "Cartão de crédito não tem botão de desfazer.",
+     "leve": true,
+     "sem_destaque": "piada; não é botão da tela"
+    }
+   ]
+  },
+  {
+   "bloco": 6,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://gemini.google.com/app?hl=pt-BR"
+      },
+      {
+       "esperar": 5
+      }
+     ]
+    }
+   ],
+   "falas": [
+    {
+     "texto": "Então, qual escolher? Comece com zero reais.",
+     "conferido": "planos gratuitos mostrados no bloco 1"
+    },
+    {
+     "texto": "Gemini para planejar, Notebook para estudar o seu material, e Canva para dar o acabamento."
+    },
+    {
+     "texto": "Só assine quando o limite gratuito começar a atrapalhar. E uma assinatura por vez."
+    },
+    {
+     "texto": "Assinatura é igual a coelho: você descuida e elas se multiplicam.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 6,
+   "papel": "desafio",
+   "falas": [
+    {
+     "texto": "Seu desafio: peça o plano da sua próxima aula, em tabela, com tempo e material."
+    },
+    {
+     "texto": "Confira tudo, ajuste do seu jeito e anote quantos minutos você economizou."
+    },
+    {
+     "texto": "Vale gastar esses minutos dormindo. Eu não conto para a coordenação.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 6,
+   "papel": "despedida",
+   "falas": [
+    {
+     "texto": "Na próxima aula, a gente monta uma prova com gabarito comentado."
+    },
+    {
+     "texto": "Até lá! E lembre: a IA adianta o serviço, mas quem dá a aula é você."
+    }
+   ]
+  }
+ ]
+}

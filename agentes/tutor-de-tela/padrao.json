@@ -1,0 +1,71 @@
+{
+ "agente": "tutor-de-tela",
+ "versao": "1.0.0",
+ "video": {
+  "largura": 1920,
+  "altura": 1080,
+  "fps": 30,
+  "fundo": "#101418",
+  "tela_y": 165,
+  "tela_h": 750,
+  "max_velocidade": 2.0
+ },
+ "captura": {
+  "largura_css": 1536,
+  "altura_css": 600,
+  "escala": 1.25
+ },
+ "voz": {
+  "nome": "pt-BR-ThalitaMultilingualNeural",
+  "velocidade": "-16%",
+  "respiro_inicio": 0.35,
+  "pausa_frase": 0.6,
+  "pausa_bloco": 0.5,
+  "lufs": -16,
+  "pico_max_db": -1.0,
+  "ppm_min": 95,
+  "ppm_max": 155,
+  "max_palavras_frase": 22,
+  "max_silencio": 3.0
+ },
+ "destaque": {
+  "contorno": "#e5231b",
+  "borda": "#ffffff",
+  "duracao_max": 4.5,
+  "duracao_min": 1.8,
+  "atraso_max": 0.25
+ },
+ "tarja": {
+  "fundo": "#ffffff",
+  "texto": "#101418",
+  "faixa": "#e5231b",
+  "simbolo": "#ffffff",
+  "fonte_nome_px": 34,
+  "fonte_funcao_px": 28,
+  "max_palavras_nome": 4,
+  "max_palavras_funcao": 8,
+  "distancia_min": 64
+ },
+ "certificacao": {
+  "fala_min": 0.93,
+  "contorno_min": 0.9,
+  "sincronia_voz_max": 0.7,
+  "min_blocos": 3,
+  "min_destaques": 6
+ },
+ "tom": {
+  "leve_min_por_bloco": 1,
+  "leve_max_fracao": 0.4,
+  "max_falas_sem_leveza": 9,
+  "proibido": [
+   "burro",
+   "idiota",
+   "imbecil",
+   "retardado",
+   "ridículo",
+   "até sua avó",
+   "coisa de mulher",
+   "até um cego"
+  ]
+ }
+}

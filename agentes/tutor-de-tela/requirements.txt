@@ -1,0 +1,6 @@
+edge-tts>=7.2
+Pillow
+numpy
+faster-whisper
+num2words
+certifi
