@@ -356,7 +356,19 @@
    "bloco": 4,
    "acoes": [
     {
+     "js": "(()=>{const ve=e=>e.checkVisibility({visibilityProperty:true})&&e.getBoundingClientRect().height>0,cx=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};const e=[...document.querySelectorAll('div,span')].filter(e=>ve(e)&&!e.children.length&&e.innerText.trim()===\"Respostas corretas\").pop();e.scrollIntoView({block:'center',behavior:'smooth'})})()"
+    },
+    {
+     "esperar": 1.2
+    },
+    {
      "clicar": "text=\"Respostas corretas\" >> visible=true >> nth=-1"
+    },
+    {
+     "esperar": 1.2
+    },
+    {
+     "js": "(()=>{const ve=e=>e.checkVisibility({visibilityProperty:true})&&e.getBoundingClientRect().height>0,cx=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};const e=[...document.querySelectorAll(\"[role=checkbox][aria-label=\\\"15 meninas\\\"]\")].filter(ve).pop();e.scrollIntoView({block:'center',behavior:'smooth'})})()"
     },
     {
      "esperar": 1.5
@@ -411,6 +423,12 @@
   {
    "bloco": 4,
    "acoes": [
+    {
+     "js": "(()=>{const ve=e=>e.checkVisibility({visibilityProperty:true})&&e.getBoundingClientRect().height>0,cx=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};const e=[...document.querySelectorAll(\"[role=checkbox][aria-label=\\\"25 meninas\\\"]\")].filter(ve).pop();e.scrollIntoView({block:'center',behavior:'smooth'})})()"
+    },
+    {
+     "esperar": 1.2
+    },
     {
      "clicar": "text=\"Adicionar feedback da resposta\" >> visible=true >> nth=-1"
     },
@@ -497,6 +515,12 @@
     },
     {
      "esperar": 2
+    },
+    {
+     "js": "(()=>{const ve=e=>e.checkVisibility({visibilityProperty:true})&&e.getBoundingClientRect().height>0,cx=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};const e=[...document.querySelectorAll(\"[aria-label=\\\"Excluir pergunta\\\"]\")].filter(ve).pop();e.scrollIntoView({block:'center',behavior:'smooth'})})()"
+    },
+    {
+     "esperar": 1.2
     },
     {
      "clicar": "[aria-label=\"Mais opções\"] >> visible=true >> nth=-1"
