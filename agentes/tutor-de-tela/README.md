@@ -14,7 +14,7 @@ python montar.py aulas/geogebra-primeiros-passos/roteiro.json saida/geogebra
 python certificar.py aulas/geogebra-primeiros-passos/roteiro.json saida/geogebra
 ```
 
-`gravar.js`: `--perfil PASTA` usa um perfil logado, `--visivel` abre a janela, `--canal chrome` usa o Chrome instalado, `--cenas 6,7` ensaia só algumas cenas.
+`gravar.js`: `--perfil PASTA` usa um perfil logado, `--visivel` abre a janela, `--canal chrome` usa o Chrome instalado, `--cenas 6,7` ensaia só algumas cenas. `--conectar http://127.0.0.1:9333` grava em um Chrome já aberto e logado (`--remote-debugging-port=9333 --user-data-dir=PASTA`); use no Mac, onde reabrir o perfil com `--perfil` apaga o login. `juntar.py` une gravações parciais feitas com `--cenas`, até de computadores diferentes.
 Variáveis opcionais: `FFMPEG` (caminho do executável, útil no Windows).
 
 ## Roteiro (JSON)

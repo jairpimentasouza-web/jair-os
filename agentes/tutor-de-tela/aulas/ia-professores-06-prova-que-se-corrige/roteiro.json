@@ -108,7 +108,7 @@
        "esperar": 0.5
       },
       {
-       "js": "(()=>{const L=(re,m)=>{const w=document.createTreeWalker(m,4);for(let n;n=w.nextNode();){const k=n.data.search(re);if(k>=0){const r=document.createRange();r.setStart(n,k);r.setEnd(n,k+4);const b=r.getBoundingClientRect();if(b.height&&(!L.y||b.top>=L.y)){L.y=b.top;return b}}}throw new Error('linha')},M=[...document.querySelectorAll('message-content')].pop(),B=b=>{if(b.top<45||b.bottom>470)throw new Error('linha fora da tela');return [b.left-8,b.top-5,560,b.height+10]};let e=M;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=L(/Resposta certa/i,M).top-250})()"
+       "js": "(()=>{const L=(re,m)=>{const w=document.createTreeWalker(m,4);for(let n;n=w.nextNode();){const k=n.data.search(re);if(k>=0){const r=document.createRange();r.setStart(n,k);r.setEnd(n,k+4);const b=r.getBoundingClientRect();if(b.height&&(!L.y||b.top>=L.y)){L.y=b.top;return b}}}throw new Error('linha')},M=[...document.querySelectorAll('message-content')].pop(),B=b=>{if(b.top<45||b.bottom>470)throw new Error('linha fora da tela');return [b.left-8,b.top-5,712,b.height+10]};let e=M;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=L(/Resposta certa/i,M).top-250})()"
       },
       {
        "esperar": 1
@@ -122,12 +122,12 @@
    ],
    "falas": [
     {
-     "texto": "Pronto. Cada questão vem com a resposta certa e a dica.",
+     "texto": "Pronto. A resposta certa vem logo embaixo das alternativas. E a dica vem junto, sem entregar o resultado.",
      "destaque": [
       {
        "palavra": "resposta",
        "alvo": {
-        "js": "(()=>{const L=(re,m)=>{const w=document.createTreeWalker(m,4);for(let n;n=w.nextNode();){const k=n.data.search(re);if(k>=0){const r=document.createRange();r.setStart(n,k);r.setEnd(n,k+4);const b=r.getBoundingClientRect();if(b.height&&(!L.y||b.top>=L.y)){L.y=b.top;return b}}}throw new Error('linha')},M=[...document.querySelectorAll('message-content')].pop(),B=b=>{if(b.top<45||b.bottom>470)throw new Error('linha fora da tela');return [b.left-8,b.top-5,560,b.height+10]};return B(L(/Resposta certa/i,M))})()"
+        "js": "(()=>{const L=(re,m)=>{const w=document.createTreeWalker(m,4);for(let n;n=w.nextNode();){const k=n.data.search(re);if(k>=0){const r=document.createRange();r.setStart(n,k);r.setEnd(n,k+4);const b=r.getBoundingClientRect();if(b.height&&(!L.y||b.top>=L.y)){L.y=b.top;return b}}}throw new Error('linha')},M=[...document.querySelectorAll('message-content')].pop(),B=b=>{if(b.top<45||b.bottom>470)throw new Error('linha fora da tela');return [b.left-8,b.top-5,712,b.height+10]};return B(L(/Resposta certa/i,M))})()"
        },
        "simbolo": "resultado",
        "nome": "Resposta certa",
@@ -136,7 +136,7 @@
       {
        "palavra": "dica",
        "alvo": {
-        "js": "(()=>{const L=(re,m)=>{const w=document.createTreeWalker(m,4);for(let n;n=w.nextNode();){const k=n.data.search(re);if(k>=0){const r=document.createRange();r.setStart(n,k);r.setEnd(n,k+4);const b=r.getBoundingClientRect();if(b.height&&(!L.y||b.top>=L.y)){L.y=b.top;return b}}}throw new Error('linha')},M=[...document.querySelectorAll('message-content')].pop(),B=b=>{if(b.top<45||b.bottom>470)throw new Error('linha fora da tela');return [b.left-8,b.top-5,560,b.height+10]};L(/Resposta certa/i,M);return B(L(/Dica/,M))})()"
+        "js": "(()=>{const L=(re,m)=>{const w=document.createTreeWalker(m,4);for(let n;n=w.nextNode();){const k=n.data.search(re);if(k>=0){const r=document.createRange();r.setStart(n,k);r.setEnd(n,k+4);const b=r.getBoundingClientRect();if(b.height&&(!L.y||b.top>=L.y)){L.y=b.top;return b}}}throw new Error('linha')},M=[...document.querySelectorAll('message-content')].pop(),B=b=>{if(b.top<45||b.bottom>470)throw new Error('linha fora da tela');return [b.left-8,b.top-5,712,b.height+10]};L(/Resposta certa/i,M);return B(L(/Dica/,M))})()"
        },
        "simbolo": "dica",
        "nome": "Dica",
@@ -253,7 +253,11 @@
    ],
    "falas": [
     {
-     "texto": "A primeira pergunta é o código do aluno, como A zero um, com resposta curta.",
+     "texto": "Volte para Perguntas. A primeira serve para você saber de quem é a prova, sem pedir o nome.",
+     "conferido": "texto do pedido na tela ou contagem do próprio roteiro"
+    },
+    {
+     "texto": "Escolha resposta curta, e o aluno escreve um código, como A zero um.",
      "conferido": "códigos fictícios A01 a A04",
      "destaque": {
       "palavra": "código",
@@ -324,7 +328,13 @@
    ],
    "falas": [
     {
-     "texto": "Depois, adicione a questão, do tipo múltipla escolha. Uso aqui uma prova que já deixei conferida.",
+     "texto": "Agora, clique no sinal de mais e adicione a questão. Uso aqui uma prova que já deixei conferida."
+    },
+    {
+     "texto": "A pergunta vai no título. Digitei devagar só para você acompanhar."
+    },
+    {
+     "texto": "O tipo é múltipla escolha.",
      "destaque": {
       "palavra": "múltipla",
       "alvo": "[aria-label=\"Tipos de pergunta\"] >> visible=true >> nth=-1",
@@ -397,26 +407,27 @@
    ],
    "falas": [
     {
-     "texto": "Embaixo da questão, clique em Respostas corretas. Marque a certa e diga quanto vale: dois pontos.",
+     "texto": "Embaixo da questão, clique em Respostas corretas. Marque a certa, e ela fica verde na tela.",
+     "destaque": {
+      "palavra": "Marque",
+      "alvo": "[role=checkbox][aria-label=\"14 meninas\"] >> visible=true >> nth=-1",
+      "simbolo": "resultado",
+      "nome": "Resposta certa",
+      "funcao": "fica marcada em verde"
+     }
+    },
+    {
+     "texto": "Depois, diga os pontos: aqui, cada questão vale dois.",
      "conferido": "tela: 2 pontos",
-     "destaque": [
-      {
-       "palavra": "Marque",
-       "alvo": "[role=checkbox][aria-label=\"14 meninas\"] >> visible=true >> nth=-1",
-       "simbolo": "resultado",
-       "nome": "Resposta certa",
-       "funcao": "fica marcada em verde"
+     "destaque": {
+      "palavra": "pontos",
+      "alvo": {
+       "js": "(()=>{const ve=e=>e.checkVisibility({visibilityProperty:true})&&e.getBoundingClientRect().height>0,cx=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};const r=cx([...document.querySelectorAll('input[aria-label=\"pontos\"]')].filter(ve).pop());return [r[0]-6,r[1]-4,116,r[3]+10]})()"
       },
-      {
-       "palavra": "pontos",
-       "alvo": {
-        "js": "(()=>{const ve=e=>e.checkVisibility({visibilityProperty:true})&&e.getBoundingClientRect().height>0,cx=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};const r=cx([...document.querySelectorAll('input[aria-label=\"pontos\"]')].filter(ve).pop());return [r[0]-6,r[1]-4,116,r[3]+10]})()"
-       },
-       "simbolo": "configurar",
-       "nome": "Pontos",
-       "funcao": "quanto vale a questão"
-      }
-     ]
+      "simbolo": "configurar",
+      "nome": "Pontos",
+      "funcao": "quanto vale a questão"
+     }
     }
    ]
   },
@@ -450,7 +461,7 @@
    ],
    "falas": [
     {
-     "texto": "Em feedback, cole a dica. Ela aparece sozinha para quem errar.",
+     "texto": "Clique em Adicionar feedback da resposta. Na aba das incorretas, cole a dica: ela aparece sozinha para quem errar.",
      "destaque": {
       "palavra": "dica",
       "alvo": "textarea[aria-label=\"Digitar feedback\"] >> visible=true >> nth=0",
@@ -496,7 +507,7 @@
    ],
    "falas": [
     {
-     "texto": "Repita nas outras. Cinco questões de dois pontos: dez.",
+     "texto": "Repita nas outras, até dar dez no total. São cinco questões, e cada uma vale dois pontos.",
      "conferido": "tela: total de pontos 10",
      "destaque": {
       "palavra": "dez",
@@ -542,6 +553,10 @@
     }
    ],
    "falas": [
+    {
+     "texto": "Falta curar aquela mania da terceira posição.",
+     "conferido": "gravação do Gemini"
+    },
     {
      "texto": "Nos três pontinhos, mande ordenar as opções aleatoriamente. É o tal clique: cada aluno vê uma ordem.",
      "conferido": "ícone na tela",
@@ -777,9 +792,9 @@
      "texto": "Para conta pessoal, só a partir do AI Pro: noventa e seis reais e noventa e nove centavos por mês.",
      "conferido": "gemini.google/br/subscriptions, lido na gravação",
      "destaque": {
-      "palavra": "noventa",
+      "palavra": "partir",
       "alvo": {
-       "js": "(()=>{const r=[...document.querySelectorAll('*')].filter(e=>!e.children.length&&e.textContent.includes('96,99')&&e.getBoundingClientRect().height)[0].getBoundingClientRect();return [r.x-10,r.y-8,Math.min(r.width,380)+20,r.height+16]})()"
+       "js": "(()=>{const r=[...document.querySelectorAll('*')].filter(e=>!e.children.length&&e.textContent.includes('96,99')&&e.getBoundingClientRect().height)[0].getBoundingClientRect();return [r.x-24,r.y-12,r.width+112,r.height+24]})()"
       },
       "simbolo": "conta",
       "nome": "Google AI Pro",
@@ -825,6 +840,9 @@
      "conferido": "desafio"
     },
     {
+     "texto": "Marque quanto tempo você gastaria corrigindo, e use esse tempo com quem você gosta."
+    },
+    {
      "texto": "Use este modelo, troque só os colchetes e confira as contas.",
      "destaque": {
       "palavra": "modelo",
@@ -833,9 +851,6 @@
       "nome": "Modelo da prova",
       "funcao": "troque só os colchetes"
      }
-    },
-    {
-     "texto": "Marque quanto tempo você gastaria corrigindo, e use esse tempo com quem você gosta."
     }
    ]
   },
