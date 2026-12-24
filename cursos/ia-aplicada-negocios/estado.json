@@ -245,11 +245,11 @@
   "fila": [],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "M3",
-    "titulo": "Planos e preços do Copilot",
-    "duracao": "3:41",
+    "id": "A08",
+    "titulo": "O Método BAIRRO: o pedido completo",
+    "duracao": "3:21",
     "data": "2026-12-24",
-    "arquivo": "Aula_Copilot_M3_planos_e_precos_v1.mp4"
+    "arquivo": "Aula_Claude_A08_metodo_BAIRRO_v2.mp4"
   },
   "drive_pendente": [
     "A107",
@@ -345,7 +345,8 @@
     "KIT2 (12/12): escolher preços (Formação, módulo avulso e premium) e condições da proposta institucional; preencher instituição/contato na proposta; publicar a Formação só depois das gravações de tela pendentes (fila_tela).",
     "B2 (Criando sua conta gratuita) no padrão novo: a tela de cadastro exige login, aceite de termos e verificação humana. Jair decide: fazer o cadastro ele mesmo para a gravação, ou manter o vídeo atual. Fora da fila até lá.",
     "GPTs personalizados foram descontinuados pela OpenAI em 11/12/2026 (FAQ help.openai.com, artigo 20001519). O C3 foi refeito sobre instruções e projetos, mas mantém o nome antigo no Drive. Ainda citam GPTs: vídeo C1, trilhas_ferramentas.md (C2, C3), vendas/KIT1_kit_de_vendas.md (linha 42) e vendas/kiwify/M1_estrutura_kiwify.csv (C2, C3). Decidir se ajusto título e materiais de venda.",
-    "Gems do Gemini estão virando 'habilidades' nas contas pessoais desde novembro de 2026 (support.google.com/gemini/answer/18560919). O G2 já ensina habilidades. Ainda citam Gems: trilhas_ferramentas.md (G2) e vendas/kiwify/M1_estrutura_kiwify.csv (G2). Decidir junto com a troca de GPTs. No G5, usar 'habilidade' em vez de Gem."
+    "Gems do Gemini estão virando 'habilidades' nas contas pessoais desde novembro de 2026 (support.google.com/gemini/answer/18560919). O G2 já ensina habilidades. Ainda citam Gems: trilhas_ferramentas.md (G2) e vendas/kiwify/M1_estrutura_kiwify.csv (G2). Decidir junto com a troca de GPTs. No G5, usar 'habilidade' em vez de Gem.",
+    "Imagens: entrar com a conta Google no Gemini do perfil do curso (I1) e autorizar conversa normal, fora do modo temporário, no ChatGPT do perfil do curso para criar imagens fictícias (I2)."
   ],
   "notas_tecnicas": [
     "Gravação real (01/12): sonda feita. Sem login funcionam ChatGPT, Gemini, Grok e Perplexity (gravar como convidado). Claude e Copilot exigem conta. Cadastro do Claude iniciado com jairpimenta.souza+cursoia@gmail.com via controle.js (Asus, comandos em cmd.txt, log em log.txt); o clique em 'Continuar com e-mail' deu timeout e a foto travou — retomar: reiniciar controle.js, usar 'tecla Enter' no campo de e-mail, ler o código no Gmail e digitá-lo. Scripts: gravar.js (roteiro JSON com marcas de tempo), sondar.js, comum.js (cursor visível, 1920x1080).",
@@ -419,7 +420,6 @@
     "A01",
     "A03",
     "A04",
-    "A08",
     "A09",
     "A10",
     "A12",
@@ -592,6 +592,7 @@
     "24/12/2026: Jair entrou com a conta Microsoft no perfil do curso; Copilot liberado. Gravar só em chat temporário, com cop.js cobrindo histórico e conta (blocos 151-159). Se surgir verificação humana, parar e chamar o Jair.",
     "24/12/2026: M1 regravada em tela real (Copilot, chat temporário, blocos 151-152). Usar https://copilot.com/home (o endereço antigo cai na página pública). No aviso de anúncios foi escolhido 'Anúncios genéricos'. Anexar arquivo no Copilot envia cópia ao OneDrive pessoal do Jair: a planilha fictícia honorarios_exemplo.xlsx foi enviada uma vez no teste; não anexar de novo sem o ok dele (no M2, colar a tabela em texto).",
     "24/12/2026: M2 regravada em tela real (Copilot, chat temporário, blocos 153-156), com copiar e colar para os programas. Ao digitar, o Copilot sugere arquivos do OneDrive abaixo da caixa: cop.js agora esconde essa área; conferir a digitação com digitacao.ps1 antes de entregar.",
-    "24/12/2026: M3 regravada em tela real (páginas públicas da Microsoft Brasil, blocos 134-136, e chat gratuito, 153). Preços vistos no dia: Personal R$51/mês ou R$509/ano (promoção R$34 e R$349 no início); Family R$60 ou R$599; Premium R$109 ou R$1.089; Business Standard com Copilot R$134,60 por usuário/mês, contrato anual, sem impostos."
+    "24/12/2026: M3 regravada em tela real (páginas públicas da Microsoft Brasil, blocos 134-136, e chat gratuito, 153). Preços vistos no dia: Personal R$51/mês ou R$509/ano (promoção R$34 e R$349 no início); Family R$60 ou R$599; Premium R$109 ou R$1.089; Business Standard com Copilot R$134,60 por usuário/mês, contrato anual, sem impostos.",
+    "24/12: A08 v2 entregue (Claude anônimo, blocos 45 e 46). Pulados: X3 (limite do Grok), I1 (Gemini só cria imagem com login Google; o perfil do curso não tem) e I2 (o ChatGPT não cria imagem em chat temporário). Até o Jair responder, seguir por A09, A10 e demais aulas A gravadas no Claude anônimo. Montagem: em ponto parado de resposta usar offset -0.6, porque +0.4 já pega a tela rolando."
   ]
 }
