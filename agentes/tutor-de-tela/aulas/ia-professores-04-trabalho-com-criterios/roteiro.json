@@ -1,0 +1,585 @@
+{
+ "plataforma": "Gemini",
+ "tema": "trabalho_com_criterios",
+ "titulo": "Trabalho completo: etapas, prazos e critérios de correção",
+ "url": "https://gemini.google.com/app?hl=pt-BR",
+ "rodape": "IA para Professores · aula 4",
+ "preparo": [
+  {
+   "esperar": 5
+  }
+ ],
+ "blocos": {
+  "1": "1. O trabalho que se explica",
+  "2": "2. Etapas e prazos",
+  "3": "3. Critérios de correção",
+  "4": "4. A folha do aluno",
+  "5": "5. Grátis ou pago?",
+  "6": "6. Seu desafio"
+ },
+ "cenas": [
+  {
+   "bloco": 1,
+   "papel": "gancho",
+   "falas": [
+    {
+     "texto": "Você passa um trabalho. No dia seguinte, começam as perguntas: é para quando? Vale quanto? Pode ser no caderno?"
+    },
+    {
+     "texto": "E tem aquela, na véspera, às onze da noite: professor, que trabalho?",
+     "leve": true,
+     "conferido": "hora de exemplo, não é dado"
+    },
+    {
+     "texto": "Hoje o trabalho sai com etapas, prazos e critérios de correção. Ele se explica sozinho, e você descansa."
+    }
+   ]
+  },
+  {
+   "bloco": 1,
+   "acoes": [
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "digitar": "Sou professor de Ciências. Crie um trabalho em grupo sobre consumo de energia elétrica em casa para o 8º ano, "
+    }
+   ],
+   "acao_na_fala": 1,
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"trabalho em grupo\")"
+   ],
+   "falas": [
+    {
+     "texto": "Estou no Gemini gratuito, com as cinco peças da aula passada.",
+     "conferido": "texto do pedido na tela ou contagem do próprio roteiro"
+    },
+    {
+     "texto": "Quem sou, a tarefa, o assunto e a série: energia elétrica em casa, para o oitavo ano.",
+     "conferido": "pedido na tela: 8º ano"
+    }
+   ]
+  },
+  {
+   "bloco": 1,
+   "acoes": [
+    {
+     "digitar": "em uma tabela com etapa, prazo e o que o grupo entrega. São 4 etapas em 2 semanas. "
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"4 etapas em 2 semanas\")"
+   ],
+   "falas": [
+    {
+     "texto": "Agora o formato: uma tabela com etapa, prazo e o que o grupo entrega."
+    },
+    {
+     "texto": "São quatro etapas em duas semanas. Trabalho dividido não fica todo para a última noite.",
+     "conferido": "texto do pedido na tela ou contagem do próprio roteiro"
+    }
+   ]
+  },
+  {
+   "bloco": 1,
+   "acoes": [
+    {
+     "digitar": "Use só materiais que o aluno já tem em casa."
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"já tem em casa\")"
+   ],
+   "falas": [
+    {
+     "texto": "E a regra: só materiais que o aluno já tem em casa.",
+     "destaque": {
+      "palavra": "regra",
+      "alvo": "[contenteditable=true]",
+      "simbolo": "dica",
+      "nome": "Regra do material",
+      "funcao": "sem gasto para a família"
+     }
+    },
+    {
+     "texto": "Ninguém merece caçar isopor em papelaria fechada, no domingo.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 2,
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar_por": "table"
+    },
+    {
+     "esperar_parar": 90
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "js": "(()=>{const a=document.querySelectorAll('table')[0];let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-70})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelectorAll('table').length===1",
+    "document.querySelectorAll('table')[0].rows.length===5"
+   ],
+   "falas": [
+    {
+     "texto": "Enviei, e o trabalho veio montado."
+    },
+    {
+     "texto": "Cada linha é uma etapa, com prazo e entrega.",
+     "destaque": {
+      "palavra": "etapa",
+      "alvo": {
+       "js": "(()=>{const u=L=>{const r=L.map(e=>e.getBoundingClientRect()),x=Math.min(...r.map(a=>a.left)),y=Math.max(50,Math.min(...r.map(a=>a.top))),X=Math.max(...r.map(a=>a.right)),Y=Math.min(368,Math.max(...r.map(a=>a.bottom)));if(Y-y<14)throw new Error('alvo fora da tela');return [x,y,X-x,Y-y]};return u([document.querySelectorAll('table')[0]])})()"
+      },
+      "simbolo": "tabela",
+      "nome": "Trabalho por etapas",
+      "funcao": "prazo e entrega em cada linha"
+     }
+    },
+    {
+     "texto": "O ouro está aqui: cada prazo tem uma entrega pequena.",
+     "destaque": {
+      "palavra": "prazo",
+      "alvo": {
+       "js": "(()=>{const u=L=>{const r=L.map(e=>e.getBoundingClientRect()),x=Math.min(...r.map(a=>a.left)),y=Math.max(50,Math.min(...r.map(a=>a.top))),X=Math.max(...r.map(a=>a.right)),Y=Math.min(368,Math.max(...r.map(a=>a.bottom)));if(Y-y<14)throw new Error('alvo fora da tela');return [x,y,X-x,Y-y]};return u([...document.querySelectorAll('table')[0].rows].map(r=>r.cells[1]))})()"
+      },
+      "simbolo": "dica",
+      "nome": "Prazos",
+      "funcao": "o atraso aparece cedo"
+     }
+    },
+    {
+     "texto": "Se um grupo travar, você descobre na primeira semana, e ainda dá para ajudar.",
+     "conferido": "texto do pedido na tela ou contagem do próprio roteiro"
+    }
+   ]
+  },
+  {
+   "bloco": 2,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "js": "(()=>{const a=document.querySelectorAll('table')[0];let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;const v=a.getBoundingClientRect();if(e)e.scrollTop+=v.bottom-345})()"
+      },
+      {
+       "esperar": 1.2
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "(()=>{const r=document.querySelectorAll('table')[0].rows,b=r[r.length-1].getBoundingClientRect();return b.bottom<370&&b.bottom>100})()"
+   ],
+   "falas": [
+    {
+     "texto": "Leia até a última etapa, e troque os prazos pelos dias das suas aulas."
+    },
+    {
+     "texto": "A máquina não sabe que quinta tem jogo, sexta tem feira, e sábado ninguém existe.",
+     "leve": true,
+     "conferido": "texto do pedido na tela ou contagem do próprio roteiro"
+    }
+   ]
+  },
+  {
+   "bloco": 3,
+   "acoes": [
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "digitar": "Agora crie os critérios de correção desse trabalho, em uma tabela: critério, pontos, o que é ótimo, o que é regular e o que é insuficiente. Use 4 critérios que somem 10 pontos."
+    }
+   ],
+   "acao_na_fala": 1,
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"somem 10 pontos\")"
+   ],
+   "falas": [
+    {
+     "texto": "Agora, a parte que acaba com a discussão da nota: os critérios de correção."
+    },
+    {
+     "texto": "Na mesma conversa, peço quatro critérios que somem dez pontos.",
+     "conferido": "texto do pedido na tela ou contagem do próprio roteiro"
+    },
+    {
+     "texto": "E, para cada um, o que é ótimo, o que é regular e o que é insuficiente."
+    },
+    {
+     "texto": "Tem gente que chama isso de rubrica. É só a regra do jogo, combinada antes."
+    }
+   ]
+  },
+  {
+   "bloco": 3,
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar_por": "table >> nth=1"
+    },
+    {
+     "esperar_parar": 90
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "js": "(()=>{const a=document.querySelectorAll('table')[1];let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-70})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelectorAll('table').length===2",
+    "document.querySelectorAll('table')[1].rows[0].cells.length===5",
+    "Math.abs([...document.querySelectorAll('table')[1].rows].slice(1).filter(r=>!/^\\s*total/i.test(r.innerText)).reduce((s,r)=>s+Number((r.cells[1].innerText.replace(',','.').match(/\\d+(\\.\\d+)?/)||[NaN])[0]),0)-10)<0.001"
+   ],
+   "falas": [
+    {
+     "texto": "Pronto. Em cada linha, um critério e quanto ele vale.",
+     "destaque": {
+      "palavra": "critério",
+      "alvo": {
+       "js": "(()=>{const u=L=>{const r=L.map(e=>e.getBoundingClientRect()),x=Math.min(...r.map(a=>a.left)),y=Math.max(50,Math.min(...r.map(a=>a.top))),X=Math.max(...r.map(a=>a.right)),Y=Math.min(368,Math.max(...r.map(a=>a.bottom)));if(Y-y<14)throw new Error('alvo fora da tela');return [x,y,X-x,Y-y]};return u([document.querySelectorAll('table')[1]])})()"
+      },
+      "simbolo": "tabela",
+      "nome": "Critérios de correção",
+      "funcao": "o que vale, e quanto vale"
+     }
+    },
+    {
+     "texto": "Olhe a coluna do ótimo: ela conta ao aluno, antes, como tirar a nota inteira.",
+     "destaque": {
+      "palavra": "ótimo",
+      "alvo": {
+       "js": "(()=>{const u=L=>{const r=L.map(e=>e.getBoundingClientRect()),x=Math.min(...r.map(a=>a.left)),y=Math.max(50,Math.min(...r.map(a=>a.top))),X=Math.max(...r.map(a=>a.right)),Y=Math.min(368,Math.max(...r.map(a=>a.bottom)));if(Y-y<14)throw new Error('alvo fora da tela');return [x,y,X-x,Y-y]};return u([...document.querySelectorAll('table')[1].rows].map(r=>r.cells[2]))})()"
+      },
+      "simbolo": "resultado",
+      "nome": "O que é ótimo",
+      "funcao": "o caminho da nota inteira"
+     }
+    },
+    {
+     "texto": "É dar o mapa do tesouro. E, mesmo assim, alguém vai cavar no quintal do vizinho.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 3,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "js": "(()=>{const a=document.querySelectorAll('table')[1];let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;const v=a.getBoundingClientRect();if(e)e.scrollTop+=v.bottom-345})()"
+      },
+      {
+       "esperar": 1.2
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "(()=>{const r=document.querySelectorAll('table')[1].rows,b=r[r.length-1].getBoundingClientRect();return b.bottom<370&&b.bottom>100})()",
+    "Math.abs([...document.querySelectorAll('table')[1].rows].slice(1).filter(r=>!/^\\s*total/i.test(r.innerText)).reduce((s,r)=>s+Number((r.cells[1].innerText.replace(',','.').match(/\\d+(\\.\\d+)?/)||[NaN])[0]),0)-10)<0.001"
+   ],
+   "falas": [
+    {
+     "texto": "Desci até o último critério e somei os pontos: deu dez certinho.",
+     "conferido": "verificar da cena: soma da coluna = 10",
+     "destaque": {
+      "palavra": "pontos",
+      "alvo": {
+       "js": "(()=>{const u=L=>{const r=L.map(e=>e.getBoundingClientRect()),x=Math.min(...r.map(a=>a.left)),y=Math.max(50,Math.min(...r.map(a=>a.top))),X=Math.max(...r.map(a=>a.right)),Y=Math.min(368,Math.max(...r.map(a=>a.bottom)));if(Y-y<14)throw new Error('alvo fora da tela');return [x,y,X-x,Y-y]};return u([...document.querySelectorAll('table')[1].rows].map(r=>r.cells[1]))})()"
+      },
+      "simbolo": "calculo",
+      "nome": "Soma dos pontos",
+      "funcao": "10 pontos, conferidos"
+     }
+    },
+    {
+     "texto": "Faça sempre essa soma. E mude os pesos, se para você outra coisa vale mais."
+    },
+    {
+     "texto": "Na hora de corrigir, você só marca a coluna. A nota sai mais rápida, e mais justa."
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "acoes": [
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "digitar": "Escreva a folha de instruções para o aluno, em linguagem simples, com as 4 etapas em lista. Se usar a conta de luz, peça só o consumo em kWh, sem nome nem endereço da família."
+    }
+   ],
+   "acao_na_fala": 1,
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"sem nome nem endereço\")"
+   ],
+   "falas": [
+    {
+     "texto": "Falta a folha que vai para a turma."
+    },
+    {
+     "texto": "Peço as instruções em linguagem simples, com as quatro etapas em lista.",
+     "conferido": "texto do pedido na tela ou contagem do próprio roteiro"
+    },
+    {
+     "texto": "E um cuidado importante: se usar a conta de luz, só o consumo. Nada de nome nem endereço."
+    },
+    {
+     "texto": "A conta de luz já assusta sozinha. Não precisa circular pela sala.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar_por": "message-content >> nth=2"
+    },
+    {
+     "esperar_parar": 90
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "js": "(()=>{const a=[...document.querySelectorAll('message-content')].pop();let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-80})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "[...document.querySelectorAll('message-content')].pop().innerText.length>400",
+    "/endereço/i.test([...document.querySelectorAll('message-content')].pop().innerText)&&/kWh/.test([...document.querySelectorAll('message-content')].pop().innerText)"
+   ],
+   "falas": [
+    {
+     "texto": "Saiu a folha do aluno, pronta para ler em sala.",
+     "destaque": {
+      "palavra": "folha",
+      "alvo": {
+       "js": "(()=>{const u=L=>{const r=L.map(e=>e.getBoundingClientRect()),x=Math.min(...r.map(a=>a.left)),y=Math.max(50,Math.min(...r.map(a=>a.top))),X=Math.max(...r.map(a=>a.right)),Y=Math.min(368,Math.max(...r.map(a=>a.bottom)));if(Y-y<14)throw new Error('alvo fora da tela');return [x,y,X-x,Y-y]};return u([...[...document.querySelectorAll('message-content')].pop().querySelectorAll('p,h1,h2,h3,li')].filter(e=>e.getBoundingClientRect().height&&e.getBoundingClientRect().top<355))})()"
+      },
+      "simbolo": "resultado",
+      "nome": "Folha do aluno",
+      "funcao": "linguagem simples, etapa por etapa"
+     }
+    },
+    {
+     "texto": "Leia como se você tivesse treze anos. Ficou claro? Então está pronta.",
+     "conferido": "idade típica do 8º ano: 13 anos"
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "js": "(()=>{const a=[...[...document.querySelectorAll('message-content')].pop().querySelectorAll('p,li')].filter(e=>/endereço/i.test(e.innerText)&&!e.querySelector('p,li')&&e.getBoundingClientRect().height)[0];let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-190})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "(()=>{const r=[...[...document.querySelectorAll('message-content')].pop().querySelectorAll('p,li')].filter(e=>/endereço/i.test(e.innerText)&&!e.querySelector('p,li')&&e.getBoundingClientRect().height)[0].getBoundingClientRect();return r.top>50&&r.top<330})()"
+   ],
+   "falas": [
+    {
+     "texto": "E aqui está o cuidado que eu pedi: a conta sem os dados da família.",
+     "destaque": {
+      "palavra": "cuidado",
+      "alvo": {
+       "js": "(()=>{const u=L=>{const r=L.map(e=>e.getBoundingClientRect()),x=Math.min(...r.map(a=>a.left)),y=Math.max(50,Math.min(...r.map(a=>a.top))),X=Math.max(...r.map(a=>a.right)),Y=Math.min(368,Math.max(...r.map(a=>a.bottom)));if(Y-y<14)throw new Error('alvo fora da tela');return [x,y,X-x,Y-y]};return u([[...[...document.querySelectorAll('message-content')].pop().querySelectorAll('p,li')].filter(e=>/endereço/i.test(e.innerText)&&!e.querySelector('p,li')&&e.getBoundingClientRect().height)[0]])})()"
+      },
+      "simbolo": "privado",
+      "nome": "Dados protegidos",
+      "funcao": "sem nome nem endereço"
+     }
+    },
+    {
+     "texto": "Confira sempre essa parte antes de imprimir."
+    }
+   ]
+  },
+  {
+   "bloco": 5,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://apps.apple.com/br/app/chatgpt/id6448311069"
+      },
+      {
+       "esperar": 4
+      },
+      {
+       "js": "document.body.style.zoom=1.6"
+      },
+      {
+       "esperar": 0.8
+      },
+      {
+       "js": "[...document.querySelectorAll('summary,button')].find(e=>/^\\s*Sim\\s*$/.test(e.innerText)).click()"
+      },
+      {
+       "esperar": 0.8
+      },
+      {
+       "js": "[...document.querySelectorAll('*')].filter(e=>!e.children.length&&/^Compras dentro/.test(e.textContent.trim())&&e.getBoundingClientRect().height).pop().scrollIntoView({block:'center'});scrollBy(0,70)"
+      },
+      {
+       "esperar": 0.8
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "/ChatGPT Go/.test(document.body.innerText)&&/39,90/.test(document.body.innerText)"
+   ],
+   "falas": [
+    {
+     "texto": "Fiz tudo no gratuito. Os três pedidos são só texto, e você pode colar também no ChatGPT gratuito.",
+     "conferido": "texto do pedido na tela ou contagem do próprio roteiro"
+    },
+    {
+     "texto": "Se o limite dele travar no meio das suas turmas, o pago mais barato é o Go.",
+     "destaque": {
+      "palavra": "Go",
+      "alvo": {
+       "js": "(()=>{const L=[...document.querySelectorAll('span,div,li,p,dd,dt,td')].filter(e=>e.getBoundingClientRect().height).map(e=>[e.textContent.replace(/\\s+/g,' ').trim(),e.getBoundingClientRect()]);for(const [t,v] of L)if(t==='R$ 39,90')for(const [u,n] of L)if(u==='ChatGPT Go'&&Math.abs(n.y-v.y)<4)return [n.x,n.y,v.right-n.x,n.height];throw new Error('linha de preço não encontrada')})()"
+      },
+      "simbolo": "resultado",
+      "nome": "Modo pago econômico",
+      "funcao": "ChatGPT Go, R$ 39,90"
+     }
+    },
+    {
+     "texto": "São trinta e nove reais e noventa centavos, na loja da Apple.",
+     "conferido": "App Store Brasil: ChatGPT Go R$ 39,90 (lido na página)"
+    },
+    {
+     "texto": "Dá uma pizza por mês. Só troque a pizza se for por tempo de verdade.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 6,
+   "papel": "desafio",
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://gemini.google.com/app?hl=pt-BR"
+      },
+      {
+       "esperar": 5
+      }
+     ]
+    },
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "digitar": "Sou professor de [matéria]. Crie um trabalho em grupo sobre [assunto] para o [série], em uma tabela com etapa, prazo e o que o grupo entrega."
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"[assunto]\")"
+   ],
+   "falas": [
+    {
+     "texto": "Chegou o seu desafio, e ele já começa quase pronto: no próximo trabalho que você passar, use este modelo.",
+     "destaque": {
+      "palavra": "modelo",
+      "alvo": "[contenteditable=true]",
+      "simbolo": "dica",
+      "nome": "Modelo do trabalho",
+      "funcao": "troque só os colchetes"
+     }
+    },
+    {
+     "texto": "Depois, peça os critérios, some os pontos e entregue tudo no primeiro dia."
+    },
+    {
+     "texto": "Conte quantas perguntas você deixou de responder. Cada uma é um minuto seu de volta."
+    }
+   ]
+  },
+  {
+   "bloco": 6,
+   "papel": "despedida",
+   "falas": [
+    {
+     "texto": "Na próxima aula, uma lista em três níveis, para cada aluno avançar no seu passo.",
+     "conferido": "texto do pedido na tela ou contagem do próprio roteiro"
+    },
+    {
+     "texto": "Até lá! E, às onze da noite, celular no silencioso. O trabalho já se explicou.",
+     "leve": true,
+     "conferido": "retoma o exemplo do gancho"
+    }
+   ]
+  }
+ ]
+}
