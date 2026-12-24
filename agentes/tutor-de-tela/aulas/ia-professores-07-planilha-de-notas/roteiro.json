@@ -12,10 +12,10 @@
    "esperar": 5
   },
   {
-   "js": "document.querySelector('[aria-label=\"Fechar\"]')?.click()"
+   "js": "(()=>{for(const e of document.querySelectorAll('[aria-label=\"Fechar\"],[aria-label=\"Fechar banner\"]'))if(e.checkVisibility({visibilityProperty:true}))for(const t of ['pointerdown','mousedown','pointerup','mouseup','click'])e.dispatchEvent(new MouseEvent(t,{bubbles:true,cancelable:true,view:window}))})()"
   },
   {
-   "esperar": 0.8
+   "esperar": 2
   },
   {
    "clicar": "input[aria-label=\"Zoom\"]"
@@ -67,6 +67,9 @@
   },
   {
    "esperar": 0.3
+  },
+  {
+   "js": "(()=>{const r=[...document.querySelectorAll('.active-cell-border')].map(e=>e.getBoundingClientRect()).filter(r=>r.width),x=Math.min(...r.map(a=>a.x)),y=Math.min(...r.map(a=>a.y));if(Math.abs(x-68)>4||Math.abs(y-176)>5)throw new Error('planilha fora do lugar: '+x+','+y)})()"
   }
  ],
  "mascaras": [
@@ -233,7 +236,7 @@
        "tecla": "ControlOrMeta+a"
       },
       {
-       "digitar": "J1"
+       "digitar": "I9"
       },
       {
        "tecla": "Enter"
@@ -551,7 +554,7 @@
        "tecla": "ControlOrMeta+a"
       },
       {
-       "digitar": "J1"
+       "digitar": "I9"
       },
       {
        "tecla": "Enter"
@@ -751,7 +754,7 @@
    "acoes": [
     {
      "mover": [
-      1437.8,
+      1285.6,
       304.3,
       152.2,
       32.1
@@ -934,7 +937,7 @@
        "tecla": "ControlOrMeta+a"
       },
       {
-       "digitar": "J1"
+       "digitar": "I9"
       },
       {
        "tecla": "Enter"
