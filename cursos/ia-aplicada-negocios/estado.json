@@ -590,6 +590,6 @@
     "KIT2 (12/12): kit da Formação completa, capas capa2_1280/1080, certificado final 1.200 h e proposta institucional enviados ao Drive (05 — Vendas). A proposta é genérica (\"instituições de ensino\"), sem citar o CEJA, seguindo a regra de não citar o CEJA nos materiais; o Jair preenche instituição e contato. Preços: decisão do Jair.",
     "A18: juntar no Asus com juntar_videos.ps1 A18 3 7395492 'M*dulo 1*' 'A18 - Nivelamento arquivos pastas e nuvem' (substitui versão antiga; narração sem 'I.A.')",
     "Auditoria 2026-12-13: mapa A02–A17 corrigido para Pronto; itens de fila_tela anotados no mapa; KIT1 sem menção institucional (versão do Drive é antiga, trocar).",
-    "23/12 (horário de Brasília): C5 parado com o Asus offline. Bloco 65 (extra.js) gravado uma vez, com respostas encobertas pela caixa de texto; rolagem (topoCG) corrigida e regravação iniciada, ainda sem revisão. Retomar: conferir videos\\bloco65.json e videos\\chk.png; se ok, escrever roteiro_c5.py, montar, revisar, substituir no Drive."
+    "23-24/12: C5 ainda não entregue. Bloco 65 ok (rolagem d2/d3 ajustada) e roteiro_c5.py pronto no Asus. A última gravação OBS ficou preta após 9 s (provável janela minimizada com o Asus em uso). Retomar: regravar com 'powershell -File fila_c5.ps1' sem ninguém mexer no Asus, checar o mkv com ffmpeg blackdetect, rever as caixas (as respostas mudam a cada gravação), montar, substituir no Drive. O mp4 C5 _v2_tela_preta é defeituoso."
   ]
 }
