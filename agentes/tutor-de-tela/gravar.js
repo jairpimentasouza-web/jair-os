@@ -94,7 +94,7 @@ function varre({ termos, mascaras, permitidos }) { // dados pessoais visíveis; 
     esperar_parar: async max => { const t0 = agora(); let n = -1, q = 0; while (agora() - t0 < max && q < 6) { const m = await p.evaluate(() => document.body.innerText.length); q = m === n ? q + 1 : 0; n = m; await dorme(0.5); } if (q < 6) throw new Error('a resposta não terminou a tempo'); const t1 = agora(); if (t1 - t0 > 2) cortes.push([t0 + 1, t1 - 0.4]); },
     js: async e => { await p.evaluate(e); },
     colar: async t => { await p.evaluate(t => { const d = new DataTransfer(); d.setData('text/plain', t); document.activeElement.dispatchEvent(new ClipboardEvent('paste', { clipboardData: d, bubbles: true, cancelable: true })); }, t); await dorme(0.4); },
-    arrastar: async ([de, para]) => { await vai(...await meio(de)); await dorme(0.15); await poe(true); await p.mouse.down(); await vai(...await meio(para)); await dorme(0.15); await p.mouse.up(); await dorme(0.35); }, // segura e solta: alça de planilha, controle deslizante
+    arrastar: async ([de, para]) => { await vai(...await meio(de)); await dorme(0.15); await poe(true); await p.mouse.down(); await dorme(0.12); const [x0, y0] = pos, [x1, y1] = await meio(para); for (let i = 1; i <= 24; i++) { pos = [x0 + (x1 - x0) * i / 24, y0 + (y1 - y0) * i / 24]; await p.mouse.move(...pos); await poe(); await dorme(0.03); } await dorme(0.2); await p.mouse.up(); await dorme(0.35); }, // segura e solta: alça de planilha, controle deslizante
   };
   const executa = async lista => { for (const a of lista || []) { const [k, v] = Object.entries(a)[0]; if (!FAZ[k]) throw new Error('ação desconhecida: ' + k); await FAZ[k](v); } };
 
