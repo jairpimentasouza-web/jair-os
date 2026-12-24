@@ -43,8 +43,8 @@ Preço no site pode diferir do preço na loja de aplicativos. A App Store lista 
 | 5 | Lista em três níveis e versão adaptada, sem expor aluno (gravada e certificada em 24/12/2026) | Gemini; os pedidos são só texto e podem ser levados ao Claude | Claude Pro, só se o limite travar | diferenciar atividade |
 | **Módulo 2** | **Correção, notas e acompanhamento** | | | |
 | 6 | Corrigir mais rápido: prova objetiva que se corrige sozinha (gravada e certificada em 24/12/2026) | Gemini e Formulários Google | Nenhum compensa: o Gemini dentro do Formulários só vem no Google AI Pro, R$ 96,99/mês | corrigir |
-| 7 | Lançar nota: planilha que calcula média e recuperação | Planilhas Google, com fórmulas pedidas ao Gemini | Google AI Plus | somar e conferir notas |
-| 8 | Acompanhar aluno: quem precisa de ajuda, usando códigos | Planilhas Google e Gemini | Google AI Plus | montar relatório |
+| 7 | Lançar nota: planilha que calcula média e recuperação (roteiro pronto em 24/12/2026, falta gravar) | Planilhas Google, com fórmulas pedidas ao Gemini | Nenhum compensa: o Gemini dentro do Planilhas só vem no Google AI Pro, R$ 96,99/mês | somar e conferir notas |
+| 8 | Acompanhar aluno: quem precisa de ajuda, usando códigos | Planilhas Google e Gemini | Google AI Plus dobra o limite do Gemini no site; dentro do Planilhas, só no AI Pro | montar relatório |
 | 9 | Recado para a família e devolutiva em 1 minuto | Gemini | Google AI Plus | escrever mensagens |
 | **Módulo 3** | **Aulas prontas** | | | |
 | 10 | A apostila vira áudio, resumo e mapa mental | Gemini Notebook | Google AI Plus | preparar revisão |
@@ -53,9 +53,9 @@ Preço no site pode diferir do preço na loja de aplicativos. A App Store lista 
 | 12 | A semana no automático: uma hora marcada, tudo pronto | todas | uma assinatura só | planejar a semana |
 | 13 | Vale a pena pagar? Teste de 7 dias com o seu relógio | todas | a que ganhou o teste | decidir sem gastar à toa |
 
-Conferido em 24/12/2026: em conta pessoal, o Gemini dentro do Formulários é liberado no Google AI Pro e no Ultra, não no AI Plus ([anúncio do Google](https://workspaceupdates.googleblog.com/2026/04/form-creation-with-gemini-and-more-now-available-in-more-languages.html)). O que os planos acrescentam em Planilhas ainda precisa ser conferido antes de gravar as aulas 7 e 8.
+Conferido em 24/12/2026: em conta pessoal, o Gemini dentro do Formulários é liberado no Google AI Pro e no Ultra, não no AI Plus ([anúncio do Google](https://workspaceupdates.googleblog.com/2026/04/form-creation-with-gemini-and-more-now-available-in-more-languages.html)). O mesmo vale para o Gemini que cria e edita planilhas ([anúncio do Google](https://workspaceupdates.googleblog.com/2026/06/expanded-language-support-for-gemini-in-sheets.html)).
 
-As aulas com conta logada (Formulários e Planilhas Google, Canva, ChatGPT, Gemini Notebook, Claude) precisam ser gravadas no Asus, com o perfil de gravação.
+As aulas com conta logada (Formulários e Planilhas Google, Canva, ChatGPT, Gemini Notebook, Claude) precisam ser gravadas em um computador do Jair, com o perfil de gravação. A aula 6 foi gravada no iMac.
 
 ## Decisões do Jair
 Onde publicar e se será gratuito ou vendido; se fica separado da "Formação em IA Aplicada a Negócios"; aprovação da lista de aulas.
