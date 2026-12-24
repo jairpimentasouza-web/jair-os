@@ -245,11 +245,11 @@
   "fila": [],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "C5",
-    "titulo": "Primeiros 7 dias com o ChatGPT (tela real)",
-    "duracao": "2:58",
+    "id": "G1",
+    "titulo": "O que é o Gemini e onde ele aparece (tela real)",
+    "duracao": "3:26",
     "data": "2026-12-24",
-    "arquivo": "Videos\\CursoIA\\Aula_ChatGPT_C5_primeiros_7_dias_v2.mp4 (Asus) e Drive, pasta Bônus Assistentes"
+    "arquivo": "Videos\\CursoIA\\Aula_Gemini_G1_o_que_e_e_onde_aparece_v2.mp4 (Asus) e Drive, pasta Bônus Assistentes"
   },
   "drive_pendente": [
     "A107",
@@ -400,7 +400,6 @@
     "A117: juntar no Asus com juntar_videos.ps1 A117 3 6485647 'M*dulo 3*' 'A117 - Webhooks'. A118 (Chamando uma IA por API) movida para fila_tela."
   ],
   "fila_tela": [
-    "G1",
     "G2",
     "G3",
     "G4",
@@ -589,6 +588,7 @@
     "KIT2 (12/12): kit da Formação completa, capas capa2_1280/1080, certificado final 1.200 h e proposta institucional enviados ao Drive (05 — Vendas). A proposta é genérica (\"instituições de ensino\"), sem citar o CEJA, seguindo a regra de não citar o CEJA nos materiais; o Jair preenche instituição e contato. Preços: decisão do Jair.",
     "A18: juntar no Asus com juntar_videos.ps1 A18 3 7395492 'M*dulo 1*' 'A18 - Nivelamento arquivos pastas e nuvem' (substitui versão antiga; narração sem 'I.A.')",
     "Auditoria 2026-12-13: mapa A02–A17 corrigido para Pronto; itens de fila_tela anotados no mapa; KIT1 sem menção institucional (versão do Drive é antiga, trocar).",
-    "24/12: C5 entregue. Gravação OBS sai preta se a tela do Asus apagar ou a janela GRAVACAO-CURSO for minimizada: usar o modelo de fila_c5.ps1 (mantém a tela ligada) e checar o mkv com ffmpeg blackdetect cerca de 1 min após iniciar e no fim."
+    "24/12: C5 entregue. Gravação OBS sai preta se a tela do Asus apagar ou a janela GRAVACAO-CURSO for minimizada: usar o modelo de fila_c5.ps1 (mantém a tela ligada) e checar o mkv com ffmpeg blackdetect cerca de 1 min após iniciar e no fim.",
+    "24/12: Gemini gravado SEM conta (blocos 81-89 do bloco.js: perfil_vazio, mascara_gemini.json, convites de login e pesquisa ocultos). Print bom não garante vídeo bom: conferir sempre o mkv com blackdetect. Páginas de ajuda rolam sozinhas uns px depois da marca: conferir as caixas na folha dest_*. Gravar com: fila.ps1 N [N...]."
   ]
 }
