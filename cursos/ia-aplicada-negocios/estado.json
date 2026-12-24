@@ -245,11 +245,11 @@
   "fila": [],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "M1",
-    "titulo": "O que é o Copilot e onde ele aparece",
-    "duracao": "3:09",
+    "id": "M2",
+    "titulo": "Copilot com Word, Excel, PowerPoint e Outlook",
+    "duracao": "3:40",
     "data": "2026-12-24",
-    "arquivo": "Aula_Copilot_M1_o_que_e_e_onde_aparece_v2.mp4"
+    "arquivo": "Aula_Copilot_M2_word_excel_powerpoint_outlook_v2.mp4"
   },
   "drive_pendente": [
     "A107",
@@ -401,7 +401,6 @@
     "A117: juntar no Asus com juntar_videos.ps1 A117 3 6485647 'M*dulo 3*' 'A117 - Webhooks'. A118 (Chamando uma IA por API) movida para fila_tela."
   ],
   "fila_tela": [
-    "M2",
     "M3",
     "X3",
     "I1",
@@ -592,6 +591,7 @@
     "24/12/2026: P1 regravada em tela real (Perplexity, perfil do curso em navegação anônima, blocos 141-142; ppx.js prepara a tela). Sem conta o Perplexity não serve: o convite de cadastro cobre a resposta. O cartão 'Faça upgrade para o Pro' é ocultado na gravação. Resoluções CFO 196/2019 e 271/2025 conferidas em fontes secundárias (CROs), não no texto oficial.",
     "24/12/2026: P2 regravada em tela real (blocos 133, 143, 144). Preços na página oficial, cobrança anual, por mês: gratuito US$ 0, Pro US$ 17, Max US$ 167, Enterprise Pro US$ 34 por licença, Enterprise Max US$ 271. Conferir se apostilas e materiais de venda citam os preços antigos.",
     "24/12/2026: Jair entrou com a conta Microsoft no perfil do curso; Copilot liberado. Gravar só em chat temporário, com cop.js cobrindo histórico e conta (blocos 151-159). Se surgir verificação humana, parar e chamar o Jair.",
-    "24/12/2026: M1 regravada em tela real (Copilot, chat temporário, blocos 151-152). Usar https://copilot.com/home (o endereço antigo cai na página pública). No aviso de anúncios foi escolhido 'Anúncios genéricos'. Anexar arquivo no Copilot envia cópia ao OneDrive pessoal do Jair: a planilha fictícia honorarios_exemplo.xlsx foi enviada uma vez no teste; não anexar de novo sem o ok dele (no M2, colar a tabela em texto)."
+    "24/12/2026: M1 regravada em tela real (Copilot, chat temporário, blocos 151-152). Usar https://copilot.com/home (o endereço antigo cai na página pública). No aviso de anúncios foi escolhido 'Anúncios genéricos'. Anexar arquivo no Copilot envia cópia ao OneDrive pessoal do Jair: a planilha fictícia honorarios_exemplo.xlsx foi enviada uma vez no teste; não anexar de novo sem o ok dele (no M2, colar a tabela em texto).",
+    "24/12/2026: M2 regravada em tela real (Copilot, chat temporário, blocos 153-156), com copiar e colar para os programas. Ao digitar, o Copilot sugere arquivos do OneDrive abaixo da caixa: cop.js agora esconde essa área; conferir a digitação com digitacao.ps1 antes de entregar."
   ]
 }
