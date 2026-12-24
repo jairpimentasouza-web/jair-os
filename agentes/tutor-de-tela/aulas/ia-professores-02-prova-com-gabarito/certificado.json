@@ -183,6 +183,9 @@
   "data": "2026-12-24",
   "nota": "14 tarjas e 4 folhas gerais olhadas; contas das versões A e B refeitas; aviso de login do Gemini aparece na tela e encobre só a última palavra da coluna de erros"
  },
- "aval_humano": null,
- "situacao": "aguardando aval do Jair"
+ "aval_humano": {
+  "data": "2026-12-24",
+  "por": "Jair"
+ },
+ "situacao": "CERTIFICADO"
 }

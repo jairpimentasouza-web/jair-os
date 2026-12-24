@@ -13,6 +13,8 @@
 ## Onde fica tudo
 Base do curso no Google Drive, pasta [IA para Professores — Jair Pimenta](https://drive.google.com/drive/folders/1-7V0xHtotRkcrzPyJGFkjazMms2m7_Yt): 00 Gestão, 01 Apostila, 02 Videoaulas, 03 Atividades e Modelos Prontos, 04 Roteiros e Certificados. Toda aula nova entra lá com vídeo, legenda e roteiro. O conector aceita até cerca de 7 MB por arquivo: o vídeo vai em cópia comprimida, 1080p.
 
+Fonte da apostila: `apostila/aulas-1-e-2.html` (gerar com `node pdf.js` dentro da pasta).
+
 ## Vídeo 1 — Grátis e pagas que cabem no bolso (gravado e certificado em 24/12/2026)
 - **Bloco 1, grátis:** Gemini (com plano de aula feito ao vivo), Gemini Notebook, Claude, Canva para Educação.
 - **Bloco 2, pagas:** Google AI Plus, ChatGPT Go, Canva Pro, Claude Pro.
@@ -35,7 +37,7 @@ Preço no site pode diferir do preço na loja de aplicativos. A App Store lista 
 | Nº | Aula | Modo grátis | Modo pago econômico | Tempo que devolve |
 |---|---|---|---|---|
 | **Módulo 1** | **Provas e trabalhos** | | | |
-| 2 | Prova com gabarito comentado e versão B (gravada em 24/12/2026, aguardando aval) | Gemini | Google AI Plus | montar prova |
+| 2 | Prova com gabarito comentado e versão B (gravada e certificada em 24/12/2026) | Gemini | Google AI Plus | montar prova |
 | 3 | O pedido perfeito: um modelo para o ano inteiro | Gemini | ChatGPT Go | repetir pedidos |
 | 4 | Trabalho com roteiro, etapas e rubrica de correção | ChatGPT | ChatGPT Go | criar e explicar trabalho |
 | 5 | Lista em três níveis e versão adaptada, sem expor aluno | Claude | Claude Pro, só se o limite travar | diferenciar atividade |
