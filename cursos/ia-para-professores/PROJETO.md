@@ -5,7 +5,7 @@
 **Formato:** vídeos de 4 a 6 min em tela real, no padrão [Tutor de Tela](../../agentes/tutor-de-tela/PADRAO.md): humor, leveza e um desafio por aula.
 **Regra do curso:** toda tarefa tem primeiro o caminho gratuito. A opção paga só entra se resolver um limite real, sempre a mais barata que serve.
 
-## Vídeo 1 — Grátis e pagas que cabem no bolso (gravado)
+## Vídeo 1 — Grátis e pagas que cabem no bolso (gravado e certificado em 24/12/2026)
 - **Bloco 1, grátis:** Gemini (com plano de aula feito ao vivo), Gemini Notebook, Claude, Canva para Educação.
 - **Bloco 2, pagas:** Google AI Plus, ChatGPT Go, Canva Pro, Claude Pro.
 - Fecho: comece com zero, assine só quando o limite atrapalhar, uma por vez.

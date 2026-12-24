@@ -218,6 +218,9 @@
   "data": "2026-12-24",
   "nota": "Todas as folhas olhadas: 17 tarjas no alvo certo, preços legíveis e iguais à fala, sem dado pessoal. Ressalva: o último minuto fica com a tela parada."
  },
- "aval_humano": null,
- "situacao": "aguardando aval do Jair"
+ "aval_humano": {
+  "data": "2026-12-24",
+  "por": "Jair"
+ },
+ "situacao": "CERTIFICADO"
 }
