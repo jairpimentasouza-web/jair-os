@@ -207,6 +207,9 @@
   "data": "2026-12-24",
   "nota": "Conferi as 15 tarjas e as folhas gerais da v2: contornos nas células certas, sem cobrir o que é citado, contas batem com a tela e nenhum dado pessoal visível."
  },
- "aval_humano": null,
- "situacao": "aguardando aval do Jair"
+ "aval_humano": {
+  "data": "2026-12-24",
+  "por": "Jair"
+ },
+ "situacao": "CERTIFICADO"
 }

@@ -90,6 +90,12 @@ Sou professor de [matéria]. Crie uma prova sobre [assunto] para o [série], com
 
 **Confira:** as contas estão certas e a dica não entrega a resposta?
 
+## Aula 7: planilha de média e recuperação
+
+Crie as fórmulas da minha planilha de notas, no Planilhas Google em português. Coluna A: código do aluno. B, C e D: três notas. E: média. F: nota da recuperação. G: nota final. H: situação. Os alunos começam na linha 2. Regra da escola: [média simples, arredondada para uma casa decimal]. A nota final é [a maior entre a média e a recuperação]. Nota final [6] ou mais é "Aprovado". Abaixo de [6] é "Recuperação" se F estiver vazia, e "Reprovado" se F tiver nota. Se faltar uma das três notas, escreva "Falta nota" em E, G e H. Use só as funções SE, CONT.NÚM, MÉDIA, ARRED e MÁXIMO. Dê uma fórmula para E2, uma para G2 e uma para H2.
+
+**Confira:** apague uma nota de propósito. A planilha avisa “Falta nota”?
+
 ## Quando achar um erro
 
 Na questão [número], [o que está errado]. Corrija a questão e o gabarito.
