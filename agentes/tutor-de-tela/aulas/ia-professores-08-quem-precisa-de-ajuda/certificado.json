@@ -192,6 +192,9 @@
   "data": "2026-12-24",
   "nota": "Folhas gerais e 14 tarjas olhadas em 24/12/2026: contornos no alvo, 11 colunas legíveis, plano do Gemini lido e contas conferidas, sem dado pessoal"
  },
- "aval_humano": null,
- "situacao": "aguardando aval do Jair"
+ "aval_humano": {
+  "data": "2026-12-24",
+  "por": "Jair"
+ },
+ "situacao": "CERTIFICADO"
 }

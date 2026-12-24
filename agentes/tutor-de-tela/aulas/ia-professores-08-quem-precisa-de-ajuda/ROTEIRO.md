@@ -1,6 +1,6 @@
 # Aula 8: Quem precisa de ajuda antes do fim do bimestre
 
-**Situação:** gravada em 24/12/2026, aguardando aval. Planilhas Google e Gemini gratuito. Duração: 4min29s.
+**Situação:** certificada em 24/12/2026, com aval do Jair. Planilhas Google e Gemini gratuito. Duração: 4min29s.
 
 **Ao final, o professor consegue:** ver na planilha, com duas notas lançadas, quem precisa de ajuda, e pedir ao Gemini um plano curto por dificuldade.
 

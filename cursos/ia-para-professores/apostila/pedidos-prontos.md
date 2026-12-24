@@ -96,6 +96,20 @@ Crie as fórmulas da minha planilha de notas, no Planilhas Google em português.
 
 **Confira:** apague uma nota de propósito. A planilha avisa “Falta nota”?
 
+## Aula 8: quem precisa de ajuda
+
+**Pedido 1, as fórmulas:**
+
+Crie duas fórmulas para a minha planilha de notas, no Planilhas Google em português. Coluna A: código do aluno. B e C: as duas notas que já saíram. I: faltas. J: quanto falta tirar. K: sinal. Os alunos começam na linha 2. São 3 notas no bimestre, a média é simples e para passar precisa de [6]. Em J, calcule a nota que o aluno precisa tirar na terceira prova para fechar com média [6], com uma casa decimal e nunca menor que zero. Em K, escreva "Ajuda agora" se J for maior que a melhor nota dele em B e C. Se não for, escreva "Ver faltas" se I for [5] ou mais. Nos outros casos, escreva "Em dia". Se faltar nota em B ou C, escreva "Falta nota" em J e K. Use só as funções SE, CONT.NÚM, ARRED e MÁXIMO. Dê uma fórmula para J2 e uma para K2.
+
+**Confira:** some as duas notas de um aluno. O que falta para 18 é o que aparece em “Precisa tirar”? O 18 vale para média 6 em 3 notas.
+
+**Pedido 2, o plano de ajuda**, em uma conversa nova:
+
+Sou professor de [Matemática] do [7º ano]. [Três] alunos precisam de ajuda em [frações] antes da próxima prova, daqui a [duas semanas]. [A02 e A06: o que eles erram.] [A04: o que ele erra.] Junte quem tem a mesma dificuldade e crie um plano em uma tabela com grupo, objetivo, atividade de 15 minutos na aula e uma pergunta para saber se funcionou, com a resposta. São 2 atividades por grupo. Use só papel e lápis. Não invente motivos para a dificuldade. Escreva tudo em texto, para eu imprimir.
+
+**Confira:** o plano treina o mesmo que a sua prova cobra?
+
 ## Quando achar um erro
 
 Na questão [número], [o que está errado]. Corrija a questão e o gabarito.
