@@ -1,0 +1,171 @@
+# Conjunto REAL (dez/2026): como o Jair fala no dia a dia, com gíria, hesitação,
+# pontuação do reconhecimento de voz e o computador no meio da frase.
+# Inclui as frases que falharam no Asus em 10/12 e ruídos que o Whisper
+# transcreveu sem ninguém falar (devem ser ignorados: i: null).
+
+# ---------------------------------------------------------------- música
+- {f: "Toca um post-punk.", i: youtube.tocar}
+- {f: "coloca um post punk pra mim", i: youtube.tocar}
+- {f: "Coloca um pós-punk para dormir no volume reduzido.", i: youtube.tocar}
+- {f: "bota um som aí", i: youtube.tocar}
+- {f: "solta um som", i: youtube.tocar}
+- {f: "manda um rock aí", i: youtube.tocar}
+- {f: "quero ouvir um jazz", i: youtube.tocar}
+- {f: "quero escutar legião urbana", i: youtube.tocar}
+- {f: "põe joy division", i: youtube.tocar}
+- {f: "Põe The Cure pra tocar.", i: youtube.tocar}
+- {f: "toca alguma coisa do Radiohead", i: youtube.tocar}
+- {f: "toca uma música calma pra estudar", i: youtube.tocar}
+- {f: "coloca uma playlist de lo-fi", i: youtube.tocar}
+- {f: "bota uma música pra relaxar", i: youtube.tocar}
+- {f: "toca Smiths no YouTube", i: youtube.tocar}
+- {f: "dá um play em Siouxsie and the Banshees", i: youtube.tocar}
+- {f: "dá play no Bauhaus", i: youtube.tocar}
+- {f: "reproduz Echo and the Bunnymen", i: youtube.tocar}
+- {f: "toca aquela do Cazuza, Exagerado", i: youtube.tocar}
+- {f: "coloca um MPB baixinho", i: youtube.tocar}
+- {f: "toca um samba", i: youtube.tocar}
+- {f: "toca música clássica", i: youtube.tocar}
+- {f: "coloca uma música", i: youtube.tocar}
+- {f: "tocar música", i: youtube.tocar}
+- {f: "bota pra tocar Depeche Mode", i: youtube.tocar}
+- {f: "liga um som de chuva pra dormir", i: youtube.tocar}
+- {f: "quero ouvir música", i: youtube.tocar}
+- {f: "toca o álbum Disintegration do The Cure", i: youtube.tocar}
+- {f: "Jarvis, toca Interpol.", i: youtube.tocar}
+
+# ---------------------------------------------------------------- mídia
+- {f: "pausa a música", i: midia.pausar}
+- {f: "para a música", i: midia.pausar}
+- {f: "pausa aí", i: midia.pausar}
+- {f: "dá um pause", i: midia.pausar}
+- {f: "continua a música", i: midia.continuar}
+- {f: "volta a tocar", i: midia.continuar}
+- {f: "despausa", i: midia.continuar}
+- {f: "próxima música", i: midia.proxima}
+- {f: "pula essa", i: midia.proxima}
+- {f: "passa pra próxima", i: midia.proxima}
+- {f: "troca de música", i: midia.proxima}
+
+# ---------------------------------------------------------------- volume
+- {f: "aumenta o volume", i: volume.aumentar}
+- {f: "sobe o som", i: volume.aumentar}
+- {f: "mais alto", i: volume.aumentar}
+- {f: "aumenta um pouquinho", i: volume.aumentar}
+- {f: "abaixa o volume", i: volume.diminuir}
+- {f: "baixa o som", i: volume.diminuir}
+- {f: "mais baixo", i: volume.diminuir}
+- {f: "diminui um pouco o volume", i: volume.diminuir}
+- {f: "volume em 20", i: volume.definir, s: {nivel: 20}}
+- {f: "deixa o volume no 15", i: volume.definir, s: {nivel: 15}}
+- {f: "volume trinta por cento", i: volume.definir, s: {nivel: 30}}
+- {f: "tira o som", i: volume.mudo}
+- {f: "muta", i: volume.mudo}
+- {f: "silêncio", i: volume.mudo}
+- {f: "volta o som", i: volume.desmutar}
+
+# ---------------------------------------------------------------- apps e sites
+- {f: "abre o Chrome", i: app.abrir, s: {app: chrome}}
+- {f: "Jarvis, abre o navegador.", i: app.abrir, s: {app: chrome}}
+- {f: "abre o Word", i: app.abrir, s: {app: word}}
+- {f: "abre o Excel pra mim", i: app.abrir, s: {app: excel}}
+- {f: "abre a calculadora", i: app.abrir, s: {app: calculadora}}
+- {f: "fecha o Chrome", i: app.fechar, s: {app: chrome}}
+- {f: "abre o YouTube", i: site.abrir, s: {site: youtube}}
+- {f: "entra no Gmail", i: site.abrir, s: {site: gmail}}
+- {f: "abre o WhatsApp", i: app.abrir}
+- {f: "abre o Instagram", i: site.abrir}
+- {f: "abre o Classroom", i: site.abrir, s: {site: classroom}}
+- {f: "abre o Google Drive", i: site.abrir, s: {site: drive}}
+- {f: "abre o ChatGPT", i: app.abrir}
+- {f: "abre o Netflix", i: site.abrir}
+
+# ---------------------------------------------------------------- pesquisa
+- {f: "pesquisa no Google o preço do dólar", i: web.pesquisar}
+- {f: "procura receita de feijoada", i: web.pesquisar}
+- {f: "dá um Google em buraco negro", i: web.pesquisar}
+- {f: "busca no YouTube aula de cinemática", i: site.pesquisar, s: {site: youtube}}
+- {f: "pesquisa vídeo de física quântica no YouTube", i: site.pesquisar, s: {site: youtube}}
+- {f: "o que é entropia?", i: conhecimento.perguntar}
+- {f: "quem foi Einstein", i: conhecimento.perguntar}
+- {f: "como funciona um motor elétrico?", i: conhecimento.perguntar}
+
+# ---------------------------------------------------------------- e-mail
+- {f: "manda um e-mail para a coordenação dizendo que vou me atrasar", i: gmail.escrever}
+- {f: "Envia um email pra Ana falando que a reunião foi cancelada.", i: gmail.escrever}
+- {f: "escreve um e-mail pro Rafael", i: gmail.escrever}
+- {f: "quero mandar um e-mail", i: gmail.escrever}
+- {f: "manda um e-mail pra rafa arroba gmail ponto com dizendo oi", i: gmail.escrever}
+- {f: "tenho e-mail novo?", i: gmail.ler}
+- {f: "chegou algum e-mail?", i: gmail.ler}
+- {f: "lê meus e-mails", i: gmail.ler}
+- {f: "verifica a caixa de entrada", i: gmail.ler}
+- {f: "tem mensagem nova no e-mail?", i: gmail.ler}
+- {f: "quais e-mails chegaram hoje", i: gmail.ler}
+
+# ---------------------------------------------------------------- agenda, lembretes, tarefas
+- {f: "o que eu tenho hoje?", i: agenda.consultar}
+- {f: "como tá minha agenda amanhã", i: agenda.consultar}
+- {f: "tenho alguma coisa na sexta?", i: agenda.consultar}
+- {f: "qual o meu próximo compromisso", i: agenda.consultar}
+- {f: "minha agenda da semana", i: agenda.consultar}
+- {f: "marca uma reunião amanhã às 3 da tarde", i: agenda.criar}
+- {f: "agenda dentista sexta às 9", i: agenda.criar}
+- {f: "me lembra de ligar pra minha mãe às 6", i: lembrete.criar}
+- {f: "me lembra amanhã de levar as provas", i: lembrete.criar}
+- {f: "daqui a 10 minutos me lembra do forno", i: lembrete.criar}
+- {f: "anota aí: comprar café", i: memoria.salvar, s: {texto: comprar cafe}}
+- {f: "cria uma tarefa corrigir as provas da 2101", i: tarefa.criar}
+- {f: "quais são minhas tarefas", i: tarefa.listar}
+- {f: "o que eu tenho pra fazer hoje", i: tarefa.listar}
+- {f: "me dá o resumo do dia", i: briefing.diario}
+
+# ---------------------------------------------------------------- sistema
+- {f: "tira um print", i: tela.capturar}
+- {f: "quanto de espaço tem no disco", i: sistema.recurso, s: {recurso: disco}}
+- {f: "bloqueia o computador", i: tela.bloquear}
+- {f: "que horas são?", i: conversa.hora}
+- {f: "que dia é hoje", i: conversa.data}
+
+# ---------------------------------------------------------------- conversa
+- {f: "E aí, consegue me ouvir?", i: conversa.teste}
+- {f: "Consegue me entender?", i: conversa.teste}
+- {f: "tá me ouvindo?", i: conversa.teste}
+- {f: "você tá aí?", i: conversa.teste}
+- {f: "testando, testando", i: conversa.teste}
+- {f: "alô, alô, som", i: conversa.teste}
+- {f: "Agora parece que melhorou.", i: conversa.elogio}
+- {f: "muito bem, Jarvis", i: conversa.elogio}
+- {f: "boa, funcionou", i: conversa.elogio}
+- {f: "você não entende nada", i: conversa.reclamacao}
+- {f: "não foi isso que eu pedi", i: conversa.reclamacao}
+- {f: "tá errado", i: conversa.reclamacao}
+- {f: "Não é assim.", i: conversa.reclamacao}
+- {f: "o que você sabe fazer?", i: conversa.ajuda}
+- {f: "obrigado, Jarvis", i: conversa.agradecimento}
+- {f: "valeu", i: conversa.agradecimento}
+- {f: "bom dia, Jarvis", i: briefing.diario}
+- {f: "pode dormir", i: conversa.despedida}
+
+# ---------------------------------------------------------------- ruído (Whisper sem ninguém pedir nada)
+- {f: "Ajustes do Sistema", i: app.abrir}  # é comando válido; o filtro de ruído fica no reconhecimento de voz
+- {f: "Parabéns do Jair OS.", i: null}
+- {f: "Mas, mas, mas, mas, mas, mas...", i: null}
+- {f: "Um, dois, três.", i: null}
+- {f: "Na boca é o carquete.", i: null}
+- {f: "Papai, papai, fogo.", i: null}
+- {f: "Tem um fio que quiser.", i: null}
+- {f: "Vem, vamos lá por cá.", i: null}
+- {f: "Saipi, velho.", i: null}
+- {f: "Eca, Eca.", i: null}
+- {f: "Apresentações do Jair OS.", i: null}
+
+# ---------------------------------------------------------------- lacunas achadas no conjunto cego (casos parecidos, não iguais)
+- {f: "o som tá muito baixo", i: volume.aumentar}
+- {f: "não tô ouvindo nada, aumenta", i: volume.aumentar}
+- {f: "a música tá alta demais", i: volume.diminuir}
+- {f: "tem algum e-mail pra mim?", i: gmail.ler}
+- {f: "chegou e-mail do Rafael?", i: gmail.ler}
+- {f: "o que tem no meu calendário amanhã", i: agenda.consultar}
+- {f: "como vai ser minha semana", i: agenda.consultar}
+- {f: "teste de microfone", i: conversa.teste}
