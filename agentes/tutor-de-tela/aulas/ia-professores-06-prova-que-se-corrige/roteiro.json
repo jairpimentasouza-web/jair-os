@@ -477,7 +477,7 @@
        "ir": "{PROVA}"
       },
       {
-       "esperar_por": "text=\"Em uma turma do 7º ano com 40 alunos, 35% são meninas. Quantas meninas há nessa turma?\""
+       "esperar_por": "text=\"Em uma turma do 7º ano com 40 alunos, 35% são meninas. Quantas meninas há nessa turma?\" >> visible=true >> nth=0"
       },
       {
        "esperar": 3
