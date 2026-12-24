@@ -26,7 +26,7 @@ Preço no site pode diferir do preço na loja de aplicativos. A App Store lista 
 ## Próximas aulas (proposta)
 | Nº | Aula | Ferramenta | Sai pronto |
 |---|---|---|---|
-| 2 | Prova com gabarito comentado, sem pegadinha da IA | Gemini | avaliação conferida |
+| 2 | Prova com gabarito comentado, sem pegadinha da IA | Gemini | avaliação conferida (gravada em 24/12/2026, aguardando aval) |
 | 3 | O pedido perfeito: quem sou, para quem, o quê, formato | Gemini e ChatGPT | modelo reutilizável |
 | 4 | Sua apostila vira resumo em áudio e mapa mental | Gemini Notebook | material de revisão |
 | 5 | Slides bonitos em 10 minutos | Canva para Educação | apresentação |
