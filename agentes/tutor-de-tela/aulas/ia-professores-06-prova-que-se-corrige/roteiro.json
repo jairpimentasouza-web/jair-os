@@ -514,10 +514,19 @@
    "bloco": 4,
    "acoes": [
     {
+     "js": "(()=>{const ve=e=>e.checkVisibility({visibilityProperty:true})&&e.getBoundingClientRect().height>0,cx=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};const e=[...document.querySelectorAll('div,span')].filter(e=>ve(e)&&!e.children.length&&e.innerText.trim()===\"Em uma turma do 7º ano com 40 alunos, 35% são meninas. Quantas meninas há nessa turma?\").pop();e.scrollIntoView({block:'center',behavior:'smooth'})})()"
+    },
+    {
+     "esperar": 1.4
+    },
+    {
      "clicar": "text=\"Em uma turma do 7º ano com 40 alunos, 35% são meninas. Quantas meninas há nessa turma?\" >> visible=true >> nth=0"
     },
     {
-     "esperar": 2
+     "esperar_por": "[aria-label=\"Excluir pergunta\"] >> visible=true >> nth=0"
+    },
+    {
+     "esperar": 1.5
     },
     {
      "js": "(()=>{const ve=e=>e.checkVisibility({visibilityProperty:true})&&e.getBoundingClientRect().height>0,cx=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};const e=[...document.querySelectorAll(\"[aria-label=\\\"Excluir pergunta\\\"]\")].filter(ve).pop();e.scrollIntoView({block:'center',behavior:'smooth'})})()"
