@@ -84,6 +84,12 @@ Reescreva a Lista Sol com frases curtas, uma instrução por vez, um exemplo res
 
 **Confira:** o pedido fala da folha, sem nome nem laudo de aluno?
 
+## Aula 6: prova que se corrige sozinha
+
+Sou professor de [matéria]. Crie uma prova sobre [assunto] para o [série], com [5] questões de múltipla escolha e 4 alternativas diferentes. Em cada questão, escreva a pergunta, uma alternativa por linha, sem letras, a resposta certa e uma dica de uma frase para quem errar, sem dar a resposta. Varie a posição da resposta certa. Escreva tudo em texto, para eu imprimir.
+
+**Confira:** as contas estão certas e a dica não entrega a resposta?
+
 ## Quando achar um erro
 
 Na questão [número], [o que está errado]. Corrija a questão e o gabarito.

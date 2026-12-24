@@ -195,6 +195,9 @@
   "data": "2026-12-24",
   "nota": "17 tarjas e quadros gerais olhados; contas refeitas; respostas fictícias; sem dado pessoal; tarja do AI Pro cobre por 4 s o preço do AI Plus, sem afetar a explicação"
  },
- "aval_humano": null,
- "situacao": "aguardando aval do Jair"
+ "aval_humano": {
+  "data": "2026-12-24",
+  "por": "Jair"
+ },
+ "situacao": "CERTIFICADO"
 }
