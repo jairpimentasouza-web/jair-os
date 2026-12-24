@@ -193,6 +193,9 @@
   "data": "2026-12-24",
   "nota": "10 tarjas e 4 folhas olhadas: contornos no alvo certo, sem aviso de erro nem dado pessoal; somas 4+6+6+4=20 e 5+8+7+5+5=30 refeitas; corrigidos o contorno que cortava o modelo e a soma que nao mostrava a ultima etapa"
  },
- "aval_humano": null,
- "situacao": "aguardando aval do Jair"
+ "aval_humano": {
+  "data": "2026-12-24",
+  "por": "Jair"
+ },
+ "situacao": "CERTIFICADO"
 }

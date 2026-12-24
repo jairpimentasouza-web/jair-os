@@ -22,6 +22,24 @@ Faça a versão B: mesmas questões, com números ou exemplos diferentes. Embara
 
 **Confira:** a letra e o valor da resposta mudaram em todas as questões?
 
+## Aula 3: atividade em sala (modelo para o ano inteiro)
+
+Sou professor de [matéria]. Crie uma atividade de [tempo] sobre [assunto] para o [série], em uma tabela com etapa, tempo e o que o aluno faz. Use só [regra].
+
+**Confira:** a soma das etapas dá o tempo que você pediu?
+
+## Aula 3: lista de exercícios
+
+Sou professor de [matéria]. Crie uma lista de [quantidade] exercícios sobre [assunto] para o [série], com gabarito no final. Escreva tudo em texto, para eu imprimir.
+
+**Confira:** refaça as respostas antes de entregar.
+
+## Aula 3: transformar qualquer pedido em modelo
+
+Na mesma conversa, envie:
+
+Reescreva o meu pedido como um modelo de texto. No lugar da matéria, do tempo, do assunto, da série e da regra, escreva o nome de cada item entre colchetes. Mostre só o modelo.
+
 ## Quando achar um erro
 
 Na questão [número], [o que está errado]. Corrija a questão e o gabarito.
