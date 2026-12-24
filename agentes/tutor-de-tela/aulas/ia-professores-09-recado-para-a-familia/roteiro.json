@@ -1,0 +1,574 @@
+{
+ "plataforma": "Gemini",
+ "tema": "recado_para_a_familia",
+ "titulo": "Recado para a família e devolutiva, sem susto",
+ "url": "https://gemini.google.com/app?hl=pt-BR",
+ "rodape": "IA para Professores · aula 9 · preço visto em 24/12/2026",
+ "preparo": [
+  {
+   "esperar": 9
+  }
+ ],
+ "blocos": {
+  "1": "1. Aquele recado difícil",
+  "2": "2. Três partes de um bom recado",
+  "3": "3. O pedido sem o nome",
+  "4": "4. Leia como se fosse a família",
+  "5": "5. A boa notícia também merece recado",
+  "6": "6. A devolutiva que o aluno usa",
+  "7": "7. Grátis ou pago?",
+  "8": "8. Seu desafio"
+ },
+ "cenas": [
+  {
+   "bloco": 1,
+   "papel": "gancho",
+   "falas": [
+    {
+     "texto": "Você escreve o recado para a família, apaga, escreve de novo. E lá se vai o recreio."
+    },
+    {
+     "texto": "No fim, sai só um: favor comparecer à escola. E a família já chega sem dormir.",
+     "leve": true
+    },
+    {
+     "texto": "Hoje o Gemini gratuito escreve o rascunho. Com carinho, sem susto e sem o nome do aluno."
+    }
+   ]
+  },
+  {
+   "bloco": 2,
+   "acoes": [
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "digitar": "Sou professor de Matemática do 7º ano. Escreva"
+    },
+    {
+     "fora": [
+      {
+       "colar": " um recado para a família de um aluno, para eu enviar pelo aplicativo da escola. Fatos: ele participa bem das aulas e não entregou 3 atividades de casa nas últimas duas semanas. Objetivo: combinar uma conversa de 10 minutos. Comece pelo que vai bem, conte o fato sem julgar e termine com o convite."
+      },
+      {
+       "esperar": 0.8
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"termine com o convite.\")"
+   ],
+   "falas": [
+    {
+     "texto": "Um bom recado tem três partes: o que vai bem, o fato e o convite, sempre nessa ordem.",
+     "conferido": "pedido na tela",
+     "destaque": {
+      "palavra": "convite",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"Comece pelo\");if(i>=0){const j=n.data.indexOf(\"convite.\",i)+8,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "dica",
+      "nome": "Bom, fato, convite",
+      "funcao": "a ordem que acalma"
+     }
+    },
+    {
+     "texto": "Fato é o que você viu e anotou: três atividades não entregues em duas semanas.",
+     "conferido": "pedido na tela",
+     "destaque": {
+      "palavra": "viu",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"ele participa\");if(i>=0){const j=n.data.indexOf(\"semanas.\",i)+8,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "resultado",
+      "nome": "Fato, não opinião",
+      "funcao": "o que você viu e anotou"
+     }
+    },
+    {
+     "texto": "Desinteressado não é fato. É palpite, e palpite fecha a porta da conversa."
+    },
+    {
+     "texto": "Palpite a gente guarda para a loteria.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 3,
+   "acoes": [
+    {
+     "digitar": " Use até 60 pa"
+    },
+    {
+     "fora": [
+      {
+       "colar": "lavras, em linguagem simples. Escreva [NOME] no lugar do nome e [DIA E HORA] no lugar do horário. Não invente motivos nem fatos."
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"[NOME]\")",
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"Não invente motivos\")"
+   ],
+   "falas": [
+    {
+     "texto": "Repare neste truque: no lugar do nome, eu peço a palavra nome entre colchetes.",
+     "destaque": {
+      "palavra": "palavra",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"Escreva [NOME]\");if(i>=0){const j=n.data.indexOf(\"horário.\",i)+8,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "privado",
+      "nome": "[NOME]",
+      "funcao": "você troca fora da IA"
+     }
+    },
+    {
+     "texto": "Você só escreve o nome de verdade no aplicativo da escola. Para a IA, ele nunca vai."
+    },
+    {
+     "texto": "Também peço no máximo sessenta palavras. A família lê no ônibus, no trabalho, na fila.",
+     "conferido": "pedido na tela",
+     "destaque": {
+      "palavra": "máximo",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"Use até\");if(i>=0){const j=n.data.indexOf(\"palavras\",i)+8,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "digitar",
+      "nome": "Até 60 palavras",
+      "funcao": "cabe em uma leitura rápida"
+     }
+    },
+    {
+     "texto": "Recado de três telas só a sua tia lê inteiro.",
+     "leve": true,
+     "conferido": "texto do pedido na tela ou contagem do próprio roteiro"
+    },
+    {
+     "texto": "E a frase que protege todo mundo: não invente motivos nem fatos."
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar_por": "message-content >> nth=0"
+    },
+    {
+     "esperar_parar": 90
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "js": "(()=>{const a=[...document.querySelectorAll('message-content')].pop();let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-180})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "/\\[NOME\\]/.test([...document.querySelectorAll('message-content')].pop().innerText)",
+    "/\\[DIA E HORA\\]/.test([...document.querySelectorAll('message-content')].pop().innerText)",
+    "[...document.querySelectorAll('message-content')].pop().innerText.split(/\\s+/).length<=62"
+   ],
+   "falas": [
+    {
+     "texto": "Pronto. Começa pelo que vai bem, conta o fato e termina com o convite para conversar.",
+     "conferido": "textos.txt",
+     "destaque": {
+      "palavra": "convite",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker([...document.querySelectorAll('message-content')].pop(),4);for(let n;n=w.nextNode();){const m=n.data.match(/[^.?!]*(\\[DIA E HORA\\]|10 minutos)[^.?!]*[.?!]/);if(m){const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);const b=r.getBoundingClientRect();if(b.top<55||b.bottom>420)throw new Error('fora da tela '+b.top);return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('trecho')})()"
+      },
+      "simbolo": "resultado",
+      "nome": "Convite no final",
+      "funcao": "conversa curta, com hora marcada"
+     }
+    },
+    {
+     "texto": "Agora leia como quem recebe. Dá vontade de conversar ou de se esconder?"
+    },
+    {
+     "texto": "Se o coração disparou, reescreva. O recado é para a família, não para o cardiologista.",
+     "leve": true
+    },
+    {
+     "texto": "Confira os números, troque os colchetes e envie só para aquela família, nunca no grupo."
+    }
+   ]
+  },
+  {
+   "bloco": 5,
+   "acoes": [
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "digitar": "Agora escreva o recado de boa "
+    },
+    {
+     "fora": [
+      {
+       "colar": "notícia, com até 40 palavras. Fato: nesta semana, ele entregou as 3 atividades que faltavam. Não compare com outros alunos."
+      },
+      {
+       "esperar": 0.8
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"Não compare\")"
+   ],
+   "falas": [
+    {
+     "texto": "O aluno entregou tudo? Conte também. Na mesma conversa, eu peço o recado da boa notícia."
+    }
+   ]
+  },
+  {
+   "bloco": 5,
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar_por": "message-content >> nth=1"
+    },
+    {
+     "esperar_parar": 90
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "js": "(()=>{const a=[...document.querySelectorAll('message-content')].pop();let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-180})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "/apoio|parceria/i.test([...document.querySelectorAll('message-content')].pop().innerText)",
+    "/(agrade|obrigad)/i.test([...document.querySelectorAll('message-content')].pop().innerText)"
+   ],
+   "falas": [
+    {
+     "texto": "Ficou ótimo. Mas olhe este agradecimento à família. Eu não contei nada disso para ele.",
+     "conferido": "textos.txt",
+     "destaque": {
+      "palavra": "agradecimento",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker([...document.querySelectorAll('message-content')].pop(),4);for(let n;n=w.nextNode();){const m=n.data.match(/[^.!]*(agrade|obrigad)[^.!]*[.!]/i);if(m){const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);const b=r.getBoundingClientRect();if(b.top<55||b.bottom>420)throw new Error('fora da tela '+b.top);return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('trecho')})()"
+      },
+      "simbolo": "atencao",
+      "nome": "Eu não disse isso",
+      "funcao": "a IA completou sozinha"
+     }
+    },
+    {
+     "texto": "Se você não sabe se a ajuda aconteceu, apague. Agradecimento inventado também é invenção."
+    },
+    {
+     "texto": "A IA é educada demais. Agradece até o cafezinho que ninguém serviu.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 6,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://gemini.google.com/app?hl=pt-BR"
+      },
+      {
+       "esperar": 5
+      }
+     ]
+    },
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "digitar": "Sou professor de Matemática do 7º ano. Escreva"
+    },
+    {
+     "fora": [
+      {
+       "colar": " devolutivas para 3 trabalhos sobre consumo de energia. A01: a tabela está completa, mas a conclusão não usa os dados. A02: a conclusão é clara, mas falta a unidade kWh. A03: o gráfico está certo, mas faltou explicar a conta."
+      },
+      {
+       "esperar": 0.8
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"explicar a conta.\")"
+   ],
+   "falas": [
+    {
+     "texto": "Agora, a devolutiva do trabalho. Aqui vão só códigos, o acerto e o que falta em cada um.",
+     "conferido": "pedido na tela",
+     "destaque": {
+      "palavra": "códigos",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"A01: a tabela\");if(i>=0){const j=n.data.indexOf(\"explicar a conta.\",i)+17,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "privado",
+      "nome": "Só códigos",
+      "funcao": "sem nome, nota ou laudo"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 6,
+   "acoes": [
+    {
+     "digitar": " Faça uma tabela"
+    },
+    {
+     "fora": [
+      {
+       "colar": " com código e devolutiva. Cada devolutiva tem um acerto, um ponto a melhorar e um próximo passo que o aluno faça em 10 minutos. Use até 40 palavras em cada uma e fale direto com o aluno. Não dê nota e não invente fatos."
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"não invente fatos.\")"
+   ],
+   "falas": [
+    {
+     "texto": "Eu peço três coisas: um acerto, um ponto a melhorar e um próximo passo de dez minutos.",
+     "conferido": "pedido na tela",
+     "destaque": {
+      "palavra": "ponto",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"Cada devolutiva\");if(i>=0){const j=n.data.indexOf(\"10 minutos.\",i)+11,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "dica",
+      "nome": "Próximo passo",
+      "funcao": "o aluno faz em 10 minutos"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 6,
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar_por": "message-content >> nth=0"
+    },
+    {
+     "esperar_parar": 90
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "js": "(()=>{const a=[...document.querySelectorAll('message-content')].pop().querySelector('table');let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-90})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "[...document.querySelectorAll('message-content')].pop().querySelectorAll('table tr').length>=4",
+    "/dois valores/.test([...document.querySelectorAll('message-content')].pop().innerText)",
+    "/aparelho/.test([...document.querySelectorAll('message-content')].pop().innerText)"
+   ],
+   "falas": [
+    {
+     "texto": "Melhorar a conclusão é vago. Citar dois valores da tabela, o aluno consegue fazer hoje.",
+     "conferido": "textos.txt",
+     "destaque": {
+      "palavra": "valores",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker([...document.querySelectorAll('message-content')].pop(),4);for(let n;n=w.nextNode();){const m=n.data.match(/[^.]*dois valores[^.]*\\./);if(m){const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);const b=r.getBoundingClientRect();if(b.top<55||b.bottom>420)throw new Error('fora da tela '+b.top);return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('trecho')})()"
+      },
+      "simbolo": "resultado",
+      "nome": "Passo pequeno",
+      "funcao": "claro e possível hoje"
+     }
+    },
+    {
+     "texto": "Capricha mais não é devolutiva. É o que a gente diz para o café fraco.",
+     "leve": true
+    },
+    {
+     "texto": "Confira de novo: ele falou em comparar aparelhos. Seu trabalho pedia isso? Se não pedia, corte.",
+     "conferido": "textos.txt",
+     "destaque": {
+      "palavra": "comparar",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker([...document.querySelectorAll('message-content')].pop(),4);for(let n;n=w.nextNode();){const m=n.data.match(/[^,.]*aparelho[^.]*\\./);if(m){const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);const b=r.getBoundingClientRect();if(b.top<55||b.bottom>420)throw new Error('fora da tela '+b.top);return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('trecho')})()"
+      },
+      "simbolo": "atencao",
+      "nome": "Confira a tarefa",
+      "funcao": "seu trabalho pedia isso?"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 7,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://gemini.google/br/subscriptions/?hl=pt-BR"
+      },
+      {
+       "esperar": 5
+      },
+      {
+       "js": "(()=>{const a=[...document.querySelectorAll('*')].filter(e=>!e.children.length&&e.textContent.includes('24,99')&&e.getBoundingClientRect().height)[0];window.scrollBy({top:a.getBoundingClientRect().top-335,behavior:'instant'})})()"
+      },
+      {
+       "esperar": 1.5
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "/24,99/.test(document.body.innerText)"
+   ],
+   "falas": [
+    {
+     "texto": "A aula toda usou três pedidos. O Gemini gratuito dá conta.",
+     "conferido": "3 pedidos na aula"
+    },
+    {
+     "texto": "Se o limite travar, o AI Plus custa vinte e quatro reais e noventa e nove centavos por mês.",
+     "conferido": "gemini.google/br/subscriptions, lido na gravação",
+     "destaque": {
+      "palavra": "custa",
+      "alvo": {
+       "js": "(()=>{const r=[...document.querySelectorAll('*')].filter(e=>!e.children.length&&e.textContent.includes('24,99')&&e.getBoundingClientRect().height)[0].getBoundingClientRect();return [r.x-24,r.y-12,r.width+112,r.height+24]})()"
+      },
+      "simbolo": "conta",
+      "nome": "Google AI Plus",
+      "funcao": "R$ 24,99 por mês"
+     }
+    },
+    {
+     "texto": "Para um recado por semana, guarde o dinheiro para o pão de queijo.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 8,
+   "papel": "desafio",
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://gemini.google.com/app?hl=pt-BR"
+      },
+      {
+       "esperar": 5
+      }
+     ]
+    },
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "digitar": "Sou professor de [matéria] do [série]. Escreva um recado par"
+    },
+    {
+     "fora": [
+      {
+       "colar": "a a família de um aluno, para eu enviar pelo aplicativo da escola. Fatos: [o que vai bem] e [o fato, com número e data]. Objetivo: [combinar uma conversa de 10 minutos]. Comece pelo que vai bem, conte o fato sem julgar e termine com o convite. Use até 60 palavras, em linguagem simples. Deixe [NOME] e [DIA E HORA] escritos assim, entre colchetes. Não invente motivos nem fatos."
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"[o que vai bem]\")",
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"entre colchetes\")"
+   ],
+   "falas": [
+    {
+     "texto": "Seu desafio: mande hoje um recado de boa notícia. Só um, e sem nenhum mas.",
+     "conferido": "desafio"
+    },
+    {
+     "texto": "Para o recado difícil, use este modelo e troque só os colchetes com os seus fatos.",
+     "destaque": {
+      "palavra": "modelo",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"Fatos: [\");if(i>=0){const j=n.data.indexOf(\"e data].\",i)+8,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "dica",
+      "nome": "Modelo do recado",
+      "funcao": "troque só os colchetes"
+     }
+    },
+    {
+     "texto": "Marque quanto tempo levou, contando a conferência."
+    }
+   ]
+  },
+  {
+   "bloco": 8,
+   "papel": "despedida",
+   "falas": [
+    {
+     "texto": "Na próxima aula, a sua apostila vira áudio, resumo e mapa mental. Até lá!",
+     "conferido": "tema da aula 10"
+    },
+    {
+     "texto": "E vá viver o recreio. Ele estava com saudade de você.",
+     "leve": true
+    }
+   ]
+  }
+ ]
+}

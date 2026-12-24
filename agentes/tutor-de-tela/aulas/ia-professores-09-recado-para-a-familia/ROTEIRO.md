@@ -1,6 +1,6 @@
 # Aula 9: Recado para a família e devolutiva, sem susto
 
-**Situação:** roteiro pronto em 24/12/2026, falta gravar. Só Gemini gratuito, sem login: não precisa do iMac. Duração prevista: cerca de 4 minutos.
+**Situação:** gravada em 24/12/2026, aguardando aval. Só Gemini gratuito, sem login. Duração: 3min47s.
 
 **Ao final, o professor consegue:** pedir um recado curto e respeitoso para a família, uma boa notícia e devolutivas que o aluno usa, sem dar à IA nome, nota ou laudo.
 
@@ -14,7 +14,7 @@
 
 ### 2. Três partes de um bom recado
 
-- Um bom recado tem três partes: o que vai bem, o fato e o convite. *(tarja: Bom, fato, convite — a ordem que acalma)*
+- Um bom recado tem três partes: o que vai bem, o fato e o convite, sempre nessa ordem. *(tarja: Bom, fato, convite — a ordem que acalma)*
 - Fato é o que você viu e anotou: três atividades não entregues em duas semanas. *(tarja: Fato, não opinião — o que você viu e anotou)*
 - Desinteressado não é fato. É palpite, e palpite fecha a porta da conversa.
 - Palpite a gente guarda para a loteria.
@@ -29,7 +29,7 @@
 
 ### 4. Leia como se fosse a família
 
-- Pronto. Começa pelo que vai bem, conta o fato e termina com o convite. *(tarja: Convite no final — conversa curta, com hora marcada)*
+- Pronto. Começa pelo que vai bem, conta o fato e termina com o convite para conversar. *(tarja: Convite no final — conversa curta, com hora marcada)*
 - Agora leia como quem recebe. Dá vontade de conversar ou de se esconder?
 - Se o coração disparou, reescreva. O recado é para a família, não para o cardiologista.
 - Confira os números, troque os colchetes e envie só para aquela família, nunca no grupo.
@@ -37,15 +37,15 @@
 ### 5. A boa notícia também merece recado
 
 - O aluno entregou tudo? Conte também. Na mesma conversa, eu peço o recado da boa notícia.
-- Mas olhe esta frase: obrigado pelo apoio em casa. Eu não contei isso para ele. *(tarja: Apoio em casa? — a IA completou sozinha)*
-- Se você não sabe se aconteceu, apague. Agradecimento inventado também é invenção.
+- Ficou ótimo. Mas olhe este agradecimento à família. Eu não contei nada disso para ele. *(tarja: Eu não disse isso — a IA completou sozinha)*
+- Se você não sabe se a ajuda aconteceu, apague. Agradecimento inventado também é invenção.
 - A IA é educada demais. Agradece até o cafezinho que ninguém serviu.
 
 ### 6. A devolutiva que o aluno usa
 
-- Agora, a devolutiva do trabalho. Aqui vão só códigos, o acerto e o que falta. *(tarja: Só códigos — sem nome, nota ou laudo)*
-- Eu peço três coisas: um acerto, um ponto a melhorar e um passo de dez minutos. *(tarja: Próximo passo — o aluno faz em 10 minutos)*
-- Melhorar a conclusão é vago. Citar dois valores da tabela, o aluno consegue fazer hoje.
+- Agora, a devolutiva do trabalho. Aqui vão só códigos, o acerto e o que falta em cada um. *(tarja: Só códigos — sem nome, nota ou laudo)*
+- Eu peço três coisas: um acerto, um ponto a melhorar e um próximo passo de dez minutos. *(tarja: Próximo passo — o aluno faz em 10 minutos)*
+- Melhorar a conclusão é vago. Citar dois valores da tabela, o aluno consegue fazer hoje. *(tarja: Passo pequeno — claro e possível hoje)*
 - Capricha mais não é devolutiva. É o que a gente diz para o café fraco.
 - Confira de novo: ele falou em comparar aparelhos. Seu trabalho pedia isso? Se não pedia, corte. *(tarja: Confira a tarefa — seu trabalho pedia isso?)*
 
@@ -58,7 +58,8 @@
 ### 8. Seu desafio
 
 - Seu desafio: mande hoje um recado de boa notícia. Só um, e sem nenhum mas.
-- Use este modelo e troque só os colchetes. Marque o tempo, contando a conferência. *(tarja: Modelo do recado — troque só os colchetes)*
+- Para o recado difícil, use este modelo e troque só os colchetes com os seus fatos. *(tarja: Modelo do recado — troque só os colchetes)*
+- Marque quanto tempo levou, contando a conferência.
 - Na próxima aula, a sua apostila vira áudio, resumo e mapa mental. Até lá!
 - E vá viver o recreio. Ele estava com saudade de você.
 
@@ -84,16 +85,12 @@ Testes no Gemini gratuito, em 24/12/2026.
 - **Boa notícia:** 4 respostas, de 24 a 27 palavras. As 4 agradeceram um apoio ou uma parceria da família que o pedido não informava.
 - **Devolutivas:** 6 respostas, todas com até 36 palavras por aluno. Em 5 delas, o próximo passo do A01 supôs que o trabalho comparava aparelhos. Em uma, “tabela completa” virou tabela preenchida “corretamente”.
 - Outras 2 conversas não terminaram no tempo do teste.
+- Na gravação, os dois deslizes apareceram na tela: “obrigado pelo apoio em casa” e “qual aparelho consumiu mais”.
 
 ## Grátis ou pago: conferido em 24/12/2026
 
 - **Grátis:** o Gemini faz a aula inteira, com três pedidos.
 - **Pago:** AI Plus, R$ 24,99 por mês, com limite 2x maior que o gratuito ([página de planos](https://gemini.google/br/subscriptions/?hl=pt-BR)). Só vale se o limite travar com frequência.
-
-## A confirmar no ensaio
-
-- As falas sobre “apoio em casa” e “comparar aparelhos” precisam bater com a resposta gravada. Se o Gemini não deslizar, a fala muda para o que estiver na tela.
-- O preço, lido de novo na página oficial.
 
 ## Cuidados
 
