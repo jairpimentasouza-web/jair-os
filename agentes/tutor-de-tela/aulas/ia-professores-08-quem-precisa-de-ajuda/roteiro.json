@@ -105,7 +105,7 @@
    "tecla": "ControlOrMeta+a"
   },
   {
-   "digitar": "L9"
+   "digitar": "A10"
   },
   {
    "tecla": "Enter"
@@ -115,6 +115,9 @@
   },
   {
    "esperar": 3
+  },
+  {
+   "js": "(()=>{const r=[...document.querySelectorAll('.active-cell-border')].map(e=>e.getBoundingClientRect()).filter(r=>r.width),x=Math.min(...r.map(a=>a.x)),y=Math.min(...r.map(a=>a.y));if(Math.abs(x-57)>4||Math.abs(y-408.2)>5)throw new Error('planilha fora do lugar: '+x+','+y)})()"
   }
  ],
  "mascaras": [
@@ -806,7 +809,7 @@
      "destaque": {
       "palavra": "plano",
       "alvo": {
-       "js": "(()=>{const b=[...document.querySelectorAll('message-content')].pop().querySelector('table').getBoundingClientRect();if(b.top<50||b.top>430)throw new Error('fora '+b.top);return [b.x-8,b.y-6,Math.min(b.width,760)+16,Math.min(b.bottom,470)-b.top+12]})()"
+       "js": "(()=>{const b=[...document.querySelectorAll('message-content')].pop().querySelector('table').getBoundingClientRect();if(b.top<50||b.top>430)throw new Error('fora '+b.top);return [b.x-8,b.y-6,Math.min(b.width,924)+16,Math.min(b.bottom,362)-b.top+12]})()"
       },
       "simbolo": "tabela",
       "nome": "Plano por grupo",
