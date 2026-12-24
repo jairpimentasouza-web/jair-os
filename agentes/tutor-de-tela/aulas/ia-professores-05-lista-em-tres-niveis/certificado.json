@@ -185,6 +185,9 @@
   "data": "2026-12-24",
   "nota": "6 tarjas e 3 folhas gerais olhadas: contornos no alvo, nada cortado; as 6 respostas da tela refeitas e corretas; folha do aluno sem respostas nem rotulos"
  },
- "aval_humano": null,
- "situacao": "aguardando aval do Jair"
+ "aval_humano": {
+  "data": "2026-12-24",
+  "por": "Jair"
+ },
+ "situacao": "CERTIFICADO"
 }

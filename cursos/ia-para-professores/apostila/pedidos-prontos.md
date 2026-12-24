@@ -62,6 +62,28 @@ Escreva a folha de instruções para o aluno, em linguagem simples, com as [4] e
 
 **Confira:** a folha pede algum dado pessoal que o trabalho não precisa?
 
+## Aula 5: lista em três níveis
+
+Sou professor de [matéria]. Crie uma lista sobre [assunto] para o [série], em uma tabela com nível, exercício e resposta. São 3 níveis, básico, médio e desafio, com [2] exercícios em cada um. Escreva tudo em texto, para eu imprimir.
+
+**Confira:** todas as respostas estão certas?
+
+## Aula 5: folha do aluno sem rótulo
+
+Na mesma conversa, envie:
+
+Agora faça a folha do aluno, sem as respostas. Troque os nomes dos níveis por Lista Sol, Lista Lua e Lista Estrela.
+
+**Confira:** alguma resposta escapou para a folha?
+
+## Aula 5: versão mais clara
+
+Na mesma conversa, envie:
+
+Reescreva a Lista Sol com frases curtas, uma instrução por vez, um exemplo resolvido no começo e espaço para a conta. Mantenha o nome Lista Sol e não escreva que é uma versão adaptada.
+
+**Confira:** o pedido fala da folha, sem nome nem laudo de aluno?
+
 ## Quando achar um erro
 
 Na questão [número], [o que está errado]. Corrija a questão e o gabarito.
