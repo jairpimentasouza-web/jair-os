@@ -485,7 +485,10 @@
      ]
     },
     {
-     "rolar": 300
+     "js": "(()=>{const ve=e=>e.checkVisibility({visibilityProperty:true})&&e.getBoundingClientRect().height>0,cx=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};const e=[...document.querySelectorAll(\"[role=listitem] input[value=\\\"60%\\\"],input[value=\\\"R$ 64,00\\\"]\")].filter(ve).pop();e.scrollIntoView({block:'center',behavior:'smooth'})})()"
+    },
+    {
+     "esperar": 1.5
     }
    ],
    "verificar": [
@@ -565,7 +568,7 @@
        "esperar": 2
       },
       {
-       "js": "(()=>{const e=document.querySelector('[aria-label^=\"Respostas corretas\"]');if(e.getAttribute('aria-checked')!=='true')e.click()})()"
+       "js": "(()=>{const e=document.querySelector('[role=checkbox][aria-label^=\"Respostas corretas.\"]');if(e.getAttribute('aria-checked')!=='true')e.click()})()"
       },
       {
        "esperar": 1.5
@@ -573,17 +576,20 @@
      ]
     },
     {
-     "rolar": 200
+     "js": "(()=>{const ve=e=>e.checkVisibility({visibilityProperty:true})&&e.getBoundingClientRect().height>0,cx=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};const e=[...document.querySelectorAll(\"[role=checkbox][aria-label^=\\\"Respostas corretas.\\\"]\")].filter(ve).pop();e.scrollIntoView({block:'center',behavior:'smooth'})})()"
     },
     {
-     "clicar": "[aria-label^=\"Respostas corretas\"] >> visible=true >> nth=0"
+     "esperar": 1.5
+    },
+    {
+     "clicar": "[role=checkbox][aria-label^=\"Respostas corretas.\"] >> visible=true >> nth=0"
     },
     {
      "esperar": 1.2
     }
    ],
    "verificar": [
-    "document.querySelector('[aria-label^=\"Respostas corretas\"]').getAttribute('aria-checked')==='false'"
+    "document.querySelector('[role=checkbox][aria-label^=\"Respostas corretas.\"]').getAttribute('aria-checked')==='false'"
    ],
    "falas": [
     {
@@ -594,7 +600,7 @@
      "destaque": {
       "palavra": "respostas",
       "alvo": {
-       "js": "(()=>{const r=document.querySelector('[aria-label^=\"Respostas corretas\"]').getBoundingClientRect();return [462,r.y-16,r.right-454,r.height+34]})()"
+       "js": "(()=>{const r=document.querySelector('[role=checkbox][aria-label^=\"Respostas corretas.\"]').getBoundingClientRect();return [462,r.y-16,r.right-454,r.height+34]})()"
       },
       "simbolo": "atencao",
       "nome": "Respostas corretas",
@@ -692,24 +698,10 @@
     {
      "fora": [
       {
-       "js": "(()=>{const a=[...document.querySelectorAll('div,span')].filter(e=>!e.children.length&&/^1 \\/ 4 respostas corretas$/.test(e.innerText.trim())).pop();a.scrollIntoView({block:'start'})})()"
+       "js": "(()=>{const a=[...document.querySelectorAll('div,span')].filter(e=>!e.children.length&&/^1 \\/ 4 respostas corretas$/.test(e.innerText.trim())).pop();let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-190})()"
       },
       {
-       "esperar": 0.5
-      },
-      {
-       "mover": [
-        340,
-        400,
-        4,
-        4
-       ]
-      },
-      {
-       "rolar": -170
-      },
-      {
-       "esperar": 2
+       "esperar": 1.5
       }
      ]
     }
@@ -724,7 +716,7 @@
      "destaque": {
       "palavra": "questão",
       "alvo": {
-       "js": "(()=>{const a=[...document.querySelectorAll('div,span')].filter(e=>!e.children.length&&/^1 \\/ 4 respostas corretas$/.test(e.innerText.trim())).pop().getBoundingClientRect();return [400,a.y-32,740,300]})()"
+       "js": "(()=>{const a=[...document.querySelectorAll('div,span')].filter(e=>!e.children.length&&/^1 \\/ 4 respostas corretas$/.test(e.innerText.trim())).pop().getBoundingClientRect();return [396,a.y-60,744,300]})()"
       },
       "simbolo": "atencao",
       "nome": "Questão 5",
