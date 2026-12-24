@@ -1,6 +1,6 @@
 # Aula 7: A planilha que calcula média e recuperação
 
-**Situação:** roteiro pronto em 24/12/2026, falta gravar. Gemini gratuito e Planilhas Google. Duração prevista: cerca de 5 minutos.
+Gravada em 24/12/2026: Gemini gratuito e Planilhas Google. Duração: 5 minutos e 15 segundos.
 
 **Ao final, o professor consegue:** montar uma planilha que calcula média, recuperação e situação com a regra da escola dele, e testar se ela está certa.
 
@@ -14,7 +14,9 @@
 
 ### 2. A planilha em oito colunas
 
-- Abra uma planilha em branco e escreva os títulos na primeira linha: código, três notas, média, recuperação, nota final e situação. *(tarja: Títulos — uma informação por coluna)*
+- Abra uma planilha em branco e escreva os títulos na primeira linha.
+- São eles: código, três notas, média, recuperação, nota final e situação.
+- Cada informação fica na sua coluna, porque é ali que a fórmula vai procurar. *(tarja: Títulos — uma informação por coluna)*
 - No lugar do nome, um código, como A zero um. A lista com os nomes fica só com você. *(tarja: Código — no lugar do nome)*
 - Coloquei seis alunos inventados. Eles nunca faltam, mas um deles está sem uma nota.
 - Guarde esse aluno, o A zero cinco. Ele vai aprontar daqui a pouco.
@@ -37,8 +39,10 @@
 
 ### 5. Colar, puxar e testar
 
-- Vieram três fórmulas. A primeira vai na coluna da média, a segunda na nota final e a terceira na situação. *(tarja: Fórmula da média — cole em E2)*
-- Cole cada uma na linha dois e puxe o quadradinho do canto até o último aluno. *(tarja: Alça — puxe para baixo)*
+- Pronto, vieram as três fórmulas: uma para a média, uma para a nota final e uma para a situação. *(tarja: Fórmula da média — cole em E2)*
+- Copie e cole cada uma na linha dois, na coluna certa. O primeiro aluno já aparece aprovado, com nota final oito. *(tarja: Primeira linha — já calculou sozinha)*
+- Agora, clique na média e puxe para baixo, até o último aluno.
+- Depois, marque a nota final e a situação e puxe as duas juntas, por este quadradinho azul. *(tarja: Alça — puxe para baixo)*
 - Pronto. O A zero cinco agora aparece com Falta nota nas três colunas. *(tarja: Falta nota — a planilha avisou)*
 - Acabou a mamata do A zero cinco.
 - Antes de confiar, confira três alunos na mão: um que passa fácil, um da recuperação e um no limite.
@@ -49,9 +53,11 @@
 ### 6. Do cálculo ao lançamento
 
 - Chegou a nota que faltava? Digite na célula, e média, nota final e situação mudam na hora. *(tarja: Nota nova — tudo se recalcula)*
-- Use vírgula, e não ponto. Para a planilha, sete ponto cinco pode virar uma data.
-- Sete de maio é um ótimo dia, mas não é nota.
-- Depois, passe as notas para o sistema da escola e confira aluno por aluno. Essa parte é sua.
+- O A zero cinco fez a prova e passou. Dessa vez, de verdade.
+- Use vírgula, e não ponto. Com ponto, sete ponto cinco vira uma data: sete de maio. *(tarja: Virou data — digite 7,5 com vírgula)*
+- A média ficou maluca, e o A zero seis, que estava em recuperação, saiu aprovado.
+- É o primeiro aluno do mundo aprovado pelo calendário.
+- Desfaça, confira e só então passe as notas para o sistema da escola, aluno por aluno. Essa parte é sua.
 - No próximo bimestre, faça uma cópia da planilha e troque só as notas.
 
 ### 7. Grátis ou pago?
@@ -78,7 +84,7 @@
 
 Se a sua escola usa pesos ou outra regra, escreva a regra no lugar dos colchetes e teste de novo. Pesos costumam pedir outras funções: acrescente-as à lista.
 
-## Fórmulas esperadas
+## Fórmulas que o Gemini deu na gravação
 
 - **E2:** `=SE(CONT.NÚM(B2:D2)<3; "Falta nota"; ARRED(MÉDIA(B2:D2); 1))`
 - **G2:** `=SE(CONT.NÚM(B2:D2)<3; "Falta nota"; MÁXIMO(E2; F2))`
@@ -95,14 +101,14 @@ Se a sua escola usa pesos ou outra regra, escreva a regra no lugar dos colchetes
 | A05 | 8 |  | 7 | Falta nota |  | Falta nota | Falta nota |
 | A06 | 5 | 4 | 6 | 5 |  | 5 | Recuperação |
 
-No bloco 6, a nota que falta ao A05 entra como 6: (8 + 6 + 7) ÷ 3 = **7**, aprovado.
+No bloco 6, a nota que falta ao A05 entra como 6: (8 + 6 + 7) ÷ 3 = **7**, aprovado. O 7.5 com ponto entra na Nota 1 do A06 e depois é desfeito.
 
 ## O que os testes mostraram
 
 - **Pedido final:** 4 respostas do Gemini gratuito, todas certas em 10 alunos fictícios, inclusive nota zero, nota faltando e média no limite. Uma quinta conversa não terminou no tempo do teste.
-- **Sem limitar as funções:** as 3 respostas que vieram usavam `É.NÚM` ou `É.NÚMERO`. O nome oficial é `ÉNÚM` ([lista de funções do Google](https://support.google.com/docs/table/25273?hl=pt-BR)). Por isso o pedido limita as funções.
+- **Sem limitar as funções:** as 3 respostas que vieram usavam `É.NÚM` ou `É.NÚMERO`. No Planilhas, `É.NÚMERO` dá erro (`#NAME?`). Por isso o pedido limita as funções.
 - **Só com MÉDIA:** o A05 sai com 7,5 e “Aprovado”, mesmo sem uma nota.
-- As contas foram feitas no LibreOffice, com as funções traduzidas. Falta repetir no Planilhas Google.
+- Os 10 alunos foram calculados no LibreOffice. Os 6 da aula foram repetidos no Planilhas Google, na gravação, com o resultado da tabela acima.
 
 ## Grátis ou pago: conferido em 24/12/2026
 
@@ -110,12 +116,12 @@ No bloco 6, a nota que falta ao A05 entra como 6: (8 + 6 + 7) ÷ 3 = **7**, apro
 - **Pago:** em conta pessoal, o Gemini que cria e edita planilhas é liberado no Google AI Pro e no Ultra ([anúncio do Google, junho de 2026](https://workspaceupdates.googleblog.com/2026/06/expanded-language-support-for-gemini-in-sheets.html)). O AI Plus não aparece na lista.
 - **Preço:** AI Pro, R$ 96,99 por mês ([página de planos](https://gemini.google/br/subscriptions/?hl=pt-BR)).
 
-## A confirmar no ensaio, no Planilhas Google
+## Conferido no Planilhas Google
 
-- As três fórmulas do Gemini funcionam coladas direto, sem erro.
-- O que acontece ao digitar 7.5 com ponto. Se não virar data, a fala muda.
+- As três fórmulas funcionam coladas direto, sem erro.
+- Digitar 7.5, com ponto, vira a data 07/05: a média fica errada e o aluno sai "Aprovado".
 - O A03 mostra 6 depois do arredondamento.
-- O Planilhas gratuito mostra algum aviso ou sugestão que cubra a tela.
+- O Planilhas abre um painel lateral e uma faixa de propaganda. Pode fechar os dois.
 
 ## Cuidados
 

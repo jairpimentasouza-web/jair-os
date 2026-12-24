@@ -112,10 +112,10 @@
    "acoes": [
     {
      "clicar": [
-      68.0,
-      175.9,
-      152.2,
-      32.1
+      68.8,
+      174.8,
+      151.1,
+      31.2
      ]
     },
     {
@@ -187,14 +187,17 @@
     },
     {
      "texto": "São eles: código, três notas, média, recuperação, nota final e situação.",
-     "conferido": "8 colunas: 1+3+1+1+1+1",
+     "conferido": "8 colunas: 1+3+1+1+1+1"
+    },
+    {
+     "texto": "Cada informação fica na sua coluna, porque é ali que a fórmula vai procurar.",
      "destaque": {
-      "palavra": "situação",
+      "palavra": "informação",
       "alvo": [
-       65,
-       173,
-       1224,
-       38
+       69,
+       180,
+       1209,
+       21
       ],
       "simbolo": "tabela",
       "nome": "Títulos",
@@ -260,10 +263,10 @@
      "destaque": {
       "palavra": "código",
       "alvo": [
-       65,
-       205,
-       158,
-       199
+       69,
+       211,
+       151,
+       177
       ],
       "simbolo": "privado",
       "nome": "Código",
@@ -287,10 +290,10 @@
    "acoes": [
     {
      "clicar": [
-      676.8,
-      208.0,
-      152.2,
-      32.1
+      673.2,
+      206.0,
+      151.1,
+      31.2
      ]
     },
     {
@@ -307,10 +310,10 @@
     },
     {
      "clicar": [
-      676.8,
-      208.0,
-      152.2,
-      32.1
+      673.2,
+      206.0,
+      151.1,
+      31.2
      ]
     },
     {
@@ -319,10 +322,10 @@
        "js": "(()=>{const r=[...document.querySelectorAll('.autofill-cover')].map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.x>0).pop();return [r.x-0,r.y-0,r.width+0,r.height+0]})()"
       },
       [
-       676.8,
-       368.5,
-       152.2,
-       32.1
+       673.2,
+       362.0,
+       151.1,
+       31.2
       ]
      ]
     },
@@ -351,10 +354,10 @@
      "destaque": {
       "palavra": "média",
       "alvo": [
-       674,
-       333,
-       158,
-       38
+       673,
+       336,
+       151,
+       21
       ],
       "simbolo": "atencao",
       "nome": "Média enganosa",
@@ -563,10 +566,10 @@
     },
     {
      "clicar": [
-      676.8,
-      208.0,
-      152.2,
-      32.1
+      673.2,
+      206.0,
+      151.1,
+      31.2
      ]
     },
     {
@@ -577,10 +580,10 @@
     },
     {
      "clicar": [
-      981.1999999999999,
-      208.0,
-      152.2,
-      32.1
+      975.4,
+      206.0,
+      151.1,
+      31.2
      ]
     },
     {
@@ -591,10 +594,10 @@
     },
     {
      "clicar": [
-      1133.3999999999999,
-      208.0,
-      152.2,
-      32.1
+      1126.5,
+      206.0,
+      151.1,
+      31.2
      ]
     },
     {
@@ -616,15 +619,15 @@
    ],
    "falas": [
     {
-     "texto": "Copie e cole cada uma na linha dois, na coluna certa. O primeiro aluno já aparece aprovado.",
-     "conferido": "tela: H2",
+     "texto": "Copie e cole cada uma na linha dois, na coluna certa. O primeiro aluno já aparece aprovado, com nota final oito.",
+     "conferido": "tela: G2 = 8 e H2",
      "destaque": {
       "palavra": "aprovado",
       "alvo": [
-       978,
-       205,
-       310,
-       38
+       975,
+       211,
+       302,
+       21
       ],
       "simbolo": "resultado",
       "nome": "Primeira linha",
@@ -638,10 +641,10 @@
    "acoes": [
     {
      "clicar": [
-      676.8,
-      208.0,
-      152.2,
-      32.1
+      673.2,
+      206.0,
+      151.1,
+      31.2
      ]
     },
     {
@@ -650,26 +653,26 @@
        "js": "(()=>{const r=[...document.querySelectorAll('.autofill-cover')].map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.x>0).pop();return [r.x-0,r.y-0,r.width+0,r.height+0]})()"
       },
       [
-       676.8,
-       368.5,
-       152.2,
-       32.1
+       673.2,
+       362.0,
+       151.1,
+       31.2
       ]
      ]
     },
     {
      "arrastar": [
       [
-       981.1999999999999,
-       208.0,
-       152.2,
-       32.1
+       975.4,
+       206.0,
+       151.1,
+       31.2
       ],
       [
-       1133.3999999999999,
-       208.0,
-       152.2,
-       32.1
+       1126.5,
+       206.0,
+       151.1,
+       31.2
       ]
      ]
     },
@@ -679,10 +682,10 @@
        "js": "(()=>{const r=[...document.querySelectorAll('.autofill-cover')].map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.x>0).pop();return [r.x-0,r.y-0,r.width+0,r.height+0]})()"
       },
       [
-       1133.3999999999999,
-       368.5,
-       152.2,
-       32.1
+       1126.5,
+       362.0,
+       151.1,
+       31.2
       ]
      ]
     },
@@ -702,10 +705,14 @@
    ],
    "falas": [
     {
-     "texto": "Agora, selecione a célula e puxe o quadradinho do canto até o último aluno.",
+     "texto": "Agora, clique na média e puxe para baixo, até o último aluno.",
+     "conferido": "tela"
+    },
+    {
+     "texto": "Depois, marque a nota final e a situação e puxe as duas juntas, por este quadradinho azul.",
      "conferido": "tela",
      "destaque": {
-      "palavra": "último",
+      "palavra": "quadradinho",
       "alvo": {
        "js": "(()=>{const r=[...document.querySelectorAll('.autofill-cover')].map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.x>0).pop();return [r.x-8,r.y-8,r.width+16,r.height+16]})()"
       },
@@ -720,10 +727,10 @@
      "destaque": {
       "palavra": "Falta",
       "alvo": [
-       674,
-       333,
-       615,
-       38
+       673,
+       336,
+       604,
+       21
       ],
       "simbolo": "resultado",
       "nome": "Falta nota",
@@ -742,10 +749,10 @@
    "acoes": [
     {
      "mover": [
-      1285.6,
-      304.3,
-      152.2,
-      32.1
+      1277.6,
+      299.6,
+      151.1,
+      31.2
      ]
     }
    ],
@@ -763,12 +770,12 @@
      "destaque": {
       "palavra": "final",
       "alvo": [
-       674,
-       237,
-       615,
-       38
+       673,
+       242,
+       604,
+       21
       ],
-      "simbolo": "conta",
+      "simbolo": "resultado",
       "nome": "Nota final",
       "funcao": "vale a maior"
      }
@@ -779,10 +786,10 @@
      "destaque": {
       "palavra": "limite",
       "alvo": [
-       217,
-       269,
-       615,
-       38
+       220,
+       273,
+       604,
+       21
       ],
       "simbolo": "atencao",
       "nome": "No limite",
@@ -799,10 +806,10 @@
    "acoes": [
     {
      "clicar": [
-      372.4,
-      336.4,
-      152.2,
-      32.1
+      371.0,
+      330.8,
+      151.1,
+      31.2
      ]
     },
     {
@@ -832,10 +839,10 @@
      "destaque": {
       "palavra": "média",
       "alvo": [
-       674,
-       333,
-       615,
-       38
+       673,
+       336,
+       604,
+       21
       ],
       "simbolo": "resultado",
       "nome": "Nota nova",
@@ -854,10 +861,10 @@
    "acoes": [
     {
      "clicar": [
-      220.2,
-      368.5,
-      152.2,
-      32.1
+      219.9,
+      362.0,
+      151.1,
+      31.2
      ]
     },
     {
@@ -887,10 +894,10 @@
      "destaque": {
       "palavra": "data",
       "alvo": [
-       674,
-       366,
-       615,
-       38
+       220,
+       367,
+       1058,
+       21
       ],
       "simbolo": "atencao",
       "nome": "Virou data",

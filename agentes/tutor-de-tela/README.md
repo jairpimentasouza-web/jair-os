@@ -22,6 +22,6 @@ Variáveis opcionais: `FFMPEG` (caminho do executável, útil no Windows).
 - Cena: `bloco`, `falas`; opcionais `papel` (gancho, desafio, despedida), `acoes`, `acao_na_fala`, `verificar`.
 - Fala: `texto`; opcionais `leve`, `conferido`, `sem_destaque` (motivo), `destaque` = `{palavra, alvo, simbolo, nome, funcao}`.
 - `alvo`: seletor, `[x,y,l,a]` ou `{js: "expressão que devolve [x,y,l,a]"}` (gráficos e canvas).
-- Ações: `ir`, `mover`, `clicar`, `digitar`, `tecla`, `rolar`, `esperar`, `esperar_por`, `esperar_sumir`, `esperar_parar`, `js`, `fora` (lista que acontece sem aparecer no vídeo).
+- Ações: `ir`, `mover`, `clicar`, `digitar`, `tecla`, `rolar`, `esperar`, `esperar_por`, `esperar_sumir`, `esperar_parar`, `js`, `colar` (texto, no campo ativo), `arrastar` (`[de, para]`), `fora` (lista que acontece sem aparecer no vídeo).
 
 Símbolos: [Lucide](https://lucide.dev), licença ISC em `simbolos/LICENSE-lucide.txt`.

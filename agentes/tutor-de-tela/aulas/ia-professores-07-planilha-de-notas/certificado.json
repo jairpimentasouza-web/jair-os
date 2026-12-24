@@ -1,0 +1,212 @@
+{
+ "agente": "tutor-de-tela",
+ "versao": "1.0.0",
+ "aula": "A planilha que calcula média e recuperação",
+ "video": "Aula_Gemini_e_Planilhas_Google_planilha_de_notas_v2.mp4",
+ "sha256": "a0825a9ed02bbbb9fc046af7c18ed143ad86a3f0182275d5db86ed37bb77fcdc",
+ "duracao_s": 314.9,
+ "data": "2026-12-24T21:28:02",
+ "tecnico": "APROVADO",
+ "criterios": [
+  {
+   "codigo": "A1",
+   "criterio": "1920x1080, 30 fps, H.264, com áudio",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "A2",
+   "criterio": "imagem e voz com a mesma duração",
+   "ok": true,
+   "medida": "0.00s",
+   "falhas": []
+  },
+  {
+   "codigo": "A3",
+   "criterio": "sem tela preta",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "A4",
+   "criterio": "volume padrão (−16 ±1 LUFS, pico até −1 dB)",
+   "ok": true,
+   "medida": "-16.0 LUFS, pico -1.2 dB",
+   "falhas": []
+  },
+  {
+   "codigo": "A5",
+   "criterio": "nenhum silêncio acima de 3s",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "V1",
+   "criterio": "voz e velocidade do padrão",
+   "ok": true,
+   "medida": "pt-BR-ThalitaMultilingualNeural -16%",
+   "falhas": []
+  },
+  {
+   "codigo": "V2",
+   "criterio": "ritmo calmo (palavras por minuto)",
+   "ok": true,
+   "medida": "132",
+   "falhas": []
+  },
+  {
+   "codigo": "V3",
+   "criterio": "frases de até 22 palavras",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "D1",
+   "criterio": "contorno e tarja visíveis no vídeo",
+   "ok": true,
+   "medida": "15 destaques, contorno mínimo 100%",
+   "falhas": []
+  },
+  {
+   "codigo": "D2",
+   "criterio": "destaque entra na hora da palavra",
+   "ok": true,
+   "medida": "atraso máximo +0.08s",
+   "falhas": []
+  },
+  {
+   "codigo": "D3",
+   "criterio": "tarja curta, legível, sem cobrir o alvo",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "D4",
+   "criterio": "tudo que é citado recebe tarja",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "D5",
+   "criterio": "mínimo de 6 destaques",
+   "ok": true,
+   "medida": "15",
+   "falhas": []
+  },
+  {
+   "codigo": "C1",
+   "criterio": "todo número falado foi conferido",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "C2",
+   "criterio": "gancho no início, desafio e despedida no fim",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "C3",
+   "criterio": "pelo menos 3 blocos",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "C4",
+   "criterio": "o que foi digitado deu o resultado prometido (prova lida na página)",
+   "ok": true,
+   "medida": "16 provas",
+   "falhas": []
+  },
+  {
+   "codigo": "T1",
+   "criterio": "humor bem distribuído, sem tomar o lugar do conteúdo",
+   "ok": true,
+   "medida": "24% das falas",
+   "falhas": []
+  },
+  {
+   "codigo": "T2",
+   "criterio": "nenhuma piada que diminua alguém",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "P1",
+   "criterio": "nenhum dado pessoal visível na página gravada",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "S1",
+   "criterio": "legenda .srt com todas as falas",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "V4",
+   "criterio": "fala compreensível (transcrição independente)",
+   "ok": true,
+   "medida": "94.1%",
+   "falhas": [],
+   "diferencas": [
+    "a => ",
+    "o => ",
+    "o gemini => os mn",
+    "como a zero um => onze",
+    "zero => ",
+    "zero => ",
+    "gemini => zemini",
+    "o => ",
+    "limito => limita",
+    "autor => o tor",
+    "a zero => ",
+    "a zero => ",
+    "a zero => ",
+    " => a",
+    "a zero tres => treze",
+    "virgula nove => noventa e",
+    "arredonda => a redonda",
+    "arredonda => a redonda",
+    "a zero => ",
+    "ponto => ",
+    "a zero => ",
+    "bimestre => gimestre",
+    "gemini => zemini",
+    " => a",
+    "ai => inteligencia artificial",
+    " => r",
+    "reais e => ",
+    "centavos => ",
+    "bimestre => gimestre",
+    "gemini => zemini",
+    "bimestre => gimestre"
+   ]
+  },
+  {
+   "codigo": "D6",
+   "criterio": "tarja sincronizada com a voz ouvida",
+   "ok": true,
+   "medida": "15/15 conferidas pelo áudio",
+   "falhas": []
+  }
+ ],
+ "revisao_visual": {
+  "data": "2026-12-24",
+  "nota": "Conferi as 15 tarjas e as folhas gerais da v2: contornos nas células certas, sem cobrir o que é citado, contas batem com a tela e nenhum dado pessoal visível."
+ },
+ "aval_humano": null,
+ "situacao": "aguardando aval do Jair"
+}
