@@ -40,6 +40,28 @@ Na mesma conversa, envie:
 
 Reescreva o meu pedido como um modelo de texto. No lugar da matéria, do tempo, do assunto, da série e da regra, escreva o nome de cada item entre colchetes. Mostre só o modelo.
 
+## Aula 4: trabalho em etapas
+
+Sou professor de [matéria]. Crie um trabalho em grupo sobre [assunto] para o [série], em uma tabela com etapa, prazo e o que o grupo entrega. São [4] etapas em [2] semanas. Use só materiais que o aluno já tem em casa.
+
+**Confira:** os prazos cabem nos dias das suas aulas?
+
+## Aula 4: critérios de correção
+
+Na mesma conversa, envie:
+
+Agora crie os critérios de correção desse trabalho, em uma tabela: critério, pontos, o que é ótimo, o que é regular e o que é insuficiente. Use 4 critérios que somem 10 pontos.
+
+**Confira:** a soma dos pontos dá 10?
+
+## Aula 4: folha do aluno
+
+Na mesma conversa, envie:
+
+Escreva a folha de instruções para o aluno, em linguagem simples, com as [4] etapas em lista. [Se usar a conta de luz, peça só o consumo em kWh, sem nome nem endereço da família.]
+
+**Confira:** a folha pede algum dado pessoal que o trabalho não precisa?
+
 ## Quando achar um erro
 
 Na questão [número], [o que está errado]. Corrija a questão e o gabarito.

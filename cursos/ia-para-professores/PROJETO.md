@@ -39,7 +39,7 @@ Preço no site pode diferir do preço na loja de aplicativos. A App Store lista 
 | **Módulo 1** | **Provas e trabalhos** | | | |
 | 2 | Prova com gabarito comentado e versão B (gravada e certificada em 24/12/2026) | Gemini | Google AI Plus | montar prova |
 | 3 | O pedido perfeito: um modelo para o ano inteiro (gravada e certificada em 24/12/2026) | Gemini | ChatGPT Go | repetir pedidos |
-| 4 | Trabalho com roteiro, etapas e critérios de correção (gravada em 24/12/2026, aguardando aval) | Gemini; os mesmos pedidos servem no ChatGPT | ChatGPT Go | criar e explicar trabalho |
+| 4 | Trabalho com roteiro, etapas e critérios de correção (gravada e certificada em 24/12/2026) | Gemini; os mesmos pedidos servem no ChatGPT | ChatGPT Go | criar e explicar trabalho |
 | 5 | Lista em três níveis e versão adaptada, sem expor aluno | Claude | Claude Pro, só se o limite travar | diferenciar atividade |
 | **Módulo 2** | **Correção, notas e acompanhamento** | | | |
 | 6 | Corrigir mais rápido: prova objetiva que se corrige sozinha | Formulários Google | Google AI Plus | corrigir |

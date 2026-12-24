@@ -186,6 +186,9 @@
   "data": "2026-12-24",
   "nota": "10 tarjas e 4 folhas olhadas: contornos no alvo certo, sem aviso de erro nem dado pessoal; pontos 2,5+3+2,5+2=10 refeitos; folha do aluno com regra de seguranca e de privacidade"
  },
- "aval_humano": null,
- "situacao": "aguardando aval do Jair"
+ "aval_humano": {
+  "data": "2026-12-24",
+  "por": "Jair"
+ },
+ "situacao": "CERTIFICADO"
 }
