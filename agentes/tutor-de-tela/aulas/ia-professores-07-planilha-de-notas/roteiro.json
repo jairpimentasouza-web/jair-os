@@ -1,0 +1,1089 @@
+{
+ "plataforma": "Gemini e Planilhas Google",
+ "tema": "planilha_de_notas",
+ "titulo": "A planilha que calcula média e recuperação",
+ "url": "https://docs.google.com/spreadsheets/u/0/create",
+ "rodape": "IA para Professores · aula 7",
+ "preparo": [
+  {
+   "esperar_por": "#t-name-box"
+  },
+  {
+   "esperar": 5
+  },
+  {
+   "js": "document.querySelector('[aria-label=\"Fechar\"]')?.click()"
+  },
+  {
+   "esperar": 0.8
+  },
+  {
+   "clicar": "input[aria-label=\"Zoom\"]"
+  },
+  {
+   "tecla": "ControlOrMeta+a"
+  },
+  {
+   "digitar": "150%"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1.5
+  },
+  {
+   "clicar": "#t-name-box"
+  },
+  {
+   "tecla": "ControlOrMeta+a"
+  },
+  {
+   "digitar": "A1:H7"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 0.3
+  },
+  {
+   "tecla": "ControlOrMeta+Shift+e"
+  },
+  {
+   "esperar": 0.6
+  },
+  {
+   "clicar": "#t-name-box"
+  },
+  {
+   "tecla": "ControlOrMeta+a"
+  },
+  {
+   "digitar": "A1"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 0.3
+  }
+ ],
+ "mascaras": [
+  {
+   "alvo": "a[aria-label^=\"Conta do Google\"]",
+   "modo": "esconder"
+  }
+ ],
+ "blocos": {
+  "1": "1. A calculadora cansada",
+  "2": "2. A planilha em oito colunas",
+  "3": "3. A conta que parece certa",
+  "4": "4. A regra da sua escola",
+  "5": "5. Colar, puxar e testar",
+  "6": "6. Do cálculo ao lançamento",
+  "7": "7. Grátis ou pago?",
+  "8": "8. Seu desafio"
+ },
+ "cenas": [
+  {
+   "bloco": 1,
+   "papel": "gancho",
+   "falas": [
+    {
+     "texto": "Trinta alunos, três notas cada: são noventa números para digitar na calculadora. E ainda falta a recuperação.",
+     "conferido": "30 × 3 = 90"
+    },
+    {
+     "texto": "No aluno dezessete, você já não sabe se apertou o mais.",
+     "leve": true,
+     "conferido": "texto do pedido na tela ou contagem do próprio roteiro"
+    },
+    {
+     "texto": "Hoje você monta uma planilha que calcula média, recuperação e situação. De graça, com o Gemini e o Planilhas Google."
+    }
+   ]
+  },
+  {
+   "bloco": 2,
+   "acoes": [
+    {
+     "clicar": [
+      68.0,
+      175.9,
+      152.2,
+      32.1
+     ]
+    },
+    {
+     "digitar": "Código"
+    },
+    {
+     "tecla": "Tab"
+    },
+    {
+     "digitar": "Nota 1"
+    },
+    {
+     "tecla": "Tab"
+    },
+    {
+     "digitar": "Nota 2"
+    },
+    {
+     "tecla": "Tab"
+    },
+    {
+     "digitar": "Nota 3"
+    },
+    {
+     "tecla": "Tab"
+    },
+    {
+     "digitar": "Média"
+    },
+    {
+     "tecla": "Tab"
+    },
+    {
+     "digitar": "Recuperação"
+    },
+    {
+     "tecla": "Tab"
+    },
+    {
+     "digitar": "Nota final"
+    },
+    {
+     "tecla": "Tab"
+    },
+    {
+     "digitar": "Situação"
+    },
+    {
+     "tecla": "Tab"
+    },
+    {
+     "esperar": 0.3
+    },
+    {
+     "fora": [
+      {
+       "esperar": 3
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "(async()=>{const g=async a=>(await (await fetch('/spreadsheets/d/'+location.pathname.split('/')[3]+'/gviz/tq?tqx=out:csv&headers=0&range='+a+'&t='+Math.random())).text()).trim().replace(/\"/g,'');const q={\"A1\": \"Código\", \"H1\": \"Situação\"};const r=await Promise.all(Object.keys(q).map(g));return Object.values(q).every((v,i)=>v===r[i])})()"
+   ],
+   "falas": [
+    {
+     "texto": "Abra uma planilha em branco e escreva os títulos na primeira linha.",
+     "conferido": "linha 1 na tela"
+    },
+    {
+     "texto": "São eles: código, três notas, média, recuperação, nota final e situação.",
+     "conferido": "8 colunas: 1+3+1+1+1+1",
+     "destaque": {
+      "palavra": "situação",
+      "alvo": [
+       65,
+       173,
+       1224,
+       38
+      ],
+      "simbolo": "tabela",
+      "nome": "Títulos",
+      "funcao": "uma informação por coluna"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 2,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "clicar": "#t-name-box"
+      },
+      {
+       "tecla": "ControlOrMeta+a"
+      },
+      {
+       "digitar": "A2"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "colar": "A01\t8\t7\t9\t\t\nA02\t5\t6\t4\t\t7\nA03\t6\t6\t5,9\t\t\nA04\t4\t5\t3\t\t5\nA05\t8\t\t7\t\t\nA06\t5\t4\t6\t\t"
+      },
+      {
+       "esperar": 1
+      },
+      {
+       "clicar": "#t-name-box"
+      },
+      {
+       "tecla": "ControlOrMeta+a"
+      },
+      {
+       "digitar": "J1"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "esperar": 3
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "(async()=>{const g=async a=>(await (await fetch('/spreadsheets/d/'+location.pathname.split('/')[3]+'/gviz/tq?tqx=out:csv&headers=0&range='+a+'&t='+Math.random())).text()).trim().replace(/\"/g,'');const q={\"A6\": \"A05\", \"B6\": \"8\", \"C6\": \"\", \"D6\": \"7\", \"D4\": \"5,9\", \"F3\": \"7\"};const r=await Promise.all(Object.keys(q).map(g));return Object.values(q).every((v,i)=>v===r[i])})()"
+   ],
+   "falas": [
+    {
+     "texto": "No lugar do nome, um código, como A zero um. A lista com os nomes fica só com você.",
+     "conferido": "tela: A01 a A06",
+     "destaque": {
+      "palavra": "código",
+      "alvo": [
+       65,
+       205,
+       158,
+       199
+      ],
+      "simbolo": "privado",
+      "nome": "Código",
+      "funcao": "no lugar do nome"
+     }
+    },
+    {
+     "texto": "Coloquei seis alunos inventados. Eles nunca faltam, mas um deles está sem uma nota.",
+     "leve": true,
+     "conferido": "6 linhas; C6 vazia"
+    },
+    {
+     "texto": "Guarde esse aluno, o A zero cinco. Ele vai aprontar daqui a pouco.",
+     "leve": true,
+     "conferido": "texto do pedido na tela ou contagem do próprio roteiro"
+    }
+   ]
+  },
+  {
+   "bloco": 3,
+   "acoes": [
+    {
+     "clicar": [
+      676.8,
+      208.0,
+      152.2,
+      32.1
+     ]
+    },
+    {
+     "digitar": "=MÉDIA(B2:D2)"
+    },
+    {
+     "esperar": 0.3
+    },
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar": 0.5
+    },
+    {
+     "clicar": [
+      676.8,
+      208.0,
+      152.2,
+      32.1
+     ]
+    },
+    {
+     "arrastar": [
+      [
+       824.0,
+       235.1,
+       8,
+       8
+      ],
+      [
+       676.8,
+       368.5,
+       152.2,
+       32.1
+      ]
+     ]
+    },
+    {
+     "esperar": 0.3
+    },
+    {
+     "fora": [
+      {
+       "esperar": 3
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "(async()=>{const g=async a=>(await (await fetch('/spreadsheets/d/'+location.pathname.split('/')[3]+'/gviz/tq?tqx=out:csv&headers=0&range='+a+'&t='+Math.random())).text()).trim().replace(/\"/g,'');const q={\"E6\": \"7,5\", \"E2\": \"8\", \"E3\": \"5\"};const r=await Promise.all(Object.keys(q).map(g));return Object.values(q).every((v,i)=>v===r[i])})()"
+   ],
+   "falas": [
+    {
+     "texto": "Primeiro, o jeito que todo mundo faz: a função MÉDIA, puxada para a turma inteira.",
+     "conferido": "expressão"
+    },
+    {
+     "texto": "O A zero cinco tem só duas notas, oito e sete. Olhe a média dele: sete e meio.",
+     "conferido": "(8+7)/2 = 7,5; tela E6",
+     "destaque": {
+      "palavra": "média",
+      "alvo": [
+       674,
+       333,
+       158,
+       38
+      ],
+      "simbolo": "atencao",
+      "nome": "Média enganosa",
+      "funcao": "falta uma nota aqui"
+     }
+    },
+    {
+     "texto": "A planilha não avisou nada. A função MÉDIA simplesmente pula a célula vazia."
+    },
+    {
+     "texto": "O aluno faltou à prova e passou. É o sonho de qualquer turma.",
+     "leve": true
+    },
+    {
+     "texto": "Se a prova ainda vai acontecer, essa nota não existe. O certo é a planilha gritar: falta nota."
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://gemini.google.com/app?hl=pt-BR"
+      },
+      {
+       "esperar": 5
+      }
+     ]
+    },
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "digitar": "Crie as fórmulas da minha planilha de notas, no Planilhas Google em português. "
+    },
+    {
+     "fora": [
+      {
+       "colar": "Coluna A: código do aluno. B, C e D: três notas. E: média. F: nota da recuperação. G: nota final. H: situação. Os alunos começam na linha 2."
+      },
+      {
+       "esperar": 0.8
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"começam na linha 2\")"
+   ],
+   "falas": [
+    {
+     "texto": "Agora, o Gemini. Eu não mando nota nenhuma, só explico a planilha e a regra da escola."
+    },
+    {
+     "texto": "Digo o que tem em cada coluna e onde os alunos começam: na linha dois.",
+     "conferido": "pedido na tela"
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "acoes": [
+    {
+     "digitar": " Regra da escola:"
+    },
+    {
+     "fora": [
+      {
+       "colar": " média simples, arredondada para uma casa decimal. A nota final é a maior entre a média e a recuperação. Nota final 6 ou mais é \"Aprovado\". Abaixo de 6 é \"Recuperação\" se F estiver vazia, e \"Reprovado\" se F tiver nota. Se faltar uma das três notas, escreva \"Falta nota\" em E, G e H. Use só as funções SE, CONT.NÚM, MÉDIA, ARRED e MÁXIMO. Dê uma fórmula para E2, uma para G2 e uma para H2."
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"H2.\")",
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"Regra da escola: média simples\")"
+   ],
+   "falas": [
+    {
+     "texto": "A regra é a parte que muda. Aqui, média seis, e vale a maior entre a média e a recuperação.",
+     "conferido": "pedido na tela",
+     "destaque": {
+      "palavra": "regra",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"Regra da escola\");if(i>=0){const j=n.data.indexOf(\"vazia\",i)+5,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "configurar",
+      "nome": "Regra da escola",
+      "funcao": "troque pela sua"
+     }
+    },
+    {
+     "texto": "E limito as funções. Sem isso, nos meus testes, ele inventou um nome que o Planilhas não conhece.",
+     "conferido": "É.NÚMERO: erro #NAME? testado no Planilhas",
+     "destaque": {
+      "palavra": "funções",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"Use só as funções\");if(i>=0){const j=n.data.indexOf(\"MÁXIMO.\",i)+7,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "dica",
+      "nome": "Só estas funções",
+      "funcao": "evita nome inventado"
+     }
+    },
+    {
+     "texto": "Inventar nome de função é tipo aluno que cita autor que não existe.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 5,
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar_por": "message-content"
+    },
+    {
+     "esperar_parar": 90
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "js": "(()=>{const a=(()=>{const w=document.createTreeWalker([...document.querySelectorAll('message-content')].pop(),4);for(let n;n=w.nextNode();)if(n.data.includes('=')&&n.parentElement.closest('pre,code,p,td,li')?.innerText.trim().replace(/^.*?=/,'=').startsWith('=SE(')){return n.parentElement.closest('pre,code,p,td,li')}throw new Error('formula')})();let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-200})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "([...document.querySelectorAll('message-content')].pop().innerText.match(/=SE\\(/g)||[]).length>=3"
+   ],
+   "falas": [
+    {
+     "texto": "Pronto, vieram as três fórmulas: uma para a média, uma para a nota final e uma para a situação.",
+     "conferido": "textos.txt",
+     "destaque": {
+      "palavra": "fórmulas",
+      "alvo": {
+       "js": "(()=>{const b=(()=>{const w=document.createTreeWalker([...document.querySelectorAll('message-content')].pop(),4);for(let n;n=w.nextNode();)if(n.data.includes('=')&&n.parentElement.closest('pre,code,p,td,li')?.innerText.trim().replace(/^.*?=/,'=').startsWith('=SE(')){return n.parentElement.closest('pre,code,p,td,li')}throw new Error('formula')})().getBoundingClientRect();if(b.top<50||b.bottom>480)throw new Error('fora');return [b.x-8,b.y-6,Math.min(b.width,760)+16,b.height+12]})()"
+      },
+      "simbolo": "resultado",
+      "nome": "Fórmula da média",
+      "funcao": "cole em E2"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 5,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "clicar": "#t-name-box"
+      },
+      {
+       "tecla": "ControlOrMeta+a"
+      },
+      {
+       "digitar": "E2:E7"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "tecla": "Backspace"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "clicar": "#t-name-box"
+      },
+      {
+       "tecla": "ControlOrMeta+a"
+      },
+      {
+       "digitar": "J1"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      }
+     ]
+    },
+    {
+     "clicar": [
+      676.8,
+      208.0,
+      152.2,
+      32.1
+     ]
+    },
+    {
+     "colar": "=SE(CONT.NÚM(B2:D2)<3;\"Falta nota\";ARRED(MÉDIA(B2:D2);1))"
+    },
+    {
+     "esperar": 0.4
+    },
+    {
+     "clicar": [
+      981.1999999999999,
+      208.0,
+      152.2,
+      32.1
+     ]
+    },
+    {
+     "colar": "=SE(CONT.NÚM(B2:D2)<3;\"Falta nota\";MÁXIMO(E2;F2))"
+    },
+    {
+     "esperar": 0.4
+    },
+    {
+     "clicar": [
+      1133.3999999999999,
+      208.0,
+      152.2,
+      32.1
+     ]
+    },
+    {
+     "colar": "=SE(CONT.NÚM(B2:D2)<3;\"Falta nota\";SE(G2>=6;\"Aprovado\";SE(CONT.NÚM(F2)=0;\"Recuperação\";\"Reprovado\")))"
+    },
+    {
+     "esperar": 0.5
+    },
+    {
+     "fora": [
+      {
+       "esperar": 3
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "(async()=>{const g=async a=>(await (await fetch('/spreadsheets/d/'+location.pathname.split('/')[3]+'/gviz/tq?tqx=out:csv&headers=0&range='+a+'&t='+Math.random())).text()).trim().replace(/\"/g,'');const q={\"E2\": \"8\", \"G2\": \"8\", \"H2\": \"Aprovado\"};const r=await Promise.all(Object.keys(q).map(g));return Object.values(q).every((v,i)=>v===r[i])})()"
+   ],
+   "falas": [
+    {
+     "texto": "Copie e cole cada uma na linha dois, na coluna certa. O primeiro aluno já aparece aprovado.",
+     "conferido": "tela: H2",
+     "destaque": {
+      "palavra": "aprovado",
+      "alvo": [
+       978,
+       205,
+       310,
+       38
+      ],
+      "simbolo": "resultado",
+      "nome": "Primeira linha",
+      "funcao": "já calculou sozinha"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 5,
+   "acoes": [
+    {
+     "clicar": [
+      676.8,
+      208.0,
+      152.2,
+      32.1
+     ]
+    },
+    {
+     "arrastar": [
+      [
+       824.0,
+       235.1,
+       8,
+       8
+      ],
+      [
+       676.8,
+       368.5,
+       152.2,
+       32.1
+      ]
+     ]
+    },
+    {
+     "arrastar": [
+      [
+       981.1999999999999,
+       208.0,
+       152.2,
+       32.1
+      ],
+      [
+       1133.3999999999999,
+       208.0,
+       152.2,
+       32.1
+      ]
+     ]
+    },
+    {
+     "arrastar": [
+      [
+       1280.6,
+       235.1,
+       8,
+       8
+      ],
+      [
+       1133.3999999999999,
+       368.5,
+       152.2,
+       32.1
+      ]
+     ]
+    },
+    {
+     "esperar": 0.3
+    },
+    {
+     "fora": [
+      {
+       "esperar": 3
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "(async()=>{const g=async a=>(await (await fetch('/spreadsheets/d/'+location.pathname.split('/')[3]+'/gviz/tq?tqx=out:csv&headers=0&range='+a+'&t='+Math.random())).text()).trim().replace(/\"/g,'');const q={\"E6\": \"Falta nota\", \"G6\": \"Falta nota\", \"H6\": \"Falta nota\", \"H7\": \"Recuperação\", \"H5\": \"Reprovado\"};const r=await Promise.all(Object.keys(q).map(g));return Object.values(q).every((v,i)=>v===r[i])})()"
+   ],
+   "falas": [
+    {
+     "texto": "Agora, selecione a célula e puxe o quadradinho do canto até o último aluno.",
+     "conferido": "tela",
+     "destaque": {
+      "palavra": "último",
+      "alvo": [
+       1272.6,
+       387.6,
+       24,
+       24
+      ],
+      "simbolo": "clicar",
+      "nome": "Alça",
+      "funcao": "puxe para baixo"
+     }
+    },
+    {
+     "texto": "Pronto. O A zero cinco agora aparece com Falta nota nas três colunas.",
+     "conferido": "E6, G6 e H6",
+     "destaque": {
+      "palavra": "Falta",
+      "alvo": [
+       674,
+       333,
+       615,
+       38
+      ],
+      "simbolo": "resultado",
+      "nome": "Falta nota",
+      "funcao": "a planilha avisou"
+     }
+    },
+    {
+     "texto": "Acabou a mamata do A zero cinco.",
+     "leve": true,
+     "conferido": "texto do pedido na tela ou contagem do próprio roteiro"
+    }
+   ]
+  },
+  {
+   "bloco": 5,
+   "acoes": [
+    {
+     "mover": [
+      1437.8,
+      304.3,
+      152.2,
+      32.1
+     ]
+    }
+   ],
+   "verificar": [
+    "(async()=>{const g=async a=>(await (await fetch('/spreadsheets/d/'+location.pathname.split('/')[3]+'/gviz/tq?tqx=out:csv&headers=0&range='+a+'&t='+Math.random())).text()).trim().replace(/\"/g,'');const q={\"E3\": \"5\", \"F3\": \"7\", \"G3\": \"7\", \"H3\": \"Aprovado\", \"E4\": \"6\", \"H4\": \"Aprovado\"};const r=await Promise.all(Object.keys(q).map(g));return Object.values(q).every((v,i)=>v===r[i])})()"
+   ],
+   "falas": [
+    {
+     "texto": "Antes de confiar, confira três alunos na mão: um que passa fácil, um da recuperação e um no limite.",
+     "conferido": "texto do pedido na tela ou contagem do próprio roteiro"
+    },
+    {
+     "texto": "O A zero dois tirou média cinco e fez sete na recuperação. Nota final sete, aprovado.",
+     "conferido": "(5+6+4)/3 = 5; maior entre 5 e 7",
+     "destaque": {
+      "palavra": "final",
+      "alvo": [
+       674,
+       237,
+       615,
+       38
+      ],
+      "simbolo": "conta",
+      "nome": "Nota final",
+      "funcao": "vale a maior"
+     }
+    },
+    {
+     "texto": "O A zero três está no limite: a conta dá cinco vírgula nove seis, e arredonda para seis.",
+     "conferido": "(6+6+5,9)/3 = 5,9667",
+     "destaque": {
+      "palavra": "limite",
+      "alvo": [
+       217,
+       269,
+       615,
+       38
+      ],
+      "simbolo": "atencao",
+      "nome": "No limite",
+      "funcao": "arredondou para 6"
+     }
+    },
+    {
+     "texto": "Se a sua escola não arredonda, tire isso do pedido. Quem manda na regra é a escola."
+    }
+   ]
+  },
+  {
+   "bloco": 6,
+   "acoes": [
+    {
+     "clicar": [
+      372.4,
+      336.4,
+      152.2,
+      32.1
+     ]
+    },
+    {
+     "digitar": "6"
+    },
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar": 0.6
+    },
+    {
+     "fora": [
+      {
+       "esperar": 3
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "(async()=>{const g=async a=>(await (await fetch('/spreadsheets/d/'+location.pathname.split('/')[3]+'/gviz/tq?tqx=out:csv&headers=0&range='+a+'&t='+Math.random())).text()).trim().replace(/\"/g,'');const q={\"E6\": \"7\", \"G6\": \"7\", \"H6\": \"Aprovado\"};const r=await Promise.all(Object.keys(q).map(g));return Object.values(q).every((v,i)=>v===r[i])})()"
+   ],
+   "falas": [
+    {
+     "texto": "Chegou a nota que faltava? Digite na célula, e média, nota final e situação mudam na hora.",
+     "conferido": "(8+6+7)/3 = 7",
+     "destaque": {
+      "palavra": "média",
+      "alvo": [
+       674,
+       333,
+       615,
+       38
+      ],
+      "simbolo": "resultado",
+      "nome": "Nota nova",
+      "funcao": "tudo se recalcula"
+     }
+    },
+    {
+     "texto": "O A zero cinco fez a prova e passou. Dessa vez, de verdade.",
+     "leve": true,
+     "conferido": "texto do pedido na tela ou contagem do próprio roteiro"
+    }
+   ]
+  },
+  {
+   "bloco": 6,
+   "acoes": [
+    {
+     "clicar": [
+      220.2,
+      368.5,
+      152.2,
+      32.1
+     ]
+    },
+    {
+     "digitar": "7.5"
+    },
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar": 0.6
+    },
+    {
+     "fora": [
+      {
+       "esperar": 3
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "(async()=>{const g=async a=>(await (await fetch('/spreadsheets/d/'+location.pathname.split('/')[3]+'/gviz/tq?tqx=out:csv&headers=0&range='+a+'&t='+Math.random())).text()).trim().replace(/\"/g,'');const q={\"H7\": \"Aprovado\"};const r=await Promise.all(Object.keys(q).map(g));return Object.values(q).every((v,i)=>v===r[i])})()"
+   ],
+   "falas": [
+    {
+     "texto": "Use vírgula, e não ponto. Com ponto, sete ponto cinco vira uma data: sete de maio.",
+     "conferido": "TEXTO(célula) = 07/05 no Planilhas",
+     "destaque": {
+      "palavra": "data",
+      "alvo": [
+       674,
+       366,
+       615,
+       38
+      ],
+      "simbolo": "atencao",
+      "nome": "Virou data",
+      "funcao": "digite 7,5 com vírgula"
+     }
+    },
+    {
+     "texto": "A média ficou maluca, e o A zero seis, que estava em recuperação, saiu aprovado.",
+     "conferido": "tela: E7 e H7"
+    },
+    {
+     "texto": "É o primeiro aluno do mundo aprovado pelo calendário.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 6,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "tecla": "ControlOrMeta+z"
+      },
+      {
+       "esperar": 1
+      },
+      {
+       "clicar": "#t-name-box"
+      },
+      {
+       "tecla": "ControlOrMeta+a"
+      },
+      {
+       "digitar": "J1"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "esperar": 3
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "(async()=>{const g=async a=>(await (await fetch('/spreadsheets/d/'+location.pathname.split('/')[3]+'/gviz/tq?tqx=out:csv&headers=0&range='+a+'&t='+Math.random())).text()).trim().replace(/\"/g,'');const q={\"B7\": \"5\", \"H7\": \"Recuperação\"};const r=await Promise.all(Object.keys(q).map(g));return Object.values(q).every((v,i)=>v===r[i])})()"
+   ],
+   "falas": [
+    {
+     "texto": "Desfaça, confira e só então passe as notas para o sistema da escola, aluno por aluno. Essa parte é sua."
+    },
+    {
+     "texto": "No próximo bimestre, faça uma cópia da planilha e troque só as notas."
+    }
+   ]
+  },
+  {
+   "bloco": 7,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://gemini.google/br/subscriptions/?hl=pt-BR"
+      },
+      {
+       "esperar": 5
+      },
+      {
+       "js": "(()=>{const a=[...document.querySelectorAll('*')].filter(e=>!e.children.length&&e.textContent.includes('96,99')&&e.getBoundingClientRect().height)[0];window.scrollBy({top:a.getBoundingClientRect().top-335,behavior:'instant'})})()"
+      },
+      {
+       "esperar": 1.5
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "/96,99/.test(document.body.innerText)"
+   ],
+   "falas": [
+    {
+     "texto": "Existe uma versão em que o Gemini trabalha dentro da planilha e escreve a fórmula na célula."
+    },
+    {
+     "texto": "Para conta pessoal, ela vem a partir do AI Pro: noventa e seis reais e noventa e nove centavos por mês.",
+     "conferido": "gemini.google/br/subscriptions, lido na gravação; anúncio Workspace jun/2026",
+     "destaque": {
+      "palavra": "partir",
+      "alvo": {
+       "js": "(()=>{const r=[...document.querySelectorAll('*')].filter(e=>!e.children.length&&e.textContent.includes('96,99')&&e.getBoundingClientRect().height)[0].getBoundingClientRect();return [r.x-24,r.y-12,r.width+112,r.height+24]})()"
+      },
+      "simbolo": "conta",
+      "nome": "Google AI Pro",
+      "funcao": "R$ 96,99 por mês"
+     }
+    },
+    {
+     "texto": "Para três fórmulas que você cola uma vez por ano, não vale. O gratuito resolve.",
+     "conferido": "3 fórmulas na aula"
+    },
+    {
+     "texto": "Guarde o dinheiro para o churrasco do fim do bimestre.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 8,
+   "papel": "desafio",
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://gemini.google.com/app?hl=pt-BR"
+      },
+      {
+       "esperar": 5
+      }
+     ]
+    },
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "digitar": "Crie as fórmulas da minha planilha de notas, no Planilhas Google em português. "
+    },
+    {
+     "fora": [
+      {
+       "colar": "Coluna A: código do aluno. B, C e D: três notas. E: média. F: nota da recuperação. G: nota final. H: situação. Os alunos começam na linha 2. Regra da escola: [média simples, arredondada para uma casa decimal]. A nota final é [a maior entre a média e a recuperação]. Nota final [6] ou mais é \"Aprovado\". Abaixo de [6] é \"Recuperação\" se F estiver vazia, e \"Reprovado\" se F tiver nota. Se faltar uma das três notas, escreva \"Falta nota\" em E, G e H. Use só as funções SE, CONT.NÚM, MÉDIA, ARRED e MÁXIMO. Dê uma fórmula para E2, uma para G2 e uma para H2."
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"[média simples\")",
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"H2.\")"
+   ],
+   "falas": [
+    {
+     "texto": "Seu desafio: monte a planilha de uma turma, com a regra da sua escola.",
+     "conferido": "desafio"
+    },
+    {
+     "texto": "Apague uma nota de propósito e veja se ela avisa. Se não avisar, volte ao Gemini.",
+     "conferido": "desafio"
+    },
+    {
+     "texto": "Use este modelo e troque só os colchetes.",
+     "destaque": {
+      "palavra": "modelo",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"Regra da escola\");if(i>=0){const j=n.data.indexOf(\"vazia\",i)+5,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "dica",
+      "nome": "Modelo da planilha",
+      "funcao": "troque só os colchetes"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 8,
+   "papel": "despedida",
+   "falas": [
+    {
+     "texto": "O tempo que sobrar é seu. Vale família, vale sofá, vale não fazer nada.",
+     "leve": true
+    },
+    {
+     "texto": "Na próxima aula, a mesma planilha mostra quem precisa de ajuda antes do fim do bimestre. Até lá!"
+    },
+    {
+     "texto": "Pode deixar a calculadora dormir.",
+     "leve": true
+    }
+   ]
+  }
+ ]
+}
