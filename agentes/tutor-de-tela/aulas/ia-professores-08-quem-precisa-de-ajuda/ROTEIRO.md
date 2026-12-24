@@ -57,7 +57,7 @@
 ### 7. Grátis ou pago?
 
 - Hoje foram só dois pedidos. O Gemini gratuito dá conta.
-- Se o limite travar, o plano mais barato, o AI Plus, custa vinte e quatro reais e noventa e nove centavos. *(tarja: Google AI Plus — R$ 24,99 por mês)*
+- Se o limite travar, o AI Plus custa vinte e quatro reais e noventa e nove centavos por mês. *(tarja: Google AI Plus — R$ 24,99 por mês)*
 - Travou uma vez no ano? Tome um café e volte depois. O café é mais barato.
 
 ### 8. Seu desafio
@@ -72,7 +72,7 @@
 
 **1. As fórmulas:** Crie duas fórmulas para a minha planilha de notas, no Planilhas Google em português. Coluna A: código do aluno. B e C: as duas notas que já saíram. I: faltas. J: quanto falta tirar. K: sinal. Os alunos começam na linha 2. São 3 notas no bimestre, a média é simples e para passar precisa de 6. Em J, calcule a nota que o aluno precisa tirar na terceira prova para fechar com média 6, com uma casa decimal e nunca menor que zero. Em K, escreva "Ajuda agora" se J for maior que a melhor nota dele em B e C. Se não for, escreva "Ver faltas" se I for 5 ou mais. Nos outros casos, escreva "Em dia". Se faltar nota em B ou C, escreva "Falta nota" em J e K. Use só as funções SE, CONT.NÚM, ARRED e MÁXIMO. Dê uma fórmula para J2 e uma para K2.
 
-**Modelo:** Crie duas fórmulas para a minha planilha de notas, no Planilhas Google em português. Coluna A: código do aluno. B e C: as duas notas que já saíram. I: faltas. J: quanto falta tirar. K: sinal. Os alunos começam na linha 2. São [3] notas no bimestre, a média é simples e para passar precisa de [6]. Em J, calcule a nota que o aluno precisa tirar na terceira prova para fechar com média [6], com uma casa decimal e nunca menor que zero. Em K, escreva "Ajuda agora" se J for maior que a melhor nota dele em B e C. Se não for, escreva "Ver faltas" se I for [5] ou mais. Nos outros casos, escreva "Em dia". Se faltar nota em B ou C, escreva "Falta nota" em J e K. Use só as funções SE, CONT.NÚM, ARRED e MÁXIMO. Dê uma fórmula para J2 e uma para K2.
+**Modelo:** Crie duas fórmulas para a minha planilha de notas, no Planilhas Google em português. Coluna A: código do aluno. B e C: as duas notas que já saíram. I: faltas. J: quanto falta tirar. K: sinal. Os alunos começam na linha 2. São 3 notas no bimestre, a média é simples e para passar precisa de [6]. Em J, calcule a nota que o aluno precisa tirar na terceira prova para fechar com média [6], com uma casa decimal e nunca menor que zero. Em K, escreva "Ajuda agora" se J for maior que a melhor nota dele em B e C. Se não for, escreva "Ver faltas" se I for [5] ou mais. Nos outros casos, escreva "Em dia". Se faltar nota em B ou C, escreva "Falta nota" em J e K. Use só as funções SE, CONT.NÚM, ARRED e MÁXIMO. Dê uma fórmula para J2 e uma para K2.
 
 **2. O plano:** Sou professor de Matemática do 7º ano. Três alunos precisam de ajuda em frações antes da próxima prova, daqui a duas semanas. A02 e A06 somam frações somando também os denominadores. A04 ainda não reconhece frações equivalentes. Junte quem tem a mesma dificuldade e crie um plano em uma tabela com grupo, objetivo, atividade de 15 minutos na aula e uma pergunta para saber se funcionou, com a resposta. São 2 atividades por grupo. Use só papel e lápis e escreva as frações assim: 1/4. Não invente motivos para a dificuldade. Escreva tudo em texto, para eu imprimir.
 
@@ -83,7 +83,7 @@
 - **J2, quanto precisa tirar:** `=SE(CONT.NÚM(B2:C2)<2; "Falta nota"; MÁXIMO(0; ARRED(18-B2-C2; 1)))`
 - **K2, sinal:** `=SE(CONT.NÚM(B2:C2)<2; "Falta nota"; SE(J2>MÁXIMO(B2:C2); "Ajuda agora"; SE(I2>=5; "Ver faltas"; "Em dia")))`
 
-O 18 é a soma que dá média 6 em 3 notas. Se a escola usa outra média ou outro número de notas, o modelo muda a conta.
+O 18 é a soma que dá média 6 em 3 notas. O modelo aceita outra média, trocando os colchetes. Para outro número de notas, reescreva também as colunas.
 
 ## Turma fictícia da gravação
 
