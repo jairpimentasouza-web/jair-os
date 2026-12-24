@@ -245,11 +245,11 @@
   "fila": [],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A08",
-    "titulo": "O Método BAIRRO: o pedido completo",
-    "duracao": "3:21",
+    "id": "A09",
+    "titulo": "Base e Alvo: contexto e tarefa",
+    "duracao": "3:31",
     "data": "2026-12-24",
-    "arquivo": "Aula_Claude_A08_metodo_BAIRRO_v2.mp4"
+    "arquivo": "Aula_Claude_A09_base_e_alvo_v1.mp4"
   },
   "drive_pendente": [
     "A107",
@@ -420,7 +420,6 @@
     "A01",
     "A03",
     "A04",
-    "A09",
     "A10",
     "A12",
     "A13",
@@ -593,6 +592,7 @@
     "24/12/2026: M1 regravada em tela real (Copilot, chat temporário, blocos 151-152). Usar https://copilot.com/home (o endereço antigo cai na página pública). No aviso de anúncios foi escolhido 'Anúncios genéricos'. Anexar arquivo no Copilot envia cópia ao OneDrive pessoal do Jair: a planilha fictícia honorarios_exemplo.xlsx foi enviada uma vez no teste; não anexar de novo sem o ok dele (no M2, colar a tabela em texto).",
     "24/12/2026: M2 regravada em tela real (Copilot, chat temporário, blocos 153-156), com copiar e colar para os programas. Ao digitar, o Copilot sugere arquivos do OneDrive abaixo da caixa: cop.js agora esconde essa área; conferir a digitação com digitacao.ps1 antes de entregar.",
     "24/12/2026: M3 regravada em tela real (páginas públicas da Microsoft Brasil, blocos 134-136, e chat gratuito, 153). Preços vistos no dia: Personal R$51/mês ou R$509/ano (promoção R$34 e R$349 no início); Family R$60 ou R$599; Premium R$109 ou R$1.089; Business Standard com Copilot R$134,60 por usuário/mês, contrato anual, sem impostos.",
-    "24/12: A08 v2 entregue (Claude anônimo, blocos 45 e 46). Pulados: X3 (limite do Grok), I1 (Gemini só cria imagem com login Google; o perfil do curso não tem) e I2 (o ChatGPT não cria imagem em chat temporário). Até o Jair responder, seguir por A09, A10 e demais aulas A gravadas no Claude anônimo. Montagem: em ponto parado de resposta usar offset -0.6, porque +0.4 já pega a tela rolando."
+    "24/12: A08 v2 entregue (Claude anônimo, blocos 45 e 46). Pulados: X3 (limite do Grok), I1 (Gemini só cria imagem com login Google; o perfil do curso não tem) e I2 (o ChatGPT não cria imagem em chat temporário). Até o Jair responder, seguir por A09, A10 e demais aulas A gravadas no Claude anônimo. Montagem: em ponto parado de resposta usar offset -0.6, porque +0.4 já pega a tela rolando.",
+    "24/12: A09 entregue (Claude anônimo, blocos 47 e 48). Próxima: A10. Blocos livres no Claude: 49, 54-60. A borda da caixa ocupa uns 5 px para fora: dar folga nas laterais quando o destaque é só parte da linha."
   ]
 }
