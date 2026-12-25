@@ -1,0 +1,475 @@
+{
+ "plataforma": "Gemini e Google Agenda",
+ "tema": "semana_organizada",
+ "titulo": "A semana organizada, com hora para acabar",
+ "url": "https://gemini.google.com/app?hl=pt-BR",
+ "rodape": "IA para Professores · aula 12 · preços lidos em dezembro de 2026",
+ "preparo": [
+  {
+   "esperar_por": "text=Fazer login >> visible=true"
+  },
+  {
+   "esperar": 6
+  },
+  {
+   "js": "document.querySelectorAll('h1,button').forEach(e=>{if(/festas|Comemore/i.test(e.textContent)&&e.textContent.length<60)e.style.visibility='hidden'})"
+  },
+  {
+   "esperar": 1
+  }
+ ],
+ "blocos": {
+  "1": "1. A semana que não acaba",
+  "2": "2. Primeiro, a hora de parar",
+  "3": "3. Confira a tabela",
+  "4": "4. Chegou um imprevisto",
+  "5": "5. Da tabela para a agenda",
+  "6": "6. O que se repete, automatize",
+  "7": "7. Grátis ou pago?",
+  "8": "8. Seu desafio"
+ },
+ "zoom": true,
+ "cenas": [
+  {
+   "bloco": 1,
+   "papel": "gancho",
+   "falas": [
+    {
+     "texto": "Domingo à noite. Você abre a agenda e descobre que ela já estava aberta desde sexta."
+    },
+    {
+     "texto": "Professor não tem fim de semana. Tem uma pausa entre duas pilhas de prova.",
+     "leve": true,
+     "conferido": "expressão"
+    },
+    {
+     "texto": "Hoje, a lista vira uma semana com hora para começar e, melhor ainda, hora para acabar."
+    }
+   ]
+  },
+  {
+   "bloco": 2,
+   "acoes": [
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "digitar": "Sou professor de História. Organize a minha semana de trabalho em casa"
+    },
+    {
+     "fora": [
+      {
+       "colar": " em uma tabela com dia, horário, tarefa e minutos. Tarefas: preparar 4 aulas (30 min cada), corrigir provas de 2 turmas (60 min cada), lançar notas (20 min), responder famílias (20 min) e montar 1 lista (20 min)."
+      },
+      {
+       "esperar": 0.8
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"montar 1 lista\")"
+   ],
+   "falas": [
+    {
+     "texto": "No Gemini gratuito, escreva as suas tarefas, cada uma com o tempo que costuma levar.",
+     "destaque": {
+      "palavra": "tarefas",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"Tarefas: preparar\");if(i>=0){const j=n.data.indexOf(\"(20 min).\",i)+9,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "digitar",
+      "nome": "Tarefas com tempo",
+      "funcao": "quantas são e quantos minutos"
+     }
+    },
+    {
+     "texto": "Não ponha nome de aluno nem de família. Para organizar a semana, responder famílias já basta."
+    }
+   ]
+  },
+  {
+   "bloco": 2,
+   "acoes": [
+    {
+     "digitar": " Regras: só de segunda a"
+    },
+    {
+     "fora": [
+      {
+       "colar": " quinta, das 14h às 16h; no máximo 90 minutos por dia; sexta à tarde e fim de semana livres. No fim, mostre o total de minutos por dia."
+      },
+      {
+       "esperar": 0.8
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"fim de semana livres\")"
+   ],
+   "falas": [
+    {
+     "texto": "Agora, o mais importante: as regras. De segunda a quinta, no máximo noventa minutos por dia.",
+     "conferido": "pedido na tela",
+     "destaque": {
+      "palavra": "regras",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"Regras: só\");if(i>=0){const j=n.data.indexOf(\"livres.\",i)+7,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "configurar",
+      "nome": "O seu limite",
+      "funcao": "dias, horário e máximo"
+     }
+    },
+    {
+     "texto": "E sexta à tarde e fim de semana, livres. Está escrito, então vale.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 3,
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar_por": "message-content table"
+    },
+    {
+     "esperar_parar": 60
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "js": "(()=>{const a=[...document.querySelectorAll('message-content table')].filter(t=>t.offsetParent).pop();let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-120})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "[...document.querySelectorAll('message-content table')].filter(t=>t.offsetParent).pop().rows.length>=9",
+    "Object.values((()=>{const d={};let u='';for(const r of [...[...document.querySelectorAll('message-content table')].filter(t=>t.offsetParent).pop().rows].slice(1)){const c=[...r.cells].map(e=>e.innerText.trim());if(/total/i.test(c[0]))continue;const m=parseInt(c[c.length-1]);if(/feira|segunda|terça|quarta|quinta/i.test(c[0]))u=c[0].slice(0,5).toLowerCase();if(m)d[u]=(d[u]||0)+m}return d})()).reduce((a,b)=>a+b,0)===300",
+    "Math.max(...Object.values((()=>{const d={};let u='';for(const r of [...[...document.querySelectorAll('message-content table')].filter(t=>t.offsetParent).pop().rows].slice(1)){const c=[...r.cells].map(e=>e.innerText.trim());if(/total/i.test(c[0]))continue;const m=parseInt(c[c.length-1]);if(/feira|segunda|terça|quarta|quinta/i.test(c[0]))u=c[0].slice(0,5).toLowerCase();if(m)d[u]=(d[u]||0)+m}return d})()))<=90"
+   ],
+   "falas": [
+    {
+     "texto": "Ele monta a semana em uma tabela, com dia, horário, tarefa e minutos.",
+     "destaque": {
+      "palavra": "tabela",
+      "alvo": {
+       "js": "(()=>{const b=[...document.querySelectorAll('message-content table')].filter(t=>t.offsetParent).pop().rows[0].getBoundingClientRect();if(b.top<40||b.top>400)throw new Error('cab '+b.top);return [b.x-8,b.y-2,b.width+12,48]})()"
+      },
+      "simbolo": "tabela",
+      "nome": "Sua semana",
+      "funcao": "cada tarefa no seu horário"
+     }
+    },
+    {
+     "texto": "Confira duas coisas. Primeira: apareceu tudo o que você pediu?",
+     "conferido": "contagem do próprio texto"
+    }
+   ]
+  },
+  {
+   "bloco": 3,
+   "acoes": [
+    {
+     "js": "(()=>{const m=[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop();const a=[...m.querySelectorAll('h1,h2,h3,h4,p,li,strong')].filter(e=>/^Segunda[^\\n]*\\d+ min/i.test(e.innerText)&&e.offsetParent);return a})()[0].scrollIntoView({block:'center',behavior:'smooth'})"
+    },
+    {
+     "esperar": 1.5
+    }
+   ],
+   "verificar": [
+    "(()=>{const m=[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop();const a=[...m.querySelectorAll('h1,h2,h3,h4,p,li,strong')].filter(e=>/^Segunda[^\\n]*\\d+ min/i.test(e.innerText)&&e.offsetParent);return a})().length>0"
+   ],
+   "falas": [
+    {
+     "texto": "Segunda: nenhum dia passou do limite? Some os minutos de cada dia.",
+     "conferido": "soma por dia refeita",
+     "destaque": {
+      "palavra": "minutos",
+      "alvo": {
+       "js": "(()=>{const a=(()=>{const m=[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop();const a=[...m.querySelectorAll('h1,h2,h3,h4,p,li,strong')].filter(e=>/^Segunda[^\\n]*\\d+ min/i.test(e.innerText)&&e.offsetParent);return a})(),b=a[0].getBoundingClientRect();return [b.x-10,b.y-6,Math.min(b.width,430),(b.height<60?b.height:32)+10]})()"
+      },
+      "simbolo": "calculadora",
+      "nome": "Total do dia",
+      "funcao": "até noventa minutos"
+     }
+    },
+    {
+     "texto": "No total, trezentos minutos: cinco horas na semana. Cabe, e ainda sobra uma folga.",
+     "conferido": "120+120+20+20+20 = 300 min = 5 h; limite 4×90 = 360"
+    },
+    {
+     "texto": "Folga em agenda de professor. Tire um print, porque é raro.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "acoes": [
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "digitar": "Quarta terei conselho de classe a tarde toda. Refaça a tabel"
+    },
+    {
+     "fora": [
+      {
+       "colar": "a sem a quarta, com as mesmas regras. As 4 aulas e as provas vêm primeiro. Diga o que ficou de fora."
+      },
+      {
+       "esperar": 0.8
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"vêm primeiro\")"
+   ],
+   "falas": [
+    {
+     "texto": "Aí aparece um conselho de classe na quarta, a tarde toda. Ninguém avisou, claro.",
+     "leve": true,
+     "conferido": "texto do pedido na tela ou contagem do próprio roteiro"
+    },
+    {
+     "texto": "Peça para refazer sem a quarta. E diga o que vem primeiro: aulas e provas.",
+     "destaque": {
+      "palavra": "primeiro",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"As 4 aulas\");if(i>=0){const j=n.data.indexOf(\"primeiro.\",i)+9,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "dica",
+      "nome": "O que vem primeiro",
+      "funcao": "você decide a prioridade"
+     },
+     "conferido": "texto do pedido na tela ou contagem do próprio roteiro"
+    },
+    {
+     "texto": "Quando testei sem dizer isso, ele deixou de fora duas aulas. Justo as aulas!",
+     "conferido": "teste de 25/12/2026 no Gemini gratuito"
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar_por": "message-content table >> nth=1"
+    },
+    {
+     "esperar_parar": 60
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "js": "(()=>{const a=[...document.querySelectorAll('message-content table')].filter(t=>t.offsetParent).pop();let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-120})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "Math.max(...Object.values((()=>{const d={};let u='';for(const r of [...[...document.querySelectorAll('message-content table')].filter(t=>t.offsetParent).pop().rows].slice(1)){const c=[...r.cells].map(e=>e.innerText.trim());if(/total/i.test(c[0]))continue;const m=parseInt(c[c.length-1]);if(/feira|segunda|terça|quarta|quinta/i.test(c[0]))u=c[0].slice(0,5).toLowerCase();if(m)d[u]=(d[u]||0)+m}return d})()))<=90",
+    "!(((()=>{const d={};let u='';for(const r of [...[...document.querySelectorAll('message-content table')].filter(t=>t.offsetParent).pop().rows].slice(1)){const c=[...r.cells].map(e=>e.innerText.trim());if(/total/i.test(c[0]))continue;const m=parseInt(c[c.length-1]);if(/feira|segunda|terça|quarta|quinta/i.test(c[0]))u=c[0].slice(0,5).toLowerCase();if(m)d[u]=(d[u]||0)+m}return d})())['quart']>0)",
+    "(([...document.querySelectorAll('message-content table')].filter(t=>t.offsetParent).pop()).innerText.match(/aula/gi)||[]).length>=4",
+    "(([...document.querySelectorAll('message-content table')].filter(t=>t.offsetParent).pop()).innerText.match(/prova/gi)||[]).length>=2"
+   ],
+   "falas": [
+    {
+     "texto": "Com a prioridade escrita, as quatro aulas e as duas provas couberam em três dias.",
+     "conferido": "contagem na tabela gravada",
+     "destaque": {
+      "palavra": "prioridade",
+      "alvo": {
+       "js": "(()=>{const b=[...document.querySelectorAll('message-content table')].filter(t=>t.offsetParent).pop().rows[0].getBoundingClientRect();if(b.top<40||b.top>400)throw new Error('cab '+b.top);return [b.x-8,b.y-2,b.width+12,48]})()"
+      },
+      "simbolo": "resultado",
+      "nome": "Semana refeita",
+      "funcao": "sem a quarta-feira"
+     }
+    },
+    {
+     "texto": "Ele calcula o espaço. Quem sabe o que não pode faltar é você."
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "acoes": [
+    {
+     "js": "(()=>{const m=[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop();const a=[...m.querySelectorAll('h1,h2,h3,h4,p,li,strong')].filter(e=>/^O que ficou de fora/i.test(e.innerText)&&e.offsetParent);return a})().filter(e=>e.innerText.length<60).pop().scrollIntoView({block:'center',behavior:'smooth'})"
+    },
+    {
+     "esperar": 1.5
+    }
+   ],
+   "verificar": [
+    "/fora/i.test(document.body.innerText)"
+   ],
+   "falas": [
+    {
+     "texto": "E ele avisa o que ficou de fora. Não gostou da escolha? Peça para trocar uma tarefa pela outra.",
+     "destaque": {
+      "palavra": "fora",
+      "alvo": {
+       "js": "(()=>{let a=(()=>{const m=[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop();const a=[...m.querySelectorAll('h1,h2,h3,h4,p,li,strong')].filter(e=>/^O que ficou de fora/i.test(e.innerText)&&e.offsetParent);return a})().filter(e=>e.innerText.length<60).pop();const b=a.getBoundingClientRect();while(!a.nextElementSibling)a=a.parentElement;const c=a.nextElementSibling.getBoundingClientRect();return [b.x-10,b.y-6,Math.max(b.width,c.right-b.x)+16,Math.min(c.bottom-b.y,130)+10]})()"
+      },
+      "simbolo": "atencao",
+      "nome": "Ficou de fora",
+      "funcao": "troque, se discordar"
+     }
+    },
+    {
+     "texto": "Só não vale trocar pela sexta à tarde. Essa já tem dono.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 7,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://gemini.google/br/subscriptions/?hl=pt-BR"
+      },
+      {
+       "esperar": 5
+      },
+      {
+       "js": "(()=>{const a=[...document.querySelectorAll('*')].filter(e=>!e.children.length&&e.textContent.includes('24,99')&&e.getBoundingClientRect().height)[0];window.scrollBy({top:a.getBoundingClientRect().top-335,behavior:'instant'})})()"
+      },
+      {
+       "esperar": 1.5
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "/24,99/.test(document.body.innerText)"
+   ],
+   "falas": [
+    {
+     "texto": "O Gemini gratuito e o Google Agenda fizeram tudo o que você viu aqui."
+    },
+    {
+     "texto": "O AI Plus custa vinte e quatro reais e noventa e nove centavos por mês e aumenta o limite de uso.",
+     "conferido": "gemini.google/br/subscriptions, lido na gravação",
+     "destaque": {
+      "palavra": "custa",
+      "alvo": {
+       "js": "(()=>{const r=[...document.querySelectorAll('*')].filter(e=>!e.children.length&&e.textContent.includes('24,99')&&e.getBoundingClientRect().height)[0].getBoundingClientRect();return [r.x-24,r.y-12,r.width+112,r.height+24]})()"
+      },
+      "simbolo": "conta",
+      "nome": "Google AI Plus",
+      "funcao": "R$ 24,99 por mês"
+     }
+    },
+    {
+     "texto": "Para organizar a semana, o gratuito resolve. O café continua por sua conta.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 8,
+   "papel": "desafio",
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://gemini.google.com/app?hl=pt-BR"
+      },
+      {
+       "esperar": 5
+      },
+      {
+       "js": "document.querySelectorAll('h1,button').forEach(e=>{if(/festas|Comemore/i.test(e.textContent)&&e.textContent.length<60)e.style.visibility='hidden'})"
+      }
+     ]
+    },
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "digitar": "Sou professor de [matéria]. Organize a minha semana de trabalho em cas"
+    },
+    {
+     "fora": [
+      {
+       "colar": "a em uma tabela com dia, horário, tarefa e minutos. Tarefas: [tarefa e minutos], [tarefa e minutos]. Regras: só de [segunda a quinta], das [14h às 16h]; no máximo [90] minutos por dia; [sexta à tarde e fim de semana] livres. No fim, mostre o total de minutos por dia."
+      },
+      {
+       "esperar": 0.8
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"[tarefa e minutos]\")",
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"[90]\")"
+   ],
+   "falas": [
+    {
+     "texto": "Seu desafio: escreva as tarefas da próxima semana e, antes delas, a sua hora de parar."
+    },
+    {
+     "texto": "Use este modelo e troque só o que está nos colchetes.",
+     "destaque": {
+      "palavra": "modelo",
+      "alvo": {
+       "js": "(()=>{const r=document.querySelector('[contenteditable=true]').getBoundingClientRect();return [r.x-10,r.y-7,r.width+12,r.height+14]})()"
+      },
+      "simbolo": "dica",
+      "nome": "Modelo da semana",
+      "funcao": "troque só os colchetes"
+     }
+    },
+    {
+     "texto": "E marque quanto tempo levou para montar a semana, contando a conferência."
+    }
+   ]
+  },
+  {
+   "bloco": 8,
+   "papel": "despedida",
+   "falas": [
+    {
+     "texto": "Na próxima aula, um teste de sete dias, para ver no relógio se tudo isso compensa. Até lá!",
+     "conferido": "tema da aula 13"
+    },
+    {
+     "texto": "E sexta à tarde, se alguém perguntar por você: está na agenda.",
+     "leve": true
+    }
+   ]
+  }
+ ]
+}

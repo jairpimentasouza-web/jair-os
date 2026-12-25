@@ -1,6 +1,6 @@
 # Aula 12: A semana organizada, com hora para acabar
 
-**Situação:** roteiro proposto em 25/12/2026, aguardando aprovação do Jair. Ainda não gravado.
+**Situação:** roteiro aprovado pelo Jair em 25/12/2026. Blocos 1 a 4, 7 e 8 gravados no Gemini gratuito; faltam os blocos 5 e 6, no Google Agenda, que dependem do login em conta gratuita.
 
 **Ao final, o professor consegue:** transformar a lista de tarefas em uma semana com limite de tempo, refazer o plano quando surge um imprevisto e levar tudo para o Google Agenda, repetindo toda semana.
 
@@ -32,8 +32,10 @@
 - Quarta-feira: conselho de classe a tarde toda. Ninguém avisou, claro. *(leve)*
 - Peça para refazer sem a quarta. E diga o que vem primeiro: aulas e provas. *(tarja: O que vem primeiro — você decide a prioridade)*
 - Quando testei sem dizer isso, ele deixou de fora duas aulas. Justo as aulas.
-- Com a prioridade escrita, as aulas e as provas couberam. A lista ficou para depois. *(tarja: Ficou de fora — a lista pode esperar)*
+- Com a prioridade escrita, as quatro aulas e as duas provas couberam em três dias. *(tarja: Semana refeita — sem a quarta-feira)*
 - Ele calcula o espaço. Quem sabe o que não pode faltar é você.
+- E ele avisa o que ficou de fora. Não gostou da escolha? Peça para trocar uma tarefa pela outra. *(tarja: Ficou de fora — troque, se discordar)*
+- Só não vale trocar pela sexta à tarde. Essa já tem dono. *(leve)*
 
 ### 5. Da tabela para a agenda
 - Tabela bonita, que ninguém abre, não organiza nada. Vamos levar para o Google Agenda.
@@ -91,7 +93,9 @@ Sou professor de [matéria]. Organize a minha semana de trabalho em casa em uma 
 - Pedido 1: as 9 tarefas apareceram; dias com 80, 80, 80 e 60 minutos; total 300. Contas certas.
 - Imprevisto sem prioridade: ficaram de fora duas aulas (60 minutos).
 - Imprevisto com prioridade: aulas e provas couberam; ficaram de fora a lista (20) e metade das respostas às famílias (10). Três dias de 90 = 270 de 300 minutos. Contas certas.
-- Cada resultado saiu de um teste só. As falas serão ajustadas ao que aparecer na gravação.
+- Na gravação: 80, 80, 80 e 60 minutos (300). Com o imprevisto: 90, 90 e 80 (260); ficaram de fora famílias e lista (40).
+- O que fica de fora varia a cada resposta. Em uma tomada descartada, ele disse que não cabia nada em 30 minutos livres, embora coubesse uma tarefa de 20.
+- Antes da gravação, cada resultado saiu de um teste só. As falas serão ajustadas ao que aparecer na gravação.
 - Plano B testado: o Gemini gerou a tabela em CSV, com datas certas. A importação na agenda não foi testada.
 
 ## O que falta testar antes de gravar
