@@ -14,7 +14,7 @@
 | Lote | Situação |
 |---|---|
 | 1. Auditoria e correção das aulas 1 a 10 | auditoria concluída; zoom, planilha nova e aulas 1 a 9 V2 certificadas com aval; aula 10 em espera (login em conta Google gratuita); roteiro da aula 12 proposto |
-| 2. Aulas 11, 12 e 13 | aula 11 certificada com aval; 12 e 13 não iniciadas |
+| 2. Aulas 11, 12 e 13 | aula 11 certificada com aval; aula 12 gravada em parte (falta o Google Agenda, que precisa de login gratuito); aula 13 com roteiro proposto e calculadora testada |
 | 3. Aulas bônus 14 a 20 | não iniciado |
 | 4. Kit Professor Inteligente | não iniciado |
 | 5. Apostila Premium | não iniciado; a atual cobre as aulas 1 a 11 |
