@@ -1,4 +1,5 @@
-// Grava a tela real de um site seguindo o roteiro. Uso: node gravar.js aulas/<aula>/roteiro.json <saida> [--perfil PASTA | --conectar http://127.0.0.1:9333] [--visivel] [--canal chrome]
+// Grava a tela real de um site seguindo o roteiro. Uso: node gravar.js aulas/<aula>/roteiro.json <saida> [--perfil PASTA | --conectar http://127.0.0.1:9333 [--anonimo]] [--visivel] [--canal chrome]
+// --anonimo: visitante sem nenhuma conta dentro do Chrome conectado (não toca nos logins do perfil)
 // Saída: sessao.mp4 (só a página, 1920x750) + gravacao.json (tempos, caixas dos alvos lidas da página, varredura de dados pessoais).
 const fs = require('fs'), os = require('os'), path = require('path'), { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
@@ -59,7 +60,7 @@ function varre({ termos, mascaras, permitidos }) { // dados pessoais visíveis; 
   const ctxOpc = { viewport: { width: CAP.largura_css, height: CAP.altura_css }, deviceScaleFactor: CAP.escala, locale: 'pt-BR', timezoneId: 'America/Sao_Paulo' };
   const lanca = { headless: !resto.includes('--visivel'), args: [`--force-device-scale-factor=${CAP.escala}`, '--hide-scrollbars'], ...(opc('--canal') ? { channel: opc('--canal') } : {}) };
   let nav, ctx;
-  if (opc('--conectar')) { nav = await chromium.connectOverCDP(opc('--conectar'), { timeout: 60000 }); ctx = nav.contexts()[0]; } // Chrome comum já aberto e logado: no Mac, reabrir o perfil pelo Playwright apaga o login
+  if (opc('--conectar')) { nav = await chromium.connectOverCDP(opc('--conectar'), { timeout: 60000 }); ctx = resto.includes('--anonimo') ? await nav.newContext(ctxOpc) : nav.contexts()[0]; } // Chrome comum já aberto e logado: no Mac, reabrir o perfil pelo Playwright apaga o login
   else if (opc('--perfil')) ctx = await chromium.launchPersistentContext(opc('--perfil'), { ...lanca, ...ctxOpc });
   else { nav = await chromium.launch(lanca); ctx = await nav.newContext(ctxOpc); }
   await ctx.addInitScript(naPagina, { mascaras: R.mascaras });
@@ -118,7 +119,7 @@ function varre({ termos, mascaras, permitidos }) { // dados pessoais visíveis; 
     const fim = agora(); await dorme(0.25);
     cenas.push({ ini, fim, cortes, destaques, provas }); for (const x of provas) if (!x.ok) console.log('  PROVA FALHOU:', x.prova); console.log(`cena ${i} ${(fim - ini).toFixed(1)}s ${destaques.length} destaque(s)`);
   }
-  await cdp.send('Page.stopScreencast'); const ult = agora(), url = p.url(); if (opc('--conectar')) await p.close(); else await ctx.close(); await nav?.close();
+  await cdp.send('Page.stopScreencast'); const ult = agora(), url = p.url(); if (opc('--conectar') && !resto.includes('--anonimo')) await p.close(); else await ctx.close(); await nav?.close();
   const t0 = fr[0][1], dur = i => Math.max(0.001, (i + 1 < fr.length ? fr[i + 1][1] : Math.max(ult, fr[i][1] + 0.1)) - fr[i][1]);
   fs.writeFileSync(path.join(quadros, 'lista.txt'), 'ffconcat version 1.0\n' + fr.map(([n], i) => `file ${n}\nduration ${dur(i).toFixed(4)}\n`).join('') + `file ${fr[fr.length - 1][0]}\n`);
   execFileSync(process.env.FFMPEG || 'ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-i', path.join(quadros, 'lista.txt'), '-vf', `fps=${P.video.fps},scale=1920:${P.video.tela_h}:flags=lanczos,format=yuv420p`, '-c:v', 'libx264', '-crf', '12', '-preset', 'veryfast', '-g', '15', path.join(saida, 'sessao.mp4')]);

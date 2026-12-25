@@ -1,0 +1,1935 @@
+{
+ "plataforma": "Gemini e Canva",
+ "tema": "slides_no_canva",
+ "titulo": "Slides e cartaz bonitos em poucos minutos",
+ "url": "https://gemini.google.com/app?hl=pt-BR",
+ "rodape": "IA para Professores · aula 11 · preço visto em 25/12/2026",
+ "preparo": [
+  {
+   "esperar": 9
+  }
+ ],
+ "blocos": {
+  "1": "1. A caixinha venceu",
+  "2": "2. O texto primeiro",
+  "3": "3. Confira antes de enfeitar",
+  "4": "4. O modelo pronto do Canva",
+  "5": "5. Coroa, formato e conta",
+  "6": "6. O cartaz da parede",
+  "7": "7. Grátis, Educação ou Pro?",
+  "8": "8. Seu desafio"
+ },
+ "cenas": [
+  {
+   "bloco": 1,
+   "papel": "gancho",
+   "falas": [
+    {
+     "texto": "Domingo, onze da noite. A aula está pronta, mas você briga há meia hora com uma caixinha de texto.",
+     "conferido": "cena de exemplo, não é dado"
+    },
+    {
+     "texto": "Placar parcial: caixinha, um. Professor, zero.",
+     "leve": true,
+     "conferido": "piada; não é dado"
+    },
+    {
+     "texto": "Hoje, a ordem muda: o Gemini escreve, você confere, e o Canva deixa bonito."
+    }
+   ]
+  },
+  {
+   "bloco": 2,
+   "acoes": [
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "digitar": "Sou professor de Física do 9º ano. Escreva o t"
+    },
+    {
+     "fora": [
+      {
+       "colar": "exto de 6 slides para uma aula de 50 minutos sobre consumo de energia elétrica em casa. Em cada slide: título com até 3 palavras, no máximo 3 frases curtas com até 10 palavras cada, uma sugestão de imagem simples e, separado, o que eu devo falar. Slide 1: uma pergunta que desperte curiosidade. Slide 5: um exemplo resolvido de um chuveiro de 5.500 W ligado 30 minutos por dia, durante 30 dias. Slide 6: uma pergunta para a turma responder no caderno. Cada frase precisa fazer sentido sozinha. Escreva kWh para consumo e kW para potência. Não invente dados de tarifa."
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"Não invente dados de tarifa.\")"
+   ],
+   "falas": [
+    {
+     "texto": "No Gemini gratuito, peça só o texto. Diga a matéria, a turma, o tema e quantos slides.",
+     "destaque": {
+      "palavra": "texto",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"Escreva o texto\");if(i>=0){const j=n.data.indexOf(\"elétrica em casa.\",i)+17,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>560)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "digitar",
+      "nome": "Pedido do texto",
+      "funcao": "a beleza fica para depois"
+     }
+    },
+    {
+     "texto": "O segredo está no limite: título com até três palavras e três frases curtas.",
+     "conferido": "pedido na tela",
+     "destaque": {
+      "palavra": "limite",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"título com até\");if(i>=0){const j=n.data.indexOf(\"palavras cada,\",i)+14,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>560)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "reduzir",
+      "nome": "Limite de texto",
+      "funcao": "título curto e três frases"
+     }
+    },
+    {
+     "texto": "Slide com texto demais vira exame de vista para quem sentou no fundo.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 2,
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar_por": "message-content >> nth=0"
+    },
+    {
+     "esperar_parar": 90
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "js": "(()=>{const a=[...document.querySelectorAll('message-content')].pop();let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-90})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "/82,5/.test([...document.querySelectorAll('message-content')].pop().innerText)",
+    "/falar/i.test([...document.querySelectorAll('message-content')].pop().innerText)"
+   ],
+   "falas": [
+    {
+     "texto": "Repare que ele separa o que vai na tela do que você vai falar.",
+     "destaque": {
+      "palavra": "falar",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker([...document.querySelectorAll('message-content')].pop(),4);for(let n;n=w.nextNode();)if(/falar/i.test(n.data)){const b=n.parentElement.closest('p,li,h3,h4').getBoundingClientRect();if(b.top>55&&b.bottom<520)return [b.x-6,b.y-4,Math.min(b.width,760)+12,b.height+8]}throw new Error('falar')})()"
+      },
+      "simbolo": "microfone",
+      "nome": "O que falar",
+      "funcao": "fica só com você"
+     }
+    },
+    {
+     "texto": "Assim, o slide fica leve, e a explicação continua sendo sua."
+    }
+   ]
+  },
+  {
+   "bloco": 3,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "js": "(()=>{const a=(()=>{const w=document.createTreeWalker([...document.querySelectorAll('message-content')].pop(),4);let a;for(let n;n=w.nextNode();)if(n.data.includes(\"82,5\")){a=n.parentElement;break}return a})();let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-260})()"
+      },
+      {
+       "esperar": 1.2
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "/82,5/.test([...document.querySelectorAll('message-content')].pop().innerText)"
+   ],
+   "falas": [
+    {
+     "texto": "Agora, a parte que é só sua. Comece pela conta do exemplo."
+    },
+    {
+     "texto": "Cinco vírgula cinco quilowatts, vezes quinze horas: oitenta e dois vírgula cinco quilowatts-hora. Certo.",
+     "conferido": "5,5 × 15 = 82,5",
+     "destaque": {
+      "palavra": "oitenta",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker([...document.querySelectorAll('message-content')].pop(),4);for(let n;n=w.nextNode();){const m=n.data.match(/[^.]*82,5[^.]*/);if(m){const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);const b=r.getBoundingClientRect();if(b.top>55&&b.bottom<470)return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('trecho')})()"
+      },
+      "simbolo": "calculo",
+      "nome": "Conta conferida",
+      "funcao": "5,5 × 15 = 82,5"
+     }
+    },
+    {
+     "texto": "Depois, leia cada frase sozinha. Em um teste, ele escreveu: consumo soma potência e tempo.",
+     "conferido": "teste de 25/12/2026"
+    },
+    {
+     "texto": "Soma? Aí não. Consumo é potência vezes tempo.",
+     "leve": true
+    },
+    {
+     "texto": "Conserte aqui, no texto. Depois de bonito, ninguém quer mexer."
+    }
+   ]
+  },
+  {
+   "bloco": 3,
+   "acoes": [
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "digitar": "Agora escreva o texto de um cartaz para "
+    },
+    {
+     "fora": [
+      {
+       "colar": "a parede da sala, com o mesmo assunto: um título com até 4 palavras e 4 quadrinhos com até 10 palavras cada um: fórmula, exemplo do chuveiro, cuidado com as unidades e desafio. Não use informação que não está nos slides."
+      },
+      {
+       "esperar": 0.6
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 1
+      },
+      {
+       "esperar_por": "message-content >> nth=1"
+      },
+      {
+       "esperar_parar": 60
+      },
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "js": "(()=>{const a=[...document.querySelectorAll('message-content')].pop();let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-110})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelectorAll('message-content').length===2",
+    "/82,5/.test([...document.querySelectorAll('message-content')].pop().innerText)"
+   ],
+   "falas": [
+    {
+     "texto": "Na mesma conversa, já peça o texto do cartaz: um título e quatro quadrinhos.",
+     "conferido": "pedido na tela",
+     "destaque": {
+      "palavra": "quadrinhos",
+      "alvo": {
+       "js": "(()=>{const u=L=>{const r=L.map(e=>e.getBoundingClientRect()),x=Math.min(...r.map(a=>a.left)),y=Math.max(50,Math.min(...r.map(a=>a.top))),X=Math.max(...r.map(a=>a.right)),Y=Math.min(368,Math.max(...r.map(a=>a.bottom)));if(Y-y<14)throw new Error('alvo fora da tela');return [x,y,X-x,Y-y]};return u([[...document.querySelectorAll('message-content')].pop()])})()"
+      },
+      "simbolo": "copiar",
+      "nome": "Texto do cartaz",
+      "funcao": "o mesmo assunto, ainda menor"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://www.canva.com/design/play?type=TACQ-gtv2Yk"
+      },
+      {
+       "esperar_por": "text=Faça login para salvar"
+      },
+      {
+       "esperar": 0.8
+      },
+      {
+       "clicar": [
+        986,
+        34,
+        4,
+        4
+       ]
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    },
+    {
+     "clicar": "textarea >> nth=0"
+    },
+    {
+     "digitar": "energia elétrica aula"
+    },
+    {
+     "tecla": "Enter"
+    },
+    {
+     "fora": [
+      {
+       "esperar": 5
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.body.innerText.toLowerCase().includes(\"Resultados da busca\".toLowerCase())"
+   ],
+   "falas": [
+    {
+     "texto": "Este é o editor do Canva, e dá para experimentar antes mesmo de criar conta."
+    },
+    {
+     "texto": "Escreva o assunto, e ele mostra modelos prontos.",
+     "destaque": {
+      "palavra": "modelos",
+      "alvo": [
+       84,
+       228,
+       336,
+       300
+      ],
+      "simbolo": "buscar",
+      "nome": "Modelos prontos",
+      "funcao": "busque pelo assunto da aula"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "acoes": [
+    {
+     "clicar": [
+      256,
+      431,
+      160,
+      90
+     ]
+    },
+    {
+     "esperar": 2.5
+    }
+   ],
+   "verificar": [
+    "document.body.innerText.toLowerCase().includes(\"Aplicar 15 páginas\".toLowerCase())"
+   ],
+   "falas": [
+    {
+     "texto": "Não precisa usar o modelo inteiro. Escolha a página que combina com o seu texto.",
+     "destaque": {
+      "palavra": "página",
+      "alvo": {
+       "js": "(()=>{const b=document.querySelectorAll('[role=button][aria-label^=\"Abrir página\"]')[2].getBoundingClientRect();return [b.x,b.y,b.width,b.height]})()"
+      },
+      "simbolo": "clicar",
+      "nome": "Página que combina",
+      "funcao": "um título e três frases"
+     }
+    },
+    {
+     "texto": "É como rodízio: ninguém obriga você a pegar tudo.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "acoes": [
+    {
+     "clicar": {
+      "js": "(()=>{const b=document.querySelectorAll('[role=button][aria-label^=\"Abrir página\"]')[2].getBoundingClientRect();return [b.x,b.y,b.width,b.height]})()"
+     }
+    },
+    {
+     "esperar": 2.5
+    },
+    {
+     "clicar": {
+      "js": "(()=>{const [x,y,w,h]=(()=>{const s=\"Reflita\".toLowerCase();const L=[...document.querySelectorAll('span,p,div')].filter(e=>e.textContent.replace(/\\s+/g,' ').trim().toLowerCase().startsWith(s)).map(e=>e.getBoundingClientRect()).filter(r=>r.x>600&&r.y>100&&r.bottom<482&&r.width>20&&r.width<600&&r.height<200);if(!L.length)throw new Error('sem '+s);const r=L.sort((a,b)=>b.x-a.x)[0];return [r.x,r.y,r.width,r.height]})();return [x+Math.min(w/2,60)-2,y+h/2-2,4,4]})()"
+     }
+    },
+    {
+     "esperar": 0.2
+    },
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar": 0.3
+    },
+    {
+     "tecla": "Meta+a"
+    },
+    {
+     "digitar": "Por que a conta pesa tanto?"
+    },
+    {
+     "esperar": 0.3
+    },
+    {
+     "clicar": [
+      520,
+      300,
+      2,
+      2
+     ]
+    },
+    {
+     "esperar": 0.4
+    }
+   ],
+   "verificar": [
+    "document.body.innerText.toLowerCase().includes(\"Por que a conta pesa tanto?\".toLowerCase())"
+   ],
+   "falas": [
+    {
+     "texto": "Clique no texto e troque pelo seu. Ops: o título ficou comprido e foi cortado.",
+     "destaque": {
+      "palavra": "comprido",
+      "alvo": [
+       878,
+       140,
+       378,
+       90
+      ],
+      "simbolo": "atencao",
+      "nome": "Título comprido",
+      "funcao": "não coube no balão"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "acoes": [
+    {
+     "clicar": {
+      "js": "(()=>{const [x,y,w,h]=(()=>{const s=\"Por que a conta\".toLowerCase();const L=[...document.querySelectorAll('span,p,div')].filter(e=>e.textContent.replace(/\\s+/g,' ').trim().toLowerCase().startsWith(s)).map(e=>e.getBoundingClientRect()).filter(r=>r.x>600&&r.y>100&&r.bottom<482&&r.width>20&&r.width<600&&r.height<200);if(!L.length)throw new Error('sem '+s);const r=L.sort((a,b)=>b.x-a.x)[0];return [r.x,r.y,r.width,r.height]})();return [x+Math.min(w/2,60)-2,y+h/2-2,4,4]})()"
+     }
+    },
+    {
+     "esperar": 0.2
+    },
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar": 0.3
+    },
+    {
+     "tecla": "Meta+a"
+    },
+    {
+     "digitar": "Por que pesa?"
+    },
+    {
+     "esperar": 0.3
+    },
+    {
+     "clicar": [
+      520,
+      300,
+      2,
+      2
+     ]
+    },
+    {
+     "esperar": 0.4
+    },
+    {
+     "fora": [
+      {
+       "clicar": {
+        "js": "(()=>{const [x,y,w,h]=(()=>{const s=\"Quais são os componentes\".toLowerCase();const L=[...document.querySelectorAll('span,p,div')].filter(e=>e.textContent.replace(/\\s+/g,' ').trim().toLowerCase().startsWith(s)).map(e=>e.getBoundingClientRect()).filter(r=>r.x>600&&r.y>100&&r.bottom<482&&r.width>20&&r.width<600&&r.height<200);if(!L.length)throw new Error('sem '+s);const r=L.sort((a,b)=>b.x-a.x)[0];return [r.x,r.y,r.width,r.height]})();return [x+Math.min(w/2,60)-2,y+h/2-2,4,4]})()"
+       }
+      },
+      {
+       "esperar": 0.2
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "tecla": "Meta+a"
+      },
+      {
+       "digitar": "Vamos descobrir na aula hoje."
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "clicar": [
+        520,
+        300,
+        2,
+        2
+       ]
+      },
+      {
+       "esperar": 0.4
+      },
+      {
+       "clicar": {
+        "js": "(()=>{const [x,y,w,h]=(()=>{const s=\"Quais são os diferentes\".toLowerCase();const L=[...document.querySelectorAll('span,p,div')].filter(e=>e.textContent.replace(/\\s+/g,' ').trim().toLowerCase().startsWith(s)).map(e=>e.getBoundingClientRect()).filter(r=>r.x>600&&r.y>100&&r.bottom<482&&r.width>20&&r.width<600&&r.height<200);if(!L.length)throw new Error('sem '+s);const r=L.sort((a,b)=>b.x-a.x)[0];return [r.x,r.y,r.width,r.height]})();return [x+Math.min(w/2,60)-2,y+h/2-2,4,4]})()"
+       }
+      },
+      {
+       "esperar": 0.2
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "tecla": "Meta+a"
+      },
+      {
+       "digitar": "O chuveiro vence ou não?"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "clicar": [
+        520,
+        300,
+        2,
+        2
+       ]
+      },
+      {
+       "esperar": 0.4
+      },
+      {
+       "clicar": {
+        "js": "(()=>{const [x,y,w,h]=(()=>{const s=\"Como circuitos\".toLowerCase();const L=[...document.querySelectorAll('span,p,div')].filter(e=>e.textContent.replace(/\\s+/g,' ').trim().toLowerCase().startsWith(s)).map(e=>e.getBoundingClientRect()).filter(r=>r.x>600&&r.y>100&&r.bottom<482&&r.width>20&&r.width<600&&r.height<200);if(!L.length)throw new Error('sem '+s);const r=L.sort((a,b)=>b.x-a.x)[0];return [r.x,r.y,r.width,r.height]})();return [x+Math.min(w/2,60)-2,y+h/2-2,4,4]})()"
+       }
+      },
+      {
+       "esperar": 0.2
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "tecla": "Meta+a"
+      },
+      {
+       "digitar": "Qual aparelho gasta mais?"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "clicar": [
+        520,
+        300,
+        2,
+        2
+       ]
+      },
+      {
+       "esperar": 0.4
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.body.innerText.toLowerCase().includes(\"Por que pesa?\".toLowerCase())",
+    "document.body.innerText.toLowerCase().includes(\"Qual aparelho gasta mais?\".toLowerCase())",
+    "document.body.innerText.toLowerCase().includes(\"O chuveiro vence ou não?\".toLowerCase())",
+    "document.body.innerText.toLowerCase().includes(\"Vamos descobrir na aula hoje.\".toLowerCase())"
+   ],
+   "falas": [
+    {
+     "texto": "Melhor cortar palavra do que diminuir a letra. Agora coube, com as três frases no lugar.",
+     "conferido": "slide na tela",
+     "destaque": {
+      "palavra": "coube",
+      "alvo": [
+       878,
+       138,
+       378,
+       292
+      ],
+      "simbolo": "resultado",
+      "nome": "Slide pronto",
+      "funcao": "letra grande e texto conferido"
+     }
+    },
+    {
+     "texto": "Título de slide é igual a bilhete na geladeira: se for longo, ninguém lê.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "clicar": "button[aria-label=\"Adicionar página\"]"
+      },
+      {
+       "esperar": 1.2
+      },
+      {
+       "js": "document.querySelectorAll('[role=button][aria-label^=\"Abrir página\"]')[11].scrollIntoView({block:'center'})"
+      },
+      {
+       "esperar": 1
+      },
+      {
+       "clicar": {
+        "js": "(()=>{const b=document.querySelectorAll('[role=button][aria-label^=\"Abrir página\"]')[11].getBoundingClientRect();return [b.x,b.y,b.width,b.height]})()"
+       }
+      },
+      {
+       "esperar": 3
+      },
+      {
+       "clicar": {
+        "js": "(()=>{const [x,y,w,h]=(()=>{const s=\"Consegue pensar\".toLowerCase();const L=[...document.querySelectorAll('span,p,div')].filter(e=>e.textContent.replace(/\\s+/g,' ').trim().toLowerCase().startsWith(s)).map(e=>e.getBoundingClientRect()).filter(r=>r.x>600&&r.y>100&&r.bottom<482&&r.width>20&&r.width<600&&r.height<200);if(!L.length)throw new Error('sem '+s);const r=L.sort((a,b)=>b.x-a.x)[0];return [r.x,r.y,r.width,r.height]})();return [x+Math.min(w/2,60)-2,y+h/2-2,4,4]})()"
+       }
+      },
+      {
+       "esperar": 0.2
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "tecla": "Meta+a"
+      },
+      {
+       "digitar": "Potência indica rapidez do gasto."
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "digitar": "Convertemos watts dividindo por mil."
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "digitar": "Exemplo: 5.500 W são 5,5 kW."
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "clicar": [
+        520,
+        300,
+        2,
+        2
+       ]
+      },
+      {
+       "esperar": 0.4
+      },
+      {
+       "clicar": {
+        "js": "(()=>{const [x,y,w,h]=(()=>{const s=\"Antes de ir\".toLowerCase();const L=[...document.querySelectorAll('span,p,div')].filter(e=>e.textContent.replace(/\\s+/g,' ').trim().toLowerCase().startsWith(s)).map(e=>e.getBoundingClientRect()).filter(r=>r.x>600&&r.y>100&&r.bottom<482&&r.width>20&&r.width<600&&r.height<200);if(!L.length)throw new Error('sem '+s);const r=L.sort((a,b)=>b.x-a.x)[0];return [r.x,r.y,r.width,r.height]})();return [x+Math.min(w/2,60)-2,y+h/2-2,4,4]})()"
+       }
+      },
+      {
+       "esperar": 0.2
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "tecla": "Meta+a"
+      },
+      {
+       "digitar": "Potência"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "clicar": [
+        520,
+        300,
+        2,
+        2
+       ]
+      },
+      {
+       "esperar": 0.4
+      },
+      {
+       "clicar": "button[aria-label=\"Adicionar página\"]"
+      },
+      {
+       "esperar": 1.2
+      },
+      {
+       "js": "document.querySelectorAll('[role=button][aria-label^=\"Abrir página\"]')[11].scrollIntoView({block:'center'})"
+      },
+      {
+       "esperar": 1
+      },
+      {
+       "clicar": {
+        "js": "(()=>{const b=document.querySelectorAll('[role=button][aria-label^=\"Abrir página\"]')[11].getBoundingClientRect();return [b.x,b.y,b.width,b.height]})()"
+       }
+      },
+      {
+       "esperar": 3
+      },
+      {
+       "clicar": {
+        "js": "(()=>{const [x,y,w,h]=(()=>{const s=\"Consegue pensar\".toLowerCase();const L=[...document.querySelectorAll('span,p,div')].filter(e=>e.textContent.replace(/\\s+/g,' ').trim().toLowerCase().startsWith(s)).map(e=>e.getBoundingClientRect()).filter(r=>r.x>600&&r.y>100&&r.bottom<482&&r.width>20&&r.width<600&&r.height<200);if(!L.length)throw new Error('sem '+s);const r=L.sort((a,b)=>b.x-a.x)[0];return [r.x,r.y,r.width,r.height]})();return [x+Math.min(w/2,60)-2,y+h/2-2,4,4]})()"
+       }
+      },
+      {
+       "esperar": 0.2
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "tecla": "Meta+a"
+      },
+      {
+       "digitar": "O tempo entra em horas."
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "digitar": "Trinta minutos equivalem a 0,5 h."
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "digitar": "Mais horas aumentam o consumo."
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "clicar": [
+        520,
+        300,
+        2,
+        2
+       ]
+      },
+      {
+       "esperar": 0.4
+      },
+      {
+       "clicar": {
+        "js": "(()=>{const [x,y,w,h]=(()=>{const s=\"Antes de ir\".toLowerCase();const L=[...document.querySelectorAll('span,p,div')].filter(e=>e.textContent.replace(/\\s+/g,' ').trim().toLowerCase().startsWith(s)).map(e=>e.getBoundingClientRect()).filter(r=>r.x>600&&r.y>100&&r.bottom<482&&r.width>20&&r.width<600&&r.height<200);if(!L.length)throw new Error('sem '+s);const r=L.sort((a,b)=>b.x-a.x)[0];return [r.x,r.y,r.width,r.height]})();return [x+Math.min(w/2,60)-2,y+h/2-2,4,4]})()"
+       }
+      },
+      {
+       "esperar": 0.2
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "tecla": "Meta+a"
+      },
+      {
+       "digitar": "Tempo de uso"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "clicar": [
+        520,
+        300,
+        2,
+        2
+       ]
+      },
+      {
+       "esperar": 0.4
+      },
+      {
+       "clicar": "button[aria-label=\"Adicionar página\"]"
+      },
+      {
+       "esperar": 1.2
+      },
+      {
+       "js": "document.querySelectorAll('[role=button][aria-label^=\"Abrir página\"]')[11].scrollIntoView({block:'center'})"
+      },
+      {
+       "esperar": 1
+      },
+      {
+       "clicar": {
+        "js": "(()=>{const b=document.querySelectorAll('[role=button][aria-label^=\"Abrir página\"]')[11].getBoundingClientRect();return [b.x,b.y,b.width,b.height]})()"
+       }
+      },
+      {
+       "esperar": 3
+      },
+      {
+       "clicar": {
+        "js": "(()=>{const [x,y,w,h]=(()=>{const s=\"Consegue pensar\".toLowerCase();const L=[...document.querySelectorAll('span,p,div')].filter(e=>e.textContent.replace(/\\s+/g,' ').trim().toLowerCase().startsWith(s)).map(e=>e.getBoundingClientRect()).filter(r=>r.x>600&&r.y>100&&r.bottom<482&&r.width>20&&r.width<600&&r.height<200);if(!L.length)throw new Error('sem '+s);const r=L.sort((a,b)=>b.x-a.x)[0];return [r.x,r.y,r.width,r.height]})();return [x+Math.min(w/2,60)-2,y+h/2-2,4,4]})()"
+       }
+      },
+      {
+       "esperar": 0.2
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "tecla": "Meta+a"
+      },
+      {
+       "digitar": "Consumo é potência vezes tempo."
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "digitar": "Multiplicamos kW por horas usadas."
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "digitar": "A unidade final é kWh."
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "clicar": [
+        520,
+        300,
+        2,
+        2
+       ]
+      },
+      {
+       "esperar": 0.4
+      },
+      {
+       "clicar": {
+        "js": "(()=>{const [x,y,w,h]=(()=>{const s=\"Antes de ir\".toLowerCase();const L=[...document.querySelectorAll('span,p,div')].filter(e=>e.textContent.replace(/\\s+/g,' ').trim().toLowerCase().startsWith(s)).map(e=>e.getBoundingClientRect()).filter(r=>r.x>600&&r.y>100&&r.bottom<482&&r.width>20&&r.width<600&&r.height<200);if(!L.length)throw new Error('sem '+s);const r=L.sort((a,b)=>b.x-a.x)[0];return [r.x,r.y,r.width,r.height]})();return [x+Math.min(w/2,60)-2,y+h/2-2,4,4]})()"
+       }
+      },
+      {
+       "esperar": 0.2
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "tecla": "Meta+a"
+      },
+      {
+       "digitar": "Consumo"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "clicar": [
+        520,
+        300,
+        2,
+        2
+       ]
+      },
+      {
+       "esperar": 0.4
+      },
+      {
+       "clicar": "button[aria-label=\"Adicionar página\"]"
+      },
+      {
+       "esperar": 1.2
+      },
+      {
+       "js": "document.querySelectorAll('[role=button][aria-label^=\"Abrir página\"]')[11].scrollIntoView({block:'center'})"
+      },
+      {
+       "esperar": 1
+      },
+      {
+       "clicar": {
+        "js": "(()=>{const b=document.querySelectorAll('[role=button][aria-label^=\"Abrir página\"]')[11].getBoundingClientRect();return [b.x,b.y,b.width,b.height]})()"
+       }
+      },
+      {
+       "esperar": 3
+      },
+      {
+       "clicar": {
+        "js": "(()=>{const [x,y,w,h]=(()=>{const s=\"Consegue pensar\".toLowerCase();const L=[...document.querySelectorAll('span,p,div')].filter(e=>e.textContent.replace(/\\s+/g,' ').trim().toLowerCase().startsWith(s)).map(e=>e.getBoundingClientRect()).filter(r=>r.x>600&&r.y>100&&r.bottom<482&&r.width>20&&r.width<600&&r.height<200);if(!L.length)throw new Error('sem '+s);const r=L.sort((a,b)=>b.x-a.x)[0];return [r.x,r.y,r.width,r.height]})();return [x+Math.min(w/2,60)-2,y+h/2-2,4,4]})()"
+       }
+      },
+      {
+       "esperar": 0.2
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "tecla": "Meta+a"
+      },
+      {
+       "digitar": "Chuveiro de 5,5 kW, 15 h no mês."
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "digitar": "O cálculo é 5,5 × 15."
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "digitar": "O consumo mensal é 82,5 kWh."
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "clicar": [
+        520,
+        300,
+        2,
+        2
+       ]
+      },
+      {
+       "esperar": 0.4
+      },
+      {
+       "clicar": {
+        "js": "(()=>{const [x,y,w,h]=(()=>{const s=\"Antes de ir\".toLowerCase();const L=[...document.querySelectorAll('span,p,div')].filter(e=>e.textContent.replace(/\\s+/g,' ').trim().toLowerCase().startsWith(s)).map(e=>e.getBoundingClientRect()).filter(r=>r.x>600&&r.y>100&&r.bottom<482&&r.width>20&&r.width<600&&r.height<200);if(!L.length)throw new Error('sem '+s);const r=L.sort((a,b)=>b.x-a.x)[0];return [r.x,r.y,r.width,r.height]})();return [x+Math.min(w/2,60)-2,y+h/2-2,4,4]})()"
+       }
+      },
+      {
+       "esperar": 0.2
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "tecla": "Meta+a"
+      },
+      {
+       "digitar": "O chuveiro"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "clicar": [
+        520,
+        300,
+        2,
+        2
+       ]
+      },
+      {
+       "esperar": 0.4
+      },
+      {
+       "clicar": "button[aria-label=\"Adicionar página\"]"
+      },
+      {
+       "esperar": 1.2
+      },
+      {
+       "js": "document.querySelectorAll('[role=button][aria-label^=\"Abrir página\"]')[2].scrollIntoView({block:'center'})"
+      },
+      {
+       "esperar": 1
+      },
+      {
+       "clicar": {
+        "js": "(()=>{const b=document.querySelectorAll('[role=button][aria-label^=\"Abrir página\"]')[2].getBoundingClientRect();return [b.x,b.y,b.width,b.height]})()"
+       }
+      },
+      {
+       "esperar": 3
+      },
+      {
+       "clicar": {
+        "js": "(()=>{const [x,y,w,h]=(()=>{const s=\"Reflita\".toLowerCase();const L=[...document.querySelectorAll('span,p,div')].filter(e=>e.textContent.replace(/\\s+/g,' ').trim().toLowerCase().startsWith(s)).map(e=>e.getBoundingClientRect()).filter(r=>r.x>600&&r.y>100&&r.bottom<482&&r.width>20&&r.width<600&&r.height<200);if(!L.length)throw new Error('sem '+s);const r=L.sort((a,b)=>b.x-a.x)[0];return [r.x,r.y,r.width,r.height]})();return [x+Math.min(w/2,60)-2,y+h/2-2,4,4]})()"
+       }
+      },
+      {
+       "esperar": 0.2
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "tecla": "Meta+a"
+      },
+      {
+       "digitar": "Sua vez"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "clicar": [
+        520,
+        300,
+        2,
+        2
+       ]
+      },
+      {
+       "esperar": 0.4
+      },
+      {
+       "clicar": {
+        "js": "(()=>{const [x,y,w,h]=(()=>{const s=\"Quais são os componentes\".toLowerCase();const L=[...document.querySelectorAll('span,p,div')].filter(e=>e.textContent.replace(/\\s+/g,' ').trim().toLowerCase().startsWith(s)).map(e=>e.getBoundingClientRect()).filter(r=>r.x>600&&r.y>100&&r.bottom<482&&r.width>20&&r.width<600&&r.height<200);if(!L.length)throw new Error('sem '+s);const r=L.sort((a,b)=>b.x-a.x)[0];return [r.x,r.y,r.width,r.height]})();return [x+Math.min(w/2,60)-2,y+h/2-2,4,4]})()"
+       }
+      },
+      {
+       "esperar": 0.2
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "tecla": "Meta+a"
+      },
+      {
+       "digitar": "Qual o consumo em 50 horas?"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "clicar": [
+        520,
+        300,
+        2,
+        2
+       ]
+      },
+      {
+       "esperar": 0.4
+      },
+      {
+       "clicar": {
+        "js": "(()=>{const [x,y,w,h]=(()=>{const s=\"Quais são os diferentes\".toLowerCase();const L=[...document.querySelectorAll('span,p,div')].filter(e=>e.textContent.replace(/\\s+/g,' ').trim().toLowerCase().startsWith(s)).map(e=>e.getBoundingClientRect()).filter(r=>r.x>600&&r.y>100&&r.bottom<482&&r.width>20&&r.width<600&&r.height<200);if(!L.length)throw new Error('sem '+s);const r=L.sort((a,b)=>b.x-a.x)[0];return [r.x,r.y,r.width,r.height]})();return [x+Math.min(w/2,60)-2,y+h/2-2,4,4]})()"
+       }
+      },
+      {
+       "esperar": 0.2
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "tecla": "Meta+a"
+      },
+      {
+       "digitar": "Uma lâmpada tem 0,1 kW."
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "clicar": [
+        520,
+        300,
+        2,
+        2
+       ]
+      },
+      {
+       "esperar": 0.4
+      },
+      {
+       "clicar": {
+        "js": "(()=>{const [x,y,w,h]=(()=>{const s=\"Como circuitos\".toLowerCase();const L=[...document.querySelectorAll('span,p,div')].filter(e=>e.textContent.replace(/\\s+/g,' ').trim().toLowerCase().startsWith(s)).map(e=>e.getBoundingClientRect()).filter(r=>r.x>600&&r.y>100&&r.bottom<482&&r.width>20&&r.width<600&&r.height<200);if(!L.length)throw new Error('sem '+s);const r=L.sort((a,b)=>b.x-a.x)[0];return [r.x,r.y,r.width,r.height]})();return [x+Math.min(w/2,60)-2,y+h/2-2,4,4]})()"
+       }
+      },
+      {
+       "esperar": 0.2
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "tecla": "Meta+a"
+      },
+      {
+       "digitar": "Copie e resolva no caderno."
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "clicar": [
+        520,
+        300,
+        2,
+        2
+       ]
+      },
+      {
+       "esperar": 0.4
+      },
+      {
+       "clicar": "button[aria-label=\"Visualização em grade\"] >> nth=0"
+      },
+      {
+       "esperar": 3
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelectorAll('[aria-label^=\"Página \"]').length>=6"
+   ],
+   "falas": [
+    {
+     "texto": "Repeti o mesmo caminho, e aqui estão os seis slides, todos com a mesma cara.",
+     "conferido": "contagem na tela",
+     "destaque": {
+      "palavra": "seis",
+      "alvo": [
+       44,
+       124,
+       1450,
+       130
+      ],
+      "simbolo": "enquadrar",
+      "nome": "Seis slides",
+      "funcao": "duas páginas do mesmo modelo"
+     }
+    },
+    {
+     "texto": "Passe um por um e compare com o texto que você conferiu."
+    }
+   ]
+  },
+  {
+   "bloco": 5,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "clicar": "button[aria-label=\"Visualização em grade\"] >> nth=0"
+      },
+      {
+       "esperar": 2
+      }
+     ]
+    },
+    {
+     "clicar": "[role=tab]:has-text(\"Elementos\")"
+    },
+    {
+     "esperar": 1.5
+    },
+    {
+     "clicar": "textarea >> nth=0"
+    },
+    {
+     "digitar": "chuveiro"
+    },
+    {
+     "tecla": "Enter"
+    },
+    {
+     "fora": [
+      {
+       "esperar": 5
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.body.innerText.toLowerCase().includes(\"Elementos gráficos\".toLowerCase())",
+    "[...document.querySelectorAll('*')].some(e=>!e.children.length&&e.textContent.trim()==='Pro')"
+   ],
+   "falas": [
+    {
+     "texto": "Quer uma figura? Atenção à coroa. Ela marca o que é do plano pago.",
+     "destaque": {
+      "palavra": "coroa",
+      "alvo": {
+       "js": "(()=>{const L=[...document.querySelectorAll('*')].filter(e=>!e.children.length&&e.textContent.trim()==='Pro').map(e=>e.getBoundingClientRect()).filter(b=>b.width&&b.x>84&&b.x<200&&b.y>260);const b=L[0];return [b.x-26,b.y-8,b.width+40,b.height+16]})()"
+      },
+      "simbolo": "conta",
+      "nome": "Coroa",
+      "funcao": "item do plano pago"
+     }
+    },
+    {
+     "texto": "Se usar um desses no gratuito, o arquivo sai com marca d’água. Escolha outro, sem coroa.",
+     "conferido": "resposta da ajuda do Canva, 25/12/2026"
+    },
+    {
+     "texto": "Nesta aula, a monarquia não manda nada.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 5,
+   "acoes": [
+    {
+     "clicar": "[role=menuitem]:has-text(\"Compartilhar\")"
+    },
+    {
+     "esperar": 1.5
+    },
+    {
+     "clicar": "button:has-text(\"Baixar\") >> nth=0"
+    },
+    {
+     "esperar": 1.5
+    },
+    {
+     "clicar": [
+      1130,
+      150,
+      380,
+      36
+     ]
+    },
+    {
+     "esperar": 1
+    }
+   ],
+   "verificar": [
+    "document.body.innerText.toLowerCase().includes(\"PPTX\".toLowerCase())"
+   ],
+   "falas": [
+    {
+     "texto": "Em Compartilhar, clique em Baixar. Sai em PDF, ou em PowerPoint, para abrir na escola.",
+     "destaque": {
+      "palavra": "PowerPoint",
+      "alvo": [
+       1132,
+       260,
+       376,
+       52
+      ],
+      "simbolo": "baixar",
+      "nome": "PPTX",
+      "funcao": "abre no PowerPoint"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 5,
+   "acoes": [
+    {
+     "tecla": "Escape"
+    },
+    {
+     "esperar": 0.6
+    },
+    {
+     "clicar": {
+      "js": "(()=>{const b=[...document.querySelectorAll('button')].filter(e=>e.innerText.trim()==='Baixar'&&e.getBoundingClientRect().width>250).pop().getBoundingClientRect();return [b.x,b.y,b.width,b.height]})()"
+     }
+    },
+    {
+     "esperar": 2.5
+    }
+   ],
+   "verificar": [
+    "document.body.innerText.toLowerCase().includes(\"Faça login para baixar\".toLowerCase())"
+   ],
+   "falas": [
+    {
+     "texto": "Só nesta hora ele pede a conta. A gratuita basta, e guarda o seu trabalho.",
+     "conferido": "tela do Canva e página de planos",
+     "destaque": {
+      "palavra": "conta",
+      "alvo": [
+       384,
+       16,
+       768,
+       560
+      ],
+      "simbolo": "conta",
+      "nome": "Conta gratuita",
+      "funcao": "para salvar e baixar"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 6,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://www.canva.com/design/play?type=TACQ-jGq9fY"
+      },
+      {
+       "esperar_por": "text=Faça login para salvar"
+      },
+      {
+       "esperar": 0.8
+      },
+      {
+       "clicar": [
+        986,
+        34,
+        4,
+        4
+       ]
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    },
+    {
+     "clicar": "textarea >> nth=0"
+    },
+    {
+     "digitar": "economia de energia"
+    },
+    {
+     "tecla": "Enter"
+    },
+    {
+     "fora": [
+      {
+       "esperar": 5
+      }
+     ]
+    },
+    {
+     "clicar": [
+      88,
+      235,
+      160,
+      226
+     ]
+    },
+    {
+     "esperar": 3.5
+    }
+   ],
+   "verificar": [
+    "document.body.innerText.toLowerCase().includes(\"Cartaz Dicas Economia\".toLowerCase())"
+   ],
+   "falas": [
+    {
+     "texto": "O cartaz é igual: busque um modelo que já tenha o seu formato."
+    },
+    {
+     "texto": "Este tem um título e quatro quadrinhos, como o texto que eu pedi.",
+     "conferido": "modelo na tela",
+     "destaque": {
+      "palavra": "quadrinhos",
+      "alvo": [
+       886,
+       226,
+       132,
+       228
+      ],
+      "simbolo": "copiar",
+      "nome": "Quatro quadrinhos",
+      "funcao": "um para cada parte"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 6,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "clicar": {
+        "js": "(()=>{const [x,y,w,h]=(()=>{const s=\"Mantenha em temperatura\".toLowerCase();const L=[...document.querySelectorAll('span,p,div')].filter(e=>e.textContent.replace(/\\s+/g,' ').trim().toLowerCase().startsWith(s)).map(e=>e.getBoundingClientRect()).filter(r=>r.x>600&&r.y>100&&r.bottom<482&&r.width>20&&r.width<600&&r.height<200);if(!L.length)throw new Error('sem '+s);const r=L.sort((a,b)=>b.x-a.x)[0];return [r.x,r.y,r.width,r.height]})();return [x+Math.min(w/2,60)-2,y+h/2-2,4,4]})()"
+       }
+      },
+      {
+       "esperar": 0.2
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "tecla": "Meta+a"
+      },
+      {
+       "digitar": "Lâmpada de 0,1 kW por 50 horas: qual o consumo?"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "clicar": [
+        560,
+        300,
+        2,
+        2
+       ]
+      },
+      {
+       "esperar": 0.4
+      },
+      {
+       "clicar": {
+        "js": "(()=>{const [x,y,w,h]=(()=>{const s=\"Regule o ar\".toLowerCase();const L=[...document.querySelectorAll('span,p,div')].filter(e=>e.textContent.replace(/\\s+/g,' ').trim().toLowerCase().startsWith(s)).map(e=>e.getBoundingClientRect()).filter(r=>r.x>600&&r.y>100&&r.bottom<482&&r.width>20&&r.width<600&&r.height<200);if(!L.length)throw new Error('sem '+s);const r=L.sort((a,b)=>b.x-a.x)[0];return [r.x,r.y,r.width,r.height]})();return [x+Math.min(w/2,60)-2,y+h/2-2,4,4]})()"
+       }
+      },
+      {
+       "esperar": 0.2
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "tecla": "Meta+a"
+      },
+      {
+       "digitar": "Desafio"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "clicar": [
+        560,
+        300,
+        2,
+        2
+       ]
+      },
+      {
+       "esperar": 0.4
+      },
+      {
+       "clicar": {
+        "js": "(()=>{const [x,y,w,h]=(()=>{const s=\"Elas duram\".toLowerCase();const L=[...document.querySelectorAll('span,p,div')].filter(e=>e.textContent.replace(/\\s+/g,' ').trim().toLowerCase().startsWith(s)).map(e=>e.getBoundingClientRect()).filter(r=>r.x>600&&r.y>100&&r.bottom<482&&r.width>20&&r.width<600&&r.height<200);if(!L.length)throw new Error('sem '+s);const r=L.sort((a,b)=>b.x-a.x)[0];return [r.x,r.y,r.width,r.height]})();return [x+Math.min(w/2,60)-2,y+h/2-2,4,4]})()"
+       }
+      },
+      {
+       "esperar": 0.2
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "tecla": "Meta+a"
+      },
+      {
+       "digitar": "Use kW e horas: 30 minutos são 0,5 h."
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "clicar": [
+        560,
+        300,
+        2,
+        2
+       ]
+      },
+      {
+       "esperar": 0.4
+      },
+      {
+       "clicar": {
+        "js": "(()=>{const [x,y,w,h]=(()=>{const s=\"Use lâmpadas\".toLowerCase();const L=[...document.querySelectorAll('span,p,div')].filter(e=>e.textContent.replace(/\\s+/g,' ').trim().toLowerCase().startsWith(s)).map(e=>e.getBoundingClientRect()).filter(r=>r.x>600&&r.y>100&&r.bottom<482&&r.width>20&&r.width<600&&r.height<200);if(!L.length)throw new Error('sem '+s);const r=L.sort((a,b)=>b.x-a.x)[0];return [r.x,r.y,r.width,r.height]})();return [x+Math.min(w/2,60)-2,y+h/2-2,4,4]})()"
+       }
+      },
+      {
+       "esperar": 0.2
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "tecla": "Meta+a"
+      },
+      {
+       "digitar": "Cuidado"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "clicar": [
+        560,
+        300,
+        2,
+        2
+       ]
+      },
+      {
+       "esperar": 0.4
+      },
+      {
+       "clicar": {
+        "js": "(()=>{const [x,y,w,h]=(()=>{const s=\"Mantenha cortinas\".toLowerCase();const L=[...document.querySelectorAll('span,p,div')].filter(e=>e.textContent.replace(/\\s+/g,' ').trim().toLowerCase().startsWith(s)).map(e=>e.getBoundingClientRect()).filter(r=>r.x>600&&r.y>100&&r.bottom<482&&r.width>20&&r.width<600&&r.height<200);if(!L.length)throw new Error('sem '+s);const r=L.sort((a,b)=>b.x-a.x)[0];return [r.x,r.y,r.width,r.height]})();return [x+Math.min(w/2,60)-2,y+h/2-2,4,4]})()"
+       }
+      },
+      {
+       "esperar": 0.2
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "tecla": "Meta+a"
+      },
+      {
+       "digitar": "5,5 kW × 15 h = 82,5 kWh"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "clicar": [
+        560,
+        300,
+        2,
+        2
+       ]
+      },
+      {
+       "esperar": 0.4
+      },
+      {
+       "clicar": {
+        "js": "(()=>{const [x,y,w,h]=(()=>{const s=\"Aproveite\".toLowerCase();const L=[...document.querySelectorAll('span,p,div')].filter(e=>e.textContent.replace(/\\s+/g,' ').trim().toLowerCase().startsWith(s)).map(e=>e.getBoundingClientRect()).filter(r=>r.x>600&&r.y>100&&r.bottom<482&&r.width>20&&r.width<600&&r.height<200);if(!L.length)throw new Error('sem '+s);const r=L.sort((a,b)=>b.x-a.x)[0];return [r.x,r.y,r.width,r.height]})();return [x+Math.min(w/2,60)-2,y+h/2-2,4,4]})()"
+       }
+      },
+      {
+       "esperar": 0.2
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "tecla": "Meta+a"
+      },
+      {
+       "digitar": "O chuveiro"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "clicar": [
+        560,
+        300,
+        2,
+        2
+       ]
+      },
+      {
+       "esperar": 0.4
+      },
+      {
+       "clicar": {
+        "js": "(()=>{const [x,y,w,h]=(()=>{const s=\"Computadores\".toLowerCase();const L=[...document.querySelectorAll('span,p,div')].filter(e=>e.textContent.replace(/\\s+/g,' ').trim().toLowerCase().startsWith(s)).map(e=>e.getBoundingClientRect()).filter(r=>r.x>600&&r.y>100&&r.bottom<482&&r.width>20&&r.width<600&&r.height<200);if(!L.length)throw new Error('sem '+s);const r=L.sort((a,b)=>b.x-a.x)[0];return [r.x,r.y,r.width,r.height]})();return [x+Math.min(w/2,60)-2,y+h/2-2,4,4]})()"
+       }
+      },
+      {
+       "esperar": 0.2
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "tecla": "Meta+a"
+      },
+      {
+       "digitar": "Consumo (kWh) = potência (kW) × horas"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "clicar": [
+        560,
+        300,
+        2,
+        2
+       ]
+      },
+      {
+       "esperar": 0.4
+      },
+      {
+       "clicar": {
+        "js": "(()=>{const [x,y,w,h]=(()=>{const s=\"Desligue\".toLowerCase();const L=[...document.querySelectorAll('span,p,div')].filter(e=>e.textContent.replace(/\\s+/g,' ').trim().toLowerCase().startsWith(s)).map(e=>e.getBoundingClientRect()).filter(r=>r.x>600&&r.y>100&&r.bottom<482&&r.width>20&&r.width<600&&r.height<200);if(!L.length)throw new Error('sem '+s);const r=L.sort((a,b)=>b.x-a.x)[0];return [r.x,r.y,r.width,r.height]})();return [x+Math.min(w/2,60)-2,y+h/2-2,4,4]})()"
+       }
+      },
+      {
+       "esperar": 0.2
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "tecla": "Meta+a"
+      },
+      {
+       "digitar": "A fórmula"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "clicar": [
+        560,
+        300,
+        2,
+        2
+       ]
+      },
+      {
+       "esperar": 0.4
+      },
+      {
+       "clicar": {
+        "js": "(()=>{const [x,y,w,h]=(()=>{const s=\"Economize\".toLowerCase();const L=[...document.querySelectorAll('span,p,div')].filter(e=>e.textContent.replace(/\\s+/g,' ').trim().toLowerCase().startsWith(s)).map(e=>e.getBoundingClientRect()).filter(r=>r.x>600&&r.y>100&&r.bottom<482&&r.width>20&&r.width<600&&r.height<200);if(!L.length)throw new Error('sem '+s);const r=L.sort((a,b)=>b.x-a.x)[0];return [r.x,r.y,r.width,r.height]})();return [x+Math.min(w/2,60)-2,y+h/2-2,4,4]})()"
+       }
+      },
+      {
+       "esperar": 0.2
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "tecla": "Meta+a"
+      },
+      {
+       "digitar": "Consumo de energia elétrica"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "clicar": [
+        560,
+        300,
+        2,
+        2
+       ]
+      },
+      {
+       "esperar": 0.4
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.body.innerText.toLowerCase().includes(\"Lâmpada de 0,1 kW por 50 horas: qual o consumo?\".toLowerCase())",
+    "document.body.innerText.toLowerCase().includes(\"Desafio\".toLowerCase())",
+    "document.body.innerText.toLowerCase().includes(\"Use kW e horas: 30 minutos são 0,5 h.\".toLowerCase())",
+    "document.body.innerText.toLowerCase().includes(\"Cuidado\".toLowerCase())",
+    "document.body.innerText.toLowerCase().includes(\"5,5 kW × 15 h = 82,5 kWh\".toLowerCase())",
+    "document.body.innerText.toLowerCase().includes(\"O chuveiro\".toLowerCase())",
+    "document.body.innerText.toLowerCase().includes(\"Consumo (kWh) = potência (kW) × horas\".toLowerCase())",
+    "document.body.innerText.toLowerCase().includes(\"A fórmula\".toLowerCase())",
+    "document.body.innerText.toLowerCase().includes(\"Consumo de energia elétrica\".toLowerCase())"
+   ],
+   "falas": [
+    {
+     "texto": "Fórmula, exemplo, cuidado e desafio. Tudo na parede, à vista da turma.",
+     "destaque": {
+      "palavra": "Fórmula",
+      "alvo": [
+       864,
+       145,
+       242,
+       338
+      ],
+      "simbolo": "imagem",
+      "nome": "Cartaz pronto",
+      "funcao": "imprima e cole na parede"
+     }
+    },
+    {
+     "texto": "Agora, quem esquecer a fórmula vai ter que fechar os olhos.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 7,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://www.canva.com/pt_br/precos/"
+      },
+      {
+       "esperar": 6
+      },
+      {
+       "js": "window.scrollBy({top:[...document.querySelectorAll('*')].filter(e=>!e.children.length&&e.textContent.trim()==='35'&&e.getBoundingClientRect().height)[0].getBoundingClientRect().top-330,behavior:'instant'})"
+      },
+      {
+       "esperar": 1.5
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "/Limite restrito de uso da IA/.test(document.body.innerText)"
+   ],
+   "falas": [
+    {
+     "texto": "O Canva também tem uma IA que monta slides, a Cora. No grátis, o limite dela é pequeno.",
+     "conferido": "página de planos do Canva: limite restrito de uso da IA"
+    },
+    {
+     "texto": "A minha cota do mês já acabou. Por isso, usei modelo pronto, que não gasta IA.",
+     "conferido": "aviso na conta em 25/12/2026: limite mensal atingido"
+    },
+    {
+     "texto": "O Pro custa trinta e cinco reais por mês. Só pense nele se a coroa atrapalhar toda semana.",
+     "conferido": "canva.com/pt_br/precos, lido na gravação",
+     "destaque": {
+      "palavra": "custa",
+      "alvo": {
+       "js": "(()=>{const e=[...document.querySelectorAll('*')].filter(e=>!e.children.length&&e.textContent.trim()==='35'&&e.getBoundingClientRect().height)[0].getBoundingClientRect();return [e.x-52,e.y-10,e.width+130,e.height+34]})()"
+      },
+      "simbolo": "resultado",
+      "nome": "Canva Pro",
+      "funcao": "R$ 35 por mês"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 7,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://www.canva.com/pt_br/educacao/elegibilidade/"
+      },
+      {
+       "esperar": 6
+      },
+      {
+       "js": "(()=>{const w=document.createTreeWalker(document.body,4);for(let n;n=w.nextNode();)if(/é gratuito para professores elegíveis/.test(n.data)){window.scrollBy({top:n.parentElement.getBoundingClientRect().top-240,behavior:'instant'});break}})()"
+      },
+      {
+       "esperar": 1.5
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "/Instituições de educação para jovens e adultos/.test(document.body.innerText)"
+   ],
+   "falas": [
+    {
+     "texto": "Antes de pagar, veja o Canva Educação: gratuito para o professor da educação básica, com recursos premium.",
+     "conferido": "canva.com/pt_br/educacao/elegibilidade e página de ajuda",
+     "destaque": {
+      "palavra": "Educação",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.body,4);for(let n;n=w.nextNode();){const m=n.data.match(/Canva Educação é gratuito para professores elegíveis[^.]*/);if(m&&n.parentElement.offsetParent){const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);const b=r.getBoundingClientRect();return [b.x-8,b.y-6,b.width+16,b.height+12]}}throw new Error('eleg')})()"
+      },
+      "simbolo": "dica",
+      "nome": "Canva Educação",
+      "funcao": "gratuito para professor elegível"
+     }
+    },
+    {
+     "texto": "Ele pede comprovação e a autorização da escola. Escolas só de jovens e adultos ficam de fora.",
+     "conferido": "página de elegibilidade"
+    },
+    {
+     "texto": "Comprovar que é professor é fácil: é só mostrar as olheiras.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 8,
+   "papel": "desafio",
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://gemini.google.com/app?hl=pt-BR"
+      },
+      {
+       "esperar": 6
+      },
+      {
+       "clicar": "[contenteditable=true]"
+      },
+      {
+       "colar": "Sou professor de [matéria] do [série]. Escreva o texto de [6] slides para uma aula de [50 minutos] sobre [assunto]. Em cada slide: título com até 3 palavras, no máximo 3 frases curtas com até 10 palavras cada, uma sugestão de imagem simples e, separado, o que eu devo falar. Slide 1: uma pergunta que desperte curiosidade. Slide [5]: um exemplo resolvido de [exemplo]. Slide [6]: uma pergunta para a turma responder no caderno. Cada frase precisa fazer sentido sozinha. Não invente dados."
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"[assunto]\")"
+   ],
+   "falas": [
+    {
+     "texto": "Seu desafio: pegue a próxima aula e faça seis slides, com três frases em cada um.",
+     "conferido": "texto do pedido na tela ou contagem do próprio roteiro"
+    },
+    {
+     "texto": "Use este modelo, e troque só o que está nos colchetes.",
+     "destaque": {
+      "palavra": "modelo",
+      "alvo": "[contenteditable=true]",
+      "simbolo": "dica",
+      "nome": "Modelo dos slides",
+      "funcao": "troque só os colchetes"
+     }
+    },
+    {
+     "texto": "Marque o tempo, contando a conferência, e compare com o seu último domingo."
+    }
+   ]
+  },
+  {
+   "bloco": 8,
+   "papel": "despedida",
+   "falas": [
+    {
+     "texto": "Na próxima aula, a semana no automático: uma hora marcada, e tudo pronto. Até lá!",
+     "conferido": "tema da aula 12"
+    },
+    {
+     "texto": "E a caixinha de texto? Deixe torta. Ela supera.",
+     "leve": true
+    }
+   ]
+  }
+ ]
+}
