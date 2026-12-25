@@ -194,6 +194,9 @@
   "data": "2026-12-25",
   "nota": "10 tarjas e folhas gerais olhadas: contornos no lugar, sem dado pessoal; soma dos critérios 2+3+2,5+2,5=10 refeita"
  },
- "aval_humano": null,
- "situacao": "aguardando aval do Jair"
+ "aval_humano": {
+  "data": "2026-12-25",
+  "por": "Jair"
+ },
+ "situacao": "CERTIFICADO"
 }

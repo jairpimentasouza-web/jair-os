@@ -227,6 +227,9 @@
   "data": "2026-12-25",
   "nota": "20 tarjas e folhas gerais olhadas: contornos no lugar, sem dado pessoal; quadro confere com os preços das páginas; 8+14+12+9+7=50 refeita"
  },
- "aval_humano": null,
- "situacao": "aguardando aval do Jair"
+ "aval_humano": {
+  "data": "2026-12-25",
+  "por": "Jair"
+ },
+ "situacao": "CERTIFICADO"
 }

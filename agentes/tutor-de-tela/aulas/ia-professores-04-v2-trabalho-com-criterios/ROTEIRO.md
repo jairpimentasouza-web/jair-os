@@ -1,6 +1,6 @@
 # Aula 4 V2: trabalho completo, com etapas, prazos e critérios
 
-Situação: aguardando aval do Jair.
+Situação: CERTIFICADO, com aval do Jair em 25/12/2026.
 
 ## 1. O trabalho que se explica
 

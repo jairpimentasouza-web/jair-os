@@ -204,6 +204,9 @@
   "data": "2026-12-25",
   "nota": "10 tarjas e folhas gerais olhadas: contornos no lugar, sem dado pessoal; somas 4+6+7+3=20 e 5+10+10+5=30 refeitas; a prova da soma tinha filtro errado e foi refeita sobre o texto gravado"
  },
- "aval_humano": null,
- "situacao": "aguardando aval do Jair"
+ "aval_humano": {
+  "data": "2026-12-25",
+  "por": "Jair"
+ },
+ "situacao": "CERTIFICADO"
 }

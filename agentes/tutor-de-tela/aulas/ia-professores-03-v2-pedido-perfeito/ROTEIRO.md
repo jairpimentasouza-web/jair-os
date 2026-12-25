@@ -1,6 +1,6 @@
 # Aula 3 V2: o pedido perfeito
 
-Situação: aguardando aval do Jair.
+Situação: CERTIFICADO, com aval do Jair em 25/12/2026.
 
 ## 1. O pedido fraco
 

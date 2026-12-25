@@ -1,6 +1,6 @@
 # Aula 1 V2: IA do professor, grátis e pagas que cabem no bolso
 
-Situação: aguardando aval do Jair.
+Situação: CERTIFICADO, com aval do Jair em 25/12/2026.
 
 ## Bloco 1 · Grátis: Gemini
 
