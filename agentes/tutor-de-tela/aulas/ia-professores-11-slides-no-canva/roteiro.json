@@ -1726,7 +1726,7 @@
        "tecla": "Meta+a"
       },
       {
-       "escrever": "Consumo de energia elétrica"
+       "escrever": "Consumo de energia"
       },
       {
        "esperar": 0.3
@@ -1743,7 +1743,15 @@
        "esperar": 0.4
       },
       {
-       "esperar": 1
+       "clicar": [
+        1107,
+        578,
+        4,
+        4
+       ]
+      },
+      {
+       "esperar": 2
       }
      ]
     }
@@ -1757,19 +1765,16 @@
     "document.body.innerText.toLowerCase().includes(\"O chuveiro\".toLowerCase())",
     "document.body.innerText.toLowerCase().includes(\"Consumo (kWh) = potência (kW) × horas\".toLowerCase())",
     "document.body.innerText.toLowerCase().includes(\"A fórmula\".toLowerCase())",
-    "document.body.innerText.toLowerCase().includes(\"Consumo de energia elétrica\".toLowerCase())"
+    "document.body.innerText.toLowerCase().includes(\"Consumo de energia\".toLowerCase())"
    ],
    "falas": [
     {
      "texto": "Fórmula, exemplo, cuidado e desafio. Tudo na parede, à vista da turma.",
      "destaque": {
       "palavra": "Fórmula",
-      "alvo": [
-       864,
-       145,
-       242,
-       338
-      ],
+      "alvo": {
+       "js": "(()=>{const s=['consumo de energia','lâmpada de 0,1'];const b=s.map(t=>[...document.querySelectorAll('span,p,div')].filter(e=>e.textContent.replace(/\\s+/g,' ').trim().toLowerCase().startsWith(t)).map(e=>e.getBoundingClientRect()).filter(r=>r.x>600&&r.width>20&&r.width<420&&r.height<160&&r.y>40).sort((a,b)=>b.x-a.x)[0]);const x=b[0].x-24,y=Math.max(62,b[0].y-24);return [x,y,Math.max(b[0].width,b[1].width)*1.75,Math.min(556,b[1].bottom+10)-y]})()"
+      },
       "simbolo": "imagem",
       "nome": "Cartaz pronto",
       "funcao": "imprima e cole na parede"
