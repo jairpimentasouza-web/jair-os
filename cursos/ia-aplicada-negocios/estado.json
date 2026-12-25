@@ -245,11 +245,11 @@
   "fila": [],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A15",
-    "titulo": "Modelos de prompt reutilizáveis",
-    "duracao": "3:37",
+    "id": "A16",
+    "titulo": "Vieses e armadilhas da IA",
+    "duracao": "4:02",
     "data": "2026-12-24",
-    "arquivo": "Aula_Claude_A15_modelos_reutilizaveis_v1.mp4"
+    "arquivo": "Aula_Claude_A16_vieses_e_armadilhas_v2.mp4"
   },
   "drive_pendente": [
     "A107",
@@ -420,7 +420,6 @@
     "A01",
     "A03",
     "A04",
-    "A16",
     "A19",
     "A20",
     "A21",
@@ -593,6 +592,7 @@
     "24/12: A10 entregue (Claude anônimo, blocos 49 e 54, mais um trecho do 48). Próxima gravável: a primeira aula A da fila depois da A10. extra.js ganhou pedirL (texto com várias linhas, Shift+Enter). Blocos livres no Claude: 55-60.",
     "24/12: A12 entregue (Claude anônimo, blocos 55 e 56). MEI: 17,9 milhões registrados em nov/2026 confirmado na Agência Gov; o 13,5 milhões do Sebrae apareceu na tela e não foi achado publicado com esse valor. A11 é só conceito, sem IA na tela: não precisa regravar. Próxima: A13. V5 e V6 (roteiro e calendário com IA) parecem graváveis no Claude anônimo, sem login. Blocos livres no Claude: 57-60.",
     "24/12: A13 entregue (Claude anônimo, blocos 57 e 58). Próxima: A15 (A14 não está na fila de tela). Blocos ainda livres no Claude: 59, 60, 35-39, 26-29, 16-19, 8-10.",
-    "24/12: A15 entregue (Claude anônimo, blocos 59 e 60). A14 é só conceito, sem IA na tela. Próxima: A16. Blocos ainda livres no Claude: 35-39, 26-29, 16-19, 8-10."
+    "24/12: A15 entregue (Claude anônimo, blocos 59 e 60). A14 é só conceito, sem IA na tela. Próxima: A16. Blocos ainda livres no Claude: 35-39, 26-29, 16-19, 8-10.",
+    "24/12: A16 entregue (Claude anônimo, blocos 35, 36 e 37). A conta passou de 75% do limite semanal e o Claude mostra um aviso acima da caixa de texto: semSkill() agora esconde esse aviso, mas só a partir da marca inicio. REGRA: nenhum trecho pode começar antes de (\"inicio\",0.4). Conferir com densa.ps1 VIDEO ID (3 quadros por segundo); a folha de 2 em 2 segundos deixou passar. Próxima: A19. Blocos livres no Claude: 38, 39, 26-29, 16-19, 8-10."
   ]
 }
