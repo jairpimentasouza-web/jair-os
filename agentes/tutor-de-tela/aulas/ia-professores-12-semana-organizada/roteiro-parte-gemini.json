@@ -203,7 +203,7 @@
       "alvo": {
        "js": "(()=>{const a=(()=>{const m=[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop();const a=[...m.querySelectorAll('h1,h2,h3,h4,p,li,strong')].filter(e=>/^Segunda[^\\n]*\\d+ min/i.test(e.innerText)&&e.offsetParent);return a})(),b=a[0].getBoundingClientRect();return [b.x-10,b.y-6,Math.min(b.width,430),(b.height<60?b.height:32)+10]})()"
       },
-      "simbolo": "calculadora",
+      "simbolo": "calculo",
       "nome": "Total do dia",
       "funcao": "até noventa minutos"
      }
