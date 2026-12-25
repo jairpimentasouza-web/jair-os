@@ -1,0 +1,1239 @@
+{
+ "plataforma": "Gemini e Formulários Google",
+ "tema": "prova_que_se_corrige_V2",
+ "titulo": "A prova que se corrige sozinha, sem vazar o gabarito",
+ "url": "https://gemini.google.com/app?hl=pt-BR",
+ "rodape": "IA para Professores · aula 6 · preços lidos em dezembro de 2026",
+ "preparo": [
+  {
+   "esperar_por": "text=Fazer login"
+  },
+  {
+   "esperar": 6
+  },
+  {
+   "js": "document.querySelectorAll('h1,button').forEach(e=>{if(/festas|Comemore/i.test(e.textContent)&&e.textContent.length<60)e.style.visibility='hidden'})"
+  },
+  {
+   "esperar": 1
+  }
+ ],
+ "mascaras": [
+  {
+   "alvo": "a[aria-label^=\"Conta do Google\"]",
+   "modo": "esconder"
+  }
+ ],
+ "blocos": {
+  "1": "1. A pilha que não existe",
+  "2": "2. O pedido da prova",
+  "3": "3. Do texto ao teste",
+  "4": "4. O gabarito que trabalha",
+  "5": "5. Para a prova não vazar",
+  "6": "6. Teste como aluno",
+  "7": "7. A nota já está pronta",
+  "8": "8. Grátis ou pago?",
+  "9": "9. Seu desafio"
+ },
+ "zoom": true,
+ "cenas": [
+  {
+   "bloco": 1,
+   "papel": "gancho",
+   "falas": [
+    {
+     "texto": "Trinta provas, cinco questões cada: são cento e cinquenta correções. E o domingo olhando para você.",
+     "conferido": "30 × 5 = 150"
+    },
+    {
+     "texto": "A caneta vermelha já pediu adicional noturno.",
+     "leve": true
+    },
+    {
+     "texto": "Hoje você monta uma prova que se corrige sozinha, de graça, com o Gemini e o Formulários Google."
+    }
+   ]
+  },
+  {
+   "bloco": 2,
+   "acoes": [
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "digitar": "Sou professor de Matemática. Crie uma prova sobre porcentagem para o 7º ano, com 5 questões de múltipla escolha e 4 alternativas diferentes. "
+    }
+   ],
+   "acao_na_fala": 0,
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"4 alternativas\")"
+   ],
+   "falas": [
+    {
+     "texto": "Primeiro, a prova. Porcentagem, sétimo ano, cinco questões de múltipla escolha.",
+     "conferido": "pedido na tela"
+    }
+   ]
+  },
+  {
+   "bloco": 2,
+   "acoes": [
+    {
+     "digitar": "Em cada questão, escreva a pergunta, uma alternativa por linha, sem letras, a resposta certa e u"
+    },
+    {
+     "fora": [
+      {
+       "colar": "ma dica: uma pergunta curta que ajude o aluno a começar, sem mostrar a conta nem a resposta. Varie a posição da resposta certa. Escreva tudo em texto, para eu imprimir."
+      },
+      {
+       "esperar": 0.8
+      }
+     ]
+    }
+   ],
+   "acao_na_fala": 0,
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"sem mostrar a conta\")"
+   ],
+   "falas": [
+    {
+     "texto": "Peço uma alternativa por linha e sem letras. Assim fica fácil passar para o formulário."
+    },
+    {
+     "texto": "Peço também uma dica, em forma de pergunta, que ajude a começar sem mostrar a conta.",
+     "conferido": "pedido na tela"
+    },
+    {
+     "texto": "E mando variar a posição da certa, para o gabarito não virar uma fila de letras iguais."
+    }
+   ]
+  },
+  {
+   "bloco": 2,
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar_por": "message-content"
+    },
+    {
+     "esperar_parar": 90
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "js": "(()=>{const L=(re,m)=>{const w=document.createTreeWalker(m,4);for(let n;n=w.nextNode();){const k=n.data.search(re);if(k>=0){const r=document.createRange();r.setStart(n,k);r.setEnd(n,k+4);const b=r.getBoundingClientRect();if(b.height&&(!L.y||b.top>=L.y)){L.y=b.top;return b}}}throw new Error('linha')},M=[...document.querySelectorAll('message-content')].pop(),B=b=>{if(b.top<45||b.bottom>470)throw new Error('linha fora da tela');return [b.left-8,b.top-5,712,b.height+10]};let e=M;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=L(/Resposta certa/i,M).top-250})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "(document.querySelector('message-content').innerText.match(/resposta certa/gi)||[]).length===5",
+    "(document.querySelector('message-content').innerText.match(/dica/gi)||[]).length>=5"
+   ],
+   "falas": [
+    {
+     "texto": "Pronto. A resposta certa vem logo embaixo das alternativas. E a dica vem junto, como pergunta.",
+     "destaque": [
+      {
+       "palavra": "resposta",
+       "alvo": {
+        "js": "(()=>{const L=(re,m)=>{const w=document.createTreeWalker(m,4);for(let n;n=w.nextNode();){const k=n.data.search(re);if(k>=0){const r=document.createRange();r.setStart(n,k);r.setEnd(n,k+4);const b=r.getBoundingClientRect();if(b.height&&(!L.y||b.top>=L.y)){L.y=b.top;return b}}}throw new Error('linha')},M=[...document.querySelectorAll('message-content')].pop(),B=b=>{if(b.top<45||b.bottom>470)throw new Error('linha fora da tela');return [b.left-8,b.top-5,712,b.height+10]};return B(L(/Resposta certa/i,M))})()"
+       },
+       "simbolo": "resultado",
+       "nome": "Resposta certa",
+       "funcao": "refaça a conta antes de usar"
+      },
+      {
+       "palavra": "dica",
+       "alvo": {
+        "js": "(()=>{const L=(re,m)=>{const w=document.createTreeWalker(m,4);for(let n;n=w.nextNode();){const k=n.data.search(re);if(k>=0){const r=document.createRange();r.setStart(n,k);r.setEnd(n,k+4);const b=r.getBoundingClientRect();if(b.height&&(!L.y||b.top>=L.y)){L.y=b.top;return b}}}throw new Error('linha')},M=[...document.querySelectorAll('message-content')].pop(),B=b=>{if(b.top<45||b.bottom>470)throw new Error('linha fora da tela');return [b.left-8,b.top-5,712,b.height+10]};L(/Resposta certa/i,M);return B(L(/Dica/,M))})()"
+       },
+       "simbolo": "dica",
+       "nome": "Dica",
+       "funcao": "uma pergunta para começar"
+      }
+     ]
+    },
+    {
+     "texto": "Agora, refaça as contas. O formulário corrige pelo gabarito que você der, mesmo que ele esteja errado."
+    },
+    {
+     "texto": "Eu refiz as cinco contas desta prova, e as cinco bateram.",
+     "conferido": "textos.txt da gravação, contas refeitas"
+    },
+    {
+     "texto": "Desconfiar de prova pronta é um direito do professor.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 3,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://docs.google.com/forms/u/0/create"
+      },
+      {
+       "esperar_por": "[aria-label=\"Tipos de pergunta\"]"
+      },
+      {
+       "esperar": 4
+      }
+     ]
+    },
+    {
+     "clicar": "[role=tab]:has-text(\"Configurações\")"
+    },
+    {
+     "esperar": 1.2
+    },
+    {
+     "clicar": "[aria-label^=\"Criar teste\"] >> visible=true >> nth=0"
+    },
+    {
+     "esperar": 1
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[aria-label^=\"Criar teste\"]').getAttribute('aria-checked')==='true'"
+   ],
+   "falas": [
+    {
+     "texto": "Abra um formulário em branco, clique em Configurações e ative a opção Criar teste.",
+     "destaque": {
+      "palavra": "Criar",
+      "alvo": {
+       "js": "(()=>{const r=document.querySelector('[aria-label^=\"Criar teste\"]').getBoundingClientRect();return [432,r.y-16,r.right-424,r.height+36]})()"
+      },
+      "simbolo": "clicar",
+      "nome": "Criar teste",
+      "funcao": "liga a correção automática"
+     }
+    },
+    {
+     "texto": "Sem essa chave, ele é só uma enquete muito educada.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 3,
+   "acoes": [
+    {
+     "clicar": "[role=tab]:has-text(\"Perguntas\")"
+    },
+    {
+     "esperar": 1.2
+    },
+    {
+     "clicar": "[role=textbox]:has-text(\"Pergunta sem título\") >> visible=true >> nth=0"
+    },
+    {
+     "tecla": "ControlOrMeta+a"
+    },
+    {
+     "digitar": "Código do aluno"
+    },
+    {
+     "esperar": 0.8
+    },
+    {
+     "clicar": "[aria-label=\"Tipos de pergunta\"] >> visible=true >> nth=-1"
+    },
+    {
+     "esperar": 0.8
+    },
+    {
+     "clicar": {
+      "js": "(()=>{const ve=e=>e.checkVisibility({visibilityProperty:true})&&e.getBoundingClientRect().height>0,cx=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};return cx([...document.querySelectorAll('[role=option]')].filter(e=>ve(e)&&e.innerText.replace(/[^\\p{L} ]/gu,'').trim()==='Resposta curta').pop())})()"
+     }
+    },
+    {
+     "esperar": 1.2
+    }
+   ],
+   "verificar": [
+    "document.body.innerText.includes('Código do aluno')"
+   ],
+   "falas": [
+    {
+     "texto": "Volte para Perguntas. A primeira serve para você saber de quem é a prova, sem pedir o nome.",
+     "conferido": "texto do pedido na tela ou contagem do próprio roteiro"
+    },
+    {
+     "texto": "Escolha resposta curta, e o aluno escreve um código, como A zero um.",
+     "conferido": "códigos fictícios A01 a A04",
+     "destaque": {
+      "palavra": "código",
+      "alvo": {
+       "js": "(()=>{const ve=e=>e.checkVisibility({visibilityProperty:true})&&e.getBoundingClientRect().height>0,cx=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};return cx([...document.querySelectorAll('[role=textbox]')].find(e=>ve(e)&&e.getBoundingClientRect().width<450&&e.getBoundingClientRect().width>200))})()"
+      },
+      "simbolo": "privado",
+      "nome": "Código do aluno",
+      "funcao": "no lugar do nome"
+     }
+    },
+    {
+     "texto": "A lista que liga o código ao nome fica só com você. Guarde bem: ela identifica o aluno."
+    }
+   ]
+  },
+  {
+   "bloco": 3,
+   "acoes": [
+    {
+     "clicar": "[aria-label=\"Adicionar pergunta\"] >> visible=true >> nth=0"
+    },
+    {
+     "esperar": 2
+    },
+    {
+     "clicar": {
+      "js": "(()=>{const ve=e=>e.checkVisibility({visibilityProperty:true})&&e.getBoundingClientRect().height>0,cx=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};return cx([...document.querySelectorAll('[role=textbox]')].find(e=>ve(e)&&e.getBoundingClientRect().width<450&&e.getBoundingClientRect().width>200))})()"
+     }
+    },
+    {
+     "digitar": "Em uma turma do 7º ano com 40 alunos, 35% são meninas. Quantas meninas há nessa turma?"
+    },
+    {
+     "esperar": 1
+    },
+    {
+     "clicar": "[aria-label=\"Tipos de pergunta\"] >> visible=true >> nth=-1"
+    },
+    {
+     "esperar": 0.8
+    },
+    {
+     "clicar": {
+      "js": "(()=>{const ve=e=>e.checkVisibility({visibilityProperty:true})&&e.getBoundingClientRect().height>0,cx=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};return cx([...document.querySelectorAll('[role=option]')].filter(e=>ve(e)&&e.innerText.replace(/[^\\p{L} ]/gu,'').trim()==='Múltipla escolha').pop())})()"
+     }
+    },
+    {
+     "esperar": 1.2
+    },
+    {
+     "clicar": {
+      "js": "(()=>{const ve=e=>e.checkVisibility({visibilityProperty:true})&&e.getBoundingClientRect().height>0,cx=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};const o=[...document.querySelectorAll('input[aria-label=\"valor da opção\"]')].filter(e=>ve(e)&&e.getBoundingClientRect().width<640);return cx(o[0])})()"
+     }
+    },
+    {
+     "tecla": "ControlOrMeta+a"
+    },
+    {
+     "js": "(()=>{const d=new DataTransfer();d.setData('text/plain',\"10 meninas\\n14 meninas\\n15 meninas\\n25 meninas\");document.activeElement.dispatchEvent(new ClipboardEvent('paste',{clipboardData:d,bubbles:true,cancelable:true}))})()"
+    },
+    {
+     "esperar": 1.5
+    }
+   ],
+   "verificar": [
+    "(()=>{const ve=e=>e.checkVisibility({visibilityProperty:true})&&e.getBoundingClientRect().height>0,cx=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};const o=[...document.querySelectorAll('input[aria-label=\"valor da opção\"]')].filter(e=>ve(e)&&e.getBoundingClientRect().width<640);return o.map(e=>e.value).join()==='10 meninas,14 meninas,15 meninas,25 meninas'})()"
+   ],
+   "falas": [
+    {
+     "texto": "Agora, clique no sinal de mais e adicione a questão. Uso aqui uma prova que já deixei conferida."
+    },
+    {
+     "texto": "A pergunta vai no título. Digitei devagar só para você acompanhar."
+    },
+    {
+     "texto": "O tipo é múltipla escolha.",
+     "destaque": {
+      "palavra": "múltipla",
+      "alvo": "[aria-label=\"Tipos de pergunta\"] >> visible=true >> nth=-1",
+      "simbolo": "configurar",
+      "nome": "Múltipla escolha",
+      "funcao": "uma resposta só"
+     }
+    },
+    {
+     "texto": "Agora o truque: cole as quatro alternativas juntas, de uma vez. Cada linha vira uma opção.",
+     "conferido": "testado: 4 linhas coladas viram 4 opções",
+     "destaque": {
+      "palavra": "alternativas",
+      "alvo": {
+       "js": "(()=>{const ve=e=>e.checkVisibility({visibilityProperty:true})&&e.getBoundingClientRect().height>0,cx=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};const o=[...document.querySelectorAll('input[aria-label=\"valor da opção\"]')].filter(e=>ve(e)&&e.getBoundingClientRect().width<640);return [404,cx(o[0])[1]-10,640,cx(o[3])[1]+30-cx(o[0])[1]+10]})()"
+      },
+      "simbolo": "dica",
+      "nome": "Cole tudo junto",
+      "funcao": "cada linha vira uma opção"
+     }
+    },
+    {
+     "texto": "Sua tecla de copiar e colar agradece. Ela também tem família.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "acoes": [
+    {
+     "js": "(()=>{const ve=e=>e.checkVisibility({visibilityProperty:true})&&e.getBoundingClientRect().height>0,cx=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};const e=[...document.querySelectorAll('div,span')].filter(e=>ve(e)&&!e.children.length&&e.innerText.trim()===\"Respostas corretas\").pop();e.scrollIntoView({block:'center',behavior:'smooth'})})()"
+    },
+    {
+     "esperar": 1.2
+    },
+    {
+     "clicar": "text=\"Respostas corretas\" >> visible=true >> nth=-1"
+    },
+    {
+     "esperar": 1.2
+    },
+    {
+     "js": "(()=>{const ve=e=>e.checkVisibility({visibilityProperty:true})&&e.getBoundingClientRect().height>0,cx=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};const e=[...document.querySelectorAll(\"[role=checkbox][aria-label=\\\"15 meninas\\\"]\")].filter(ve).pop();e.scrollIntoView({block:'center',behavior:'smooth'})})()"
+    },
+    {
+     "esperar": 1.5
+    },
+    {
+     "clicar": "[role=checkbox][aria-label=\"14 meninas\"] >> visible=true >> nth=-1"
+    },
+    {
+     "esperar": 0.5
+    },
+    {
+     "clicar": "input[aria-label=\"pontos\"] >> visible=true >> nth=-1"
+    },
+    {
+     "tecla": "ControlOrMeta+a"
+    },
+    {
+     "digitar": "2"
+    },
+    {
+     "esperar": 1
+    }
+   ],
+   "verificar": [
+    "/Total de pontos: 2/.test(document.body.innerText)"
+   ],
+   "falas": [
+    {
+     "texto": "Embaixo da questão, clique em Respostas corretas. Marque a certa, e ela fica verde na tela.",
+     "destaque": {
+      "palavra": "Marque",
+      "alvo": "[role=checkbox][aria-label=\"14 meninas\"] >> visible=true >> nth=-1",
+      "simbolo": "resultado",
+      "nome": "Resposta certa",
+      "funcao": "fica marcada em verde"
+     }
+    },
+    {
+     "texto": "Depois, diga os pontos: aqui, cada questão vale dois.",
+     "conferido": "tela: 2 pontos",
+     "destaque": {
+      "palavra": "pontos",
+      "alvo": {
+       "js": "(()=>{const ve=e=>e.checkVisibility({visibilityProperty:true})&&e.getBoundingClientRect().height>0,cx=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};const r=cx([...document.querySelectorAll('input[aria-label=\"pontos\"]')].filter(ve).pop());return [r[0]-6,r[1]-4,116,r[3]+10]})()"
+      },
+      "simbolo": "configurar",
+      "nome": "Pontos",
+      "funcao": "quanto vale a questão"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "acoes": [
+    {
+     "js": "(()=>{const ve=e=>e.checkVisibility({visibilityProperty:true})&&e.getBoundingClientRect().height>0,cx=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};const e=[...document.querySelectorAll(\"[role=checkbox][aria-label=\\\"25 meninas\\\"]\")].filter(ve).pop();e.scrollIntoView({block:'center',behavior:'smooth'})})()"
+    },
+    {
+     "esperar": 1.2
+    },
+    {
+     "clicar": "text=\"Adicionar feedback da resposta\" >> visible=true >> nth=-1"
+    },
+    {
+     "esperar": 1.8
+    },
+    {
+     "clicar": "textarea[aria-label=\"Digitar feedback\"] >> visible=true >> nth=0"
+    },
+    {
+     "digitar": "Quanto é 10% de 40? Use isso para chegar a 35%."
+    },
+    {
+     "esperar": 0.8
+    }
+   ],
+   "verificar": [
+    "[...document.querySelectorAll('textarea[aria-label=\"Digitar feedback\"]')].some(e=>e.value===\"Quanto é 10% de 40? Use isso para chegar a 35%.\")"
+   ],
+   "falas": [
+    {
+     "texto": "Se for um exercício, clique em Adicionar feedback da resposta. Na aba das incorretas, cole a dica.",
+     "destaque": {
+      "palavra": "dica",
+      "alvo": "textarea[aria-label=\"Digitar feedback\"] >> visible=true >> nth=0",
+      "simbolo": "dica",
+      "nome": "Feedback",
+      "funcao": "a dica para quem errou"
+     }
+    },
+    {
+     "texto": "Repare: ela faz o aluno pensar de novo, sem entregar a conta pronta.",
+     "conferido": "Quanto é 10% de 40? Use isso para chegar a 35%."
+    },
+    {
+     "texto": "Conta pronta é igual a spoiler: acaba com o filme.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "{PROVA}"
+      },
+      {
+       "esperar_por": "text=\"Em uma turma do 7º ano com 40 alunos, 35% são meninas. Quantas meninas há nessa turma?\" >> visible=true >> nth=0"
+      },
+      {
+       "esperar": 3
+      }
+     ]
+    },
+    {
+     "js": "(()=>{const ve=e=>e.checkVisibility({visibilityProperty:true})&&e.getBoundingClientRect().height>0,cx=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};const e=[...document.querySelectorAll('div,span')].filter(e=>ve(e)&&!e.children.length&&e.innerText.trim()===\"Uma camiseta que custava R$ 80,00 recebeu um desconto de 20%. Qual é o novo preço?\").pop();e.scrollIntoView({block:'center',behavior:'smooth'})})()"
+    },
+    {
+     "esperar": 1.5
+    }
+   ],
+   "verificar": [
+    "/Total de pontos: 10/.test(document.body.innerText)"
+   ],
+   "falas": [
+    {
+     "texto": "Repita nas outras, até dar dez no total. São cinco questões, e cada uma vale dois pontos.",
+     "conferido": "tela: total de pontos 10",
+     "destaque": {
+      "palavra": "dez",
+      "alvo": {
+       "js": "(()=>{const ve=e=>e.checkVisibility({visibilityProperty:true})&&e.getBoundingClientRect().height>0,cx=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};return cx([...document.querySelectorAll('div,span')].filter(e=>ve(e)&&/^Total de pontos: 10$/.test(e.innerText.trim())).pop())})()"
+      },
+      "simbolo": "resultado",
+      "nome": "Total de pontos",
+      "funcao": "confira se deu 10"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "acoes": [
+    {
+     "js": "(()=>{const ve=e=>e.checkVisibility({visibilityProperty:true})&&e.getBoundingClientRect().height>0,cx=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};const e=[...document.querySelectorAll('div,span')].filter(e=>ve(e)&&!e.children.length&&e.innerText.trim()===\"Em uma turma do 7º ano com 40 alunos, 35% são meninas. Quantas meninas há nessa turma?\").pop();e.scrollIntoView({block:'center',behavior:'smooth'})})()"
+    },
+    {
+     "esperar": 1.4
+    },
+    {
+     "clicar": "text=\"Em uma turma do 7º ano com 40 alunos, 35% são meninas. Quantas meninas há nessa turma?\" >> visible=true >> nth=0"
+    },
+    {
+     "esperar_por": "[aria-label=\"Excluir pergunta\"] >> visible=true >> nth=0"
+    },
+    {
+     "esperar": 1.5
+    },
+    {
+     "js": "(()=>{const ve=e=>e.checkVisibility({visibilityProperty:true})&&e.getBoundingClientRect().height>0,cx=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};const e=[...document.querySelectorAll(\"[aria-label=\\\"Excluir pergunta\\\"]\")].filter(ve).pop();e.scrollIntoView({block:'center',behavior:'smooth'})})()"
+    },
+    {
+     "esperar": 1.2
+    },
+    {
+     "clicar": "[aria-label=\"Mais opções\"] >> visible=true >> nth=-1"
+    },
+    {
+     "esperar": 1.2
+    }
+   ],
+   "falas": [
+    {
+     "texto": "Falta um detalhe: todo mundo recebe as alternativas na mesma ordem.",
+     "conferido": "opção desligada por padrão"
+    },
+    {
+     "texto": "Nos três pontinhos, mande ordenar as opções aleatoriamente. Cada aluno vê uma ordem.",
+     "conferido": "ícone na tela",
+     "destaque": {
+      "palavra": "ordenar",
+      "alvo": "[role^=menuitem]:has-text(\"Ordenar as opções aleatoriamente\") >> visible=true >> nth=-1",
+      "simbolo": "configurar",
+      "nome": "Ordenar opções",
+      "funcao": "muda a ordem para cada aluno"
+     }
+    },
+    {
+     "texto": "Aí o famoso “é tudo B” perde o emprego.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 5,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "tecla": "Escape"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "clicar": "[role=tab]:has-text(\"Configurações\")"
+      },
+      {
+       "esperar": 2
+      },
+      {
+       "js": "(()=>{for(const t of [\"Perguntas erradas\", \"Respostas corretas\", \"Valores\"]){const e=document.querySelector('[role=checkbox][aria-label^=\"'+t+'.\"]');if(e.getAttribute('aria-checked')!=='true')e.click()}})()"
+      },
+      {
+       "esperar": 2
+      },
+      {
+       "js": "(()=>{const ve=e=>e.checkVisibility({visibilityProperty:true})&&e.getBoundingClientRect().height>0,cx=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};const e=[...document.querySelectorAll('div,span')].filter(e=>ve(e)&&!e.children.length&&/^LIBERAÇÃO DAS NOTAS$/i.test(e.innerText.trim())).pop();let q=e;while(q&&!(q.scrollHeight>q.clientHeight+50&&/auto|scroll/.test(getComputedStyle(q).overflowY)))q=q.parentElement;q.scrollBy({top:e.getBoundingClientRect().top-170,behavior:'smooth'})})()"
+      },
+      {
+       "esperar": 1.5
+      }
+     ]
+    },
+    {
+     "esperar": 1
+    },
+    {
+     "clicar": "[role=radio][aria-label^=\"Posteriormente\"]"
+    },
+    {
+     "esperar": 2
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[role=radio][aria-label^=\"Posteriormente\"]').getAttribute('aria-checked')==='true'",
+    "/definiu \"Coletar endereços de e-mail\" como \"verificado\"/.test(document.body.innerText)"
+   ],
+   "falas": [
+    {
+     "texto": "Antes de enviar, em Configurações, decida o que o aluno vê no final. É por aqui que a prova pode vazar."
+    },
+    {
+     "texto": "A opção Posteriormente é a mais segura: a nota só sai depois que você revisar.",
+     "conferido": "tela e ajuda oficial do Google",
+     "destaque": {
+      "palavra": "Posteriormente",
+      "alvo": {
+       "js": "(()=>{const ve=e=>e.checkVisibility({visibilityProperty:true})&&e.getBoundingClientRect().height>0,cx=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};const r=[...document.querySelectorAll('div,span')].filter(e=>ve(e)&&!e.children.length&&/^Posteriormente, depois da revisão manual$/.test(e.innerText.trim())).pop().getBoundingClientRect();return [460,r.y-10,r.right-448,r.height+18]})()"
+      },
+      "simbolo": "privado",
+      "nome": "Posteriormente",
+      "funcao": "a nota sai depois da revisão"
+     }
+    },
+    {
+     "texto": "Só que ela passa a coletar o e-mail do aluno. Está escrito aqui, em letra miúda.",
+     "conferido": "aviso na tela",
+     "destaque": {
+      "palavra": "coletar",
+      "alvo": {
+       "js": "(()=>{const ve=e=>e.checkVisibility({visibilityProperty:true})&&e.getBoundingClientRect().height>0,cx=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};const r=[...document.querySelectorAll('div,span')].filter(e=>ve(e)&&!e.children.length&&/^Se esta opção for selecionada/.test(e.innerText.trim())).pop().getBoundingClientRect();return [492,r.y-6,r.width+16,r.height+10]})()"
+      },
+      "simbolo": "atencao",
+      "nome": "Coleta de e-mail",
+      "funcao": "liga junto com esta opção"
+     }
+    },
+    {
+     "texto": "Se a sua escola dá e-mail aos alunos, fique com ela. É só revisar e liberar."
+    }
+   ]
+  },
+  {
+   "bloco": 5,
+   "acoes": [
+    {
+     "clicar": "[role=radio][aria-label^=\"Imediatamente\"]"
+    },
+    {
+     "esperar": 1.2
+    },
+    {
+     "fora": [
+      {
+       "js": "document.querySelector('[aria-label=\"Ver as configurações das respostas\"]')?.click()"
+      },
+      {
+       "esperar": 1.5
+      },
+      {
+       "js": "(()=>{const ve=e=>e.checkVisibility({visibilityProperty:true})&&e.getBoundingClientRect().height>0,cx=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};const e=[...document.querySelectorAll('div,span')].filter(e=>ve(e)&&!e.children.length&&/^Coletar endereços de e-mail$/.test(e.innerText.trim())).pop();let q=e;while(q&&!(q.scrollHeight>q.clientHeight+50&&/auto|scroll/.test(getComputedStyle(q).overflowY)))q=q.parentElement;q.scrollBy({top:e.getBoundingClientRect().top-250,behavior:'smooth'})})()"
+      },
+      {
+       "esperar": 1.5
+      }
+     ]
+    },
+    {
+     "esperar": 0.8
+    },
+    {
+     "clicar": "[aria-label=\"Selecione como coletar os e-mails dos participantes\"]"
+    },
+    {
+     "esperar": 1
+    },
+    {
+     "clicar": "[role=option]:has-text(\"Não coletar\") >> visible=true >> nth=-1"
+    },
+    {
+     "esperar": 1.5
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[role=radio][aria-label^=\"Imediatamente\"]').getAttribute('aria-checked')==='true'",
+    "/Não coletar/.test([...document.querySelectorAll('[aria-label=\"Selecione como coletar os e-mails dos participantes\"] [role=option][aria-selected=true]')].map(e=>e.innerText).join())"
+   ],
+   "falas": [
+    {
+     "texto": "Se você usa códigos, volte para Imediatamente. Mas tem uma pegadinha: o e-mail continua ligado.",
+     "conferido": "testado em 25/12/2026: ficou em Verificado"
+    },
+    {
+     "texto": "Então desça até Respostas e troque Verificado por Não coletar.",
+     "destaque": {
+      "palavra": "Não",
+      "alvo": "[aria-label=\"Selecione como coletar os e-mails dos participantes\"]",
+      "simbolo": "configurar",
+      "nome": "E-mail do aluno",
+      "funcao": "deixe em Não coletar"
+     }
+    },
+    {
+     "texto": "É como sair de casa e deixar o fogão aceso.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 5,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "js": "(()=>{const ve=e=>e.checkVisibility({visibilityProperty:true})&&e.getBoundingClientRect().height>0,cx=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};const e=[...document.querySelectorAll('div,span')].filter(e=>ve(e)&&!e.children.length&&/^CONFIGURAÇÕES DOS PARTICIPANTES$/i.test(e.innerText.trim())).pop();let q=e;while(q&&!(q.scrollHeight>q.clientHeight+50&&/auto|scroll/.test(getComputedStyle(q).overflowY)))q=q.parentElement;q.scrollBy({top:e.getBoundingClientRect().top-190,behavior:'smooth'})})()"
+      },
+      {
+       "esperar": 1.5
+      }
+     ]
+    },
+    {
+     "esperar": 0.5
+    },
+    {
+     "clicar": "[role=checkbox][aria-label^=\"Perguntas erradas.\"]"
+    },
+    {
+     "esperar": 0.6
+    },
+    {
+     "clicar": "[role=checkbox][aria-label^=\"Respostas corretas.\"]"
+    },
+    {
+     "esperar": 0.6
+    },
+    {
+     "clicar": "[role=checkbox][aria-label^=\"Valores.\"]"
+    },
+    {
+     "esperar": 0.6
+    }
+   ],
+   "verificar": [
+    "[document.querySelector('[role=checkbox][aria-label^=\"Perguntas erradas.\"]'),document.querySelector('[role=checkbox][aria-label^=\"Respostas corretas.\"]'),document.querySelector('[role=checkbox][aria-label^=\"Valores.\"]')].every(e=>e.getAttribute('aria-checked')==='false')"
+   ],
+   "falas": [
+    {
+     "texto": "Agora, desligue as três chaves: perguntas erradas, respostas corretas e valores.",
+     "conferido": "três chaves desligadas na tela",
+     "destaque": {
+      "palavra": "valores",
+      "alvo": {
+       "js": "(()=>{const a=document.querySelector('[role=checkbox][aria-label^=\"Perguntas erradas.\"]').getBoundingClientRect(),b=document.querySelector('[role=checkbox][aria-label^=\"Valores.\"]').getBoundingClientRect();return [462,a.y-18,a.right-452,b.bottom-a.y+36]})()"
+      },
+      "simbolo": "privado",
+      "nome": "Três chaves",
+      "funcao": "desligadas durante a prova"
+     }
+    },
+    {
+     "texto": "Assim, quem termina primeiro não sai contando a nota nem o gabarito."
+    },
+    {
+     "texto": "O corredor é a rede social mais rápida da escola.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 5,
+   "acoes": [
+    {
+     "clicar": "[role=tab]:has-text(\"Perguntas\")"
+    },
+    {
+     "esperar": 1.2
+    },
+    {
+     "mover": "[aria-label^=\"Copiar link do participante\"] >> visible=true >> nth=0"
+    },
+    {
+     "esperar": 0.6
+    }
+   ],
+   "falas": [
+    {
+     "texto": "Clique em Publicar e copie o link do aluno.",
+     "destaque": {
+      "palavra": "link",
+      "alvo": "[aria-label^=\"Copiar link do participante\"] >> visible=true >> nth=0",
+      "simbolo": "clicar",
+      "nome": "Link do aluno",
+      "funcao": "é este que você envia"
+     }
+    },
+    {
+     "texto": "Antes de mandar, faça a prova você mesmo. Quero ver o que o aluno vê."
+    }
+   ]
+  },
+  {
+   "bloco": 6,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "{ALUNO}"
+      },
+      {
+       "esperar_por": "input[type=text]"
+      },
+      {
+       "esperar": 2
+      }
+     ]
+    },
+    {
+     "clicar": "input[type=text] >> visible=true >> nth=0"
+    },
+    {
+     "digitar": "TESTE"
+    },
+    {
+     "esperar": 0.4
+    },
+    {
+     "fora": [
+      {
+       "js": "document.querySelector('[role=radio]').scrollIntoView({block:'center'})"
+      },
+      {
+       "esperar": 0.6
+      }
+     ]
+    },
+    {
+     "clicar": "[role=radio][aria-label=\"25 meninas\"]"
+    },
+    {
+     "esperar": 0.8
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[role=radio][aria-label=\"25 meninas\"]').getAttribute('aria-checked')==='true'",
+    "/Faça login/.test(document.body.innerText)"
+   ],
+   "falas": [
+    {
+     "texto": "Abri o link como aluno, sem entrar em conta nenhuma. No código, escrevi teste."
+    },
+    {
+     "texto": "Na primeira questão, marquei vinte e cinco. Errei de propósito.",
+     "conferido": "a certa é 14; tela",
+     "destaque": {
+      "palavra": "vinte",
+      "alvo": {
+       "js": "(()=>{const r=document.querySelector('[role=radio][aria-label=\"25 meninas\"]').getBoundingClientRect();return [r.x-8,r.y-8,150,r.height+16]})()"
+      },
+      "simbolo": "atencao",
+      "nome": "Erro de propósito",
+      "funcao": "a certa seria 14"
+     }
+    },
+    {
+     "texto": "Anos vendo prova me prepararam para este momento.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 6,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "js": "document.querySelector('[role=radio][aria-label=\"R$ 64,00\"]').click()"
+      },
+      {
+       "js": "document.querySelector('[role=radio][aria-label=\"25%\"]').click()"
+      },
+      {
+       "js": "document.querySelector('[role=radio][aria-label=\"R$ 27,50\"]').click()"
+      },
+      {
+       "js": "document.querySelector('[role=radio][aria-label=\"33 bolinhas\"]').click()"
+      },
+      {
+       "esperar": 0.8
+      },
+      {
+       "js": "[...document.querySelectorAll('[role=button]')].find(e=>e.innerText.trim()==='Enviar').scrollIntoView({block:'center'})"
+      },
+      {
+       "esperar": 0.6
+      }
+     ]
+    },
+    {
+     "clicar": "[role=button]:has-text(\"Enviar\") >> visible=true >> nth=0"
+    },
+    {
+     "esperar_por": "text=Sua resposta foi registrada"
+    },
+    {
+     "esperar": 1.5
+    }
+   ],
+   "verificar": [
+    "/Sua resposta foi registrada/.test(document.body.innerText)",
+    "!/ponto/.test(document.body.innerText)"
+   ],
+   "falas": [
+    {
+     "texto": "Respondi o resto e enviei. Nenhuma nota na tela, como a gente queria.",
+     "conferido": "tela"
+    },
+    {
+     "texto": "Mas sobrou um link curioso, chamado Ver precisão. Vamos clicar nele.",
+     "destaque": {
+      "palavra": "precisão",
+      "alvo": {
+       "js": "(()=>{const r=[...document.querySelectorAll('a,[role=button],span')].filter(e=>e.innerText&&e.innerText.trim()==='Ver precisão').pop().getBoundingClientRect();return [r.x-8,r.y-6,r.width+16,r.height+12]})()"
+      },
+      "simbolo": "clicar",
+      "nome": "Ver precisão",
+      "funcao": "o que o aluno ainda vê"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 6,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "js": "(()=>{const a=[...document.querySelectorAll('a,[role=button],span')].filter(e=>e.innerText&&e.innerText.trim()==='Ver precisão').pop().closest('a,[role=button]');a.removeAttribute('target');location.href=a.href||a.querySelector('a').href})()"
+      },
+      {
+       "esperar_por": "text=Feedback"
+      },
+      {
+       "esperar": 2
+      },
+      {
+       "js": "window.scrollTo({top:230,behavior:'instant'})"
+      },
+      {
+       "esperar": 0.8
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "/10% de 40/.test(document.body.innerText)",
+    "!/pontos|Resposta correta/i.test(document.body.innerText)"
+   ],
+   "falas": [
+    {
+     "texto": "Não aparece certo nem errado. Só que a dica apareceu, e ela só aparece para quem erra.",
+     "conferido": "testado: nas questões certas, sem dica",
+     "destaque": {
+      "palavra": "dica",
+      "alvo": {
+       "js": "(()=>{const e=[...document.querySelectorAll('div,span')].filter(e=>!e.children.length&&e.innerText.trim()==='Feedback').pop();const f=[...document.querySelectorAll('div,span')].filter(e=>!e.children.length&&/10% de 40/.test(e.innerText)).pop();const r=e.getBoundingClientRect(),q=f.getBoundingClientRect();return [r.x-14,r.y-12,592,q.bottom-r.y+28]})()"
+      },
+      "simbolo": "atencao",
+      "nome": "A dica entregou",
+      "funcao": "só quem erra vê"
+     }
+    },
+    {
+     "texto": "Ou seja: ela contou que eu errei."
+    },
+    {
+     "texto": "A dica tinha boa intenção. Só não sabe guardar segredo.",
+     "leve": true
+    },
+    {
+     "texto": "A regra fica assim: dica no exercício, para o aluno estudar. Em prova valendo nota, apague as dicas.",
+     "conferido": "testado: sem dica, a questão errada não mostra nada"
+    },
+    {
+     "texto": "E, no final, apague a sua resposta de teste, para ela não entrar na média."
+    }
+   ]
+  },
+  {
+   "bloco": 7,
+   "acoes": [
+    {
+     "clicar": "[role=tab]:has-text(\"Respostas\")"
+    },
+    {
+     "esperar": 3
+    },
+    {
+     "mover": [
+      700,
+      480,
+      20,
+      20
+     ]
+    }
+   ],
+   "verificar": [
+    "/7 \\/ 10 pontos/.test(document.body.innerText)",
+    "/4 respostas/.test(document.body.innerText)"
+   ],
+   "falas": [
+    {
+     "texto": "Coloquei quatro alunos inventados para você ver. A média saiu na hora: sete.",
+     "conferido": "(10+8+6+4)/4 = 7; tela: 7 / 10",
+     "destaque": {
+      "palavra": "média",
+      "alvo": {
+       "js": "(()=>{const e=[...document.querySelectorAll('div')].filter(e=>/^Mediano\\s+7 \\/ 10 pontos$/.test(e.innerText.trim())).pop().getBoundingClientRect();return [e.x,e.y,e.width,e.height]})()"
+      },
+      "simbolo": "resultado",
+      "nome": "Média da turma",
+      "funcao": "aqui ela aparece como “Mediano”"
+     }
+    },
+    {
+     "texto": "Aqui a média aparece com o nome de Mediano. Parece nome de perfume.",
+     "leve": true
+    },
+    {
+     "texto": "E cuidado com a mediana: aqui saiu seis, mas a conta certa também dá sete. Confira sempre.",
+     "conferido": "mediana de 4, 6, 8 e 10 = (6+8)/2 = 7; tela mostra 6"
+    }
+   ]
+  },
+  {
+   "bloco": 7,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "js": "(()=>{const a=[...document.querySelectorAll('div,span')].filter(e=>!e.children.length&&/^1 \\/ 4 respostas corretas$/.test(e.innerText.trim())).pop();let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-190})()"
+      },
+      {
+       "esperar": 1.5
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "/27 bolinhas\\s+3/.test(document.body.innerText)"
+   ],
+   "falas": [
+    {
+     "texto": "E olhe a questão cinco: três dos quatro erraram, e marcaram a mesma alternativa.",
+     "conferido": "tela: 1 / 4 certas; 27 bolinhas = 3",
+     "destaque": {
+      "palavra": "questão",
+      "alvo": {
+       "js": "(()=>{const a=[...document.querySelectorAll('div,span')].filter(e=>!e.children.length&&/^1 \\/ 4 respostas corretas$/.test(e.innerText.trim())).pop().getBoundingClientRect();return [396,a.y-60,744,300]})()"
+      },
+      "simbolo": "atencao",
+      "nome": "Questão 5",
+      "funcao": "onde a turma tropeçou"
+     }
+    },
+    {
+     "texto": "Marcaram vinte e sete, que é o total de azuis. A pergunta era sobre as vermelhas.",
+     "conferido": "0,45 × 60 = 27 azuis"
+    },
+    {
+     "texto": "Isso não é falta de conta. É pressa na leitura, e agora você sabe o que retomar na aula."
+    },
+    {
+     "texto": "O computador corrige, mas quem ensina continua sendo você. Ele nem gosta de café.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 8,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://gemini.google/br/subscriptions/?hl=pt-BR"
+      },
+      {
+       "esperar": 5
+      },
+      {
+       "js": "(()=>{const a=[...document.querySelectorAll('*')].filter(e=>!e.children.length&&e.textContent.includes('96,99')&&e.getBoundingClientRect().height)[0];window.scrollBy({top:a.getBoundingClientRect().top-335,behavior:'instant'})})()"
+      },
+      {
+       "esperar": 1.5
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "/96,99/.test(document.body.innerText)"
+   ],
+   "falas": [
+    {
+     "texto": "Existe uma versão em que o Gemini monta o formulário inteiro, lá dentro. Mas ela não vem no plano mais barato.",
+     "conferido": "anúncio do Google Workspace, abril/2026: AI Pro e Ultra"
+    },
+    {
+     "texto": "Para conta pessoal, só a partir do AI Pro: noventa e seis reais e noventa e nove centavos por mês.",
+     "conferido": "gemini.google/br/subscriptions, lido na gravação",
+     "destaque": {
+      "palavra": "partir",
+      "alvo": {
+       "js": "(()=>{const r=[...document.querySelectorAll('*')].filter(e=>!e.children.length&&e.textContent.includes('96,99')&&e.getBoundingClientRect().height)[0].getBoundingClientRect();return [r.x-24,r.y-12,r.width+112,r.height+24]})()"
+      },
+      "simbolo": "conta",
+      "nome": "Google AI Pro",
+      "funcao": "R$ 96,99 por mês"
+     }
+    },
+    {
+     "texto": "Só para isso, não vale. O gratuito faz a mesma prova, com um pouco de copiar e colar."
+    },
+    {
+     "texto": "Com esse dinheiro, dá para levar a família na pizzaria. Todo mês.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 9,
+   "papel": "desafio",
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://gemini.google.com/app?hl=pt-BR"
+      },
+      {
+       "esperar": 5
+      },
+      {
+       "js": "document.querySelectorAll('h1,button').forEach(e=>{if(/festas|Comemore/i.test(e.textContent)&&e.textContent.length<60)e.style.visibility='hidden'})"
+      }
+     ]
+    },
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "digitar": "Sou professor de [Geografia]. Crie uma prova sobre [o clima do Brasil] para o [7º ano], "
+    },
+    {
+     "fora": [
+      {
+       "colar": "com [5] questões de múltipla escolha e 4 alternativas diferentes. Em cada questão, escreva a pergunta, uma alternativa por linha, sem letras, a resposta certa e uma dica: uma pergunta curta que ajude o aluno a começar, sem mostrar a conta nem a resposta. Varie a posição da resposta certa."
+      },
+      {
+       "esperar": 0.8
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"[Geografia]\")",
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"Varie a posição\")"
+   ],
+   "falas": [
+    {
+     "texto": "Isso serve para qualquer matéria de múltipla escolha, não só para a Matemática."
+    },
+    {
+     "texto": "Veja este modelo, em Geografia: troque só os colchetes e confira cada resposta.",
+     "destaque": {
+      "palavra": "modelo",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"Sou professor\");if(i>=0){const j=n.data.indexOf(\"diferentes.\",i)+11,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "dica",
+      "nome": "Modelo da prova",
+      "funcao": "troque só os colchetes"
+     }
+    },
+    {
+     "texto": "Seu desafio: monte um teste de cinco questões e responda como aluno, errando uma de propósito.",
+     "conferido": "desafio"
+    },
+    {
+     "texto": "Marque no relógio o tempo de montar, e compare com o de corrigir a pilha."
+    }
+   ]
+  },
+  {
+   "bloco": 9,
+   "papel": "despedida",
+   "falas": [
+    {
+     "texto": "Na próxima aula, a planilha que calcula média e recuperação. Até lá!"
+    },
+    {
+     "texto": "Pode avisar a caneta vermelha: as férias foram aprovadas.",
+     "leve": true
+    }
+   ]
+  }
+ ]
+}
