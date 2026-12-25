@@ -1,0 +1,195 @@
+{
+ "agente": "tutor-de-tela",
+ "versao": "1.0.0",
+ "aula": "A apostila vira áudio, resumo e mapa mental",
+ "video": "Aula_Gemini_Notebook_apostila_vira_audio_v2.mp4",
+ "sha256": "b5e7452f964bafd7575ef0fa3dd60cce55bf767306d48633c7f62a7c83f7a275",
+ "duracao_s": 259.5,
+ "data": "2026-12-25T03:08:56",
+ "tecnico": "APROVADO",
+ "criterios": [
+  {
+   "codigo": "A1",
+   "criterio": "1920x1080, 30 fps, H.264, com áudio",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "A2",
+   "criterio": "imagem e voz com a mesma duração",
+   "ok": true,
+   "medida": "0.00s",
+   "falhas": []
+  },
+  {
+   "codigo": "A3",
+   "criterio": "sem tela preta",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "A4",
+   "criterio": "volume padrão (−16 ±1 LUFS, pico até −1 dB)",
+   "ok": true,
+   "medida": "-16.0 LUFS, pico -1.4 dB",
+   "falhas": []
+  },
+  {
+   "codigo": "A5",
+   "criterio": "nenhum silêncio acima de 3s",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "V1",
+   "criterio": "voz e velocidade do padrão",
+   "ok": true,
+   "medida": "pt-BR-ThalitaMultilingualNeural -16%",
+   "falhas": []
+  },
+  {
+   "codigo": "V2",
+   "criterio": "ritmo calmo (palavras por minuto)",
+   "ok": true,
+   "medida": "129",
+   "falhas": []
+  },
+  {
+   "codigo": "V3",
+   "criterio": "frases de até 22 palavras",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "D1",
+   "criterio": "contorno e tarja visíveis no vídeo",
+   "ok": true,
+   "medida": "15 destaques, contorno mínimo 100%",
+   "falhas": []
+  },
+  {
+   "codigo": "D2",
+   "criterio": "destaque entra na hora da palavra",
+   "ok": true,
+   "medida": "atraso máximo +0.08s",
+   "falhas": []
+  },
+  {
+   "codigo": "D3",
+   "criterio": "tarja curta, legível, sem cobrir o alvo",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "D4",
+   "criterio": "tudo que é citado recebe tarja",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "D5",
+   "criterio": "mínimo de 6 destaques",
+   "ok": true,
+   "medida": "15",
+   "falhas": []
+  },
+  {
+   "codigo": "C1",
+   "criterio": "todo número falado foi conferido",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "C2",
+   "criterio": "gancho no início, desafio e despedida no fim",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "C3",
+   "criterio": "pelo menos 3 blocos",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "C4",
+   "criterio": "o que foi digitado deu o resultado prometido (prova lida na página)",
+   "ok": true,
+   "medida": "14 provas",
+   "falhas": []
+  },
+  {
+   "codigo": "T1",
+   "criterio": "humor bem distribuído, sem tomar o lugar do conteúdo",
+   "ok": true,
+   "medida": "24% das falas",
+   "falhas": []
+  },
+  {
+   "codigo": "T2",
+   "criterio": "nenhuma piada que diminua alguém",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "P1",
+   "criterio": "nenhum dado pessoal visível na página gravada",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "S1",
+   "criterio": "legenda .srt com todas as falas",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "V4",
+   "criterio": "fala compreensível (transcrição independente)",
+   "ok": true,
+   "medida": "97.3%",
+   "falhas": [],
+   "diferencas": [
+    "a => ",
+    "apostila => a postila",
+    "gemini => xemini",
+    "um => o",
+    "apostila => a postila",
+    "quilowatt => que loote",
+    "quilowatt hora => que loote ora",
+    "ia => ir",
+    "o => ",
+    "ai => inteligencia artificial",
+    "ai => inteligencia artificial",
+    " => r",
+    "reais e => ",
+    "centavos => "
+   ]
+  },
+  {
+   "codigo": "D6",
+   "criterio": "tarja sincronizada com a voz ouvida",
+   "ok": true,
+   "medida": "15/15 conferidas pelo áudio",
+   "falhas": []
+  }
+ ],
+ "revisao_visual": {
+  "data": "2026-12-25",
+  "nota": "Folhas de quadros do vídeo inteiro vistas na v1; corrigidos a moldura do ramo do mapa e o áudio que aparecia antes de ser criado (cena 4 usa quadro parado da mesma tela). Trechos corrigidos conferidos na v2. Provas das cenas 3 e 9 lidas do texto gravado, depois da gravação."
+ },
+ "aval_humano": null,
+ "situacao": "aguardando aval do Jair"
+}

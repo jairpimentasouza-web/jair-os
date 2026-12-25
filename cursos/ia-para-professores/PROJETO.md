@@ -47,7 +47,7 @@ Preço no site pode diferir do preço na loja de aplicativos. A App Store lista 
 | 8 | Acompanhar aluno: quem precisa de ajuda, usando códigos (gravada e certificada em 24/12/2026) | Planilhas Google e Gemini | Google AI Plus dobra o limite do Gemini no site; dentro do Planilhas, só no AI Pro | montar relatório |
 | 9 | Recado para a família e devolutiva em 1 minuto (gravada e certificada em 24/12/2026) | Gemini | Google AI Plus | escrever mensagens |
 | **Módulo 3** | **Aulas prontas** | | | |
-| 10 | A apostila vira áudio, resumo e mapa mental (roteiro pronto em 24/12/2026, aguardando gravação) | Gemini Notebook | Google AI Plus | preparar revisão |
+| 10 | A apostila vira áudio, resumo e mapa mental (gravada em 24/12/2026, aguardando aval) | Gemini Notebook | Google AI Plus | preparar revisão |
 | 11 | Slides bonitos em poucos minutos | Canva para Educação | Canva Pro | fazer slides |
 | **Módulo 4** | **Tempo de volta** | | | |
 | 12 | A semana no automático: uma hora marcada, tudo pronto | todas | uma assinatura só | planejar a semana |

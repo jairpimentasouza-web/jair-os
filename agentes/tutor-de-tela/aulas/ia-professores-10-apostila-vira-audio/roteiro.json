@@ -150,6 +150,9 @@
     {
      "texto": "Antes de confiar, faça um teste. Pergunte algo que não está na apostila, como o gasto da geladeira."
     }
+   ],
+   "verificar": [
+    "(document.querySelectorAll(\"textarea[aria-label=\\\"Caixa de consulta\\\"]\")[document.querySelectorAll(\"textarea[aria-label=\\\"Caixa de consulta\\\"]\").length-1]||{value:''}).value.includes(\"gasta uma geladeira\")"
    ]
   },
   {
@@ -432,7 +435,10 @@
    ],
    "falas": [
     {
-     "texto": "Agora, o mapa mental. Ele separa a apostila em ramos, um para cada assunto.",
+     "texto": "Agora, o mapa mental. Eu digo o tema e os assuntos, e mando gerar."
+    },
+    {
+     "texto": "Ele separa a apostila em ramos, um para cada assunto.",
      "destaque": {
       "palavra": "ramos",
       "alvo": "iframe[src*=\".scf.\"] >> internal:control=enter-frame >> svg g >> nth=0",
@@ -441,6 +447,9 @@
       "funcao": "um para cada assunto"
      }
     }
+   ],
+   "verificar": [
+    "/Mapa mental [^\n]*está pronto/.test(document.body.innerText)"
    ]
   },
   {
@@ -526,7 +535,8 @@
       "simbolo": "clicar",
       "nome": "Crie do zero",
       "funcao": "você escreve o pedido"
-     }
+     },
+     "conferido": "nome do cartão na tela, sem quantidade"
     }
    ]
   },
