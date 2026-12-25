@@ -779,12 +779,15 @@
    ],
    "falas": [
     {
-     "texto": "Agora, desligue as três chaves: perguntas erradas, respostas corretas e valores.",
+     "texto": "Falta só mexer no que aparece depois que o aluno envia."
+    },
+    {
+     "texto": "Desligue as três chaves: perguntas erradas, respostas corretas e valores.",
      "conferido": "três chaves desligadas na tela",
      "destaque": {
       "palavra": "valores",
       "alvo": {
-       "js": "(()=>{const a=document.querySelector('[role=checkbox][aria-label^=\"Perguntas erradas.\"]').getBoundingClientRect(),b=document.querySelector('[role=checkbox][aria-label^=\"Valores.\"]').getBoundingClientRect();return [462,a.y-18,a.right-452,b.bottom-a.y+36]})()"
+       "js": "(()=>{const a=document.querySelector('[role=checkbox][aria-label^=\"Perguntas erradas.\"]').getBoundingClientRect(),b=document.querySelector('[role=checkbox][aria-label^=\"Valores.\"]').getBoundingClientRect();return [a.x-17,a.y-16,a.width+35,b.bottom-a.y+32]})()"
       },
       "simbolo": "privado",
       "nome": "Três chaves",
@@ -818,7 +821,7 @@
    ],
    "falas": [
     {
-     "texto": "Clique em Publicar e copie o link do aluno.",
+     "texto": "Agora parece tudo fechado, e é aí que eu desconfio. Clique em Publicar e copie o link do aluno.",
      "destaque": {
       "palavra": "link",
       "alvo": "[aria-label^=\"Copiar link do participante\"] >> visible=true >> nth=0",
@@ -1043,7 +1046,7 @@
    ],
    "falas": [
     {
-     "texto": "Coloquei quatro alunos inventados para você ver. A média saiu na hora: sete.",
+     "texto": "Com a prova enviada, abra Respostas. Coloquei quatro alunos inventados para você ver. A média saiu na hora: sete.",
      "conferido": "(10+8+6+4)/4 = 7; tela: 7 / 10",
      "destaque": {
       "palavra": "média",
