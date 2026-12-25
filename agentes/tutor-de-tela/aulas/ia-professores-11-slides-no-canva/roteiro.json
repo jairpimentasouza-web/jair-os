@@ -606,6 +606,12 @@
     {
      "fora": [
       {
+       "clicar": "button[aria-label=\"Adicionar página\"]"
+      },
+      {
+       "esperar": 1.5
+      },
+      {
        "js": "document.querySelectorAll('[role=button][aria-label^=\"Abrir página\"]')[11].scrollIntoView({block:'center'})"
       },
       {
@@ -615,12 +621,6 @@
        "clicar": {
         "js": "(()=>{const b=document.querySelectorAll('[role=button][aria-label^=\"Abrir página\"]')[11].getBoundingClientRect();return [b.x,b.y,b.width,b.height]})()"
        }
-      },
-      {
-       "esperar": 3
-      },
-      {
-       "clicar": "button:has-text(\"Adicionar como nova página\")"
       },
       {
        "esperar": 3
