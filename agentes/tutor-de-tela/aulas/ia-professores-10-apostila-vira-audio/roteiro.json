@@ -216,7 +216,7 @@
      "esperar": 1
     },
     {
-     "clicar": ".cdk-overlay-container text=/^Uma breve visão geral/"
+     "clicar": ".cdk-overlay-container >> text=/^Uma breve visão geral/"
     }
    ],
    "verificar": [
@@ -411,7 +411,7 @@
      "texto": "Agora, o mapa mental. Ele separa a apostila em ramos, um para cada assunto.",
      "destaque": {
       "palavra": "ramos",
-      "alvo": "MAPA",
+      "alvo": "iframe[src*=\".scf.\"] >> internal:control=enter-frame >> svg g >> nth=0",
       "simbolo": "menu",
       "nome": "Ramos do mapa",
       "funcao": "um para cada assunto"
@@ -423,7 +423,7 @@
    "bloco": 6,
    "acoes": [
     {
-     "clicar": "iframe >> internal:control=enter-frame >> g.node >> nth=2 >> circle"
+     "clicar": "iframe[src*=\".scf.\"] >> internal:control=enter-frame >> g.node >> nth=2 >> circle"
     },
     {
      "esperar": 1
@@ -434,7 +434,7 @@
      "texto": "Abra um ramo de cada vez. Primeiro a turma tenta lembrar, depois você clica.",
      "destaque": {
       "palavra": "tenta",
-      "alvo": "RAMO",
+      "alvo": "iframe[src*=\".scf.\"] >> internal:control=enter-frame >> g.node >> nth=2 >> rect",
       "simbolo": "dica",
       "nome": "Abrir um ramo",
       "funcao": "lembrar primeiro, clicar depois"
@@ -448,7 +448,7 @@
      "texto": "E este botão baixa a imagem, pronta para imprimir ou mandar para a turma.",
      "destaque": {
       "palavra": "botão",
-      "alvo": "iframe >> internal:control=enter-frame >> button[aria-label=\"Download mindmap as image\"]",
+      "alvo": "iframe[src*=\".scf.\"] >> internal:control=enter-frame >> button[aria-label=\"Download mindmap as image\"]",
       "simbolo": "baixar",
       "nome": "Baixar imagem",
       "funcao": "imprima ou mande à turma"
@@ -482,7 +482,7 @@
      "esperar": 1
     },
     {
-     "clicar": ".cdk-overlay-container text=/^Um documento estruturado/"
+     "clicar": ".cdk-overlay-container >> text=/^Um documento estruturado/"
     },
     {
      "esperar": 0.8
@@ -580,7 +580,7 @@
        "esperar": 4
       },
       {
-       "js": "(()=>{const w=document.createTreeWalker(document.body,4);let a;for(let n;n=w.nextNode();)if(/15 min|Exerc/.test(n.data)&&n.parentElement.offsetParent&&n.parentElement.getBoundingClientRect().x>900)a=n.parentElement;a.scrollIntoView({block:'end'})})()"
+       "js": "(()=>{const w=document.createTreeWalker(document.body,4);let a;for(let n;n=w.nextNode();)if(/minuto|min\\/dia/.test(n.data)&&n.parentElement.offsetParent&&n.parentElement.getBoundingClientRect().x>900)a=n.parentElement;a.scrollIntoView({block:'end'})})()"
       },
       {
        "esperar": 1.5
@@ -596,7 +596,9 @@
      "texto": "Agora, sim: três exercícios que a turma consegue fazer. Resolva os três antes de imprimir.",
      "destaque": {
       "palavra": "exercícios",
-      "alvo": "EXER",
+      "alvo": {
+       "js": "(()=>{const L=[];const w=document.createTreeWalker(document.body,4);for(let n;n=w.nextNode();)if(/minuto|min\\/dia|min por dia/.test(n.data)&&n.parentElement.offsetParent){const b=n.parentElement.getBoundingClientRect();if(b.x>900&&b.top>205&&b.bottom<530)L.push(b)}const u=L.slice(-3);if(u.length<2)throw new Error('exercicios '+L.length);const x=Math.min(...u.map(b=>b.x)),y=Math.min(...u.map(b=>b.y));return [x-8,y-6,Math.max(...u.map(b=>b.right))-x+16,Math.max(...u.map(b=>b.bottom))-y+12]})()"
+      },
       "simbolo": "resultado",
       "nome": "Exercícios no ponto",
       "funcao": "só mudam os minutos"
@@ -679,7 +681,7 @@
        "esperar": 1
       },
       {
-       "clicar": ".cdk-overlay-container text=/^Um documento estruturado/"
+       "clicar": ".cdk-overlay-container >> text=/^Um documento estruturado/"
       },
       {
        "esperar": 0.8
