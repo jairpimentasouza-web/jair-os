@@ -1,6 +1,6 @@
 # Aula 10: A apostila vira áudio, resumo e mapa mental
 
-**Situação:** gravada em 24/12/2026, aguardando aval. Gemini Notebook, no iMac, com conta logada (AI Plus). Duração: 4min20s.
+**Situação:** gravada em 24/12/2026 e CERTIFICADA com aval do Jair. Gemini Notebook, no iMac, com conta logada (AI Plus). Duração: 4min20s.
 
 **Ao final, o professor consegue:** transformar uma apostila sua em áudio curto, mapa mental e resumo com exercícios, e conferir cada um antes de enviar à turma.
 

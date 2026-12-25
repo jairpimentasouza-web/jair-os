@@ -128,6 +128,28 @@ Sou professor de [matéria] do [série]. Escreva devolutivas para [3] trabalhos 
 
 **Confira:** o próximo passo combina com o que o seu trabalho pedia?
 
+## Aula 10: áudio, mapa mental e resumo da apostila
+
+Tudo no Gemini Notebook, com a sua apostila como fonte.
+
+**Teste antes:** pergunte algo que não está na apostila. Ele deve avisar que não encontrou.
+
+**Pedido 1, o áudio** (Resumo em Áudio, formato Resumo):
+
+Público: alunos do [9º ano]. Explique com calma [a ideia mais difícil] e [o exemplo principal]. Diga sempre a unidade completa: [unidade]. Use só a apostila.
+
+**Confira:** ouça inteiro, com a apostila do lado.
+
+**Pedido 2, o mapa mental:**
+
+Mapa para revisão do [9º ano]: [assunto 1], [assunto 2], [assunto 3]. Use só a apostila.
+
+**Pedido 3, o resumo** (Relatórios, Documento, Crie do zero):
+
+Resumo de revisão para o [9º ano], com até [200] palavras. Use só o que está na apostila, sem dicas extras. Traga [4] ideias em frases curtas, [a fórmula], [o exemplo principal] passo a passo e o erro mais comum. No fim, crie [3] exercícios iguais ao exemplo, mudando só [os minutos por dia]. Não dê as respostas.
+
+**Confira:** resolva os exercícios antes de imprimir. Algum foge da apostila?
+
 ## Quando achar um erro
 
 Na questão [número], [o que está errado]. Corrija a questão e o gabarito.

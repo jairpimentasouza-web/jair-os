@@ -190,6 +190,9 @@
   "data": "2026-12-25",
   "nota": "Folhas de quadros do vídeo inteiro vistas na v1; corrigidos a moldura do ramo do mapa e o áudio que aparecia antes de ser criado (cena 4 usa quadro parado da mesma tela). Trechos corrigidos conferidos na v2. Provas das cenas 3 e 9 lidas do texto gravado, depois da gravação."
  },
- "aval_humano": null,
- "situacao": "aguardando aval do Jair"
+ "aval_humano": {
+  "data": "2026-12-25",
+  "por": "Jair"
+ },
+ "situacao": "CERTIFICADO"
 }
