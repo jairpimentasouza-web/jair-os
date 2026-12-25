@@ -179,7 +179,7 @@ def main(arq, pasta):
             q = os.path.join(W, f'parado{i:02d}.png'); ff('-ss', f"{max(0, g['fim'] - 0.05):.3f}", '-i', sessao, '-frames:v', 1, '-vf', f"scale={VD['largura']}:{SH}:flags=lanczos", q)
             tela = Image.open(q).convert('L')
             def bordas(cam):
-                z, a, b = cam; hx, hy = VD['largura'] / 2 / z, SH / 2 / z; cz = np.asarray(tela if z == 1 else tela.resize(tela.size, Image.BILINEAR, (a - hx, b - hy, a + hx, b + hy)), np.float32)
+                z, a, b = cam; hx, hy = VD['largura'] / 2 / z, SH / 2 / z; cz = np.asarray(tela if z == 1 else tela.resize(tela.size, Image.BILINEAR, (max(0, a - hx), max(0, b - hy), min(tela.width, a + hx), min(tela.height, b + hy))), np.float32)
                 return np.abs(np.diff(cz, axis=0, prepend=cz[:1])) + np.abs(np.diff(cz, axis=1, prepend=cz[:, :1]))
             caixas = []
             for d, b in zip(meus, g['destaques']):
