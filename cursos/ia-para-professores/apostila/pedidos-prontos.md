@@ -150,6 +150,20 @@ Resumo de revisão para o [9º ano], com até [200] palavras. Use só o que est�
 
 **Confira:** resolva os exercícios antes de imprimir. Algum foge da apostila?
 
+## Aula 11: slides e cartaz
+
+**Pedido 1, o texto dos slides:**
+
+Sou professor de [matéria] do [série]. Escreva o texto de [6] slides para uma aula de [50 minutos] sobre [assunto]. Em cada slide: título com até 3 palavras, no máximo 3 frases curtas com até 10 palavras cada, uma sugestão de imagem simples e, separado, o que eu devo falar. Slide 1: uma pergunta que desperte curiosidade. Slide [5]: um exemplo resolvido de [exemplo]. Slide [6]: uma pergunta para a turma responder no caderno. Cada frase precisa fazer sentido sozinha. Não invente dados.
+
+**Confira:** a conta está certa? Cada frase faz sentido sozinha?
+
+**Pedido 2, o texto do cartaz** (na mesma conversa):
+
+Agora escreva o texto de um cartaz para a parede da sala, com o mesmo assunto: um título com até 4 palavras e 4 quadrinhos com até 10 palavras cada um: [fórmula], [exemplo], [cuidado] e desafio. Não use informação que não está nos slides.
+
+**Confira:** o texto do Canva está igual ao que você conferiu? Algum item tem coroa?
+
 ## Quando achar um erro
 
 Na questão [número], [o que está errado]. Corrija a questão e o gabarito.

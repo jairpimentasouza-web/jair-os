@@ -1,6 +1,6 @@
 # Aula 11: Slides e cartaz bonitos em poucos minutos
 
-**Situação:** gravada em 25/12/2026, com prova técnica aprovada (23 de 23 critérios); falta o aval do Jair. Gemini gratuito e Canva, os dois sem login. Duração: 4min49.
+**Situação:** gravada em 25/12/2026 e CERTIFICADA com aval do Jair. Gemini gratuito e Canva, os dois sem login. Duração: 4min49s.
 
 **Ao final, o professor consegue:** sair de um tema e chegar a seis slides e um cartaz, com texto conferido, sem pagar.
 
