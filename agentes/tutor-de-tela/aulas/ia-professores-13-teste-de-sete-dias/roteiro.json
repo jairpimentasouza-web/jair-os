@@ -388,18 +388,25 @@
        "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
       },
       {
+       "esperar": 0.5
+      },
+      {
+       "js": "(()=>{const a=[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop();let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-130})()"
+      },
+      {
        "esperar": 1
       }
      ]
     }
    ],
    "verificar": [
+    "(()=>{const b=[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().getBoundingClientRect();return b.top>50&&b.top+100<400})()",
     "/coluna|fórmula|exemplo/i.test([...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().innerText)",
     "/desist/i.test([...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().innerText)"
    ],
    "falas": [
     {
-     "texto": "Ele sugere um pedido mais exato: dizer as colunas e pedir o exemplo de um aluno só, para validar.",
+     "texto": "Ele sugere um pedido mais exato, com tudo definido antes, para sobrar menos coisa para conferir.",
      "conferido": "texto da resposta",
      "destaque": {
       "palavra": "exato",
@@ -412,7 +419,7 @@
      }
     },
     {
-     "texto": "E diz também quando desistir: se a planilha já existe pronta, por exemplo.",
+     "texto": "E diz também quando desistir dessa tarefa. Leia e decida: nem sempre vale insistir.",
      "destaque": {
       "palavra": "desistir",
       "alvo": {
@@ -468,7 +475,7 @@
        "tecla": "ControlOrMeta+a"
       },
       {
-       "digitar": "'Vale pagar'!C16"
+       "digitar": "'Vale pagar'!C9"
       },
       {
        "tecla": "Enter"
