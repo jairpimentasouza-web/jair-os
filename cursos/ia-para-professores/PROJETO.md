@@ -28,7 +28,7 @@ Roteiro: `agentes/tutor-de-tela/aulas/ia-professores-01-gratis-e-pagas/roteiro.j
 | Gemini | sim | AI Plus R$ 24,99/mês (2x o uso); Pro R$ 96,99 | [página oficial](https://gemini.google/br/subscriptions/?hl=pt-BR) |
 | Gemini Notebook (ex-NotebookLM) | sim | incluído nos planos acima | mesma página |
 | ChatGPT | sim | Go R$ 39,90; Plus R$ 99,90 | [App Store Brasil](https://apps.apple.com/br/app/chatgpt/id6448311069) |
-| Canva | sim; Educação gratuito para professor elegível | Pro R$ 34,90/mês ou R$ 289,90/ano | [App Store Brasil](https://apps.apple.com/br/app/canva/id897446215), [elegibilidade](https://www.canva.com/pt_br/educacao/elegibilidade/) |
+| Canva | sim; Educação gratuito para professor elegível | Pro R$ 34,90/mês ou R$ 289,90/ano na App Store; [no site](https://www.canva.com/pt_br/precos/), R$ 35/mês (visto em 25/12/2026) | [App Store Brasil](https://apps.apple.com/br/app/canva/id897446215), [elegibilidade](https://www.canva.com/pt_br/educacao/elegibilidade/) |
 | Claude | sim, com limite | Pro US$ 20/mês (US$ 17 no anual), sem impostos | [página oficial](https://claude.com/pricing) |
 
 Preço no site pode diferir do preço na loja de aplicativos. A App Store lista os valores sem dizer o período; "por mês" no ChatGPT vem de guias de terceiros. O ChatGPT gratuito para professores vale só nos EUA, segundo as notícias encontradas. **Reconferir na semana da publicação.**
@@ -48,7 +48,7 @@ Preço no site pode diferir do preço na loja de aplicativos. A App Store lista 
 | 9 | Recado para a família e devolutiva em 1 minuto (gravada e certificada em 24/12/2026) | Gemini | Google AI Plus | escrever mensagens |
 | **Módulo 3** | **Aulas prontas** | | | |
 | 10 | A apostila vira áudio, resumo e mapa mental (gravada e certificada em 24/12/2026) | Gemini Notebook | Google AI Plus | preparar revisão |
-| 11 | Slides bonitos em poucos minutos | Canva para Educação | Canva Pro | fazer slides |
+| 11 | Slides e cartaz bonitos em poucos minutos (roteiro pronto em 25/12/2026, aguardando gravação) | Gemini escreve e Canva Grátis monta; Canva Educação para quem é aceito | Canva Pro | fazer slides |
 | **Módulo 4** | **Tempo de volta** | | | |
 | 12 | A semana no automático: uma hora marcada, tudo pronto | todas | uma assinatura só | planejar a semana |
 | 13 | Vale a pena pagar? Teste de 7 dias com o seu relógio | todas | a que ganhou o teste | decidir sem gastar à toa |
