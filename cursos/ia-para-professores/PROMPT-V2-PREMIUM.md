@@ -13,7 +13,7 @@
 
 | Lote | Situação |
 |---|---|
-| 1. Auditoria e correção das aulas 1 a 10 | auditoria concluída; zoom, planilha nova e aulas 1 a 9 V2 certificadas com aval; falta a aula 10, em conta Google gratuita |
+| 1. Auditoria e correção das aulas 1 a 10 | auditoria concluída; zoom, planilha nova e aulas 1 a 9 V2 certificadas com aval; aula 10 em espera (login em conta Google gratuita); roteiro da aula 12 proposto |
 | 2. Aulas 11, 12 e 13 | aula 11 certificada com aval; 12 e 13 não iniciadas |
 | 3. Aulas bônus 14 a 20 | não iniciado |
 | 4. Kit Professor Inteligente | não iniciado |
