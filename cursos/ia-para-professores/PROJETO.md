@@ -1,5 +1,8 @@
 # IA para Professores — projeto do curso
 
+> **Prompt oficial do curso:** [V2.0 Premium](PROMPT-V2-PREMIUM.md), de 25/12/2026. Onde houver diferença em relação a este documento, vale o prompt oficial.
+
+**Lema:** Menos trabalho. Mais vida.
 **Promessa:** o professor automatiza a rotina (provas, trabalhos, notas, acompanhamento de alunos) e ganha tempo de vida: família, descanso, lazer. Gastando zero ou o mínimo possível.
 **Público:** professores da educação básica, iniciantes em IA. **Autor:** Prof. Jair Pimenta.
 **Formato:** vídeos de 4 a 6 min em tela real, no padrão [Tutor de Tela](../../agentes/tutor-de-tela/PADRAO.md): humor, leveza e um desafio por aula.
@@ -33,7 +36,7 @@ Roteiro: `agentes/tutor-de-tela/aulas/ia-professores-01-gratis-e-pagas/roteiro.j
 
 Preço no site pode diferir do preço na loja de aplicativos. A App Store lista os valores sem dizer o período; "por mês" no ChatGPT vem de guias de terceiros. O ChatGPT gratuito para professores vale só nos EUA, segundo as notícias encontradas. **Reconferir na semana da publicação.**
 
-## Trilha (proposta)
+## Trilha (20 aulas)
 | Nº | Aula | Modo grátis | Modo pago econômico | Tempo que devolve |
 |---|---|---|---|---|
 | **Módulo 1** | **Provas e trabalhos** | | | |
@@ -52,10 +55,18 @@ Preço no site pode diferir do preço na loja de aplicativos. A App Store lista 
 | **Módulo 4** | **Tempo de volta** | | | |
 | 12 | A semana no automático: uma hora marcada, tudo pronto | todas | uma assinatura só | planejar a semana |
 | 13 | Vale a pena pagar? Teste de 7 dias com o seu relógio | todas | a que ganhou o teste | decidir sem gastar à toa |
+| **Módulo bônus** | **Professor Inteligente** (ferramentas a definir no roteiro de cada aula) | | | |
+| 14 | Planejamento anual e bimestral com IA e BNCC | a definir | a definir | planejar o ano |
+| 15 | Correção assistida de discursivas e redações, com critérios e revisão humana | a definir | a definir | corrigir textos |
+| 16 | Atividades inclusivas e acessíveis | a definir | a definir | adaptar atividade |
+| 17 | Relatórios pedagógicos, recuperação e conselho de classe | a definir | a definir | escrever relatórios |
+| 18 | Jogos, quizzes e atividades interativas | a definir | a definir | criar atividade |
+| 19 | Assistente pedagógico personalizado, com alternativa gratuita | a definir | a definir | repetir instruções |
+| 20 | Projeto final: uma semana completa de trabalho com IA | a definir | a definir | organizar a semana |
 
 Conferido em 24/12/2026: em conta pessoal, o Gemini dentro do Formulários é liberado no Google AI Pro e no Ultra, não no AI Plus ([anúncio do Google](https://workspaceupdates.googleblog.com/2026/04/form-creation-with-gemini-and-more-now-available-in-more-languages.html)). O mesmo vale para o Gemini que cria e edita planilhas ([anúncio do Google](https://workspaceupdates.googleblog.com/2026/06/expanded-language-support-for-gemini-in-sheets.html)).
 
 As aulas com conta logada (Formulários e Planilhas Google, Canva, ChatGPT, Gemini Notebook, Claude) precisam ser gravadas em um computador do Jair, com o perfil de gravação. As aulas 6, 7 e 8 foram gravadas no iMac.
 
 ## Decisões do Jair
-Onde publicar e se será gratuito ou vendido; se fica separado da "Formação em IA Aplicada a Negócios"; aprovação da lista de aulas.
+Publicação prevista na Hotmart; o preço (R$ 67 a R$ 197) ainda será validado. Falta decidir se fica separado da "Formação em IA Aplicada a Negócios".
