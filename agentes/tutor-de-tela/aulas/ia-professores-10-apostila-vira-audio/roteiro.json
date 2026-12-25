@@ -386,7 +386,7 @@
        "js": "(()=>{for(const b of document.querySelectorAll('button'))if(b.offsetParent&&(b.getAttribute('aria-label')==='Dismiss banner'||b.innerText.trim()==='Agora não'))b.click()})()"
       },
       {
-       "esperar_por": "artifact-library-item:has-text(\"Mapa\") >> button >> nth=0"
+       "esperar_por": "artifact-library-item:has-text(\"flowchart\") >> button >> nth=0"
       },
       {
        "esperar": 3
