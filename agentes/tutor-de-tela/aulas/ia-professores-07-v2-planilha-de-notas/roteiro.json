@@ -497,7 +497,7 @@
      "destaque": {
       "palavra": "proteção",
       "alvo": {
-       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"Proteção: se B\");if(i>=0){const j=n.data.indexOf(\"em E.\",i)+5,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"C, D ou F tiver\");if(i>=0){const j=n.data.indexOf(\"em E.\",i)+5,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
       },
       "simbolo": "privado",
       "nome": "Proteção",
@@ -1053,6 +1053,54 @@
        "esperar": 6
       },
       {
+       "clicar": "#t-name-box"
+      },
+      {
+       "tecla": "ControlOrMeta+a"
+      },
+      {
+       "digitar": "Regras!D5"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "digitar": "1"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "clicar": "#t-name-box"
+      },
+      {
+       "tecla": "ControlOrMeta+a"
+      },
+      {
+       "digitar": "Regras!D7"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "tecla": "Backspace"
+      },
+      {
+       "esperar": 1
+      },
+      {
+       "clicar": ".docs-sheet-tab:has-text('Notas')"
+      },
+      {
+       "esperar": 1.5
+      },
+      {
        "clicar": [
         1218,
         570,
@@ -1173,10 +1221,10 @@
     },
     {
      "clicar": [
-      728,
-      287,
-      120,
-      18
+      762,
+      254,
+      122,
+      16
      ]
     },
     {
@@ -1209,10 +1257,10 @@
      "destaque": {
       "palavra": "peso",
       "alvo": [
-       452,
-       250,
-       378,
-       57
+       507,
+       232,
+       379,
+       40
       ],
       "simbolo": "configurar",
       "nome": "Peso das notas",
@@ -1226,9 +1274,9 @@
    "acoes": [
     {
      "clicar": [
-      568,
-      428,
-      8,
+      618,
+      395,
+      9,
       14
      ]
     },
@@ -1246,10 +1294,10 @@
      "destaque": {
       "palavra": "recuperação",
       "alvo": [
-       452,
-       426,
-       126,
-       100
+       507,
+       392,
+       127,
+       92
       ],
       "simbolo": "configurar",
       "nome": "Regra da recuperação",
