@@ -251,9 +251,7 @@
     "data": "2026-12-24",
     "arquivo": "Aula_Claude_A19_emails_e_comunicados_v1.mp4"
   },
-  "drive_pendente": [
-    "A18"
-  ],
+  "drive_pendente": [],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
     "A51-A100": "M*dulo 2*",
@@ -518,6 +516,7 @@
     "24/12: A13 entregue (Claude anônimo, blocos 57 e 58). Próxima: A15 (A14 não está na fila de tela). Blocos ainda livres no Claude: 59, 60, 35-39, 26-29, 16-19, 8-10.",
     "24/12: A15 entregue (Claude anônimo, blocos 59 e 60). A14 é só conceito, sem IA na tela. Próxima: A16. Blocos ainda livres no Claude: 35-39, 26-29, 16-19, 8-10.",
     "24/12: A16 entregue (Claude anônimo, blocos 35, 36 e 37). A conta passou de 75% do limite semanal e o Claude mostra um aviso acima da caixa de texto: semSkill() agora esconde esse aviso, mas só a partir da marca inicio. REGRA: nenhum trecho pode começar antes de (\"inicio\",0.4). Conferir com densa.ps1 VIDEO ID (3 quadros por segundo); a folha de 2 em 2 segundos deixou passar. Próxima: A19. Blocos livres no Claude: 38, 39, 26-29, 16-19, 8-10.",
-    "24/12: A19 entregue (Claude anônimo, blocos 38 e 39). No Drive, as aulas 18 a 50 se chamam \"Aula NN - ...\"; entregar.ps1 agora aceita os dois nomes. 75 itens de drive_pendente conferidos no Drive com o tamanho exato e baixados da lista. Próxima: A20. Blocos livres no Claude: 26-29, 16-19, 8-10."
+    "24/12: A19 entregue (Claude anônimo, blocos 38 e 39). No Drive, as aulas 18 a 50 se chamam \"Aula NN - ...\"; entregar.ps1 agora aceita os dois nomes. 75 itens de drive_pendente conferidos no Drive com o tamanho exato e baixados da lista. Próxima: A20. Blocos livres no Claude: 26-29, 16-19, 8-10.",
+    "24/12: A18 conferida no Drive (7395492 bytes); a versão antiga \"Aula 18 - ...\" foi para _versoes_antigas. drive_pendente zerado."
   ]
 }
