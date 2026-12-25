@@ -1,0 +1,739 @@
+{
+ "plataforma": "Gemini Notebook",
+ "tema": "apostila_vira_audio",
+ "titulo": "A apostila vira áudio, resumo e mapa mental",
+ "url": "https://notebooklm.google.com/?hl=pt-BR",
+ "rodape": "IA para Professores · aula 10 · preço visto em 24/12/2026",
+ "preparo": [
+  {
+   "esperar": 6
+  },
+  {
+   "js": "[...document.querySelectorAll('button,[role=button],mat-card')].find(e=>/Novo notebook/.test(e.innerText)).click()"
+  },
+  {
+   "esperar_por": "[role=button][aria-label=\"Resumo em Áudio\"]"
+  },
+  {
+   "esperar": 4
+  },
+  {
+   "js": "(()=>{for(const b of document.querySelectorAll('button'))if(b.offsetParent&&(b.getAttribute('aria-label')==='Dismiss banner'||b.innerText.trim()==='Agora não'))b.click()})()"
+  },
+  {
+   "esperar": 1
+  }
+ ],
+ "blocos": {
+  "1": "1. A apostila que ninguém abre",
+  "2": "2. Uma apostila, um caderno",
+  "3": "3. O teste da geladeira",
+  "4": "4. O áudio para o caminho da escola",
+  "5": "5. Ouça antes de enviar",
+  "6": "6. O mapa, um ramo de cada vez",
+  "7": "7. O resumo que não foge da apostila",
+  "8": "8. Grátis ou pago?",
+  "9": "9. Seu desafio"
+ },
+ "cenas": [
+  {
+   "bloco": 1,
+   "papel": "gancho",
+   "falas": [
+    {
+     "texto": "Você capricha na apostila, manda para a turma, e na véspera da prova alguém pergunta: qual apostila?"
+    },
+    {
+     "texto": "Ela está lá, no grupo, entre um bom dia e uma figurinha de gato.",
+     "leve": true
+    },
+    {
+     "texto": "Hoje ela vira áudio, mapa mental e resumo. Tudo no Gemini Notebook, que tem versão gratuita."
+    }
+   ]
+  },
+  {
+   "bloco": 2,
+   "falas": [
+    {
+     "texto": "Com um notebook novo aberto, clique em adicionar fontes. Dá para colar o texto ou enviar o arquivo.",
+     "destaque": {
+      "palavra": "clique",
+      "alvo": "button[aria-label=\"Adicionar fonte\"]",
+      "simbolo": "clicar",
+      "nome": "Adicionar fontes",
+      "funcao": "a sua apostila entra aqui"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 2,
+   "acoes": [
+    {
+     "clicar": "button[aria-label=\"Adicionar fonte\"]"
+    },
+    {
+     "clicar": ".cdk-overlay-container button:has-text(\"Texto copiado\")"
+    },
+    {
+     "fora": [
+      {
+       "esperar": 1
+      },
+      {
+       "js": "(()=>{const e=[...document.querySelectorAll(\".cdk-overlay-container textarea\")].pop();Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(e,\"Apostila: consumo de energia elétrica em casa\\n\\n1. O que é potência\\nPotência é a rapidez com que um aparelho usa energia. A unidade é o watt (W). Um chuveiro de 5.500 W usa energia muito mais rápido do que uma lâmpada de 10 W.\\n\\n2. O que é consumo\\nConsumo é a energia usada durante um tempo. Na conta de luz, a unidade é o quilowatt-hora (kWh). Atenção: kW mede potência e kWh mede energia. Trocar as duas unidades é o erro mais comum.\\n\\n3. Como calcular\\nConsumo (kWh) = potência (kW) x tempo (h).\\nPara passar de W para kW, divida por 1.000.\\n\\n4. Exemplo resolvido\\nUm chuveiro de 5.500 W fica ligado 30 minutos por dia, durante 30 dias.\\nPotência: 5.500 / 1.000 = 5,5 kW.\\nTempo: 0,5 h x 30 dias = 15 h.\\nConsumo: 5,5 x 15 = 82,5 kWh no mês.\\n\\n5. Quanto custa\\nCusto = consumo x tarifa. Com uma tarifa de exemplo de R$ 0,90 por kWh, o custo é 82,5 x 0,90 = R$ 74,25. A tarifa real está na sua conta de luz.\\n\\n6. Como economizar\\nDiminuir o tempo de uso reduz o consumo na mesma proporção. Com banhos que somam 15 minutos por dia, o chuveiro do exemplo gasta metade: 41,25 kWh no mês.\\n\");e.dispatchEvent(new Event('input',{bubbles:true}));e.scrollTop=0})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    },
+    {
+     "esperar": 0.8
+    },
+    {
+     "clicar": ".cdk-overlay-container button:has-text(\"Inserir\")"
+    },
+    {
+     "fora": [
+      {
+       "esperar_por": "text=1 fonte"
+      },
+      {
+       "esperar": 9
+      },
+      {
+       "js": "(()=>{for(const b of document.querySelectorAll('button'))if(b.offsetParent&&(b.getAttribute('aria-label')==='Dismiss banner'||b.innerText.trim()==='Agora não'))b.click()})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "/1 fonte/.test(document.body.innerText)",
+    "/Apostila: consumo/.test(document.body.innerText)"
+   ],
+   "falas": [
+    {
+     "texto": "A grande diferença é esta: ele trabalha em cima do material que você colocou."
+    },
+    {
+     "texto": "Use só apostila sua, ou que você pode usar. E nada com nome ou nota de aluno.",
+     "destaque": {
+      "palavra": "sua",
+      "alvo": "text=/^Apostila: consumo/ >> nth=0",
+      "simbolo": "privado",
+      "nome": "A sua fonte",
+      "funcao": "sem nome, nota ou laudo"
+     }
+    },
+    {
+     "texto": "Livro inteiro escaneado do colega não vale. Nem se o colega for legal.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 3,
+   "acoes": [
+    {
+     "clicar": "textarea[aria-label=\"Caixa de consulta\"]"
+    },
+    {
+     "digitar": "Segundo a apostila, quantos kWh gasta uma geladeira por mês?"
+    }
+   ],
+   "falas": [
+    {
+     "texto": "Antes de confiar, faça um teste. Pergunte algo que não está na apostila, como o gasto da geladeira."
+    }
+   ]
+  },
+  {
+   "bloco": 3,
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "fora": [
+      {
+       "esperar": 6
+      },
+      {
+       "esperar_parar": 60
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "/apostila[^.]*não|não[^.]*apostila/i.test(document.body.innerText)"
+   ],
+   "falas": [
+    {
+     "texto": "Veja a resposta: a apostila não traz essa informação. Ele avisou, em vez de chutar.",
+     "destaque": {
+      "palavra": "apostila",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.body,4);let ach;for(let n;n=w.nextNode();){const m=n.data.match(/[^.]*\\bnão\\b[^.]*\\./);if(m&&n.parentElement.offsetParent){const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);const b=r.getBoundingClientRect();if(b.width&&b.x>380&&b.x<1150&&b.top>50&&b.bottom<520)ach=[b.x-6,b.y-4,b.width+12,b.height+8]}}if(!ach)throw new Error('trecho');return ach})()"
+      },
+      "simbolo": "resultado",
+      "nome": "Não está na apostila",
+      "funcao": "ele avisou, não inventou"
+     }
+    },
+    {
+     "texto": "E este numerozinho mostra de qual trecho saiu a resposta. Clique nele e confira.",
+     "destaque": {
+      "palavra": "numerozinho",
+      "alvo": {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].filter(e=>e.offsetParent&&/^[1-9]$/.test(e.innerText.trim())).map(e=>e.getBoundingClientRect()).filter(b=>b.top>50&&b.bottom<500)[0];return [b.x-5,b.y-5,b.width+10,b.height+10]})()"
+      },
+      "simbolo": "dica",
+      "nome": "Número da fonte",
+      "funcao": "mostra o trecho usado"
+     }
+    },
+    {
+     "texto": "Dizer não sei já é mais do que muita gente faz em reunião.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "acoes": [
+    {
+     "clicar": "[role=button][aria-label=\"Resumo em Áudio\"]"
+    },
+    {
+     "esperar": 1
+    },
+    {
+     "clicar": ".cdk-overlay-container text=/^Uma breve visão geral/"
+    }
+   ],
+   "verificar": [
+    "/Personalizar o Resumo em Áudio/.test(document.body.innerText)"
+   ],
+   "falas": [
+    {
+     "texto": "No Estúdio, clique em Resumo em Áudio e escolha o formato Resumo, que é mais curto.",
+     "destaque": {
+      "palavra": "formato",
+      "alvo": {
+       "js": "(()=>{const e=[...document.querySelectorAll('.cdk-overlay-container *')].filter(e=>e.children.length==0&&e.textContent.trim()===\"Resumo\").pop();let a=e;while(a.getBoundingClientRect().height<110)a=a.parentElement;const b=a.getBoundingClientRect();return [b.x,b.y,b.width,b.height]})()"
+      },
+      "simbolo": "configurar",
+      "nome": "Formato Resumo",
+      "funcao": "as ideias principais, rapidinho"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "acoes": [
+    {
+     "clicar": ".cdk-overlay-container textarea >> nth=-1"
+    },
+    {
+     "digitar": "Público: alunos do 9º ano. Expliqu"
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const e=[...document.querySelectorAll(\".cdk-overlay-container textarea\")].pop();Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(e,\"Público: alunos do 9º ano. Explique com calma a diferença entre kW e kWh e o exemplo do chuveiro. Diga sempre a unidade completa: quilowatt para potência, quilowatt-hora para consumo. Use só a apostila.\");e.dispatchEvent(new Event('input',{bubbles:true}));e.scrollTop=0})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "(document.querySelectorAll(\".cdk-overlay-container textarea\")[document.querySelectorAll(\".cdk-overlay-container textarea\").length-1]||{value:''}).value.includes(\"Use só a apostila\")"
+   ],
+   "falas": [
+    {
+     "texto": "Aqui eu digo para quem é e em que ele deve focar."
+    },
+    {
+     "texto": "Repare nesta barra: ela mostra quanto do seu limite esse pedido deve gastar.",
+     "destaque": {
+      "palavra": "barra",
+      "alvo": {
+       "js": "(()=>{const e=[...document.querySelectorAll('.cdk-overlay-container *')].filter(e=>e.children.length==0&&e.textContent.trim()==='Uso da IA').pop().getBoundingClientRect(),f=[...document.querySelectorAll('.cdk-overlay-container *')].filter(e=>e.children.length==0&&e.textContent.trim()==='Uso estimado').pop().getBoundingClientRect();return [e.x-8,e.y-20,f.right-e.x+18,46]})()"
+      },
+      "simbolo": "grafico",
+      "nome": "Uso da IA",
+      "funcao": "quanto este pedido vai gastar"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "acoes": [
+    {
+     "clicar": ".cdk-overlay-container button:has-text(\"Gere agora mesmo\")"
+    },
+    {
+     "esperar": 1.5
+    },
+    {
+     "fora": [
+      {
+       "esperar": 2
+      },
+      {
+       "js": "(()=>{for(const b of document.querySelectorAll('button'))if(b.offsetParent&&(b.getAttribute('aria-label')==='Dismiss banner'||b.innerText.trim()==='Agora não'))b.click()})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "/Gerando Resumo em Áudio/.test(document.body.innerText)"
+   ],
+   "falas": [
+    {
+     "texto": "Fica pronto em alguns minutos. É o tempo de um café. Pequeno.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 5,
+   "acoes": [
+    {
+     "js": "[...document.querySelectorAll('artifact-library-item')].find(e=>/· Resumo ·|Resumo ·/.test(e.innerText)).scrollIntoView({block:'center'})"
+    },
+    {
+     "esperar": 0.6
+    }
+   ],
+   "verificar": [
+    "/[01]:\\d\\d\\s*·\\s*Resumo/.test(document.body.innerText)"
+   ],
+   "falas": [
+    {
+     "texto": "Saiu um áudio de menos de dois minutos, com voz natural e comparações boas.",
+     "conferido": "duração na tela",
+     "destaque": {
+      "palavra": "minutos",
+      "alvo": "artifact-library-item:has-text(\"· Resumo ·\")",
+      "simbolo": "microfone",
+      "nome": "Áudio pronto",
+      "funcao": "ouça inteiro antes de enviar"
+     }
+    },
+    {
+     "texto": "Só que, no meu teste, ele escorregou na unidade. Falou quilowatt onde era quilowatt-hora.",
+     "conferido": "transcrição do áudio de teste"
+    },
+    {
+     "texto": "É justamente o erro que a apostila manda evitar. A aluna mais atenta vai perceber.",
+     "leve": true
+    },
+    {
+     "texto": "Então ouça tudo, com a apostila do lado. Achou um erro? Gere de novo ou não envie."
+    }
+   ]
+  },
+  {
+   "bloco": 6,
+   "acoes": [
+    {
+     "clicar": "[role=button][aria-label=\"Mapa mental\"]"
+    },
+    {
+     "esperar": 0.8
+    },
+    {
+     "clicar": ".cdk-overlay-container textarea >> nth=-1"
+    },
+    {
+     "digitar": "Mapa para revisão do 9º ano: p"
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const e=[...document.querySelectorAll(\".cdk-overlay-container textarea\")].pop();Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(e,\"Mapa para revisão do 9º ano: potência, consumo, cálculo, custo e economia. Use só a apostila.\");e.dispatchEvent(new Event('input',{bubbles:true}));e.scrollTop=0})()"
+      },
+      {
+       "esperar": 0.8
+      }
+     ]
+    },
+    {
+     "clicar": ".cdk-overlay-container button:has-text(\"Gere agora mesmo\")"
+    },
+    {
+     "fora": [
+      {
+       "esperar": 3
+      },
+      {
+       "js": "(()=>{for(const b of document.querySelectorAll('button'))if(b.offsetParent&&(b.getAttribute('aria-label')==='Dismiss banner'||b.innerText.trim()==='Agora não'))b.click()})()"
+      },
+      {
+       "esperar_por": "artifact-library-item:has-text(\"Mapa\") >> button >> nth=0"
+      },
+      {
+       "esperar": 3
+      },
+      {
+       "js": "[...document.querySelectorAll('artifact-library-item')].find(e=>/flowchart/.test(e.innerText)).querySelector('button').click()"
+      },
+      {
+       "esperar": 4
+      },
+      {
+       "js": "document.querySelector('button[aria-label=\"Abrir\"]').click()"
+      },
+      {
+       "esperar": 4
+      }
+     ]
+    }
+   ],
+   "falas": [
+    {
+     "texto": "Agora, o mapa mental. Ele separa a apostila em ramos, um para cada assunto.",
+     "destaque": {
+      "palavra": "ramos",
+      "alvo": "MAPA",
+      "simbolo": "menu",
+      "nome": "Ramos do mapa",
+      "funcao": "um para cada assunto"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 6,
+   "acoes": [
+    {
+     "clicar": "iframe >> internal:control=enter-frame >> g.node >> nth=2 >> circle"
+    },
+    {
+     "esperar": 1
+    }
+   ],
+   "falas": [
+    {
+     "texto": "Abra um ramo de cada vez. Primeiro a turma tenta lembrar, depois você clica.",
+     "destaque": {
+      "palavra": "tenta",
+      "alvo": "RAMO",
+      "simbolo": "dica",
+      "nome": "Abrir um ramo",
+      "funcao": "lembrar primeiro, clicar depois"
+     }
+    },
+    {
+     "texto": "Abrir tudo junto dá um mapa lindo, que só se lê com lupa.",
+     "leve": true
+    },
+    {
+     "texto": "E este botão baixa a imagem, pronta para imprimir ou mandar para a turma.",
+     "destaque": {
+      "palavra": "botão",
+      "alvo": "iframe >> internal:control=enter-frame >> button[aria-label=\"Download mindmap as image\"]",
+      "simbolo": "baixar",
+      "nome": "Baixar imagem",
+      "funcao": "imprima ou mande à turma"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 7,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "js": "[...document.querySelectorAll('.cdk-overlay-container button')].filter(e=>/^Fechar/.test(e.getAttribute('aria-label')||'')).pop().click()"
+      },
+      {
+       "esperar": 1.5
+      },
+      {
+       "js": "document.querySelector('button[aria-label^=\"Fechar o visualizador\"]')?.click()"
+      },
+      {
+       "esperar": 2
+      }
+     ]
+    },
+    {
+     "clicar": "[role=button][aria-label=\"Relatórios\"]"
+    },
+    {
+     "esperar": 1
+    },
+    {
+     "clicar": ".cdk-overlay-container text=/^Um documento estruturado/"
+    },
+    {
+     "esperar": 0.8
+    }
+   ],
+   "verificar": [
+    "/Crie do zero/.test(document.body.innerText)"
+   ],
+   "falas": [
+    {
+     "texto": "Para o resumo, clique em Relatórios, depois em Documento e em Crie do zero.",
+     "destaque": {
+      "palavra": "Documento",
+      "alvo": {
+       "js": "(()=>{const e=[...document.querySelectorAll('.cdk-overlay-container *')].filter(e=>e.children.length==0&&e.textContent.trim()===\"Crie do zero\").pop();let a=e;while(a.getBoundingClientRect().height<110)a=a.parentElement;const b=a.getBoundingClientRect();return [b.x,b.y,b.width,b.height]})()"
+      },
+      "simbolo": "clicar",
+      "nome": "Crie do zero",
+      "funcao": "você escreve o pedido"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 7,
+   "acoes": [
+    {
+     "clicar": ".cdk-overlay-container button[aria-label=\"Crie do zero\"]"
+    },
+    {
+     "esperar": 0.8
+    },
+    {
+     "clicar": ".cdk-overlay-container textarea >> nth=-1"
+    },
+    {
+     "digitar": "Resumo de revisão para o 9º ano, c"
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const e=[...document.querySelectorAll(\".cdk-overlay-container textarea\")].pop();Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(e,\"Resumo de revisão para o 9º ano, com até 200 palavras. Use só o que está na apostila, sem dicas extras. Traga 4 ideias em frases curtas, a fórmula, o exemplo do chuveiro passo a passo e o erro mais comum. No fim, crie 3 exercícios iguais ao exemplo do chuveiro, mudando só os minutos por dia. Não dê as respostas.\");e.dispatchEvent(new Event('input',{bubbles:true}));e.scrollTop=0})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "(document.querySelectorAll(\".cdk-overlay-container textarea\")[document.querySelectorAll(\".cdk-overlay-container textarea\").length-1]||{value:''}).value.includes(\"mudando só os minutos\")"
+   ],
+   "falas": [
+    {
+     "texto": "No teste, eu pedi só três perguntas no fim. Ele perguntou sobre corrente contínua, que nem está na apostila.",
+     "conferido": "teste de 24/12/2026"
+    },
+    {
+     "texto": "Foi além da matéria. Aluno faz isso para mudar de assunto.",
+     "leve": true
+    },
+    {
+     "texto": "A solução foi dizer o tipo: exercícios iguais ao exemplo, mudando só os minutos.",
+     "destaque": {
+      "palavra": "exercícios",
+      "alvo": ".cdk-overlay-container textarea >> nth=-1",
+      "simbolo": "digitar",
+      "nome": "Peça o tipo",
+      "funcao": "iguais ao exemplo da apostila"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 7,
+   "acoes": [
+    {
+     "clicar": ".cdk-overlay-container button:has-text(\"Gerar agora\")"
+    },
+    {
+     "fora": [
+      {
+       "esperar": 3
+      },
+      {
+       "esperar_por": "artifact-library-item:has-text(\"Crie do zero\")"
+      },
+      {
+       "esperar": 3
+      },
+      {
+       "js": "[...document.querySelectorAll('artifact-library-item')].find(e=>/Crie do zero/.test(e.innerText)).querySelector('button').click()"
+      },
+      {
+       "esperar": 4
+      },
+      {
+       "js": "(()=>{const w=document.createTreeWalker(document.body,4);let a;for(let n;n=w.nextNode();)if(/15 min|Exerc/.test(n.data)&&n.parentElement.offsetParent&&n.parentElement.getBoundingClientRect().x>900)a=n.parentElement;a.scrollIntoView({block:'end'})})()"
+      },
+      {
+       "esperar": 1.5
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "/minutos/.test(document.body.innerText)"
+   ],
+   "falas": [
+    {
+     "texto": "Agora, sim: três exercícios que a turma consegue fazer. Resolva os três antes de imprimir.",
+     "destaque": {
+      "palavra": "exercícios",
+      "alvo": "EXER",
+      "simbolo": "resultado",
+      "nome": "Exercícios no ponto",
+      "funcao": "só mudam os minutos"
+     },
+     "conferido": "texto do pedido na tela ou contagem do próprio roteiro"
+    }
+   ]
+  },
+  {
+   "bloco": 8,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://gemini.google/br/subscriptions/?hl=pt-BR"
+      },
+      {
+       "esperar": 5
+      },
+      {
+       "js": "(()=>{const a=[...document.querySelectorAll('*')].filter(e=>!e.children.length&&e.textContent.includes('24,99')&&e.getBoundingClientRect().height)[0];window.scrollBy({top:a.getBoundingClientRect().top-335,behavior:'instant'})})()"
+      },
+      {
+       "esperar": 1.5
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "/24,99/.test(document.body.innerText)"
+   ],
+   "falas": [
+    {
+     "texto": "A minha conta tem o AI Plus. No gratuito, os três materiais também existem, com um limite menor.",
+     "conferido": "ajuda oficial"
+    },
+    {
+     "texto": "O limite volta a cada cinco horas, até um teto por semana. Travou? Escolha Gerar mais tarde.",
+     "conferido": "support.google.com/gemininotebook/answer/17670842"
+    },
+    {
+     "texto": "O AI Plus custa vinte e quatro reais e noventa e nove centavos por mês e dobra o limite.",
+     "conferido": "gemini.google/br/subscriptions, lido na gravação",
+     "destaque": {
+      "palavra": "custa",
+      "alvo": {
+       "js": "(()=>{const r=[...document.querySelectorAll('*')].filter(e=>!e.children.length&&e.textContent.includes('24,99')&&e.getBoundingClientRect().height)[0].getBoundingClientRect();return [r.x-24,r.y-12,r.width+112,r.height+24]})()"
+      },
+      "simbolo": "conta",
+      "nome": "Google AI Plus",
+      "funcao": "R$ 24,99 por mês"
+     }
+    },
+    {
+     "texto": "Para uma apostila por semana, comece no gratuito. O cartão agradece o descanso.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 9,
+   "papel": "desafio",
+   "acoes": [
+    {
+     "fora": [
+      {
+       "js": "document.querySelector('button[aria-label^=\"Fechar o visualizador\"]')?.click()"
+      },
+      {
+       "esperar": 2
+      }
+     ]
+    },
+    {
+     "clicar": "[role=button][aria-label=\"Relatórios\"]"
+    },
+    {
+     "fora": [
+      {
+       "esperar": 1
+      },
+      {
+       "clicar": ".cdk-overlay-container text=/^Um documento estruturado/"
+      },
+      {
+       "esperar": 0.8
+      },
+      {
+       "clicar": ".cdk-overlay-container button[aria-label=\"Crie do zero\"]"
+      },
+      {
+       "esperar": 1
+      },
+      {
+       "js": "(()=>{const e=[...document.querySelectorAll(\".cdk-overlay-container textarea\")].pop();Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(e,\"Resumo de revisão para o [9º ano], com até [200] palavras. Use só o que está na apostila, sem dicas extras. Traga [4] ideias em frases curtas, [a fórmula], [o exemplo principal] passo a passo e o erro mais comum. No fim, crie [3] exercícios iguais ao exemplo, mudando só [os minutos por dia]. Não dê as respostas.\");e.dispatchEvent(new Event('input',{bubbles:true}));e.scrollTop=0})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "(document.querySelectorAll(\".cdk-overlay-container textarea\")[document.querySelectorAll(\".cdk-overlay-container textarea\").length-1]||{value:''}).value.includes(\"[o exemplo principal]\")"
+   ],
+   "falas": [
+    {
+     "texto": "Seu desafio: pegue a apostila da próxima prova e faça só o áudio. Um tema, um áudio."
+    },
+    {
+     "texto": "Ouça inteiro, anote um deslize e envie só a versão que você aprovou."
+    },
+    {
+     "texto": "Para o resumo, use este modelo e troque só o que está nos colchetes.",
+     "destaque": {
+      "palavra": "modelo",
+      "alvo": ".cdk-overlay-container textarea >> nth=-1",
+      "simbolo": "dica",
+      "nome": "Modelo do resumo",
+      "funcao": "troque só os colchetes"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 9,
+   "papel": "despedida",
+   "falas": [
+    {
+     "texto": "Na próxima aula, slides e cartazes bonitos em poucos minutos, com o Canva. Até lá!",
+     "conferido": "tema da aula 11"
+    },
+    {
+     "texto": "E avise a turma: agora a apostila também fala. A desculpa acabou.",
+     "leve": true
+    }
+   ]
+  }
+ ]
+}
