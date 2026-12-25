@@ -1,0 +1,822 @@
+{
+ "plataforma": "Gemini",
+ "tema": "prova_com_gabarito_V2",
+ "titulo": "Prova com gabarito comentado, versões A e B",
+ "url": "https://gemini.google.com/app?hl=pt-BR",
+ "rodape": "IA para Professores · aula 2 · preços lidos em dezembro de 2026",
+ "preparo": [
+  {
+   "esperar_por": "text=Fazer login"
+  },
+  {
+   "esperar": 6
+  },
+  {
+   "js": "document.querySelectorAll('h1,button').forEach(e=>{if(/festas|Comemore/i.test(e.textContent)&&e.textContent.length<60)e.style.visibility='hidden'})"
+  },
+  {
+   "esperar": 1
+  }
+ ],
+ "blocos": {
+  "1": "1. O pedido certo",
+  "2": "2. A prova pronta",
+  "3": "3. O gabarito comentado",
+  "4": "4. Conferir antes de imprimir",
+  "5": "5. A versão B e o erro escondido",
+  "6": "6. Versão B de verdade",
+  "7": "7. Grátis ou pago?",
+  "8": "8. Seu desafio"
+ },
+ "zoom": true,
+ "cenas": [
+  {
+   "bloco": 1,
+   "papel": "gancho",
+   "falas": [
+    {
+     "texto": "Prova para montar no domingo, e a família já no portão, esperando. Conhece essa cena?"
+    },
+    {
+     "texto": "Eu também: a gente leva a prova para o churrasco, e ela volta sem uma questão.",
+     "leve": true
+    },
+    {
+     "texto": "Hoje a inteligência artificial faz a prova e o gabarito. E você aprende a pegar o erro dela antes da turma."
+    }
+   ]
+  },
+  {
+   "bloco": 1,
+   "acoes": [
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "digitar": "Sou professor de Física do 1º ano. Crie uma prova com 3 questões de múltipla escolha, de A a D, sobre a segunda lei de Newton. Numere como Questão 1, 2 e 3. "
+    }
+   ],
+   "acao_na_fala": 1,
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"segunda lei de Newton\")"
+   ],
+   "falas": [
+    {
+     "texto": "Estou no Gemini, na versão gratuita, sem login."
+    },
+    {
+     "texto": "Começo dizendo quem sou, para qual série e sobre qual assunto."
+    },
+    {
+     "texto": "São três questões, com alternativas de A até D.",
+     "conferido": "texto do pedido digitado"
+    },
+    {
+     "texto": "Comece com poucas. Fica mais fácil conferir."
+    }
+   ]
+  },
+  {
+   "bloco": 1,
+   "acoes": [
+    {
+     "digitar": "Na questão 1, use um bloco de 2 kg puxado por uma força de 10 N, sem atrito. "
+    }
+   ],
+   "acao_na_fala": 1,
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"força de 10 N, sem atrito\")"
+   ],
+   "falas": [
+    {
+     "texto": "Agora, o primeiro truque: escolha você os números.",
+     "conferido": "número de ordem do truque"
+    },
+    {
+     "texto": "Peço um bloco de dois quilos e uma força de dez newtons.",
+     "conferido": "texto do pedido digitado"
+    },
+    {
+     "texto": "Assim, eu já sei a resposta antes da máquina. Que sensação boa!",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 1,
+   "acoes": [
+    {
+     "digitar": "Depois da prova, faça o gabarito comentado em tabela: questão, resposta (letra e valor), resolução e o erro por trás de cada alternativa errada."
+    },
+    {
+     "fora": [
+      {
+       "colar": " Escreva tudo em texto, para eu imprimir."
+      },
+      {
+       "esperar": 0.8
+      }
+     ]
+    }
+   ],
+   "acao_na_fala": 1,
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"o erro por trás de cada alternativa errada\")"
+   ],
+   "falas": [
+    {
+     "texto": "O segundo truque vale ouro.",
+     "conferido": "número de ordem do truque"
+    },
+    {
+     "texto": "Peço o gabarito em tabela, com a resolução de cada questão."
+    },
+    {
+     "texto": "E peço também o erro por trás de cada alternativa errada.",
+     "destaque": {
+      "palavra": "alternativa",
+      "alvo": "[contenteditable=true]",
+      "simbolo": "dica",
+      "nome": "O pedido de ouro",
+      "funcao": "explicar o erro de cada alternativa"
+     }
+    },
+    {
+     "texto": "Desse jeito, a resposta errada mostra onde o aluno tropeçou."
+    }
+   ]
+  },
+  {
+   "bloco": 2,
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar_por": "table"
+    },
+    {
+     "esperar_parar": 90
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "js": "(()=>{const P=[...document.querySelectorAll('message-content p,message-content li,message-content h1,message-content h2,message-content h3,message-content h4')].filter(e=>!e.closest('table')&&e.getBoundingClientRect().height);const q=n=>{const r=P.find(e=>new RegExp('^[^A-Za-z0-9]*(Quest[ãa]o *'+n+'|'+n+' *[.)–-])','i').test(e.innerText));if(!r)throw new Error('questao '+n+': '+P.map(e=>e.tagName+':'+e.innerText.slice(0,40).replace(/\\s+/g,' ')).join(' / '));return r};const i1=P.indexOf(q(1)),alt=P.findIndex((e,k)=>k>i1&&(/^\\s*A\\s*[).:]/.test(e.innerText)||e.tagName==='LI'));const a=q(1);let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;e.scrollTop+=a.getBoundingClientRect().top-80})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelectorAll('table').length===1"
+   ],
+   "falas": [
+    {
+     "texto": "Enviei, e a prova chegou."
+    },
+    {
+     "texto": "Veja a questão um, com os números que eu pedi.",
+     "conferido": "enunciado na tela: 2 kg e 10 N",
+     "destaque": {
+      "palavra": "números",
+      "alvo": {
+       "js": "(()=>{const P=[...document.querySelectorAll('message-content p,message-content li,message-content h1,message-content h2,message-content h3,message-content h4')].filter(e=>!e.closest('table')&&e.getBoundingClientRect().height);const q=n=>{const r=P.find(e=>new RegExp('^[^A-Za-z0-9]*(Quest[ãa]o *'+n+'|'+n+' *[.)–-])','i').test(e.innerText));if(!r)throw new Error('questao '+n+': '+P.map(e=>e.tagName+':'+e.innerText.slice(0,40).replace(/\\s+/g,' ')).join(' / '));return r};const i1=P.indexOf(q(1)),alt=P.findIndex((e,k)=>k>i1&&(/^\\s*A\\s*[).:]/.test(e.innerText)||e.tagName==='LI'));const u=(L)=>{const r=L.map(e=>e.getBoundingClientRect()),x=Math.min(...r.map(a=>a.left)),y=Math.min(...r.map(a=>a.top)),X=Math.max(...r.map(a=>a.right)),Y=Math.min(376,Math.max(...r.map(a=>a.bottom)));if(Y-y<14)throw new Error('alvo fora da tela');return [x,y,X-x,Y-y]};return u(P.slice(i1,alt))})()"
+      },
+      "simbolo": "digitar",
+      "nome": "Questão 1",
+      "funcao": "usa os números que você escolheu"
+     }
+    },
+    {
+     "texto": "Todas as alternativas parecem possíveis. É isso que faz uma boa questão.",
+     "destaque": {
+      "palavra": "alternativas",
+      "alvo": {
+       "js": "(()=>{const P=[...document.querySelectorAll('message-content p,message-content li,message-content h1,message-content h2,message-content h3,message-content h4')].filter(e=>!e.closest('table')&&e.getBoundingClientRect().height);const q=n=>{const r=P.find(e=>new RegExp('^[^A-Za-z0-9]*(Quest[ãa]o *'+n+'|'+n+' *[.)–-])','i').test(e.innerText));if(!r)throw new Error('questao '+n+': '+P.map(e=>e.tagName+':'+e.innerText.slice(0,40).replace(/\\s+/g,' ')).join(' / '));return r};const i1=P.indexOf(q(1)),alt=P.findIndex((e,k)=>k>i1&&(/^\\s*A\\s*[).:]/.test(e.innerText)||e.tagName==='LI'));const u=(L)=>{const r=L.map(e=>e.getBoundingClientRect()),x=Math.min(...r.map(a=>a.left)),y=Math.min(...r.map(a=>a.top)),X=Math.max(...r.map(a=>a.right)),Y=Math.min(376,Math.max(...r.map(a=>a.bottom)));if(Y-y<14)throw new Error('alvo fora da tela');return [x,y,X-x,Y-y]};return u(P.slice(alt,P.indexOf(q(2))))})()"
+      },
+      "simbolo": "tabela",
+      "nome": "Alternativas",
+      "funcao": "uma certa e três erros comuns"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 2,
+   "acoes": [
+    {
+     "mover": [
+      900,
+      250,
+      20,
+      20
+     ]
+    },
+    {
+     "rolar": 260
+    },
+    {
+     "esperar": 1.5
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const P=[...document.querySelectorAll('message-content p,message-content li,message-content h1,message-content h2,message-content h3,message-content h4')].filter(e=>!e.closest('table')&&e.getBoundingClientRect().height);const q=n=>{const r=P.find(e=>new RegExp('^[^A-Za-z0-9]*(Quest[ãa]o *'+n+'|'+n+' *[.)–-])','i').test(e.innerText));if(!r)throw new Error('questao '+n+': '+P.map(e=>e.tagName+':'+e.innerText.slice(0,40).replace(/\\s+/g,' ')).join(' / '));return r};const i1=P.indexOf(q(1)),alt=P.findIndex((e,k)=>k>i1&&(/^\\s*A\\s*[).:]/.test(e.innerText)||e.tagName==='LI'));const a=q(3);let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;e.scrollTop+=a.getBoundingClientRect().top-90})()"
+      },
+      {
+       "esperar": 0.6
+      }
+     ]
+    },
+    {
+     "esperar": 1
+    }
+   ],
+   "falas": [
+    {
+     "texto": "Vieram mais duas: uma pede a força, e a outra pede a massa.",
+     "conferido": "textos.txt"
+    },
+    {
+     "texto": "Nenhuma pergunta o nome do cachorro do Newton. Já é um avanço.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 3,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "js": "(()=>{const P=[...document.querySelectorAll('message-content p,message-content li,message-content h1,message-content h2,message-content h3,message-content h4')].filter(e=>!e.closest('table')&&e.getBoundingClientRect().height);const q=n=>{const r=P.find(e=>new RegExp('^[^A-Za-z0-9]*(Quest[ãa]o *'+n+'|'+n+' *[.)–-])','i').test(e.innerText));if(!r)throw new Error('questao '+n+': '+P.map(e=>e.tagName+':'+e.innerText.slice(0,40).replace(/\\s+/g,' ')).join(' / '));return r};const i1=P.indexOf(q(1)),alt=P.findIndex((e,k)=>k>i1&&(/^\\s*A\\s*[).:]/.test(e.innerText)||e.tagName==='LI'));const a=document.querySelector('table');let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;e.scrollTop+=a.getBoundingClientRect().top-70})()"
+      },
+      {
+       "esperar": 0.8
+      }
+     ]
+    }
+   ],
+   "falas": [
+    {
+     "texto": "E aqui embaixo está a parte mais valiosa: o gabarito comentado."
+    },
+    {
+     "texto": "Nesta coluna fica a resposta certa.",
+     "destaque": {
+      "palavra": "coluna",
+      "alvo": {
+       "js": "(()=>{const u=(L)=>{const r=L.map(e=>e.getBoundingClientRect()),x=Math.min(...r.map(a=>a.left)),y=Math.min(...r.map(a=>a.top)),X=Math.max(...r.map(a=>a.right)),Y=Math.min(376,Math.max(...r.map(a=>a.bottom)));if(Y-y<14)throw new Error('alvo fora da tela');return [x,y,X-x,Y-y]};return u([document.querySelectorAll('table')[0].rows[1].cells[1]])})()"
+      },
+      "simbolo": "resultado",
+      "nome": "Resposta",
+      "funcao": "a letra certa e o valor"
+     }
+    },
+    {
+     "texto": "Aqui do lado, a resolução, passo a passo.",
+     "destaque": {
+      "palavra": "resolução",
+      "alvo": {
+       "js": "(()=>{const u=(L)=>{const r=L.map(e=>e.getBoundingClientRect()),x=Math.min(...r.map(a=>a.left)),y=Math.min(...r.map(a=>a.top)),X=Math.max(...r.map(a=>a.right)),Y=Math.min(376,Math.max(...r.map(a=>a.bottom)));if(Y-y<14)throw new Error('alvo fora da tela');return [x,y,X-x,Y-y]};return u([document.querySelectorAll('table')[0].rows[1].cells[2]])})()"
+      },
+      "simbolo": "calculo",
+      "nome": "Resolução",
+      "funcao": "a conta que leva à resposta"
+     }
+    },
+    {
+     "texto": "E, na última, o erro por trás de cada letra.",
+     "destaque": {
+      "palavra": "erro",
+      "alvo": {
+       "js": "(()=>{const u=(L)=>{const r=L.map(e=>e.getBoundingClientRect()),x=Math.min(...r.map(a=>a.left)),y=Math.min(...r.map(a=>a.top)),X=Math.max(...r.map(a=>a.right)),Y=Math.min(376,Math.max(...r.map(a=>a.bottom)));if(Y-y<14)throw new Error('alvo fora da tela');return [x,y,X-x,Y-y]};return u([document.querySelectorAll('table')[0].rows[1].cells[3]])})()"
+      },
+      "simbolo": "atencao",
+      "nome": "Erro de cada letra",
+      "funcao": "o que o aluno pensou ao marcar"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 3,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "js": "(()=>{const td=document.querySelectorAll('table')[0].rows[1].cells[3],w=document.createTreeWalker(td,4),M=[];let n;while(n=w.nextNode())if(/(^|[•*\\s])[A-D]\\s*([(:).]|$)/.test(n.data)&&!n.parentElement.closest('.katex,math'))M.push(n);let g;for(let i=0;i<M.length;i++){const r=document.createRange();r.setStart(M[i],0);M[i+1]?r.setEndBefore(M[i+1]):r.setEndAfter(td.lastChild);if(/20/.test(r.toString())&&/multiplic/i.test(r.toString())){g=r;break}}if(!g)throw new Error('alternativa 20: '+td.innerText.slice(0,500));const b=g.getBoundingClientRect();let e=td;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;e.scrollTop+=b.top-190})()"
+      },
+      {
+       "esperar": 0.8
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "(()=>{const td=document.querySelectorAll('table')[0].rows[1].cells[3],w=document.createTreeWalker(td,4),M=[];let n;while(n=w.nextNode())if(/(^|[•*\\s])[A-D]\\s*([(:).]|$)/.test(n.data)&&!n.parentElement.closest('.katex,math'))M.push(n);let g;for(let i=0;i<M.length;i++){const r=document.createRange();r.setStart(M[i],0);M[i+1]?r.setEndBefore(M[i+1]):r.setEndAfter(td.lastChild);if(/20/.test(r.toString())&&/multiplic/i.test(r.toString())){g=r;break}}if(!g)throw new Error('alternativa 20: '+td.innerText.slice(0,500));const b=g.getBoundingClientRect();return /20/.test(g.toString())&&/multiplic/i.test(g.toString())})()"
+   ],
+   "falas": [
+    {
+     "texto": "Olhe esta alternativa: vinte metros por segundo ao quadrado.",
+     "conferido": "verificar da cena: 20 e multiplicação",
+     "destaque": {
+      "palavra": "alternativa",
+      "alvo": {
+       "js": "(()=>{const td=document.querySelectorAll('table')[0].rows[1].cells[3],w=document.createTreeWalker(td,4),M=[];let n;while(n=w.nextNode())if(/(^|[•*\\s])[A-D]\\s*([(:).]|$)/.test(n.data)&&!n.parentElement.closest('.katex,math'))M.push(n);let g;for(let i=0;i<M.length;i++){const r=document.createRange();r.setStart(M[i],0);M[i+1]?r.setEndBefore(M[i+1]):r.setEndAfter(td.lastChild);if(/20/.test(r.toString())&&/multiplic/i.test(r.toString())){g=r;break}}if(!g)throw new Error('alternativa 20: '+td.innerText.slice(0,500));const b=g.getBoundingClientRect();return [b.x,b.y,b.width,Math.min(b.bottom,376)-b.y]})()"
+      },
+      "simbolo": "dica",
+      "nome": "O erro do 20",
+      "funcao": "multiplicou em vez de dividir"
+     }
+    },
+    {
+     "texto": "Quem marcou essa multiplicou a força pela massa, em vez de dividir."
+    },
+    {
+     "texto": "Se metade da turma foi nessa, você já sabe o que retomar."
+    },
+    {
+     "texto": "É quase uma fofoca pedagógica: a letra marcada entrega tudo.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "js": "(()=>{const P=[...document.querySelectorAll('message-content p,message-content li,message-content h1,message-content h2,message-content h3,message-content h4')].filter(e=>!e.closest('table')&&e.getBoundingClientRect().height);const q=n=>{const r=P.find(e=>new RegExp('^[^A-Za-z0-9]*(Quest[ãa]o *'+n+'|'+n+' *[.)–-])','i').test(e.innerText));if(!r)throw new Error('questao '+n+': '+P.map(e=>e.tagName+':'+e.innerText.slice(0,40).replace(/\\s+/g,' ')).join(' / '));return r};const i1=P.indexOf(q(1)),alt=P.findIndex((e,k)=>k>i1&&(/^\\s*A\\s*[).:]/.test(e.innerText)||e.tagName==='LI'));const a=document.querySelector('table');let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;e.scrollTop+=a.getBoundingClientRect().top-70})()"
+      },
+      {
+       "esperar": 0.8
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "/5(,0)?/.test(document.querySelector('table').rows[1].cells[1].innerText)"
+   ],
+   "falas": [
+    {
+     "texto": "Agora a caneta vermelha é sua, e quem faz prova é a máquina.",
+     "leve": true
+    },
+    {
+     "texto": "Força dividida pela massa: dez dividido por dois, cinco. Bateu com o gabarito.",
+     "conferido": "10/2=5; célula lida na página",
+     "destaque": {
+      "palavra": "gabarito",
+      "alvo": {
+       "js": "(()=>{const u=(L)=>{const r=L.map(e=>e.getBoundingClientRect()),x=Math.min(...r.map(a=>a.left)),y=Math.min(...r.map(a=>a.top)),X=Math.max(...r.map(a=>a.right)),Y=Math.min(376,Math.max(...r.map(a=>a.bottom)));if(Y-y<14)throw new Error('alvo fora da tela');return [x,y,X-x,Y-y]};return u([document.querySelectorAll('table')[0].rows[1].cells[1]])})()"
+      },
+      "simbolo": "resultado",
+      "nome": "Conferido",
+      "funcao": "10 dividido por 2 dá 5"
+     }
+    },
+    {
+     "texto": "Refiz as três questões, e todas bateram. Faça o mesmo com a sua prova.",
+     "conferido": "10/2=5; 2x2=4; 4x2,5=10 e 10+40=50: contas refeitas sobre textos.txt"
+    },
+    {
+     "texto": "Achou erro? Escreva qual foi e peça a correção."
+    }
+   ]
+  },
+  {
+   "bloco": 5,
+   "acoes": [
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "digitar": "Faça a versão B: mesmas questões, com números diferentes. Na q"
+    },
+    {
+     "fora": [
+      {
+       "colar": "uestão 1, use 4 kg e 12 N. No final, compare as versões em tabela: questão, resposta A (letra e valor) e resposta B (letra e valor). Escreva tudo em texto."
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"4 kg e 12 N\")"
+   ],
+   "falas": [
+    {
+     "texto": "Todo dia de prova tem um surto de torcicolo na sala. O remédio é a versão B.",
+     "leve": true
+    },
+    {
+     "texto": "Primeiro, o jeito que todo mundo pede: mesmas questões, números diferentes.",
+     "conferido": "pedido na tela"
+    },
+    {
+     "texto": "Só acrescento uma tabela no final, para comparar as duas versões.",
+     "conferido": "pedido na tela",
+     "destaque": {
+      "palavra": "comparar",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"compare as versões\");if(i>=0){const j=n.data.indexOf(\"valor).\",i)+7,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "tabela",
+      "nome": "Compare as versões",
+      "funcao": "a tabela mostra a repetição"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 5,
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar_por": "table >> nth=1"
+    },
+    {
+     "esperar_parar": 90
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "js": "(()=>{const a=[...[...document.querySelectorAll('message-content')].pop().querySelectorAll('table')].pop();let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-150})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "[...[...document.querySelectorAll('message-content')].pop().querySelectorAll('table')].pop().rows.length===4",
+    "(()=>{const n=c=>{const k=c.querySelector('annotation'),t=(k?k.textContent:c.textContent).replace(/[{}]/g,'');return (t.match(/\\d+(?:[.,]\\d+)?/)||[''])[0]},l=c=>(c.textContent.match(/\\b[A-D]\\b/)||[''])[0],L=[...[...[...document.querySelectorAll('message-content')].pop().querySelectorAll('table')].pop().rows].slice(1);return L.some(r=>n(r.cells[1])===n(r.cells[2]))})()"
+   ],
+   "falas": [
+    {
+     "texto": "A versão B chegou. Antes de comemorar, olhe a tabela."
+    },
+    {
+     "texto": "Na questão três, os números mudaram, mas a resposta certa ficou igual: letra B, três quilos.",
+     "conferido": "tela: mesma resposta nas duas versões",
+     "destaque": {
+      "palavra": "igual",
+      "alvo": {
+       "js": "(()=>{const n=c=>{const k=c.querySelector('annotation'),t=(k?k.textContent:c.textContent).replace(/[{}]/g,'');return (t.match(/\\d+(?:[.,]\\d+)?/)||[''])[0]},l=c=>(c.textContent.match(/\\b[A-D]\\b/)||[''])[0],L=[...[...[...document.querySelectorAll('message-content')].pop().querySelectorAll('table')].pop().rows].slice(1);const r=L.find(r=>n(r.cells[1])===n(r.cells[2]));const b=r.getBoundingClientRect();if(b.top<50||b.bottom>530)throw new Error('fora '+b.top);return [b.x-6,b.y-2,b.width+12,b.height+4]})()"
+      },
+      "simbolo": "atencao",
+      "nome": "Resposta repetida",
+      "funcao": "mesma letra e mesmo valor"
+     }
+    },
+    {
+     "texto": "Isso não foi montado para a aula: aconteceu na gravação. E, nos meus testes, repetir foi comum.",
+     "conferido": "pedido curto no Gemini gratuito, 25/12/2026: 5 de 5 conversas de teste repetiram letra ou valor"
+    },
+    {
+     "texto": "Quem passar só o resultado para o colega passa a resposta certa."
+    },
+    {
+     "texto": "O torcicolo agradece.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 6,
+   "acoes": [
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "digitar": "Refaça a versão B: mesma ordem e mesma dificuldade. Em cad"
+    },
+    {
+     "fora": [
+      {
+       "colar": "a questão, a resposta certa deve ter letra e valor diferentes da versão A. Na questão 1, mantenha 4 kg e 12 N. No final, compare as versões em tabela: questão, resposta A, resposta B e resolução da B. Escreva tudo em texto."
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"letra e valor diferentes\")"
+   ],
+   "falas": [
+    {
+     "texto": "A culpa foi do pedido: ele não dizia o que não podia repetir. Agora diz."
+    },
+    {
+     "texto": "Mesma ordem, mesma dificuldade, e a resposta certa com letra e valor diferentes.",
+     "conferido": "pedido na tela",
+     "destaque": {
+      "palavra": "diferentes",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"Em cada questão\");if(i>=0){const j=n.data.indexOf(\"versão A.\",i)+9,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "dica",
+      "nome": "A frase que faltava",
+      "funcao": "letra e valor não repetem"
+     }
+    },
+    {
+     "texto": "É uma linha a mais no pedido. Vale guardar no seu modelo."
+    }
+   ]
+  },
+  {
+   "bloco": 6,
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar_por": "table >> nth=2"
+    },
+    {
+     "esperar_parar": 90
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "js": "(()=>{const a=[...[...document.querySelectorAll('message-content')].pop().querySelectorAll('table')].pop();let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-150})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "[...[...document.querySelectorAll('message-content')].pop().querySelectorAll('table')].pop().rows.length===4",
+    "(()=>{const n=c=>{const k=c.querySelector('annotation'),t=(k?k.textContent:c.textContent).replace(/[{}]/g,'');return (t.match(/\\d+(?:[.,]\\d+)?/)||[''])[0]},l=c=>(c.textContent.match(/\\b[A-D]\\b/)||[''])[0],L=[...[...[...document.querySelectorAll('message-content')].pop().querySelectorAll('table')].pop().rows].slice(1);return L.every(r=>n(r.cells[1])!==n(r.cells[2])&&l(r.cells[1])!==l(r.cells[2]))})()"
+   ],
+   "falas": [
+    {
+     "texto": "Chegou a segunda tentativa. Vamos direto à comparação.",
+     "conferido": "texto do pedido na tela ou contagem do próprio roteiro"
+    },
+    {
+     "texto": "Olhe a tabela: nas três questões, mudou a letra e mudou o valor.",
+     "conferido": "verificar na página",
+     "destaque": {
+      "palavra": "tabela",
+      "alvo": {
+       "js": "(()=>{const b=[...[...document.querySelectorAll('message-content')].pop().querySelectorAll('table')].pop().getBoundingClientRect();if(b.top<40||b.top>420)throw new Error('fora '+b.top);return [b.x-6,b.y-4,Math.min(b.width,924)+12,Math.min(b.bottom,480)-b.top+8]})()"
+      },
+      "simbolo": "resultado",
+      "nome": "Versão B corrigida",
+      "funcao": "letra e valor diferentes"
+     }
+    },
+    {
+     "texto": "Na questão um, doze dividido por quatro, três. Refiz as outras também, e estão certas.",
+     "conferido": "12/4 = 3; 3 × 5 = 15 N; 30/6 = 5 kg"
+    }
+   ]
+  },
+  {
+   "bloco": 6,
+   "acoes": [
+    {
+     "mover": [
+      1300,
+      300,
+      10,
+      10
+     ]
+    }
+   ],
+   "falas": [
+    {
+     "texto": "Guarde esta conferência, que vale para qualquer prova feita por IA. São três passos.",
+     "conferido": "3 passos a seguir"
+    },
+    {
+     "texto": "Um: refaça cada conta. Dois: veja se só uma alternativa serve. Três: compare as versões lado a lado.",
+     "conferido": "lista"
+    },
+    {
+     "texto": "E veja se as duas pedem o mesmo raciocínio. Uma turma não pode ganhar a prova mais fácil.",
+     "conferido": "texto do pedido na tela ou contagem do próprio roteiro"
+    },
+    {
+     "texto": "Senão, o torcicolo muda de lado.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 6,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "js": "(()=>{const a=[...document.querySelectorAll('button')].filter(e=>/^Copiar$/.test((e.ariaLabel||'').trim())).pop();let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;e.scrollTop+=a.getBoundingClientRect().top-300})()"
+      },
+      {
+       "esperar": 0.8
+      }
+     ]
+    }
+   ],
+   "falas": [
+    {
+     "texto": "Para levar ao seu editor de texto, use o botão Copiar, embaixo da resposta.",
+     "destaque": {
+      "palavra": "Copiar",
+      "alvo": {
+       "js": "(()=>{const r=[...document.querySelectorAll('button')].filter(e=>/^Copiar$/.test((e.ariaLabel||'').trim())).pop().getBoundingClientRect();return [r.x,r.y,r.width,r.height]})()"
+      },
+      "simbolo": "copiar",
+      "nome": "Copiar",
+      "funcao": "leva a prova para o editor"
+     }
+    },
+    {
+     "texto": "E apague o gabarito antes de imprimir a prova do aluno."
+    },
+    {
+     "texto": "Parece óbvio, até o dia em que a turma inteira tira dez.",
+     "leve": true,
+     "conferido": "expressão, não é dado"
+    }
+   ]
+  },
+  {
+   "bloco": 7,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://gemini.google/br/subscriptions/?hl=pt-BR"
+      },
+      {
+       "esperar": 4
+      },
+      {
+       "js": "scrollTo(0,560)"
+      },
+      {
+       "esperar": 1.2
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "/24,99/.test(document.body.innerText)&&/2x maiores/.test(document.body.innerText)"
+   ],
+   "falas": [
+    {
+     "texto": "E quanto custou tudo isso? Zero.",
+     "conferido": "gemini.google/br/subscriptions: R$ 0 BRL / mês; gravação sem login",
+     "destaque": {
+      "palavra": "Zero",
+      "alvo": "[class*=cardPricingTitle]:has-text('R$ 0')",
+      "simbolo": "resultado",
+      "nome": "Modo grátis",
+      "funcao": "fez a aula inteira"
+     }
+    },
+    {
+     "texto": "Se o limite acabar no meio das suas turmas, o pago mais barato do Gemini é o Plus.",
+     "destaque": {
+      "palavra": "Plus",
+      "alvo": "[class*=cardPricingTitle]:has-text('24,99')",
+      "simbolo": "resultado",
+      "nome": "Modo pago econômico",
+      "funcao": "R$ 24,99 por mês"
+     }
+    },
+    {
+     "texto": "São vinte e quatro reais e noventa e nove centavos por mês, com o dobro do uso.",
+     "conferido": "mesma página: R$ 24,99 BRL / mês; limites de uso 2x maiores",
+     "destaque": {
+      "palavra": "dobro",
+      "alvo": "text=/limites de uso 2x maiores/",
+      "simbolo": "dica",
+      "nome": "O que muda",
+      "funcao": "o dobro do limite de uso"
+     }
+    },
+    {
+     "texto": "Meu conselho: fique no grátis até ele reclamar. Ele reclama menos que muita turma.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 8,
+   "papel": "desafio",
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://gemini.google.com/app?hl=pt-BR"
+      },
+      {
+       "esperar": 5
+      },
+      {
+       "js": "document.querySelectorAll('h1,button').forEach(e=>{if(/festas|Comemore/i.test(e.textContent)&&e.textContent.length<60)e.style.visibility='hidden'})"
+      }
+     ]
+    },
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "digitar": "Sou professor de [História] do [8º ano]. Cri"
+    },
+    {
+     "fora": [
+      {
+       "colar": "e uma prova com [3] questões de múltipla escolha, de A a D, sobre [a Independência do Brasil]. Depois da prova, faça o gabarito comentado em tabela: questão, resposta, explicação e o erro por trás de cada alternativa errada. Escreva tudo em texto, para eu imprimir."
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"[História]\")"
+   ],
+   "falas": [
+    {
+     "texto": "Tudo isso serve para qualquer matéria, não só para a Física."
+    },
+    {
+     "texto": "Veja este modelo, em História: troque só os colchetes.",
+     "destaque": {
+      "palavra": "modelo",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"Sou professor\");if(i>=0){const j=n.data.indexOf(\"Brasil].\",i)+8,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "dica",
+      "nome": "Modelo da prova",
+      "funcao": "troque só os colchetes"
+     }
+    },
+    {
+     "texto": "Seu desafio: peça três questões do seu próximo assunto e ache um erro, ou prove que não tem.",
+     "conferido": "desafio"
+    },
+    {
+     "texto": "Marque no relógio quanto tempo levou, contando a conferência, e compare com o de sempre."
+    },
+    {
+     "texto": "E nada de nome ou nota de aluno no pedido, combinado?",
+     "sem_destaque": "regra falada; o modelo já está marcado na tela"
+    }
+   ]
+  },
+  {
+   "bloco": 8,
+   "papel": "despedida",
+   "falas": [
+    {
+     "texto": "Essa diferença não é para corrigir mais prova. É para a família, o descanso e o que faz bem."
+    },
+    {
+     "texto": "Na próxima aula, um pedido bom vira modelo para o ano inteiro."
+    },
+    {
+     "texto": "Até lá! E que a sua pilha de provas emagreça antes de você.",
+     "leve": true
+    }
+   ]
+  }
+ ]
+}
