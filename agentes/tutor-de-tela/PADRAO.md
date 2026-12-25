@@ -1,4 +1,4 @@
-# Padrão do agente Tutor de Tela — v1.0.0
+# Padrão do agente Tutor de Tela — v2.0.0
 
 Os valores exatos ficam em `padrao.json` (fonte única). Este texto explica o porquê e o que não cabe em número.
 
@@ -8,6 +8,8 @@ Aula em vídeo que ensina um site ou sistema web **na tela real**: cursor visív
 ## Imagem
 - 1920x1080, 30 fps, fundo #101418, título do bloco no topo, rodapé discreto. Só a página: sem barra do navegador.
 - Esperas e trocas de site são cortadas. A ação acontece na hora em que a voz a explica (`acao_na_fala`).
+- **Zoom** (`"zoom": true` no roteiro): a câmera chega perto do que está sendo explicado, até 1,6 vez, e volta com calma. O contorno acompanha; o critério D7 mede se ele ficou no lugar. Aulas sem `zoom` saem iguais à versão 1.0.0.
+- Aula com zoom é gravada com `--nitido` (tela em dobro), para a letra continuar nítida de perto.
 
 ## Voz
 - pt-BR-ThalitaMultilingualNeural, −16%, 0,6 s entre frases, −16 LUFS. Frases de até 22 palavras.
@@ -42,10 +44,10 @@ Aula em vídeo que ensina um site ou sistema web **na tela real**: cursor visív
 ## Certificação
 | Etapa | Quem | Resultado |
 |---|---|---|
-| 1. Prova técnica | `certificar.py`, 23 critérios medidos no vídeo final | APROVADO ou REPROVADO |
+| 1. Prova técnica | `certificar.py`, 24 critérios medidos no vídeo final | APROVADO ou REPROVADO |
 | 2. Revisão visual | o agente olha todas as folhas | `--revisao "o que foi visto"` |
 | 3. Aval | o Jair assiste | `--aval "Jair"` → **CERTIFICADO** |
 
 O certificado guarda a impressão digital (sha256) do vídeo: mudou um segundo, perdeu o certificado.
 O agente **nunca** registra o aval por conta própria. Baixar exigência em `padrao.json` para passar é proibido: corrige-se a aula. Mudança de padrão pede nova versão e novo aval.
-O certificador também é testado: `testes/test_certificador.py` planta 20 defeitos e exige que cada um seja reprovado pelo critério certo.
+O certificador também é testado: `testes/test_certificador.py` planta defeitos em aulas com e sem zoom (26 provas) e exige que cada um seja reprovado pelo critério certo.

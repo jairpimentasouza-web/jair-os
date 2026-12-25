@@ -290,7 +290,7 @@
    ],
    "falas": [
     {
-     "texto": "Ajuda agora aparece quando o aluno precisa tirar mais do que a média que vem tirando.",
+     "texto": "E este vermelho? Ajuda agora aparece quando o aluno precisa tirar mais do que a média que vem tirando.",
      "conferido": "A09: média 5,5 e precisa de 6,9",
      "destaque": {
       "palavra": "Ajuda",
@@ -566,7 +566,7 @@
    ],
    "falas": [
     {
-     "texto": "Pronto: um plano para cada grupo, com duas atividades e uma pergunta para saber se funcionou.",
+     "texto": "Pronto, saiu: um plano para cada grupo, com duas atividades e uma pergunta para saber se funcionou.",
      "conferido": "tela",
      "destaque": {
       "palavra": "plano",
@@ -588,7 +588,7 @@
     },
     {
      "texto": "No meu, a soma com denominadores diferentes apareceu. Se faltar no seu, peça mais uma atividade.",
-     "conferido": "PREENCHER depois de ler a tomada"
+     "conferido": "tela: Grupo 1, atividade 2: 1/2 + 1/4 e 1/3 + 1/6; contas refeitas"
     },
     {
      "texto": "A IA adora parar na parte fácil. Conheço gente assim em dia de faxina.",

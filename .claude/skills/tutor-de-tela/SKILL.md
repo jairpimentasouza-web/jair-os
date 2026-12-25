@@ -8,8 +8,8 @@ Leia `agentes/tutor-de-tela/PADRAO.md` antes de escrever e o `README.md` de lá 
 
 1. **Entender**: ferramenta, público, o que a pessoa vai saber fazer no fim. Pergunte só o que mudar o resultado.
 2. **Explorar**: abra o site com Playwright, faça o caminho inteiro uma vez, fotografe e liste os botões. Preço e regra: só da página oficial, hoje.
-3. **Roteiro**: gancho, vitória rápida, uso real, conferência, desafio, despedida. Marque `leve`, `conferido`, `verificar`. Leia em voz alta mentalmente: parece gente falando?
-4. **Ensaiar** cenas soltas com `--cenas`, depois gravar tudo. Leia `textos.txt`: a narração precisa bater com o que a página mostrou nesta gravação.
+3. **Roteiro**: gancho, vitória rápida, uso real, conferência, desafio, despedida. Marque `leve`, `conferido`, `verificar` e `"zoom": true`. Leia em voz alta mentalmente: parece gente falando?
+4. **Ensaiar** cenas soltas com `--cenas`, depois gravar tudo com `--nitido`. Leia `textos.txt`: a narração precisa bater com o que a página mostrou nesta gravação.
 5. **Montar e certificar**. Reprovou: corrija a aula, nunca a régua.
 6. **Olhar todas as folhas** (`folha_geral_*`, `folha_tarjas_*`): aviso de erro na tela, tarja no lugar errado, ação antes da fala, dado pessoal em imagem. Só então `--revisao`.
 7. **Entregar** vídeo e legenda, dizendo o que não foi verificado (você não ouve o áudio: a voz é checada por transcrição). `--aval` só depois de o Jair aprovar com as palavras dele.

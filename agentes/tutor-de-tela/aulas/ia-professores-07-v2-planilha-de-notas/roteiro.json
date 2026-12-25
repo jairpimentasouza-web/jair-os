@@ -1291,11 +1291,11 @@
    ],
    "falas": [
     {
-     "texto": "Na aba Regras, você ajusta tudo sem tocar em fórmula. Por exemplo, a terceira nota vale o dobro.",
+     "texto": "E se a terceira nota valer o dobro? Aqui, você ajusta sem tocar em fórmula.",
      "conferido": "peso 2 em D5"
     },
     {
-     "texto": "É só trocar o peso, aqui.",
+     "texto": "É só trocar o peso, de um para dois. A média de toda a turma se ajusta sozinha.",
      "destaque": {
       "palavra": "peso",
       "alvo": [
@@ -1307,7 +1307,8 @@
       "simbolo": "configurar",
       "nome": "Peso das notas",
       "funcao": "iguais dão média simples"
-     }
+     },
+     "conferido": "texto do pedido na tela ou contagem do próprio roteiro"
     }
    ]
   },
