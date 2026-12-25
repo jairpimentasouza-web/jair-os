@@ -192,6 +192,9 @@
   "data": "2026-12-25",
   "nota": "8 tarjas e folhas gerais olhadas: contornos no lugar, sem dado pessoal; seis respostas e dois exemplos refeitos; duas provas de tela tinham teste errado e foram refeitas sobre o texto gravado"
  },
- "aval_humano": null,
- "situacao": "aguardando aval do Jair"
+ "aval_humano": {
+  "data": "2026-12-25",
+  "por": "Jair"
+ },
+ "situacao": "CERTIFICADO"
 }

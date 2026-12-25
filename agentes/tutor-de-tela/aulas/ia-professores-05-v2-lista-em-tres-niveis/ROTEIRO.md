@@ -1,6 +1,6 @@
 # Aula 5 V2: lista em três níveis e texto em duas escritas
 
-Situação: aguardando aval do Jair.
+Situação: CERTIFICADO, com aval do Jair em 25/12/2026.
 
 ## 1. Uma turma, três ritmos
 
