@@ -1,0 +1,754 @@
+{
+ "plataforma": "Gemini",
+ "tema": "pedido_perfeito_V2",
+ "titulo": "O pedido perfeito: escreva uma vez, use o ano inteiro",
+ "url": "https://gemini.google.com/app?hl=pt-BR",
+ "rodape": "IA para Professores · aula 3 · preços lidos em dezembro de 2026",
+ "preparo": [
+  {
+   "esperar_por": "text=Fazer login >> visible=true"
+  },
+  {
+   "esperar": 6
+  },
+  {
+   "js": "document.querySelectorAll('h1,button').forEach(e=>{if(/festas|Comemore/i.test(e.textContent)&&e.textContent.length<60)e.style.visibility='hidden'})"
+  },
+  {
+   "esperar": 1
+  }
+ ],
+ "blocos": {
+  "1": "1. O pedido fraco",
+  "2": "2. As cinco peças",
+  "3": "3. Olha a diferença",
+  "4": "4. O pedido vira modelo",
+  "5": "5. Outra turma, mesmo modelo",
+  "6": "6. Grátis ou pago?",
+  "7": "7. Seu desafio"
+ },
+ "zoom": true,
+ "cenas": [
+  {
+   "bloco": 1,
+   "papel": "gancho",
+   "falas": [
+    {
+     "texto": "Toda semana você explica tudo de novo para a inteligência artificial: a matéria, a série, o formato."
+    },
+    {
+     "texto": "Parece aquele aluno que faltou e pergunta: professor, teve aula?",
+     "leve": true
+    },
+    {
+     "texto": "Hoje você monta um pedido só, usa o ano inteiro e ganha tempo para a sua vida.",
+     "conferido": "texto do pedido na tela ou contagem do próprio roteiro"
+    }
+   ],
+   "verificar": []
+  },
+  {
+   "bloco": 1,
+   "acoes": [
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "digitar": "Crie uma atividade sobre frações."
+    }
+   ],
+   "acao_na_fala": 1,
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"sobre frações\")"
+   ],
+   "falas": [
+    {
+     "texto": "Estou no Gemini gratuito. Começo pelo pedido apressado, que todo mundo já fez."
+    },
+    {
+     "texto": "Crie uma atividade sobre frações. Só isso."
+    },
+    {
+     "texto": "É como sentar no restaurante e dizer: garçom, quero comida.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 1,
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar_por": "message-content >> text=/fra(ç|c)/i >> visible=true"
+    },
+    {
+     "esperar_parar": 90
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "js": "(()=>{const a=document.querySelector('message-content');let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-90})()"
+      },
+      {
+       "esperar": 0.8
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelector('message-content').innerText.length>300"
+   ],
+   "falas": [
+    {
+     "texto": "Ele respondeu, e rápido."
+    },
+    {
+     "texto": "A resposta até pode ser boa. Mas serve para a minha turma?",
+     "destaque": {
+      "palavra": "resposta",
+      "alvo": {
+       "js": "(()=>{const b=(()=>{const u=L=>{const r=L.map(e=>e.getBoundingClientRect()),x=Math.min(...r.map(a=>a.left)),y=Math.max(50,Math.min(...r.map(a=>a.top))),X=Math.max(...r.map(a=>a.right)),Y=Math.min(368,Math.max(...r.map(a=>a.bottom)));if(Y-y<14)throw new Error('alvo fora da tela');return [x,y,X-x,Y-y]};return u([...[...document.querySelectorAll('message-content')].pop().querySelectorAll('p,h2,h3,li,img')].filter(e=>e.getBoundingClientRect().height&&e.getBoundingClientRect().top<360))})();return [b[0],b[1],b[2],112]})()"
+      },
+      "simbolo": "atencao",
+      "nome": "Resposta genérica",
+      "funcao": "sem a minha série e o meu tempo"
+     }
+    },
+    {
+     "texto": "E ainda começou em inglês. Eu pedi frações, não intercâmbio.",
+     "leve": true,
+     "conferido": "primeira frase da resposta na tela"
+    },
+    {
+     "texto": "Eu não disse a série, nem o tempo, nem o formato. Ele teve de adivinhar."
+    },
+    {
+     "texto": "E quem conserta depois sou eu, no domingo, com o almoço esfriando.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 2,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://gemini.google.com/app?hl=pt-BR"
+      },
+      {
+       "esperar": 5
+      },
+      {
+       "js": "document.querySelectorAll('h1,button').forEach(e=>{if(/festas|Comemore/i.test(e.textContent)&&e.textContent.length<60)e.style.visibility='hidden'})"
+      }
+     ]
+    },
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "digitar": "Sou professor de Matemática. Crie uma atividade de 20 minutos sobre frações "
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"20 minutos sobre frações\")"
+   ],
+   "falas": [
+    {
+     "texto": "Agora, o mesmo assunto, com cinco peças.",
+     "conferido": "texto do pedido na tela ou contagem do próprio roteiro"
+    },
+    {
+     "texto": "Primeira: quem sou. Professor de Matemática.",
+     "conferido": "texto do pedido na tela ou contagem do próprio roteiro"
+    },
+    {
+     "texto": "Segunda: o que eu quero, com tempo e assunto.",
+     "conferido": "texto do pedido na tela ou contagem do próprio roteiro"
+    }
+   ]
+  },
+  {
+   "bloco": 2,
+   "acoes": [
+    {
+     "digitar": "para o 6º ano, em uma tabela com etapa, tempo e o que o aluno faz. "
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"6º ano, em uma tabela\")"
+   ],
+   "falas": [
+    {
+     "texto": "Terceira: para quem. É o sexto ano.",
+     "conferido": "texto do pedido na tela ou contagem do próprio roteiro"
+    },
+    {
+     "texto": "Quarta: o formato. Uma tabela, com etapa, tempo e o que o aluno faz.",
+     "conferido": "texto do pedido na tela ou contagem do próprio roteiro"
+    }
+   ]
+  },
+  {
+   "bloco": 2,
+   "acoes": [
+    {
+     "digitar": "Use só papel e lápis."
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"Use só papel e lápis\")"
+   ],
+   "falas": [
+    {
+     "texto": "Quinta: a regra. Só papel e lápis.",
+     "conferido": "texto do pedido na tela ou contagem do próprio roteiro"
+    },
+    {
+     "texto": "A impressora da escola agradece. Ela está de licença faz tempo.",
+     "leve": true
+    },
+    {
+     "texto": "Pronto: este é o pedido completo.",
+     "destaque": {
+      "palavra": "pedido",
+      "alvo": {
+       "js": "(()=>{const r=document.querySelector('[contenteditable=true]').getBoundingClientRect();return [r.x-10,r.y-7,r.width+12,r.height+14]})()"
+      },
+      "simbolo": "dica",
+      "nome": "As cinco peças",
+      "funcao": "quem, o quê, para quem, formato, regra"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 3,
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar_por": "table"
+    },
+    {
+     "esperar_parar": 90
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "js": "(()=>{const a=document.querySelector('table');let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-70})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelectorAll('table').length===1",
+    "[...document.querySelector('table').rows].slice(1).filter(r=>!/total/i.test(r.cells[0].innerText)).reduce((s,r)=>s+Number((r.cells[1].innerText.match(/^\\s*(\\d+)\\s*min/)||[0,NaN])[1]),0)===20"
+   ],
+   "falas": [
+    {
+     "texto": "Enviei. Olha a diferença."
+    },
+    {
+     "texto": "Veio em tabela, etapa por etapa, como eu pedi.",
+     "destaque": {
+      "palavra": "tabela",
+      "alvo": {
+       "js": "(()=>{const b=(()=>{const u=L=>{const r=L.map(e=>e.getBoundingClientRect()),x=Math.min(...r.map(a=>a.left)),y=Math.max(50,Math.min(...r.map(a=>a.top))),X=Math.max(...r.map(a=>a.right)),Y=Math.min(368,Math.max(...r.map(a=>a.bottom)));if(Y-y<14)throw new Error('alvo fora da tela');return [x,y,X-x,Y-y]};return u([document.querySelector('table')])})();return [b[0],b[1],b[2],48]})()"
+      },
+      "simbolo": "tabela",
+      "nome": "Do jeito pedido",
+      "funcao": "etapa, tempo e tarefa do aluno"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 3,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "js": "(()=>{const a=document.querySelector('table');let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;const v=a.getBoundingClientRect();if(e)e.scrollTop+=v.bottom-345})()"
+      },
+      {
+       "esperar": 1.2
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "(()=>{const r=document.querySelector('table').rows,b=r[r.length-1].getBoundingClientRect();return b.bottom<370&&b.top>50})()",
+    "[...document.querySelector('table').rows].slice(1).filter(r=>!/total/i.test(r.cells[0].innerText)).reduce((s,r)=>s+Number((r.cells[1].innerText.match(/^\\s*(\\d+)\\s*min/)||[0,NaN])[1]),0)===20"
+   ],
+   "falas": [
+    {
+     "texto": "Desci até a última etapa e somei os tempos: deu vinte minutos certinhos.",
+     "conferido": "verificar da cena: soma da coluna = 20",
+     "destaque": {
+      "palavra": "tempos",
+      "alvo": {
+       "js": "(()=>{const u=L=>{const r=L.map(e=>e.getBoundingClientRect()),x=Math.min(...r.map(a=>a.left)),y=Math.max(50,Math.min(...r.map(a=>a.top))),X=Math.max(...r.map(a=>a.right)),Y=Math.min(368,Math.max(...r.map(a=>a.bottom)));if(Y-y<14)throw new Error('alvo fora da tela');return [x,y,X-x,Y-y]};return u([...document.querySelector('table').rows].map(r=>r.cells[1]))})()"
+      },
+      "simbolo": "calculo",
+      "nome": "Soma dos tempos",
+      "funcao": "20 minutos, conferidos"
+     }
+    },
+    {
+     "texto": "Se desse cinquenta, o sinal ia bater no meio da fração.",
+     "leve": true,
+     "conferido": "texto do pedido na tela ou contagem do próprio roteiro"
+    },
+    {
+     "texto": "Mesmo assim, leia tudo. A máquina é rápida, mas não conhece a sua turma."
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "acoes": [
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "digitar": "Reescreva o meu pedido como um modelo de texto. No lugar da matéria, d"
+    },
+    {
+     "fora": [
+      {
+       "colar": "o tempo, do assunto, da série e da regra, escreva o nome de cada item entre colchetes. Mostre só o modelo."
+      },
+      {
+       "esperar": 0.8
+      }
+     ]
+    }
+   ],
+   "acao_na_fala": 1,
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"entre colchetes\")"
+   ],
+   "falas": [
+    {
+     "texto": "Agora vem a parte que devolve o seu tempo: transformar esse pedido em modelo."
+    },
+    {
+     "texto": "Peço para trocar por colchetes tudo o que muda de uma aula para outra."
+    },
+    {
+     "texto": "Matéria, tempo, assunto, série e regra. O resto fica sempre igual."
+    },
+    {
+     "texto": "Você capricha uma vez, e reaproveita o ano inteiro.",
+     "conferido": "texto do pedido na tela ou contagem do próprio roteiro"
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar_por": "message-content:has-text(\"[matéria]\")"
+    },
+    {
+     "esperar_parar": 60
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "js": "(()=>{const a=[...document.querySelectorAll('message-content')].pop();let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-170})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "['[matéria]','[tempo]','[assunto]','[série]','[regra]'].every(x=>[...document.querySelectorAll('message-content')].pop().innerText.includes(x))",
+    "[...document.querySelectorAll('message-content')].pop().innerText.length<260"
+   ],
+   "falas": [
+    {
+     "texto": "Pronto. Este é o seu modelo, com os colchetes no lugar certo.",
+     "destaque": {
+      "palavra": "modelo",
+      "alvo": {
+       "js": "(()=>{const b=(()=>{const g=document.createRange();g.selectNodeContents([...document.querySelectorAll('message-content')].pop());const r=[...g.getClientRects()].filter(a=>a.width>5&&a.height>5&&a.height<60),x=Math.min(...r.map(a=>a.left)),y=Math.min(...r.map(a=>a.top)),X=Math.max(...r.map(a=>a.right)),Y=Math.max(...r.map(a=>a.bottom));if(y<50||Y>480)throw new Error('modelo fora da tela');return [x-4,y-3,X-x+8,Y-y+6]})();return [552,b[1],720,b[3]]})()"
+      },
+      "simbolo": "resultado",
+      "nome": "Seu modelo",
+      "funcao": "troque só o que está entre colchetes"
+     }
+    },
+    {
+     "texto": "Clique em Copiar e guarde em um lugar fácil: um documento ou o bloco de notas.",
+     "destaque": {
+      "palavra": "Copiar",
+      "alvo": {
+       "js": "(()=>{const r=[...document.querySelectorAll('button')].filter(e=>/^Copiar$/.test((e.ariaLabel||'').trim())).pop().getBoundingClientRect();return [r.x,r.y,r.width,r.height]})()"
+      },
+      "simbolo": "copiar",
+      "nome": "Copiar",
+      "funcao": "leva o modelo para onde quiser"
+     }
+    },
+    {
+     "texto": "Só não guarde naquela gaveta. Você sabe qual. De lá, nada volta.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 5,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://gemini.google.com/app?hl=pt-BR"
+      },
+      {
+       "esperar": 5
+      },
+      {
+       "js": "document.querySelectorAll('h1,button').forEach(e=>{if(/festas|Comemore/i.test(e.textContent)&&e.textContent.length<60)e.style.visibility='hidden'})"
+      }
+     ]
+    },
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "js": "(()=>{const e=document.querySelector('[contenteditable=true]');e.focus();document.execCommand('selectAll');document.execCommand('insertText',false,\"Sou professor de [matéria]. Crie uma atividade de [tempo] sobre [assunto] para o [série], em uma tabela com etapa, tempo e o que o aluno faz. Use só [regra].\")})()"
+    },
+    {
+     "esperar": 1.2
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"[matéria]\")"
+   ],
+   "falas": [
+    {
+     "texto": "Semana que vem, outra turma. Abro uma conversa nova e colo o modelo."
+    }
+   ]
+  },
+  {
+   "bloco": 5,
+   "acoes": [
+    {
+     "js": "(()=>{const e=document.querySelector('[contenteditable=true]');e.focus();document.execCommand('selectAll');document.execCommand('insertText',false,\"Sou professor de Ciências. Crie uma atividade de [tempo] sobre [assunto] para o [série], em uma tabela com etapa, tempo e o que o aluno faz. Use só [regra].\")})()"
+    },
+    {
+     "esperar": 0.9
+    },
+    {
+     "js": "(()=>{const e=document.querySelector('[contenteditable=true]');e.focus();document.execCommand('selectAll');document.execCommand('insertText',false,\"Sou professor de Ciências. Crie uma atividade de 30 minutos sobre [assunto] para o [série], em uma tabela com etapa, tempo e o que o aluno faz. Use só [regra].\")})()"
+    },
+    {
+     "esperar": 0.9
+    },
+    {
+     "js": "(()=>{const e=document.querySelector('[contenteditable=true]');e.focus();document.execCommand('selectAll');document.execCommand('insertText',false,\"Sou professor de Ciências. Crie uma atividade de 30 minutos sobre o ciclo da água para o [série], em uma tabela com etapa, tempo e o que o aluno faz. Use só [regra].\")})()"
+    },
+    {
+     "esperar": 0.9
+    },
+    {
+     "js": "(()=>{const e=document.querySelector('[contenteditable=true]');e.focus();document.execCommand('selectAll');document.execCommand('insertText',false,\"Sou professor de Ciências. Crie uma atividade de 30 minutos sobre o ciclo da água para o 7º ano, em uma tabela com etapa, tempo e o que o aluno faz. Use só [regra].\")})()"
+    },
+    {
+     "esperar": 0.9
+    },
+    {
+     "js": "(()=>{const e=document.querySelector('[contenteditable=true]');e.focus();document.execCommand('selectAll');document.execCommand('insertText',false,\"Sou professor de Ciências. Crie uma atividade de 30 minutos sobre o ciclo da água para o 7º ano, em uma tabela com etapa, tempo e o que o aluno faz. Use só papel e lápis.\")})()"
+    },
+    {
+     "esperar": 0.9
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"Ciências\")&&document.querySelector('[contenteditable=true]').innerText.includes(\"7º ano\")&&!document.querySelector('[contenteditable=true]').innerText.includes(\"[\")"
+   ],
+   "falas": [
+    {
+     "texto": "Troco só os colchetes: Ciências, trinta minutos, ciclo da água, sétimo ano, papel e lápis.",
+     "conferido": "texto do pedido na tela ou contagem do próprio roteiro"
+    },
+    {
+     "texto": "Cinco trocas. O café nem esfriou, e isso, para professor, é um milagre.",
+     "leve": true,
+     "conferido": "texto do pedido na tela ou contagem do próprio roteiro"
+    }
+   ]
+  },
+  {
+   "bloco": 5,
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar_por": "table"
+    },
+    {
+     "esperar_parar": 90
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "js": "(()=>{const a=document.querySelector('table');let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-70})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelectorAll('table').length===1",
+    "[...document.querySelector('table').rows].slice(1).filter(r=>!/total/i.test(r.cells[0].innerText)).reduce((s,r)=>s+Number((r.cells[1].innerText.match(/^\\s*(\\d+)\\s*min/)||[0,NaN])[1]),0)===30"
+   ],
+   "falas": [
+    {
+     "texto": "Enviei, e chegou outra atividade."
+    },
+    {
+     "texto": "Outra matéria, outra turma, e a mesma organização.",
+     "destaque": {
+      "palavra": "organização",
+      "alvo": {
+       "js": "(()=>{const b=(()=>{const u=L=>{const r=L.map(e=>e.getBoundingClientRect()),x=Math.min(...r.map(a=>a.left)),y=Math.max(50,Math.min(...r.map(a=>a.top))),X=Math.max(...r.map(a=>a.right)),Y=Math.min(368,Math.max(...r.map(a=>a.bottom)));if(Y-y<14)throw new Error('alvo fora da tela');return [x,y,X-x,Y-y]};return u([document.querySelector('table')])})();return [b[0],b[1],b[2],48]})()"
+      },
+      "simbolo": "tabela",
+      "nome": "Mesmo formato",
+      "funcao": "você já sabe onde olhar"
+     }
+    },
+    {
+     "texto": "Seu olho já sabe onde ir, e a leitura fica mais rápida."
+    }
+   ]
+  },
+  {
+   "bloco": 5,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "js": "(()=>{const a=document.querySelector('table');let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;const v=a.getBoundingClientRect();if(e)e.scrollTop+=v.bottom-345})()"
+      },
+      {
+       "esperar": 1.2
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "(()=>{const r=document.querySelector('table').rows,b=r[r.length-1].getBoundingClientRect();return b.bottom<370&&b.top>50})()",
+    "[...document.querySelector('table').rows].slice(1).filter(r=>!/total/i.test(r.cells[0].innerText)).reduce((s,r)=>s+Number((r.cells[1].innerText.match(/^\\s*(\\d+)\\s*min/)||[0,NaN])[1]),0)===30"
+   ],
+   "falas": [
+    {
+     "texto": "Desci e conferi a soma de novo: trinta minutos.",
+     "conferido": "verificar da cena: soma da coluna = 30",
+     "destaque": {
+      "palavra": "soma",
+      "alvo": {
+       "js": "(()=>{const u=L=>{const r=L.map(e=>e.getBoundingClientRect()),x=Math.min(...r.map(a=>a.left)),y=Math.max(50,Math.min(...r.map(a=>a.top))),X=Math.max(...r.map(a=>a.right)),Y=Math.min(368,Math.max(...r.map(a=>a.bottom)));if(Y-y<14)throw new Error('alvo fora da tela');return [x,y,X-x,Y-y]};return u([...document.querySelector('table').rows].map(r=>r.cells[1]))})()"
+      },
+      "simbolo": "calculo",
+      "nome": "Soma dos tempos",
+      "funcao": "30 minutos, conferidos"
+     }
+    },
+    {
+     "texto": "O pedido deixou de ser trabalho. Sobrou só a parte boa: escolher e ajustar."
+    }
+   ]
+  },
+  {
+   "bloco": 6,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://apps.apple.com/br/app/chatgpt/id6448311069"
+      },
+      {
+       "esperar": 4
+      },
+      {
+       "js": "document.body.style.zoom=1.6"
+      },
+      {
+       "esperar": 0.8
+      },
+      {
+       "js": "[...document.querySelectorAll('summary,button')].find(e=>/^\\s*Sim\\s*$/.test(e.innerText)).click()"
+      },
+      {
+       "esperar": 0.8
+      },
+      {
+       "js": "[...document.querySelectorAll('*')].filter(e=>!e.children.length&&/^Compras dentro/.test(e.textContent.trim())&&e.getBoundingClientRect().height).pop().scrollIntoView({block:'center'});scrollBy(0,70)"
+      },
+      {
+       "esperar": 0.8
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "/ChatGPT Go/.test(document.body.innerText)&&/39,90/.test(document.body.innerText)"
+   ],
+   "falas": [
+    {
+     "texto": "Tudo isso foi de graça. E o seu modelo é só texto: você também pode colar no ChatGPT gratuito."
+    },
+    {
+     "texto": "Se um dia o limite do gratuito atrapalhar, o pago mais barato dele é o Go.",
+     "destaque": {
+      "palavra": "Go",
+      "alvo": {
+       "js": "(()=>{const L=[...document.querySelectorAll('span,div,li,p,dd,dt,td')].filter(e=>e.getBoundingClientRect().height).map(e=>[e.textContent.replace(/\\s+/g,' ').trim(),e.getBoundingClientRect()]);for(const [t,v] of L)if(t==='R$ 39,90')for(const [u,n] of L)if(u==='ChatGPT Go'&&Math.abs(n.y-v.y)<4)return [n.x,n.y,v.right-n.x,n.height];throw new Error('linha de preço não encontrada')})()"
+      },
+      "simbolo": "resultado",
+      "nome": "Modo pago econômico",
+      "funcao": "ChatGPT Go, R$ 39,90"
+     }
+    },
+    {
+     "texto": "São trinta e nove reais e noventa centavos, na loja da Apple.",
+     "conferido": "App Store Brasil: ChatGPT Go R$ 39,90 (lido na página)"
+    },
+    {
+     "texto": "Mas lembre: pedido ruim em plano pago continua ruim, só que com fatura.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 7,
+   "papel": "desafio",
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://gemini.google.com/app?hl=pt-BR"
+      },
+      {
+       "esperar": 5
+      },
+      {
+       "js": "document.querySelectorAll('h1,button').forEach(e=>{if(/festas|Comemore/i.test(e.textContent)&&e.textContent.length<60)e.style.visibility='hidden'})"
+      }
+     ]
+    },
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "digitar": "Sou professor de [matéria]. Crie uma lista de [quantidade] exercícios "
+    },
+    {
+     "fora": [
+      {
+       "colar": "sobre [assunto] para o [série], com gabarito no final."
+      },
+      {
+       "esperar": 0.8
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"[quantidade]\")"
+   ],
+   "falas": [
+    {
+     "texto": "O truque serve para lista, prova, recado, o que você mais repete."
+    },
+    {
+     "texto": "Seu desafio: escolha essa tarefa e monte o modelo dela, com as cinco peças.",
+     "conferido": "texto do pedido na tela ou contagem do próprio roteiro"
+    },
+    {
+     "texto": "Use em duas turmas, e marque quanto tempo levou, contando a conferência.",
+     "conferido": "texto do pedido na tela ou contagem do próprio roteiro"
+    },
+    {
+     "texto": "E o modelo fica sem nome nem nota de aluno, combinado?",
+     "destaque": {
+      "palavra": "modelo",
+      "alvo": {
+       "js": "(()=>{const r=document.querySelector('[contenteditable=true]').getBoundingClientRect();return [r.x-10,r.y-7,r.width+12,r.height+14]})()"
+      },
+      "simbolo": "privado",
+      "nome": "Modelo seguro",
+      "funcao": "sem nome nem nota de aluno"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 7,
+   "papel": "despedida",
+   "falas": [
+    {
+     "texto": "Esse tempo já tem dono: a sua família, o seu descanso, você."
+    },
+    {
+     "texto": "Na próxima aula, um trabalho completo, com etapas e critérios de correção."
+    },
+    {
+     "texto": "Até lá! E deixe o domingo em paz. Ele não fez nada.",
+     "leve": true
+    }
+   ],
+   "verificar": []
+  }
+ ]
+}

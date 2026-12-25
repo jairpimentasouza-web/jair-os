@@ -1,0 +1,199 @@
+{
+ "agente": "tutor-de-tela",
+ "versao": "2.0.0",
+ "aula": "Trabalho completo: etapas, prazos e critérios de correção",
+ "video": "Aula_Gemini_trabalho_com_criterios_V2_v1.mp4",
+ "sha256": "27e44335f8d24498f85528d92d3f85500f0150bec48c1f3e34363d94321d527d",
+ "duracao_s": 260.0,
+ "data": "2026-12-25T22:33:01",
+ "tecnico": "APROVADO",
+ "criterios": [
+  {
+   "codigo": "A1",
+   "criterio": "1920x1080, 30 fps, H.264, com áudio",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "A2",
+   "criterio": "imagem e voz com a mesma duração",
+   "ok": true,
+   "medida": "0.00s",
+   "falhas": []
+  },
+  {
+   "codigo": "A3",
+   "criterio": "sem tela preta",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "A4",
+   "criterio": "volume padrão (−16 ±1 LUFS, pico até −1 dB)",
+   "ok": true,
+   "medida": "-16.0 LUFS, pico -1.0 dB",
+   "falhas": []
+  },
+  {
+   "codigo": "A5",
+   "criterio": "nenhum silêncio acima de 3s",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "V1",
+   "criterio": "voz e velocidade do padrão",
+   "ok": true,
+   "medida": "pt-BR-ThalitaMultilingualNeural -16%",
+   "falhas": []
+  },
+  {
+   "codigo": "V2",
+   "criterio": "ritmo calmo (palavras por minuto)",
+   "ok": true,
+   "medida": "130",
+   "falhas": []
+  },
+  {
+   "codigo": "V3",
+   "criterio": "frases de até 22 palavras",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "D1",
+   "criterio": "contorno e tarja visíveis no vídeo",
+   "ok": true,
+   "medida": "10 destaques, contorno mínimo 100%",
+   "falhas": []
+  },
+  {
+   "codigo": "D2",
+   "criterio": "destaque entra na hora da palavra",
+   "ok": true,
+   "medida": "atraso máximo +0.08s",
+   "falhas": []
+  },
+  {
+   "codigo": "D3",
+   "criterio": "tarja curta, legível, sem cobrir o alvo",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "D7",
+   "criterio": "com zoom, o contorno continua no lugar certo",
+   "ok": true,
+   "medida": "10 destaques com zoom, desvio máximo 1 px, semelhança mínima 0.95",
+   "falhas": []
+  },
+  {
+   "codigo": "D4",
+   "criterio": "tudo que é citado recebe tarja",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "D5",
+   "criterio": "mínimo de 6 destaques",
+   "ok": true,
+   "medida": "10",
+   "falhas": []
+  },
+  {
+   "codigo": "C1",
+   "criterio": "todo número falado foi conferido",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "C2",
+   "criterio": "gancho no início, desafio e despedida no fim",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "C3",
+   "criterio": "pelo menos 3 blocos",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "C4",
+   "criterio": "o que foi digitado deu o resultado prometido (prova lida na página)",
+   "ok": true,
+   "medida": "18 provas",
+   "falhas": []
+  },
+  {
+   "codigo": "T1",
+   "criterio": "humor bem distribuído, sem tomar o lugar do conteúdo",
+   "ok": true,
+   "medida": "17% das falas",
+   "falhas": []
+  },
+  {
+   "codigo": "T2",
+   "criterio": "nenhuma piada que diminua alguém",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "P1",
+   "criterio": "nenhum dado pessoal visível na página gravada",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "S1",
+   "criterio": "legenda .srt com todas as falas",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "V4",
+   "criterio": "fala compreensível (transcrição independente)",
+   "ok": true,
+   "medida": "98.0%",
+   "falhas": [],
+   "diferencas": [
+    "gemini => zemini",
+    "leia => leie",
+    "a => ha",
+    "olhe => olha",
+    "ao => o",
+    "tivesse => estivesse",
+    "chatgpt => chat gpt",
+    "go => gol",
+    " => r",
+    "reais e => ",
+    "centavos => "
+   ]
+  },
+  {
+   "codigo": "D6",
+   "criterio": "tarja sincronizada com a voz ouvida",
+   "ok": true,
+   "medida": "9/10 conferidas pelo áudio",
+   "falhas": []
+  }
+ ],
+ "revisao_visual": {
+  "data": "2026-12-25",
+  "nota": "10 tarjas e folhas gerais olhadas: contornos no lugar, sem dado pessoal; soma dos critérios 2+3+2,5+2,5=10 refeita"
+ },
+ "aval_humano": null,
+ "situacao": "aguardando aval do Jair"
+}
