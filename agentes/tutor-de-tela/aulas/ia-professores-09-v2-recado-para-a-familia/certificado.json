@@ -202,6 +202,9 @@
   "data": "2026-12-25",
   "nota": "15 tarjas e folhas gerais olhadas: contornos no lugar, sem dado pessoal; a resposta das devolutivas vem de outra tomada do mesmo pedido"
  },
- "aval_humano": null,
- "situacao": "aguardando aval do Jair"
+ "aval_humano": {
+  "data": "2026-12-25",
+  "por": "Jair"
+ },
+ "situacao": "CERTIFICADO"
 }

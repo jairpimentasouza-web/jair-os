@@ -1,6 +1,6 @@
 # Aula 9 V2: recados para a família e devolutivas, sem susto
 
-Situação: aguardando aval do Jair.
+Situação: CERTIFICADO, com aval do Jair em 25/12/2026.
 
 ## 1. Aquele recado difícil
 
