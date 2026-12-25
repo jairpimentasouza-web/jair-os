@@ -181,7 +181,7 @@
      "destaque": {
       "palavra": "apostila",
       "alvo": {
-       "js": "(()=>{const w=document.createTreeWalker(document.body,4);let ach;for(let n;n=w.nextNode();){const m=n.data.match(/[^.]*\\bnão\\b[^.]*\\./);if(m&&n.parentElement.offsetParent){const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);const b=r.getBoundingClientRect();if(b.width&&b.x>380&&b.x<1150&&b.top>50&&b.bottom<520)ach=[b.x-6,b.y-4,b.width+12,b.height+8]}}if(!ach)throw new Error('trecho');return ach})()"
+       "js": "(()=>{const w=document.createTreeWalker(document.body,4);let ach;for(let n;n=w.nextNode();){const m=n.data.match(/[^.]*\\bnão (traz|informa|menciona|apresenta|cont|fala|especifica|cita|possui|tem|há|fornece)[^.—]*/);if(m&&n.parentElement.offsetParent){const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);const b=r.getBoundingClientRect();if(b.width&&b.x>380&&b.x<1150&&b.top>50&&b.bottom<520)ach=[b.x-6,b.y-4,b.width+12,b.height+8]}}if(!ach)throw new Error('trecho');return ach})()"
       },
       "simbolo": "resultado",
       "nome": "Não está na apostila",
