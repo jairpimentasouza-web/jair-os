@@ -462,7 +462,7 @@
     {
      "fora": [
       {
-       "js": "[...document.querySelectorAll('.cdk-overlay-container button')].filter(e=>/^Fechar/.test(e.getAttribute('aria-label')||'')).pop().click()"
+       "js": "[...document.querySelectorAll('.cdk-overlay-container button')].filter(e=>/^Fechar/.test(e.getAttribute('aria-label')||'')).pop()?.click()"
       },
       {
        "esperar": 1.5
