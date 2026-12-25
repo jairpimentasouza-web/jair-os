@@ -306,7 +306,7 @@
      }
     },
     {
-     "texto": "O aviso de faltas começa em cinco. Esse número você troca na aba Regras.",
+     "texto": "O aviso de faltas começa em cinco. Esse número você troca nas Regras da planilha.",
      "conferido": "Regras B17 = 5"
     }
    ]
@@ -326,11 +326,11 @@
    ],
    "falas": [
     {
-     "texto": "Tem trinta alunos e pouco tempo? Abra a aba Painel, que resume a turma inteira.",
+     "texto": "Tem trinta alunos e pouco tempo? Abra o Painel, que resume a turma inteira.",
      "conferido": "exemplo de turma"
     },
     {
-     "texto": "Aqui ficam os alunos de cada situação. E, do lado, a lista de quem olhar primeiro.",
+     "texto": "Aqui ficam os alunos de cada situação. E, do lado, a lista de quem olhar primeiro. Ela se monta sozinha.",
      "destaque": [
       {
        "palavra": "situação",
@@ -428,6 +428,10 @@
       "nome": "Lista atualizada",
       "funcao": "A09 não aparece mais"
      }
+    },
+    {
+     "texto": "Quem dera a pilha de provas sumisse da mesa assim.",
+     "leve": true
     },
     {
      "texto": "A planilha mostra o que aconteceu, não o motivo. O motivo você descobre conversando."

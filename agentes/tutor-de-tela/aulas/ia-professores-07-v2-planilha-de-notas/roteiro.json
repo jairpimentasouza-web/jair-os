@@ -1176,7 +1176,7 @@
       ],
       "simbolo": "digitar",
       "nome": "Colunas amarelas",
-      "funcao": "só aqui você digita"
+      "funcao": "aqui você digita"
      }
     },
     {
@@ -1339,8 +1339,8 @@
       "alvo": [
        507,
        392,
-       127,
-       92
+       132,
+       102
       ],
       "simbolo": "configurar",
       "nome": "Regra da recuperação",
