@@ -1238,16 +1238,19 @@
    ],
    "verificar": [
     "document.body.innerText.toLowerCase().includes(\"Elementos gráficos\".toLowerCase())",
-    "[...document.querySelectorAll('*')].some(e=>!e.children.length&&e.textContent.trim()==='Pro')"
+    "[...document.querySelectorAll('*')].some(e=>e.textContent.trim()==='Pro'&&e.getBoundingClientRect().y>260)"
    ],
    "falas": [
     {
      "texto": "Quer uma figura? Atenção à coroa. Ela marca o que é do plano pago.",
      "destaque": {
       "palavra": "coroa",
-      "alvo": {
-       "js": "(()=>{const L=[...document.querySelectorAll('*')].filter(e=>!e.children.length&&e.textContent.trim()==='Pro').map(e=>e.getBoundingClientRect()).filter(b=>b.width&&b.x>84&&b.x<200&&b.y>260);const b=L[0];return [b.x-26,b.y-8,b.width+40,b.height+16]})()"
-      },
+      "alvo": [
+       117,
+       346,
+       48,
+       21
+      ],
       "simbolo": "conta",
       "nome": "Coroa",
       "funcao": "item do plano pago"
