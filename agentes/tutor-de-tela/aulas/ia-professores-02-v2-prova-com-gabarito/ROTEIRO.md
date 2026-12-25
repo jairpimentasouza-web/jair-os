@@ -1,6 +1,6 @@
 # Aula 2 V2: prova com gabarito comentado, e versão B
 
-Situação: aguardando aval do Jair.
+Situação: CERTIFICADO, com aval do Jair em 25/12/2026.
 
 
 ## Bloco 1

@@ -197,6 +197,9 @@
   "data": "2026-12-25",
   "nota": "17 tarjas e as folhas gerais olhadas: abertura carregada, sem saudação de festas, contornos no lugar, sem dado pessoal; as nove contas refeitas"
  },
- "aval_humano": null,
- "situacao": "aguardando aval do Jair"
+ "aval_humano": {
+  "data": "2026-12-25",
+  "por": "Jair"
+ },
+ "situacao": "CERTIFICADO"
 }
