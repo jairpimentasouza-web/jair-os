@@ -518,5 +518,28 @@
     "24/12: A19 entregue (Claude anônimo, blocos 38 e 39). No Drive, as aulas 18 a 50 se chamam \"Aula NN - ...\"; entregar.ps1 agora aceita os dois nomes. 75 itens de drive_pendente conferidos no Drive com o tamanho exato e baixados da lista. Próxima: A20. Blocos livres no Claude: 26-29, 16-19, 8-10.",
     "24/12: A18 conferida no Drive (7395492 bytes); a versão antiga \"Aula 18 - ...\" foi para _versoes_antigas. drive_pendente zerado.",
     "25/12: A20 entregue (Claude anônimo, bloco 27 = 1ª tomada do 26). A 2ª tomada saiu PRETA no OBS com alguém usando o Asus: antes de gravar, conferir se o PC está ocioso (GetLastInputInfo por alguns segundos); depois de gravar, rodar blackdetect no mkv, porque os prints dos blocos não mostram esse defeito. Próxima: A21. Blocos livres no Claude: 28, 29, 16-19, 8-10."
-  ]
+  ],
+  "v2": {
+    "atualizado": "2026-12-25",
+    "status": "EM PRODUÇÃO",
+    "drive_pasta": "IA_NEGOCIOS_V2_FINAL (materiais em zip por pasta; não versionar conteúdo pago neste repositório público)",
+    "drive_id": "1nhUpp3gDn0tvxJ6KMAErlxBL9sNUoVMi",
+    "fontes": "00_CONTROLE_E_AUDITORIA/_fontes_e_scripts.zip",
+    "carga_horaria_estimada": "cerca de 230 h (substitui 1.200 h)",
+    "videos_a_atualizar": [
+      "C3",
+      "G1-G5",
+      "M3",
+      "X4",
+      "A26",
+      "A65",
+      "A103",
+      "A112",
+      "A119",
+      "A121",
+      "A123",
+      "A149"
+    ],
+    "proximo": "A21 (bloco 28) e as 19 aulas sem vídeo, quando o Asus estiver online"
+  }
 }
