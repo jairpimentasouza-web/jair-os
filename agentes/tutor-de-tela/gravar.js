@@ -1,4 +1,4 @@
-// Grava a tela real de um site seguindo o roteiro. Uso: node gravar.js aulas/<aula>/roteiro.json <saida> [--perfil PASTA | --conectar http://127.0.0.1:9333 [--anonimo]] [--visivel] [--canal chrome]
+// Grava a tela real de um site seguindo o roteiro. Uso: node gravar.js aulas/<aula>/roteiro.json <saida> [--perfil PASTA | --conectar http://127.0.0.1:9333 [--anonimo]] [--visivel] [--canal chrome] [--nitido]
 // --anonimo: visitante sem nenhuma conta dentro do Chrome conectado (não toca nos logins do perfil)
 // Saída: sessao.mp4 (só a página, 1920x750) + gravacao.json (tempos, caixas dos alvos lidas da página, varredura de dados pessoais).
 const fs = require('fs'), os = require('os'), path = require('path'), { execFileSync } = require('child_process');
@@ -7,6 +7,7 @@ const P = JSON.parse(fs.readFileSync(path.join(__dirname, 'padrao.json'), 'utf8'
 const [, , arqRoteiro, saida, ...resto] = process.argv;
 if (!saida) { console.error('uso: node gravar.js roteiro.json pasta_saida [--perfil PASTA | --conectar http://127.0.0.1:9333] [--visivel] [--canal chrome]'); process.exit(2); }
 const opc = n => { const i = resto.indexOf(n); return i < 0 ? null : resto[i + 1]; };
+const NITIDO = resto.includes('--nitido'), DSF = NITIDO ? CAP.escala_nitida : CAP.escala, SW = NITIDO ? CAP.largura_css * DSF : 1920; // --nitido: grava em 3072x1200, para a imagem não embaçar no zoom
 const R = JSON.parse(fs.readFileSync(arqRoteiro, 'utf8'));
 const dorme = s => new Promise(r => setTimeout(r, s * 1000)), agora = () => Date.now() / 1000;
 
@@ -57,15 +58,15 @@ function varre({ termos, mascaras, permitidos }) { // dados pessoais visíveis; 
 
 (async () => {
   const quadros = path.join(saida, 'quadros'); fs.rmSync(quadros, { recursive: true, force: true }); fs.mkdirSync(quadros, { recursive: true });
-  const ctxOpc = { viewport: { width: CAP.largura_css, height: CAP.altura_css }, deviceScaleFactor: CAP.escala, locale: 'pt-BR', timezoneId: 'America/Sao_Paulo' };
-  const lanca = { headless: !resto.includes('--visivel'), args: [`--force-device-scale-factor=${CAP.escala}`, '--hide-scrollbars'], ...(opc('--canal') ? { channel: opc('--canal') } : {}) };
+  const ctxOpc = { viewport: { width: CAP.largura_css, height: CAP.altura_css }, deviceScaleFactor: DSF, locale: 'pt-BR', timezoneId: 'America/Sao_Paulo' };
+  const lanca = { headless: !resto.includes('--visivel'), args: [`--force-device-scale-factor=${DSF}`, '--hide-scrollbars'], ...(opc('--canal') ? { channel: opc('--canal') } : {}) };
   let nav, ctx;
   if (opc('--conectar')) { nav = await chromium.connectOverCDP(opc('--conectar'), { timeout: 60000 }); ctx = resto.includes('--anonimo') ? await nav.newContext(ctxOpc) : nav.contexts()[0]; } // Chrome comum já aberto e logado: no Mac, reabrir o perfil pelo Playwright apaga o login
   else if (opc('--perfil')) ctx = await chromium.launchPersistentContext(opc('--perfil'), { ...lanca, ...ctxOpc });
   else { nav = await chromium.launch(lanca); ctx = await nav.newContext(ctxOpc); }
   await ctx.addInitScript(naPagina, { mascaras: R.mascaras });
   const p = opc('--conectar') ? await ctx.newPage() : ctx.pages()[0] || await ctx.newPage(); p.setDefaultTimeout(20000);
-  if (opc('--conectar')) { await p.setViewportSize(ctxOpc.viewport); await (await ctx.newCDPSession(p)).send('Emulation.setDeviceMetricsOverride', { ...ctxOpc.viewport, deviceScaleFactor: CAP.escala, mobile: false }); }
+  if (opc('--conectar')) { await p.setViewportSize(ctxOpc.viewport); await (await ctx.newCDPSession(p)).send('Emulation.setDeviceMetricsOverride', { ...ctxOpc.viewport, deviceScaleFactor: DSF, mobile: false }); }
   let pos = [CAP.largura_css / 2, CAP.altura_css / 2], cortes = [];
   const poe = (c = false) => p.evaluate(([x, y, c]) => window.__ttCursor?.(x, y, c), [...pos, c]).catch(() => {});
   async function vai(x, y) {
@@ -103,7 +104,7 @@ function varre({ termos, mascaras, permitidos }) { // dados pessoais visíveis; 
   await p.goto(R.url, { waitUntil: 'domcontentloaded', timeout: 45000 }); await executa(R.preparo); await poe();
   const cdp = await ctx.newCDPSession(p), fr = [];
   cdp.on('Page.screencastFrame', e => { const n = `${String(fr.length).padStart(6, '0')}.jpg`; fr.push([n, e.metadata.timestamp]); fs.writeFileSync(path.join(quadros, n), Buffer.from(e.data, 'base64')); cdp.send('Page.screencastFrameAck', { sessionId: e.sessionId }).catch(() => {}); });
-  await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 93, maxWidth: 1920, maxHeight: 1080, everyNthFrame: 1 });
+  await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 93, maxWidth: SW, maxHeight: Math.round(SW * 9 / 16), everyNthFrame: 1 });
   await dorme(0.6);
   const cenas = [], achados = [], textos = [];
   const so = opc('--cenas')?.split(',').map(Number); // ensaio rápido de algumas cenas
@@ -126,7 +127,7 @@ function varre({ termos, mascaras, permitidos }) { // dados pessoais visíveis; 
   await cdp.send('Page.stopScreencast'); const ult = agora(), url = p.url(); if (opc('--conectar') && !resto.includes('--anonimo')) await p.close(); else await ctx.close(); await nav?.close();
   const t0 = fr[0][1], dur = i => Math.max(0.001, (i + 1 < fr.length ? fr[i + 1][1] : Math.max(ult, fr[i][1] + 0.1)) - fr[i][1]);
   fs.writeFileSync(path.join(quadros, 'lista.txt'), 'ffconcat version 1.0\n' + fr.map(([n], i) => `file ${n}\nduration ${dur(i).toFixed(4)}\n`).join('') + `file ${fr[fr.length - 1][0]}\n`);
-  execFileSync(process.env.FFMPEG || 'ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-i', path.join(quadros, 'lista.txt'), '-vf', `fps=${P.video.fps},scale=1920:${P.video.tela_h}:flags=lanczos,format=yuv420p`, '-c:v', 'libx264', '-crf', '12', '-preset', 'veryfast', '-g', '15', path.join(saida, 'sessao.mp4')]);
+  execFileSync(process.env.FFMPEG || 'ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-i', path.join(quadros, 'lista.txt'), '-vf', `fps=${P.video.fps},scale=${SW}:${Math.round(SW * P.video.tela_h / 1920)}:flags=lanczos,format=yuv420p`, '-c:v', 'libx264', '-crf', '12', '-preset', 'veryfast', '-g', '15', path.join(saida, 'sessao.mp4')]);
   fs.rmSync(quadros, { recursive: true, force: true });
   fs.writeFileSync(path.join(saida, 'textos.txt'), textos.join('\n')); // o que a página mostrou, para conferir a narração
   const r = t => +(t - t0).toFixed(3);

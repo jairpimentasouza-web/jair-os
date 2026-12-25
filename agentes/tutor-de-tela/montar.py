@@ -114,6 +114,25 @@ def arte(alvo, cartao, m, rect, seta, saida):
     im = im.resize((VD['largura'], VD['altura']), Image.LANCZOS)
     im.alpha_composite(Image.open(cartao).convert('RGBA'), (max(0, round(rect[0]) - m), max(0, round(rect[1]) - m))); im.save(saida)
 
+# ---------- câmera (zoom dinâmico): ligada com "zoom": true no roteiro; por cena, "zoom": false ou [x,y,w,h] em px da página
+ZM = P['zoom']; CHEIA = (1.0, VD['largura'] / 2, SH / 2)
+def camera(cx, folga_w=0, folga_h=0, zmax=None):
+    """enquadra a caixa (px do vídeo) deixando folga para a tarja; devolve (zoom, centro x, centro y) na tela."""
+    x0, y0, x1, y1 = cx; z = max(1.0, min(zmax or ZM['max'], max((VD['largura'] - folga_w) / (x1 - x0 + 40), 1.0) if folga_w else 9, (VD['largura'] - 60) / (x1 - x0), (SH - folga_h - 40) / (y1 - y0)))
+    if z < ZM['min']: return CHEIA
+    mx, my = VD['largura'] / 2 / z, SH / 2 / z
+    return (round(z, 4), min(max((x0 + x1) / 2, mx), VD['largura'] - mx), min(max((y0 + y1) / 2 - SY, my), SH - my))
+def na_camera(cx, cam):
+    z, a, b = cam; f = lambda x, y: ((x - a) * z + VD['largura'] / 2, (y - SY - b) * z + SH / 2 + SY)
+    return (*f(cx[0], cx[1]), *f(cx[2], cx[3]))
+def visivel(cx, cam):  # mantém o contorno dentro da área da página
+    x0, y0, x1, y1 = na_camera(cx, cam); return (max(8, x0), max(SY + 5, y0), min(VD['largura'] - 8, x1), min(SY + SH - 5, y1))
+def expressao(ks, j):  # quadros-chave (instante, câmera) -> expressão do ffmpeg, com aceleração suave
+    e = f'{ks[0][1][j]:.4f}'
+    for (_, a), (t0, b) in zip(ks, ks[1:]):
+        if a[j] != b[j]: p = f'clip((on/{FPS}-{t0:.3f})/{ZM["duracao"]},0,1)'; e += f'+({b[j]-a[j]:.4f})*{p}*{p}*(3-2*{p})'
+    return e
+
 def srt(t): ms = round(t * 1000); return f'{ms//3600000:02d}:{ms//60000%60:02d}:{ms//1000%60:02d},{ms%1000:03d}'
 
 def main(arq, pasta):
@@ -130,7 +149,7 @@ def main(arq, pasta):
     for t in {c['bloco'] for c in R['cenas']}:
         im = Image.new('RGB', (VD['largura'], VD['altura']), VD['fundo']); d = ImageDraw.Draw(im)
         d.text((60, 83), R['blocos'][str(t)], font=fonte(52, True), fill='#ffffff', anchor='lm'); d.text((60, 997), R.get('rodape', f"{R['plataforma']} na tela"), font=fonte(32), fill='#9aa0a6', anchor='lm'); im.save(os.path.join(W, f'fundo{t}.png'))
-    cenas, som, tg, tarefas = [], [], 0.0, []
+    cenas, som, tg, tarefas, cam_ant = [], [], 0.0, [], CHEIA
     for i, (c, g) in enumerate(zip(R['cenas'], G['cenas'])):
         voz = [next(vozes) for _ in c['falas']]; meus = [d for d in dest if d['cena'] == i]
         # trechos da gravação sem as esperas
@@ -157,30 +176,62 @@ def main(arq, pasta):
         # tarjas sobre o quadro parado
         ds = []
         if meus:
-            q = os.path.join(W, f'parado{i:02d}.png'); ff('-ss', f"{max(0, g['fim'] - 0.05):.3f}", '-i', sessao, '-frames:v', 1, q)
-            cz = np.asarray(Image.open(q).convert('L'), np.float32); det = np.abs(np.diff(cz, axis=0, prepend=cz[:1])) + np.abs(np.diff(cz, axis=1, prepend=cz[:, :1]))
+            q = os.path.join(W, f'parado{i:02d}.png'); ff('-ss', f"{max(0, g['fim'] - 0.05):.3f}", '-i', sessao, '-frames:v', 1, '-vf', f"scale={VD['largura']}:{SH}:flags=lanczos", q)
+            tela = Image.open(q).convert('L')
+            def bordas(cam):
+                z, a, b = cam; hx, hy = VD['largura'] / 2 / z, SH / 2 / z; cz = np.asarray(tela if z == 1 else tela.resize(tela.size, Image.BILINEAR, (a - hx, b - hy, a + hx, b + hy)), np.float32)
+                return np.abs(np.diff(cz, axis=0, prepend=cz[:1])) + np.abs(np.diff(cz, axis=1, prepend=cz[:, :1]))
             caixas = []
             for d, b in zip(meus, g['destaques']):
                 x, y, w, h = (v * ESC for v in b['box'])
                 caixas.append((max(8, x - 7), max(SY + 5, SY + y - 7), min(VD['largura'] - 8, x + w + 7), min(SY + SH - 5, SY + y + h + 7)))
-            for d, b, cx in zip(meus, g['destaques'], caixas):
-                m = med[d['id']]; rect, seta = posicionar(cx, m['w'], m['h'], det, [o for o in caixas if o != cx]); d['png'] = os.path.join(W, d['id'] + '_arte.png')
-                arte(cx, os.path.join(W, d['id'] + '.png'), m['margem'], rect, seta, d['png'])
-                pal = ini[d['fala']] + instante(voz[d['fala']][1], d['palavra'])
-                ds.append({**{k: d[k] for k in ('id', 'palavra', 'simbolo', 'nome', 'funcao', 'fala')}, 'cena': i, 'palavra_t': pal, 'alvo': cx, 'tarja': rect, 'seta': seta, 'visivel': b['visivel'], 'origem': b['origem'], 'png': d['png']})
+            pals = [ini[d['fala']] + instante(voz[d['fala']][1], d['palavra']) for d in meus]; pronto = esp + dv / vel if c.get('acoes') else 0
+            ent = [math.ceil(max(x - 0.05, pronto) * FPS) / FPS for x in pals]
+            uniao = (min(x[0] for x in caixas), min(x[1] for x in caixas), max(x[2] for x in caixas), max(x[3] for x in caixas)); lw, lh = max(med[d['id']]['w'] for d in meus), max(med[d['id']]['h'] for d in meus)
+            def enquadra(cx, w, h):  # zoom que ainda deixa lugar para a tarja, ao lado ou acima/abaixo
+                return max((camera(cx, w + TJ['distancia_min'] + 90, 0), camera(cx, 0, h + TJ['distancia_min'] + 50)), key=lambda k: k[0])
+            zc = c.get('zoom', 'auto') if R.get('zoom') else False
+            if not zc: cams = [CHEIA] * len(meus)
+            else:
+                junto = enquadra(uniao, lw, lh); cams = [junto] * len(meus)
+                if junto[0] < 1.3 and len(meus) > 1 and all(y - x > DS['duracao_min'] + ZM['duracao'] + 0.3 for x, y in zip(ent, ent[1:])): cams = [enquadra(cx, med[d['id']]['w'], med[d['id']]['h']) for d, cx in zip(meus, caixas)]
+            for k, (d, b, cx) in enumerate(zip(meus, g['destaques'], caixas)):
+                m = med[d['id']]
+                while True:  # sem lugar para a tarja: afasta a câmera até caber
+                    cam = cams[k]; ax = visivel(cx, cam)
+                    try: rect, seta = posicionar(ax, m['w'], m['h'], bordas(cam), [visivel(o, cam) for o in caixas if o != cx] if cams.count(cam) > 1 or cam == CHEIA else []); break
+                    except RuntimeError:
+                        if cam == CHEIA: raise
+                        z = cam[0] - 0.1; novo = camera(uniao if cams.count(cam) > 1 else cx, zmax=z) if z >= ZM['min'] else CHEIA
+                        if cams.count(cam) > 1 and k: raise SystemExit(f'cena {i}: tarjas sem lugar com zoom; use "zoom": false nesta cena')
+                        cams = [novo if x == cam else x for x in cams]
+                d['png'] = os.path.join(W, d['id'] + '_arte.png'); arte(ax, os.path.join(W, d['id'] + '.png'), m['margem'], rect, seta, d['png'])
+                ds.append({**{x: d[x] for x in ('id', 'palavra', 'simbolo', 'nome', 'funcao', 'fala')}, 'cena': i, 'palavra_t': pals[k], 'alvo': ax, 'tarja': rect, 'seta': seta, 'visivel': b['visivel'], 'origem': b['origem'], 'a': ent[k], 'camera': cam, 'png': d['png']})
             for k, d in enumerate(ds):
-                d['a'] = math.ceil(max(d['palavra_t'] - 0.05, (esp + dv / vel if c.get('acoes') else 0)) * FPS) / FPS
-            for k, d in enumerate(ds): d['z'] = min(d['a'] + DS['duracao_max'], dur - 0.05, ds[k + 1]['a'] - 0.1 if k + 1 < len(ds) else 1e9)
+                muda = k + 1 < len(ds) and cams[k + 1] != cams[k]
+                d['z'] = min(d['a'] + DS['duracao_max'], dur - 0.05, ds[k + 1]['a'] - (ZM['duracao'] + 0.1 if muda else 0.1) if k + 1 < len(ds) else 1e9)
+        # quadros-chave da câmera: a cena começa onde a anterior parou, salvo quando troca de página
+        zc = c.get('zoom') if R.get('zoom') else None; corta = bool(c.get('acoes')) and 'fora' in c['acoes'][0]; base = CHEIA
+        if isinstance(zc, list): x, y, w, h = (v * ESC for v in zc); base = camera((x, SY + y, x + w, SY + y + h))
+        if not c.get('acoes') and ds and not isinstance(zc, list): base = ds[0]['camera'] if cam_ant != CHEIA and ds[0]['a'] < 1.5 else (cam_ant if cam_ant == ds[0]['camera'] else CHEIA)
+        ks = [(0, base if corta or not i else cam_ant)]
+        if ks[0][1] != base: ks.append((0, base))
+        for d in ds:
+            if d['camera'] != ks[-1][1]: ks.append((max(ks[-1][0] + ZM['duracao'] if len(ks) > 1 else 0, d['a'] - ZM['duracao'] - 0.03), d['camera']))
+        cam_ant = ks[-1][1]
         saida = os.path.join(W, f'cena{i:02d}.mp4'); ins = ['-loop', 1, '-framerate', FPS, '-i', os.path.join(W, f"fundo{c['bloco']}.png")]; flt = []
         if not c.get('acoes'): ts = [(max(0, g['fim'] - 0.1), g['fim'])]
         for k, (x, y) in enumerate(ts): ins += ['-ss', f'{x:.3f}', '-t', f'{max(1/FPS, y-x):.3f}', '-i', sessao]; flt.append(f'[{k+1}:v]setpts=PTS-STARTPTS[s{k}]')
-        flt.append(''.join(f'[s{k}]' for k in range(len(ts))) + f'concat=n={len(ts)}:v=1:a=0,setpts=PTS/{vel:.4f},fps={FPS},tpad=start_mode=clone:start_duration={esp:.3f}:stop_mode=clone:stop_duration={dur+2:.2f}[tela]'); flt.append(f'[0:v][tela]overlay=0:{SY}[v0]')
+        flt.append(''.join(f'[s{k}]' for k in range(len(ts))) + f'concat=n={len(ts)}:v=1:a=0,setpts=PTS/{vel:.4f},fps={FPS},tpad=start_mode=clone:start_duration={esp:.3f}:stop_mode=clone:stop_duration={dur+2:.2f}[tela]'); 
+        if any(x[1] != CHEIA for x in ks): flt.append(f"[tela]scale={VD['largura']*2}:{SH*2}:flags=lanczos,zoompan=z='{expressao(ks, 0)}':x='2*({expressao(ks, 1)})-iw/zoom/2':y='2*({expressao(ks, 2)})-ih/zoom/2':d=1:s={VD['largura']}x{SH}:fps={FPS}[tz]")
+        else: flt.append(f"[tela]scale={VD['largura']}:{SH}:flags=lanczos[tz]")
+        flt.append(f'[0:v][tz]overlay=0:{SY}[v0]')
         for k, d in enumerate(ds):
             z = len(ts) + 1 + k; ins += ['-loop', 1, '-framerate', FPS, '-t', f'{dur:.2f}', '-i', d['png']]
             flt.append(f"[{z}:v]format=rgba,fade=t=in:st={d['a']:.3f}:d=0.13:alpha=1[a{k}];[v{k}][a{k}]overlay=0:0:enable='between(t,{d['a']-0.001:.3f},{d['z']:.3f})'[v{k+1}]")
         tarefas.append([*ins, '-filter_complex', ';'.join(flt), '-map', f'[v{len(ds)}]', '-frames:v', n, '-r', FPS, '-c:v', 'libx264', '-crf', 17, '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-threads', 2, saida])
         for d in ds: d.pop('png')
-        cenas.append({'t': tg, 'dur': dur, 'bloco': c['bloco'], 'vel': round(vel, 2), 'parado_em': g['fim'], 'falas': [{'t': x, 'dur': len(s) / SR, 'texto': f['texto'], 'palavras': len(p)} for x, (s, p), f in zip(ini, voz, c['falas'])], 'destaques': ds}); tg += dur
+        cenas.append({'t': tg, 'dur': dur, 'bloco': c['bloco'], 'vel': round(vel, 2), 'parado_em': g['fim'], 'camera': ks, 'falas': [{'t': x, 'dur': len(s) / SR, 'texto': f['texto'], 'palavras': len(p)} for x, (s, p), f in zip(ini, voz, c['falas'])], 'destaques': ds}); tg += dur
     with ThreadPoolExecutor(3) as ex: list(ex.map(lambda a: ff(*a), tarefas))
     with wave.open(os.path.join(W, 'voz.wav'), 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(np.concatenate(som).tobytes())
     open(os.path.join(W, 'lista.txt'), 'w').write(''.join(f"file 'cena{i:02d}.mp4'\n" for i in range(len(cenas))))

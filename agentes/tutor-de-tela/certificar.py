@@ -88,6 +88,16 @@ def certificar(arq, pasta, com_fala=True):
         if d['seta'] and max(0, min(r[2], a[2]) - max(r[0], a[0])) * max(0, min(r[3], a[3]) - max(r[1], a[1])): f3.append(f'{rot}: cobre o alvo')
         if not d['visivel']: f3.append(f'{rot}: alvo estava coberto na página')
     g('D3', 'tarja curta, legível, sem cobrir o alvo', f3)
+    fz = []; nz = [cd for cd in ds if (cd[1].get('camera') or [1])[0] > 1]; minimo, pior = 1.0, 0
+    for c, d in nz:  # o que está dentro do contorno tem de ser o mesmo trecho da página gravada
+        z, a, b = d['camera']; r = [int(x) + s for x, s in zip(d['alvo'], (10, 10, -10, -10))]; qs = quadros(v, c['t'] + (d['a'] + d['z']) / 2)
+        if not len(qs): fz.append(f"cena {d['cena']}: quadro fora do padrão"); continue
+        crop = qs[0][r[1]:r[3], r[0]:r[2]].mean(axis=2)
+        im = Image.open(os.path.join(pasta, 'montagem', f"parado{d['cena']:02d}.png")).convert('L'); cx = lambda x, y: ((x - W / 2) / z + a, (y - SY - SH / 2) / z + b)
+        def igual(dx, dy): ref = np.asarray(im.resize((r[2] - r[0], r[3] - r[1]), Image.BICUBIC, (*cx(r[0] + dx, r[1] + dy), *cx(r[2] + dx, r[3] + dy))), float); return float(np.corrcoef(crop.ravel(), ref.ravel())[0, 1]) if crop.std() > 2 and ref.std() > 2 else 0.9
+        k, desvio = max(((igual(dx, dy), max(abs(dx), abs(dy))) for dx in range(-6, 7) for dy in range(-6, 7)), key=lambda x: (round(x[0], 3), -x[1])); minimo, pior = min(minimo, k), max(pior, desvio)
+        if k < CT['alinhamento_min'] or desvio > 3: fz.append(f"cena {d['cena']} \"{d['palavra']}\": semelhança {k:.2f}, desvio {desvio} px")
+    g('D7', 'com zoom, o contorno continua no lugar certo', fz, f'{len(nz)} destaques com zoom, desvio máximo {pior} px, semelhança mínima {minimo:.2f}')
     g('D4', 'tudo que é citado recebe tarja', [f['texto'] for _, _, f in falas if UI.search(f['texto']) and not f.get('destaque') and not f.get('sem_destaque')])
     g('D5', f"mínimo de {CT['min_destaques']} destaques", [len(ds)] if len(ds) < CT['min_destaques'] else [], str(len(ds)))
     # --- C: conteúdo; T: tom

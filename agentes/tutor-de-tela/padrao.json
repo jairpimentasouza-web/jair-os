@@ -1,6 +1,6 @@
 {
  "agente": "tutor-de-tela",
- "versao": "1.0.0",
+ "versao": "2.0.0",
  "video": {
   "largura": 1920,
   "altura": 1080,
@@ -13,7 +13,8 @@
  "captura": {
   "largura_css": 1536,
   "altura_css": 600,
-  "escala": 1.25
+  "escala": 1.25,
+  "escala_nitida": 2
  },
  "voz": {
   "nome": "pt-BR-ThalitaMultilingualNeural",
@@ -35,6 +36,11 @@
   "duracao_min": 1.8,
   "atraso_max": 0.25
  },
+ "zoom": {
+  "max": 1.6,
+  "min": 1.12,
+  "duracao": 0.6
+ },
  "tarja": {
   "fundo": "#ffffff",
   "texto": "#101418",
@@ -50,6 +56,7 @@
   "fala_min": 0.93,
   "contorno_min": 0.9,
   "sincronia_voz_max": 0.7,
+  "alinhamento_min": 0.8,
   "min_blocos": 3,
   "min_destaques": 6
  },
