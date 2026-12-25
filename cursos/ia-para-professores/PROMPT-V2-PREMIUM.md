@@ -13,7 +13,7 @@
 
 | Lote | Situação |
 |---|---|
-| 1. Auditoria e correção das aulas 1 a 10 | não iniciado |
+| 1. Auditoria e correção das aulas 1 a 10 | auditoria concluída em 25/12/2026; correções não iniciadas |
 | 2. Aulas 11, 12 e 13 | aula 11 certificada com aval; 12 e 13 não iniciadas |
 | 3. Aulas bônus 14 a 20 | não iniciado |
 | 4. Kit Professor Inteligente | não iniciado |
