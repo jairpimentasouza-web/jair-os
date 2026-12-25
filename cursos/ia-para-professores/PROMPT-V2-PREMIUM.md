@@ -4,7 +4,7 @@
 
 ## Como aplicar
 
-- **Ordem:** a aula 11, em gravação, termina primeiro. Depois segue a prioridade da seção 12.
+- **Ordem:** a aula 11 termina primeiro. Depois segue a prioridade da seção 12.
 - **Originais intactos:** a V2.0 nasce em pasta paralela; nada das aulas 1 a 10 é apagado nem sobrescrito.
 - **Continua valendo:** certificação com prova técnica e aval do Jair em cada vídeo. Nada é publicado, vendido ou pago sem autorização.
 - **Os preços da seção 10 são hipóteses**, ainda não validadas.
@@ -14,7 +14,7 @@
 | Lote | Situação |
 |---|---|
 | 1. Auditoria e correção das aulas 1 a 10 | não iniciado |
-| 2. Aulas 11, 12 e 13 | aula 11 em gravação; 12 e 13 não iniciadas |
+| 2. Aulas 11, 12 e 13 | aula 11 gravada, aguardando aval; 12 e 13 não iniciadas |
 | 3. Aulas bônus 14 a 20 | não iniciado |
 | 4. Kit Professor Inteligente | não iniciado |
 | 5. Apostila Premium | não iniciado; a atual cobre as aulas 1 a 10 |

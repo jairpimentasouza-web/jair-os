@@ -1,6 +1,6 @@
 # Aula 11: Slides e cartaz bonitos em poucos minutos
 
-**Situação:** gravação em andamento em 25/12/2026. Gemini gratuito e Canva, os dois sem login. Duração: cerca de 4 minutos.
+**Situação:** gravada em 25/12/2026, com prova técnica aprovada (23 de 23 critérios); falta o aval do Jair. Gemini gratuito e Canva, os dois sem login. Duração: 4min49.
 
 **Ao final, o professor consegue:** sair de um tema e chegar a seis slides e um cartaz, com texto conferido, sem pagar.
 
@@ -37,7 +37,8 @@
 - Escreva o assunto, e ele mostra modelos prontos. *(tarja: Modelos prontos — busque pelo assunto da aula)*
 - Não precisa usar o modelo inteiro. Escolha a página que combina com o seu texto. *(tarja: Página que combina — um título e três frases)*
 - É como rodízio: ninguém obriga você a pegar tudo. *(leve)*
-- Clique no texto e troque pelo seu. Ops: o título ficou comprido e foi cortado. *(tarja: Título comprido — não coube no balão)*
+- Clique no texto, apague o que está lá e escreva o seu. Depois, clique fora para ver o resultado.
+- Ops: o título comprido foi cortado. *(tarja: Título comprido — não coube no balão)*
 - Melhor cortar palavra do que diminuir a letra. Agora coube, com as três frases no lugar. *(tarja: Slide pronto — letra grande e texto conferido)*
 - Título de slide é igual a bilhete na geladeira: se for longo, ninguém lê. *(leve)*
 - Repeti o mesmo caminho, e aqui estão os seis slides, todos com a mesma cara. *(tarja: Seis slides — duas páginas do mesmo modelo)*
@@ -45,17 +46,18 @@
 
 ### 5. Coroa, formato e conta
 
-- Quer uma figura? Atenção à coroa. Ela marca o que é do plano pago. *(tarja: Coroa — item do plano pago)*
+- Quer uma figura? Abra Elementos e escreva o que procura.
+- Atenção à coroa. Ela marca o que é do plano pago. *(tarja: Coroa — item do plano pago)*
 - Se usar um desses no gratuito, o arquivo sai com marca d’água. Escolha outro, sem coroa.
 - Nesta aula, a monarquia não manda nada. *(leve)*
 - Em Compartilhar, clique em Baixar. Sai em PDF, ou em PowerPoint, para abrir na escola. *(tarja: PPTX — abre no PowerPoint)*
-- Só nesta hora ele pede a conta. A gratuita basta, e guarda o seu trabalho. *(tarja: Conta gratuita — para salvar e baixar)*
+- Só no fim, na hora de baixar, ele pede a conta. A gratuita basta, e guarda o seu trabalho. *(tarja: Conta gratuita — para salvar e baixar)*
 
 ### 6. O cartaz da parede
 
 - O cartaz é igual: busque um modelo que já tenha o seu formato.
 - Este tem um título e quatro quadrinhos, como o texto que eu pedi. *(tarja: Quatro quadrinhos — um para cada parte)*
-- Fórmula, exemplo, cuidado e desafio. Tudo na parede, à vista da turma. *(tarja: Cartaz pronto — imprima e cole na parede)*
+- Olhe como ficou: fórmula, exemplo, cuidado e desafio, tudo à vista da turma. *(tarja: Cartaz pronto — imprima e cole na parede)*
 - Agora, quem esquecer a fórmula vai ter que fechar os olhos. *(leve)*
 
 ### 7. Grátis, Educação ou Pro?

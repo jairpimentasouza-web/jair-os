@@ -1,0 +1,208 @@
+{
+ "agente": "tutor-de-tela",
+ "versao": "1.0.0",
+ "aula": "Slides e cartaz bonitos em poucos minutos",
+ "video": "Aula_Gemini_e_Canva_slides_no_canva_v1.mp4",
+ "sha256": "8c1646c38300ae72359270dfc4832b0e0c56222b7c422e0f2e6e593b7f8fa615",
+ "duracao_s": 288.9,
+ "data": "2026-12-25T18:34:09",
+ "tecnico": "APROVADO",
+ "criterios": [
+  {
+   "codigo": "A1",
+   "criterio": "1920x1080, 30 fps, H.264, com áudio",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "A2",
+   "criterio": "imagem e voz com a mesma duração",
+   "ok": true,
+   "medida": "0.00s",
+   "falhas": []
+  },
+  {
+   "codigo": "A3",
+   "criterio": "sem tela preta",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "A4",
+   "criterio": "volume padrão (−16 ±1 LUFS, pico até −1 dB)",
+   "ok": true,
+   "medida": "-16.0 LUFS, pico -1.4 dB",
+   "falhas": []
+  },
+  {
+   "codigo": "A5",
+   "criterio": "nenhum silêncio acima de 3s",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "V1",
+   "criterio": "voz e velocidade do padrão",
+   "ok": true,
+   "medida": "pt-BR-ThalitaMultilingualNeural -16%",
+   "falhas": []
+  },
+  {
+   "codigo": "V2",
+   "criterio": "ritmo calmo (palavras por minuto)",
+   "ok": true,
+   "medida": "124",
+   "falhas": []
+  },
+  {
+   "codigo": "V3",
+   "criterio": "frases de até 22 palavras",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "D1",
+   "criterio": "contorno e tarja visíveis no vídeo",
+   "ok": true,
+   "medida": "18 destaques, contorno mínimo 100%",
+   "falhas": []
+  },
+  {
+   "codigo": "D2",
+   "criterio": "destaque entra na hora da palavra",
+   "ok": true,
+   "medida": "atraso máximo +0.08s",
+   "falhas": []
+  },
+  {
+   "codigo": "D3",
+   "criterio": "tarja curta, legível, sem cobrir o alvo",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "D4",
+   "criterio": "tudo que é citado recebe tarja",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "D5",
+   "criterio": "mínimo de 6 destaques",
+   "ok": true,
+   "medida": "18",
+   "falhas": []
+  },
+  {
+   "codigo": "C1",
+   "criterio": "todo número falado foi conferido",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "C2",
+   "criterio": "gancho no início, desafio e despedida no fim",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "C3",
+   "criterio": "pelo menos 3 blocos",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "C4",
+   "criterio": "o que foi digitado deu o resultado prometido (prova lida na página)",
+   "ok": true,
+   "medida": "31 provas",
+   "falhas": []
+  },
+  {
+   "codigo": "T1",
+   "criterio": "humor bem distribuído, sem tomar o lugar do conteúdo",
+   "ok": true,
+   "medida": "20% das falas",
+   "falhas": []
+  },
+  {
+   "codigo": "T2",
+   "criterio": "nenhuma piada que diminua alguém",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "P1",
+   "criterio": "nenhum dado pessoal visível na página gravada",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "S1",
+   "criterio": "legenda .srt com todas as falas",
+   "ok": true,
+   "medida": "",
+   "falhas": []
+  },
+  {
+   "codigo": "V4",
+   "criterio": "fala compreensível (transcrição independente)",
+   "ok": true,
+   "medida": "95.0%",
+   "falhas": [],
+   "diferencas": [
+    "ha => a",
+    "gemini => zemini",
+    "gemini => zemini",
+    "sentou => sintou",
+    "virgula => ",
+    "quilowatts => kw",
+    "virgula => ",
+    "quilowatts => kw",
+    "consumo e => consuma",
+    "conserte => concerte",
+    " => o",
+    "comprido => cumprido",
+    "coube => cobe",
+    "repeti => repetir",
+    "dagua => d agua",
+    "um => o",
+    "tenha o => tem ao",
+    "ia => inteligencia artificial",
+    "ia => inteligencia artificial",
+    "pro custa => procusta r",
+    "reais => ",
+    " => e",
+    "a coroa => acorou",
+    "a => ",
+    "e professor => a professora",
+    " => o seu desafio",
+    "so o => sol"
+   ]
+  },
+  {
+   "codigo": "D6",
+   "criterio": "tarja sincronizada com a voz ouvida",
+   "ok": true,
+   "medida": "15/18 conferidas pelo áudio",
+   "falhas": []
+  }
+ ],
+ "revisao_visual": {
+  "data": "2026-12-25",
+  "nota": "quadros do vídeo inteiro e as 18 tarjas conferidos em 25/12/2026: imagem acompanha a fala, alvos corretos, slides e cartaz com contas certas, sem dado pessoal"
+ },
+ "aval_humano": null,
+ "situacao": "aguardando aval do Jair"
+}

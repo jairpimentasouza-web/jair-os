@@ -54,6 +54,12 @@
       },
       {
        "esperar": 1
+      },
+      {
+       "js": "(()=>{let e=document.querySelector('[contenteditable=true]');while(e){e.scrollTop=0;e=e.parentElement}})()"
+      },
+      {
+       "esperar": 0.5
       }
      ]
     }
@@ -245,9 +251,12 @@
      "conferido": "pedido na tela",
      "destaque": {
       "palavra": "quadrinhos",
-      "alvo": {
-       "js": "(()=>{const u=L=>{const r=L.map(e=>e.getBoundingClientRect()),x=Math.min(...r.map(a=>a.left)),y=Math.max(50,Math.min(...r.map(a=>a.top))),X=Math.max(...r.map(a=>a.right)),Y=Math.min(368,Math.max(...r.map(a=>a.bottom)));if(Y-y<14)throw new Error('alvo fora da tela');return [x,y,X-x,Y-y]};return u([[...document.querySelectorAll('message-content')].pop()])})()"
-      },
+      "alvo": [
+       556,
+       250,
+       606,
+       184
+      ],
       "simbolo": "copiar",
       "nome": "Texto do cartaz",
       "funcao": "o mesmo assunto, ainda menor"
@@ -411,7 +420,10 @@
    ],
    "falas": [
     {
-     "texto": "Clique no texto e troque pelo seu. Ops: o título ficou comprido e foi cortado.",
+     "texto": "Clique no texto, apague o que está lá e escreva o seu. Depois, clique fora para ver o resultado."
+    },
+    {
+     "texto": "Ops: o título comprido foi cortado.",
      "destaque": {
       "palavra": "comprido",
       "alvo": [
@@ -1242,7 +1254,10 @@
    ],
    "falas": [
     {
-     "texto": "Quer uma figura? Atenção à coroa. Ela marca o que é do plano pago.",
+     "texto": "Quer uma figura? Abra Elementos e escreva o que procura."
+    },
+    {
+     "texto": "Atenção à coroa. Ela marca o que é do plano pago.",
      "destaque": {
       "palavra": "coroa",
       "alvo": [
@@ -1337,7 +1352,7 @@
    ],
    "falas": [
     {
-     "texto": "Só nesta hora ele pede a conta. A gratuita basta, e guarda o seu trabalho.",
+     "texto": "Só no fim, na hora de baixar, ele pede a conta. A gratuita basta, e guarda o seu trabalho.",
      "conferido": "tela do Canva e página de planos",
      "destaque": {
       "palavra": "conta",
@@ -1772,9 +1787,9 @@
    ],
    "falas": [
     {
-     "texto": "Fórmula, exemplo, cuidado e desafio. Tudo na parede, à vista da turma.",
+     "texto": "Olhe como ficou: fórmula, exemplo, cuidado e desafio, tudo à vista da turma.",
      "destaque": {
-      "palavra": "Fórmula",
+      "palavra": "fórmula",
       "alvo": {
        "js": "(()=>{const s=['consumo de energia','lâmpada de 0,1'];const b=s.map(t=>[...document.querySelectorAll('span,p,div')].filter(e=>e.textContent.replace(/\\s+/g,' ').trim().toLowerCase().startsWith(t)).map(e=>e.getBoundingClientRect()).filter(r=>r.x>600&&r.width>20&&r.width<420&&r.height<160&&r.y>40).sort((a,b)=>b.x-a.x)[0]);const x=b[0].x-24,y=Math.max(62,b[0].y-24);return [x,y,Math.max(b[0].width,b[1].width)*1.75,Math.min(556,b[1].bottom+10)-y]})()"
       },

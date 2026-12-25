@@ -51,7 +51,7 @@ Preço no site pode diferir do preço na loja de aplicativos. A App Store lista 
 | 9 | Recado para a família e devolutiva em 1 minuto (gravada e certificada em 24/12/2026) | Gemini | Google AI Plus | escrever mensagens |
 | **Módulo 3** | **Aulas prontas** | | | |
 | 10 | A apostila vira áudio, resumo e mapa mental (gravada e certificada em 24/12/2026) | Gemini Notebook | Google AI Plus | preparar revisão |
-| 11 | Slides e cartaz bonitos em poucos minutos (roteiro pronto em 25/12/2026, aguardando gravação) | Gemini escreve e Canva Grátis monta; Canva Educação para quem é aceito | Canva Pro | fazer slides |
+| 11 | Slides e cartaz bonitos em poucos minutos (gravada em 25/12/2026, 23 de 23 critérios técnicos; aguardando aval) | Gemini escreve e Canva Grátis monta; Canva Educação para quem é aceito | Canva Pro | fazer slides |
 | **Módulo 4** | **Tempo de volta** | | | |
 | 12 | A semana no automático: uma hora marcada, tudo pronto | todas | uma assinatura só | planejar a semana |
 | 13 | Vale a pena pagar? Teste de 7 dias com o seu relógio | todas | a que ganhou o teste | decidir sem gastar à toa |
