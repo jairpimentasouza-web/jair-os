@@ -107,8 +107,10 @@ function varre({ termos, mascaras, permitidos }) { // dados pessoais visíveis; 
   await dorme(0.6);
   const cenas = [], achados = [], textos = [];
   const so = opc('--cenas')?.split(',').map(Number); // ensaio rápido de algumas cenas
+  let falha; // cena que falhou: guarda as anteriores, para não regravar tudo
   for (const [i, c] of R.cenas.entries()) {
     if (so && !so.includes(i)) continue;
+    try {
     cortes = []; const ini = agora(); await executa(c.acoes); await dorme(c.acoes?.length ? 0.6 : 0.3);
     const provas = []; for (const e of [].concat(c.verificar || [])) provas.push({ prova: e, ok: await p.evaluate(e).then(Boolean).catch(() => false) });
     const destaques = [];
@@ -119,6 +121,7 @@ function varre({ termos, mascaras, permitidos }) { // dados pessoais visíveis; 
     textos.push(`### cena ${i}\n` + await p.evaluate(() => document.body.innerText).catch(() => ''));
     const fim = agora(); await dorme(0.25);
     cenas.push({ ini, fim, cortes, destaques, provas }); for (const x of provas) if (!x.ok) console.log('  PROVA FALHOU:', x.prova); console.log(`cena ${i} ${(fim - ini).toFixed(1)}s ${destaques.length} destaque(s)`);
+    } catch (e) { falha = `cena ${i}: ${e.message.split('\n')[0]}`; console.error('ERRO', falha); if (!cenas.length) throw e; await p.screenshot({ path: path.join(saida, 'falha.jpg') }).catch(() => {}); break; }
   }
   await cdp.send('Page.stopScreencast'); const ult = agora(), url = p.url(); if (opc('--conectar') && !resto.includes('--anonimo')) await p.close(); else await ctx.close(); await nav?.close();
   const t0 = fr[0][1], dur = i => Math.max(0.001, (i + 1 < fr.length ? fr[i + 1][1] : Math.max(ult, fr[i][1] + 0.1)) - fr[i][1]);
@@ -127,6 +130,7 @@ function varre({ termos, mascaras, permitidos }) { // dados pessoais visíveis; 
   fs.rmSync(quadros, { recursive: true, force: true });
   fs.writeFileSync(path.join(saida, 'textos.txt'), textos.join('\n')); // o que a página mostrou, para conferir a narração
   const r = t => +(t - t0).toFixed(3);
-  fs.writeFileSync(path.join(saida, 'gravacao.json'), JSON.stringify({ url, data: new Date().toISOString(), quadros: fr.length, termos_privados: termos.length, privacidade: achados, cenas: cenas.map(c => ({ ...c, ini: r(c.ini), fim: r(c.fim), cortes: c.cortes.map(x => x.map(r)) })) }, null, 1));
+  fs.writeFileSync(path.join(saida, 'gravacao.json'), JSON.stringify({ url, data: new Date().toISOString(), quadros: fr.length, termos_privados: termos.length, privacidade: achados, ...(falha ? { falha } : {}), cenas: cenas.map(c => ({ ...c, ini: r(c.ini), fim: r(c.fim), cortes: c.cortes.map(x => x.map(r)) })) }, null, 1));
   console.log(`gravado: ${fr.length} quadros, ${(ult - t0).toFixed(0)}s, dados pessoais: ${achados.length}`);
+  if (falha) process.exit(1);
 })().catch(e => { console.error('ERRO', e.message); process.exit(1); });

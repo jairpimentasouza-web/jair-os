@@ -1201,10 +1201,15 @@
     {
      "fora": [
       {
-       "clicar": "button[aria-label=\"Visualização em grade\"] >> nth=0"
+       "clicar": [
+        1434,
+        570,
+        20,
+        20
+       ]
       },
       {
-       "esperar": 2
+       "esperar": 2.5
       }
      ]
     },
