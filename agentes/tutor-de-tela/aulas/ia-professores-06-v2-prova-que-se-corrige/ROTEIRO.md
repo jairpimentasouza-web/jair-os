@@ -1,6 +1,6 @@
 # Aula 6 V2: a prova que se corrige sozinha, sem vazar o gabarito
 
-Situação: aguardando aval do Jair.
+Situação: CERTIFICADO, com aval do Jair em 25/12/2026.
 
 
 ## Bloco 1
