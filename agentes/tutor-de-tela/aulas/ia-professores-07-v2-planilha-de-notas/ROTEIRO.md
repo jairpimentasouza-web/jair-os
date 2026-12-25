@@ -1,6 +1,6 @@
 # Aula 7 V2: A planilha que calcula média e recuperação
 
-**Situação:** gravada em 25/12/2026, prova técnica aprovada, aguardando aval do Jair. Duração: 6min20s.
+**Situação:** gravada em 25/12/2026, CERTIFICADA com aval do Jair. Duração: 6min20s.
 
 **Ao final, o professor consegue:** montar as fórmulas com o Gemini, testar os erros mais comuns e ajustar a planilha pronta à regra da escola.
 

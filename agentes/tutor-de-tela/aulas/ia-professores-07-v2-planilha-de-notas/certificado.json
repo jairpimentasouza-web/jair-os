@@ -214,6 +214,9 @@
   "data": "2026-12-25",
   "nota": "23 tarjas e 5 folhas gerais olhadas: contornos no lugar com zoom, sem aviso de erro, sem dado pessoal"
  },
- "aval_humano": null,
- "situacao": "aguardando aval do Jair"
+ "aval_humano": {
+  "data": "2026-12-25",
+  "por": "Jair"
+ },
+ "situacao": "CERTIFICADO"
 }

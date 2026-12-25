@@ -1,6 +1,6 @@
 # Aula 8 V2: Quem precisa de ajuda antes do fim do bimestre
 
-**Situação:** gravada em 25/12/2026, prova técnica aprovada, aguardando aval do Jair. Duração: 4min25s.
+**Situação:** gravada em 25/12/2026, CERTIFICADA com aval do Jair. Duração: 4min25s.
 
 **Ao final, o professor consegue:** ler quanto falta para cada aluno, separar problema de nota de problema de faltas e pedir um plano de ajuda.
 
