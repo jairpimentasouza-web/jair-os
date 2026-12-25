@@ -484,7 +484,7 @@
        "tecla": "Meta+a"
       },
       {
-       "digitar": "Vamos descobrir na aula hoje."
+       "escrever": "Vamos descobrir na aula hoje."
       },
       {
        "esperar": 0.3
@@ -518,7 +518,7 @@
        "tecla": "Meta+a"
       },
       {
-       "digitar": "O chuveiro vence ou não?"
+       "escrever": "O chuveiro vence ou não?"
       },
       {
        "esperar": 0.3
@@ -552,7 +552,7 @@
        "tecla": "Meta+a"
       },
       {
-       "digitar": "Qual aparelho gasta mais?"
+       "escrever": "Qual aparelho gasta mais?"
       },
       {
        "esperar": 0.3
@@ -606,12 +606,6 @@
     {
      "fora": [
       {
-       "clicar": "button[aria-label=\"Adicionar página\"]"
-      },
-      {
-       "esperar": 1.2
-      },
-      {
        "js": "document.querySelectorAll('[role=button][aria-label^=\"Abrir página\"]')[11].scrollIntoView({block:'center'})"
       },
       {
@@ -621,6 +615,12 @@
        "clicar": {
         "js": "(()=>{const b=document.querySelectorAll('[role=button][aria-label^=\"Abrir página\"]')[11].getBoundingClientRect();return [b.x,b.y,b.width,b.height]})()"
        }
+      },
+      {
+       "esperar": 3
+      },
+      {
+       "clicar": "button:has-text(\"Adicionar como nova página\")"
       },
       {
        "esperar": 3
@@ -643,19 +643,19 @@
        "tecla": "Meta+a"
       },
       {
-       "digitar": "Potência indica rapidez do gasto."
+       "escrever": "Potência indica rapidez do gasto."
       },
       {
        "tecla": "Enter"
       },
       {
-       "digitar": "Convertemos watts dividindo por mil."
+       "escrever": "Convertemos watts dividindo por mil."
       },
       {
        "tecla": "Enter"
       },
       {
-       "digitar": "Exemplo: 5.500 W são 5,5 kW."
+       "escrever": "Exemplo: 5.500 W são 5,5 kW."
       },
       {
        "esperar": 0.3
@@ -689,7 +689,7 @@
        "tecla": "Meta+a"
       },
       {
-       "digitar": "Potência"
+       "escrever": "Potência"
       },
       {
        "esperar": 0.3
@@ -706,12 +706,6 @@
        "esperar": 0.4
       },
       {
-       "clicar": "button[aria-label=\"Adicionar página\"]"
-      },
-      {
-       "esperar": 1.2
-      },
-      {
        "js": "document.querySelectorAll('[role=button][aria-label^=\"Abrir página\"]')[11].scrollIntoView({block:'center'})"
       },
       {
@@ -721,6 +715,12 @@
        "clicar": {
         "js": "(()=>{const b=document.querySelectorAll('[role=button][aria-label^=\"Abrir página\"]')[11].getBoundingClientRect();return [b.x,b.y,b.width,b.height]})()"
        }
+      },
+      {
+       "esperar": 3
+      },
+      {
+       "clicar": "button:has-text(\"Adicionar como nova página\")"
       },
       {
        "esperar": 3
@@ -743,19 +743,19 @@
        "tecla": "Meta+a"
       },
       {
-       "digitar": "O tempo entra em horas."
+       "escrever": "O tempo entra em horas."
       },
       {
        "tecla": "Enter"
       },
       {
-       "digitar": "Trinta minutos equivalem a 0,5 h."
+       "escrever": "Trinta minutos equivalem a 0,5 h."
       },
       {
        "tecla": "Enter"
       },
       {
-       "digitar": "Mais horas aumentam o consumo."
+       "escrever": "Mais horas aumentam o consumo."
       },
       {
        "esperar": 0.3
@@ -789,7 +789,7 @@
        "tecla": "Meta+a"
       },
       {
-       "digitar": "Tempo de uso"
+       "escrever": "Tempo de uso"
       },
       {
        "esperar": 0.3
@@ -806,12 +806,6 @@
        "esperar": 0.4
       },
       {
-       "clicar": "button[aria-label=\"Adicionar página\"]"
-      },
-      {
-       "esperar": 1.2
-      },
-      {
        "js": "document.querySelectorAll('[role=button][aria-label^=\"Abrir página\"]')[11].scrollIntoView({block:'center'})"
       },
       {
@@ -821,6 +815,12 @@
        "clicar": {
         "js": "(()=>{const b=document.querySelectorAll('[role=button][aria-label^=\"Abrir página\"]')[11].getBoundingClientRect();return [b.x,b.y,b.width,b.height]})()"
        }
+      },
+      {
+       "esperar": 3
+      },
+      {
+       "clicar": "button:has-text(\"Adicionar como nova página\")"
       },
       {
        "esperar": 3
@@ -843,19 +843,19 @@
        "tecla": "Meta+a"
       },
       {
-       "digitar": "Consumo é potência vezes tempo."
+       "escrever": "Consumo é potência vezes tempo."
       },
       {
        "tecla": "Enter"
       },
       {
-       "digitar": "Multiplicamos kW por horas usadas."
+       "escrever": "Multiplicamos kW por horas usadas."
       },
       {
        "tecla": "Enter"
       },
       {
-       "digitar": "A unidade final é kWh."
+       "escrever": "A unidade final é kWh."
       },
       {
        "esperar": 0.3
@@ -889,7 +889,7 @@
        "tecla": "Meta+a"
       },
       {
-       "digitar": "Consumo"
+       "escrever": "Consumo"
       },
       {
        "esperar": 0.3
@@ -906,12 +906,6 @@
        "esperar": 0.4
       },
       {
-       "clicar": "button[aria-label=\"Adicionar página\"]"
-      },
-      {
-       "esperar": 1.2
-      },
-      {
        "js": "document.querySelectorAll('[role=button][aria-label^=\"Abrir página\"]')[11].scrollIntoView({block:'center'})"
       },
       {
@@ -921,6 +915,12 @@
        "clicar": {
         "js": "(()=>{const b=document.querySelectorAll('[role=button][aria-label^=\"Abrir página\"]')[11].getBoundingClientRect();return [b.x,b.y,b.width,b.height]})()"
        }
+      },
+      {
+       "esperar": 3
+      },
+      {
+       "clicar": "button:has-text(\"Adicionar como nova página\")"
       },
       {
        "esperar": 3
@@ -943,19 +943,19 @@
        "tecla": "Meta+a"
       },
       {
-       "digitar": "Chuveiro de 5,5 kW, 15 h no mês."
+       "escrever": "Chuveiro de 5,5 kW, 15 h no mês."
       },
       {
        "tecla": "Enter"
       },
       {
-       "digitar": "O cálculo é 5,5 × 15."
+       "escrever": "O cálculo é 5,5 × 15."
       },
       {
        "tecla": "Enter"
       },
       {
-       "digitar": "O consumo mensal é 82,5 kWh."
+       "escrever": "O consumo mensal é 82,5 kWh."
       },
       {
        "esperar": 0.3
@@ -989,7 +989,7 @@
        "tecla": "Meta+a"
       },
       {
-       "digitar": "O chuveiro"
+       "escrever": "O chuveiro"
       },
       {
        "esperar": 0.3
@@ -1004,12 +1004,6 @@
       },
       {
        "esperar": 0.4
-      },
-      {
-       "clicar": "button[aria-label=\"Adicionar página\"]"
-      },
-      {
-       "esperar": 1.2
       },
       {
        "js": "document.querySelectorAll('[role=button][aria-label^=\"Abrir página\"]')[2].scrollIntoView({block:'center'})"
@@ -1021,6 +1015,12 @@
        "clicar": {
         "js": "(()=>{const b=document.querySelectorAll('[role=button][aria-label^=\"Abrir página\"]')[2].getBoundingClientRect();return [b.x,b.y,b.width,b.height]})()"
        }
+      },
+      {
+       "esperar": 3
+      },
+      {
+       "clicar": "button:has-text(\"Adicionar como nova página\")"
       },
       {
        "esperar": 3
@@ -1043,7 +1043,7 @@
        "tecla": "Meta+a"
       },
       {
-       "digitar": "Sua vez"
+       "escrever": "Sua vez"
       },
       {
        "esperar": 0.3
@@ -1077,7 +1077,7 @@
        "tecla": "Meta+a"
       },
       {
-       "digitar": "Qual o consumo em 50 horas?"
+       "escrever": "Qual o consumo em 50 horas?"
       },
       {
        "esperar": 0.3
@@ -1111,7 +1111,7 @@
        "tecla": "Meta+a"
       },
       {
-       "digitar": "Uma lâmpada tem 0,1 kW."
+       "escrever": "Uma lâmpada tem 0,1 kW."
       },
       {
        "esperar": 0.3
@@ -1145,7 +1145,7 @@
        "tecla": "Meta+a"
       },
       {
-       "digitar": "Copie e resolva no caderno."
+       "escrever": "Copie e resolva no caderno."
       },
       {
        "esperar": 0.3
@@ -1449,7 +1449,7 @@
        "tecla": "Meta+a"
       },
       {
-       "digitar": "Lâmpada de 0,1 kW por 50 horas: qual o consumo?"
+       "escrever": "Lâmpada de 0,1 kW por 50 horas: qual o consumo?"
       },
       {
        "esperar": 0.3
@@ -1483,7 +1483,7 @@
        "tecla": "Meta+a"
       },
       {
-       "digitar": "Desafio"
+       "escrever": "Desafio"
       },
       {
        "esperar": 0.3
@@ -1517,7 +1517,7 @@
        "tecla": "Meta+a"
       },
       {
-       "digitar": "Use kW e horas: 30 minutos são 0,5 h."
+       "escrever": "Use kW e horas: 30 minutos são 0,5 h."
       },
       {
        "esperar": 0.3
@@ -1551,7 +1551,7 @@
        "tecla": "Meta+a"
       },
       {
-       "digitar": "Cuidado"
+       "escrever": "Cuidado"
       },
       {
        "esperar": 0.3
@@ -1585,7 +1585,7 @@
        "tecla": "Meta+a"
       },
       {
-       "digitar": "5,5 kW × 15 h = 82,5 kWh"
+       "escrever": "5,5 kW × 15 h = 82,5 kWh"
       },
       {
        "esperar": 0.3
@@ -1619,7 +1619,7 @@
        "tecla": "Meta+a"
       },
       {
-       "digitar": "O chuveiro"
+       "escrever": "O chuveiro"
       },
       {
        "esperar": 0.3
@@ -1653,7 +1653,7 @@
        "tecla": "Meta+a"
       },
       {
-       "digitar": "Consumo (kWh) = potência (kW) × horas"
+       "escrever": "Consumo (kWh) = potência (kW) × horas"
       },
       {
        "esperar": 0.3
@@ -1687,7 +1687,7 @@
        "tecla": "Meta+a"
       },
       {
-       "digitar": "A fórmula"
+       "escrever": "A fórmula"
       },
       {
        "esperar": 0.3
@@ -1721,7 +1721,7 @@
        "tecla": "Meta+a"
       },
       {
-       "digitar": "Consumo de energia elétrica"
+       "escrever": "Consumo de energia elétrica"
       },
       {
        "esperar": 0.3

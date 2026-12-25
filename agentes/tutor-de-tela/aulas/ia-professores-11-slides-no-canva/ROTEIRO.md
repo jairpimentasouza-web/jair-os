@@ -1,110 +1,113 @@
 # Aula 11: Slides e cartaz bonitos em poucos minutos
 
-**Situação:** roteiro pronto em 25/12/2026, aguardando gravação. Gemini gratuito, sem login, e Canva Grátis, com conta logada no iMac. Duração prevista: cerca de 4 minutos.
+**Situação:** gravação em andamento em 25/12/2026. Gemini gratuito e Canva, os dois sem login. Duração: cerca de 4 minutos.
 
 **Ao final, o professor consegue:** sair de um tema e chegar a seis slides e um cartaz, com texto conferido, sem pagar.
 
-**Ideia central:** o Gemini escreve, você confere, o Canva veste. Conferir antes evita gastar a cota pequena de IA do Canva com texto errado.
+**Ideia central:** o Gemini escreve, você confere, o modelo pronto do Canva deixa bonito. O modelo pronto não gasta a cota de IA, que é pequena no plano grátis.
 
 ## Roteiro, bloco a bloco
 
-### 1. Domingo não é dia de alinhar caixinha
+### 1. A caixinha venceu
 
-- Domingo, onze da noite. O conteúdo está pronto, mas você está há meia hora alinhando uma caixinha de texto.
-- A caixinha venceu. *(leve)*
-- Hoje, a ordem muda: o Gemini escreve, você confere e o Canva deixa bonito.
+- Domingo, onze da noite. A aula está pronta, mas você briga há meia hora com uma caixinha de texto.
+- Placar parcial: caixinha, um. Professor, zero. *(leve)*
+- Hoje, a ordem muda: o Gemini escreve, você confere, e o Canva deixa bonito.
 
-### 2. O texto primeiro, no Gemini
+### 2. O texto primeiro
 
-- No Gemini gratuito, peça só o texto. Diga a matéria, a turma, o tema e quantos slides. *(tarja: Pedido dos slides — texto primeiro, beleza depois)*
-- O segredo está no limite: três frases curtas por slide. O resto, você fala. *(tarja: Limite de texto — três frases curtas)*
-- Slide com texto demais vira prova de leitura para quem sentou no fundo. *(leve)*
-- Repare: ele separa o que vai na tela do que você vai dizer. *(tarja: O que falar — fica só com você)*
+- No Gemini gratuito, peça só o texto. Diga a matéria, a turma, o tema e quantos slides. *(tarja: Pedido do texto — a beleza fica para depois)*
+- O segredo está no limite: título com até três palavras e três frases curtas. *(tarja: Limite de texto — título curto e três frases)*
+- Slide com texto demais vira exame de vista para quem sentou no fundo. *(leve)*
+- Repare que ele separa o que vai na tela do que você vai falar. *(tarja: O que falar — fica só com você)*
+- Assim, o slide fica leve, e a explicação continua sendo sua.
 
-### 3. Confira antes de vestir
+### 3. Confira antes de enfeitar
 
-- Agora, a parte que é só sua. Comece pela conta do exemplo resolvido.
+- Agora, a parte que é só sua. Comece pela conta do exemplo.
 - Cinco vírgula cinco quilowatts, vezes quinze horas: oitenta e dois vírgula cinco quilowatts-hora. Certo. *(tarja: Conta conferida — 5,5 × 15 = 82,5)*
-- Depois, leia cada frase sozinha. Em um teste, ele escreveu: consumo soma potência vezes o tempo.
-- Soma ou vezes? Decida, Gemini. *(leve)*
+- Depois, leia cada frase sozinha. Em um teste, ele escreveu: consumo soma potência e tempo.
+- Soma? Aí não. Consumo é potência vezes tempo. *(leve)*
 - Conserte aqui, no texto. Depois de bonito, ninguém quer mexer.
+- Na mesma conversa, já peça o texto do cartaz: um título e quatro quadrinhos. *(tarja: Texto do cartaz — o mesmo assunto, ainda menor)*
 
-### 4. O Canva veste os slides
+### 4. O modelo pronto do Canva
 
-- No Canva, abra a Cora, a inteligência artificial da casa, e escolha Apresentação. *(tarja: Cora — a IA do Canva)*
-- Cole o texto e avise: use exatamente estas palavras, não acrescente nada. *(tarja: Use o meu texto — ele só cuida do visual)*
-- No plano grátis, a cota de IA é pequena. Por isso, o texto já chega pronto.
-- É como levar a lista ao mercado. Sem lista, você volta com três chocolates. *(leve)*
+- Este é o editor do Canva, e dá para experimentar antes mesmo de criar conta.
+- Escreva o assunto, e ele mostra modelos prontos. *(tarja: Modelos prontos — busque pelo assunto da aula)*
+- Não precisa usar o modelo inteiro. Escolha a página que combina com o seu texto. *(tarja: Página que combina — um título e três frases)*
+- É como rodízio: ninguém obriga você a pegar tudo. *(leve)*
+- Clique no texto e troque pelo seu. Ops: o título ficou comprido e foi cortado. *(tarja: Título comprido — não coube no balão)*
+- Melhor cortar palavra do que diminuir a letra. Agora coube, com as três frases no lugar. *(tarja: Slide pronto — letra grande e texto conferido)*
+- Título de slide é igual a bilhete na geladeira: se for longo, ninguém lê. *(leve)*
+- Repeti o mesmo caminho, e aqui estão os seis slides, todos com a mesma cara. *(tarja: Seis slides — duas páginas do mesmo modelo)*
+- Passe um por um e compare com o texto que você conferiu.
 
-### 5. Troque o que tem coroa
+### 5. Coroa, formato e conta
 
-- Abra o editor e passe slide por slide. O texto continua igual ao que você conferiu? *(tarja: Compare o texto — palavra por palavra)*
-- Viu uma coroa? É elemento pago. Troque por um gratuito, ou o arquivo sai com marca d'água. *(tarja: Coroa — elemento do plano pago)*
-- Aqui, a majestade não manda nada. *(leve)*
-- Em Compartilhar, clique em Baixar e escolha PDF ou PowerPoint. *(tarja: Baixar — PDF ou PowerPoint)*
+- Quer uma figura? Atenção à coroa. Ela marca o que é do plano pago. *(tarja: Coroa — item do plano pago)*
+- Se usar um desses no gratuito, o arquivo sai com marca d’água. Escolha outro, sem coroa.
+- Nesta aula, a monarquia não manda nada. *(leve)*
+- Em Compartilhar, clique em Baixar. Sai em PDF, ou em PowerPoint, para abrir na escola. *(tarja: PPTX — abre no PowerPoint)*
+- Só nesta hora ele pede a conta. A gratuita basta, e guarda o seu trabalho. *(tarja: Conta gratuita — para salvar e baixar)*
 
-### 6. O cartaz sai do mesmo texto
+### 6. O cartaz da parede
 
-- Volte ao Gemini, na mesma conversa, e peça o cartaz: título, fórmula, exemplo e lembrete.
-- No Canva, procure um modelo de cartaz gratuito e cole as quatro partes. *(tarja: Filtro Grátis — só modelos sem custo)*
-- Este caminho, com modelo pronto, não gasta a cota de IA.
+- O cartaz é igual: busque um modelo que já tenha o seu formato.
+- Este tem um título e quatro quadrinhos, como o texto que eu pedi. *(tarja: Quatro quadrinhos — um para cada parte)*
+- Fórmula, exemplo, cuidado e desafio. Tudo na parede, à vista da turma. *(tarja: Cartaz pronto — imprima e cole na parede)*
+- Agora, quem esquecer a fórmula vai ter que fechar os olhos. *(leve)*
 
 ### 7. Grátis, Educação ou Pro?
 
-- O Canva Educação é gratuito e libera os recursos premium para o professor da educação básica. *(tarja: Canva Educação — gratuito, com comprovação)*
-- Precisa comprovar o vínculo e ter autorização da escola. E quem ensina só na EJA pode ficar de fora: confira a regra.
-- No Educação, a Cora não vem. Você usa o modelo pronto e cola o texto.
+- O Canva também tem uma IA que monta slides, a Cora. No grátis, o limite dela é pequeno.
+- A minha cota do mês já acabou. Por isso, usei modelo pronto, que não gasta IA.
 - O Pro custa trinta e cinco reais por mês. Só pense nele se a coroa atrapalhar toda semana. *(tarja: Canva Pro — R$ 35 por mês)*
-- Coroa por coroa, fique com a do dentista. *(leve)*
+- Antes de pagar, veja o Canva Educação: gratuito para o professor da educação básica, com recursos premium. *(tarja: Canva Educação — gratuito para professor elegível)*
+- Ele pede comprovação e a autorização da escola. Escolas só de jovens e adultos ficam de fora.
+- Comprovar que é professor é fácil: é só mostrar as olheiras. *(leve)*
 
 ### 8. Seu desafio
 
 - Seu desafio: pegue a próxima aula e faça seis slides, com três frases em cada um.
-- Marque o tempo, contando a conferência. Compare com o seu último domingo.
-- Para o texto, use este modelo e troque os colchetes. *(tarja: Modelo dos slides — troque só os colchetes)*
+- Use este modelo, e troque só o que está nos colchetes. *(tarja: Modelo dos slides — troque só os colchetes)*
+- Marque o tempo, contando a conferência, e compare com o seu último domingo.
 - Na próxima aula, a semana no automático: uma hora marcada, e tudo pronto. Até lá!
 - E a caixinha de texto? Deixe torta. Ela supera. *(leve)*
 
 ## Pedidos
 
-**1. O texto dos slides** (Gemini): Sou professor de Física do 9º ano. Escreva o texto de 6 slides para uma aula de 50 minutos sobre consumo de energia elétrica em casa. Em cada slide: título com até 6 palavras, no máximo 3 frases curtas com até 10 palavras cada, uma sugestão de imagem simples e, separado, o que eu devo falar. Slide 1: uma pergunta que desperte curiosidade. Slide 5: um exemplo resolvido de um chuveiro de 5.500 W ligado 30 minutos por dia, durante 30 dias. Slide 6: uma pergunta para a turma responder no caderno. Cada frase precisa fazer sentido sozinha. Escreva kWh para consumo e kW para potência. Não invente dados de tarifa.
+**1. O texto dos slides:** Sou professor de Física do 9º ano. Escreva o texto de 6 slides para uma aula de 50 minutos sobre consumo de energia elétrica em casa. Em cada slide: título com até 3 palavras, no máximo 3 frases curtas com até 10 palavras cada, uma sugestão de imagem simples e, separado, o que eu devo falar. Slide 1: uma pergunta que desperte curiosidade. Slide 5: um exemplo resolvido de um chuveiro de 5.500 W ligado 30 minutos por dia, durante 30 dias. Slide 6: uma pergunta para a turma responder no caderno. Cada frase precisa fazer sentido sozinha. Escreva kWh para consumo e kW para potência. Não invente dados de tarifa.
 
-**Modelo:** Sou professor de [matéria] do [série]. Escreva o texto de [6] slides para uma aula de [50 minutos] sobre [assunto]. Em cada slide: título com até 6 palavras, no máximo 3 frases curtas com até 10 palavras cada, uma sugestão de imagem simples e, separado, o que eu devo falar. Slide 1: uma pergunta que desperte curiosidade. Slide [5]: um exemplo resolvido de [exemplo]. Slide [6]: uma pergunta para a turma responder no caderno. Cada frase precisa fazer sentido sozinha. Não invente dados.
+**Modelo:** Sou professor de [matéria] do [série]. Escreva o texto de [6] slides para uma aula de [50 minutos] sobre [assunto]. Em cada slide: título com até 3 palavras, no máximo 3 frases curtas com até 10 palavras cada, uma sugestão de imagem simples e, separado, o que eu devo falar. Slide 1: uma pergunta que desperte curiosidade. Slide [5]: um exemplo resolvido de [exemplo]. Slide [6]: uma pergunta para a turma responder no caderno. Cada frase precisa fazer sentido sozinha. Não invente dados.
 
-**2. O texto limpo** (Gemini, na mesma conversa): Agora junte só os títulos e as frases dos 6 slides em um texto corrido, numerado, pronto para colar no Canva. Deixe de fora as falas e as sugestões de imagem.
+**2. O texto do cartaz** (na mesma conversa): Agora escreva o texto de um cartaz para a parede da sala, com o mesmo assunto: um título com até 4 palavras e 4 quadrinhos com até 10 palavras cada um: fórmula, exemplo do chuveiro, cuidado com as unidades e desafio. Não use informação que não está nos slides.
 
-**3. O visual** (Cora, no Canva): Crie uma apresentação de 6 slides para o [9º ano]. Use exatamente o texto abaixo, sem acrescentar nem trocar palavras. Letras grandes, fundo claro, uma imagem simples por slide e só elementos gratuitos. [Cole o texto.]
+**Modelo:** Agora escreva o texto de um cartaz para a parede da sala, com o mesmo assunto: um título com até 4 palavras e 4 quadrinhos com até 10 palavras cada um: [fórmula], [exemplo], [cuidado] e desafio. Não use informação que não está nos slides.
 
-**4. O cartaz** (Gemini, na mesma conversa): Agora escreva o texto de um cartaz A4 para a parede da sala, com o mesmo assunto: um título com até 5 palavras, a fórmula do consumo, o exemplo do chuveiro em uma linha e um lembrete com até 12 palavras. Não use informação que não está nos slides.
+## O caminho no Canva
 
-## O que os testes mostraram (Gemini gratuito, sem login, 25/12/2026)
+1. Abra uma apresentação e busque o assunto em Modelos.
+2. Clique no modelo e escolha só a página que combina com o texto.
+3. Clique no texto e troque pelo seu. Se o título não couber, corte palavras.
+4. Clique no **+** para outra página e repita.
+5. Em Compartilhar, clique em Baixar e escolha PDF ou PPTX. Aqui ele pede a conta gratuita.
 
-- **Texto dos slides:** 8 tentativas, 7 respostas completas; uma não terminou no tempo do teste. Nas 7, a conta deu 82,5 kWh, que é o certo: 5,5 kW × 15 h.
-- **Frase confusa:** 1 resposta trouxe “Consumo soma potência vezes o tempo”. Depois disso, o pedido ganhou “Cada frase precisa fazer sentido sozinha”.
-- **Com o pedido ajustado:** 4 testes. Em 1 deles ainda saíram frases incompletas, como “Converta watts para kW dividindo” e “Qual hábito da sua casa?”.
-- **Slide fora do foco:** 2 das 7 respostas usaram um slide para ensinar a ler o medidor, que não foi pedido.
-- **Texto limpo:** 3 testes, com as mesmas frases do primeiro pedido.
-- **Cartaz:** 4 testes, todos com fórmula e exemplo certos.
-- **Canva:** ainda não testado, porque precisa de login. Os blocos 4, 5 e 6 seguem a Ajuda oficial.
+## O que os testes mostraram (25/12/2026)
+
+- **Gemini gratuito, sem login:** a conta do chuveiro saiu certa em todas as respostas completas: 82,5 kWh.
+- **Deslizes encontrados:** “Consumo soma potência e tempo juntos” (é potência vezes tempo) e, na própria gravação, “Uma lâmpada consome 0,1 kW”. No slide, foi trocado por “tem 0,1 kW”, porque kW mede potência.
+- **Canva sem conta:** dá para buscar modelo, trocar o texto e montar tudo. Salvar e baixar pedem login.
+- **Título comprido:** “Por que a conta pesa tanto?” ficou cortado; “Por que pesa?” coube.
+- **Cora, a IA do Canva:** não foi usada. A cota mensal da conta gratuita já tinha acabado e volta em 31/12/2026.
 
 ## Grátis ou pago: conferido em 25/12/2026
 
-- **Canva Grátis:** cota mensal de IA limitada, sem número divulgado. A Cora consome dessa cota; o modo Padrão gasta menos ([uso da IA](https://www.canva.com/pt_br/help/ai-access/)).
-- **Canva Educação:** gratuito para professor da educação básica em exercício, com comprovação e autorização da escola. Instituições de educação de jovens e adultos aparecem na lista de quem não tem direito. A comprovação é refeita a cada três anos ([elegibilidade](https://www.canva.com/pt_br/educacao/elegibilidade/)).
-- **Cora no Educação:** o assistente de ajuda do Canva respondeu que não está disponível.
-- **Canva Pro:** R$ 35 por mês, para uma pessoa ([preços](https://www.canva.com/pt_br/precos/)). Na App Store, estava R$ 34,90 em 24/12/2026.
-
-## A confirmar na gravação
-
-- Se a Cora já aparece na conta. O Canva está liberando aos poucos; em algumas contas o nome ainda é “Canva IA”.
-- Se ela respeita “use exatamente este texto”. Se trocar palavras, o bloco 5 mostra isso.
-- Quanto da cota grátis a apresentação gasta, e se vêm elementos com coroa.
-- Se o preço de R$ 35 aparece com “Mensal” selecionado.
-- Se a conta usada é mesmo do plano Grátis. Se for Pro ou Educação, ajustar as falas dos blocos 4, 5 e 7.
-- O prazo da análise do Educação: a página de elegibilidade fala em 48 horas e a Ajuda, em até 7 dias. A aula não cita prazo.
+- **Canva Grátis:** “limite restrito de uso da IA”; os modelos sem coroa não gastam essa cota ([preços](https://www.canva.com/pt_br/precos/), [uso da IA](https://www.canva.com/pt_br/help/ai-access/)).
+- **Canva Pro:** R$ 35 por mês, no modo Mensal.
+- **Canva Educação:** gratuito para professor elegível da educação básica, com comprovação e autorização da escola. Instituições de educação de jovens e adultos aparecem na lista de quem não tem direito ([elegibilidade](https://www.canva.com/pt_br/educacao/elegibilidade/)).
 
 ## Cuidados
 
 - Foto, nome ou nota de aluno não entram no slide nem no pedido.
-- Nome e e-mail da conta do Canva não podem aparecer no vídeo.
 - Letra grande e contraste forte: teste os slides do fundo da sala.

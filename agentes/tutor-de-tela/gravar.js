@@ -86,6 +86,7 @@ function varre({ termos, mascaras, permitidos }) { // dados pessoais visíveis; 
     mover: async a => vai(...await meio(a)),
     clicar: async a => { await vai(...await meio(a)); await dorme(0.15); await poe(true); await p.mouse.click(...pos); await dorme(0.35); },
     digitar: async t => { for (const c of t) { await p.keyboard.type(c); await dorme(0.055); } },
+    escrever: async t => { await p.keyboard.type(t); await dorme(0.2); }, // de uma vez, para trechos 'fora'
     tecla: async t => { await p.keyboard.press(t); await dorme(0.12); },
     rolar: async d => { for (let i = 0; i < 12; i++) { await p.mouse.wheel(0, d / 12); await dorme(0.03); } await dorme(0.3); },
     esperar: s => dorme(s),
