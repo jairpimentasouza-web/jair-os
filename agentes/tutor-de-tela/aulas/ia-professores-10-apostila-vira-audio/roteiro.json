@@ -326,10 +326,10 @@
    ],
    "falas": [
     {
-     "texto": "Saiu um áudio de menos de dois minutos, com voz natural e comparações boas.",
-     "conferido": "duração na tela",
+     "texto": "Saiu um áudio de menos de um minuto e meio, com voz natural e comparações boas.",
+     "conferido": "1:23 na tela",
      "destaque": {
-      "palavra": "minutos",
+      "palavra": "áudio",
       "alvo": "artifact-library-item:has-text(\"· Resumo ·\")",
       "simbolo": "microfone",
       "nome": "Áudio pronto",
@@ -337,15 +337,16 @@
      }
     },
     {
-     "texto": "Só que, no meu teste, ele escorregou na unidade. Falou quilowatt onde era quilowatt-hora.",
+     "texto": "No meu primeiro teste, ele escorregou na unidade: falou quilowatt onde era quilowatt-hora.",
      "conferido": "transcrição do áudio de teste"
     },
     {
-     "texto": "É justamente o erro que a apostila manda evitar. A aluna mais atenta vai perceber.",
+     "texto": "É justamente o erro que a apostila manda evitar. A turma ia adorar.",
      "leve": true
     },
     {
-     "texto": "Então ouça tudo, com a apostila do lado. Achou um erro? Gere de novo ou não envie."
+     "texto": "Aqui, eu pedi a unidade completa, e veio certo. Mesmo assim, ouça tudo com a apostila do lado.",
+     "conferido": "transcrição do áudio gravado: todas as unidades certas"
     }
    ]
   },
@@ -402,6 +403,29 @@
       },
       {
        "esperar": 4
+      },
+      {
+       "clicar": "iframe[src*=\".scf.\"] >> internal:control=enter-frame >> button >> nth=0"
+      },
+      {
+       "esperar": 2.5
+      },
+      {
+       "clicar": "iframe[src*=\".scf.\"] >> internal:control=enter-frame >> button >> nth=0"
+      },
+      {
+       "esperar": 2.5
+      },
+      {
+       "mover": [
+        900,
+        520,
+        10,
+        10
+       ]
+      },
+      {
+       "esperar": 0.5
       }
      ]
     }
