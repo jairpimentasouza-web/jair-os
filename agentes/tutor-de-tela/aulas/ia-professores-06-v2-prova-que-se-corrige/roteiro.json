@@ -116,7 +116,7 @@
      "tecla": "Enter"
     },
     {
-     "esperar_por": "message-content"
+     "esperar_por": "message-content >> text=/Resposta certa/ >> visible=true"
     },
     {
      "esperar_parar": 90
@@ -685,19 +685,13 @@
     {
      "fora": [
       {
-       "js": "(()=>{const ve=e=>e.checkVisibility({visibilityProperty:true})&&e.getBoundingClientRect().height>0,cx=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};const e=[...document.querySelectorAll('div,span')].filter(e=>ve(e)&&!e.children.length&&/^Gerenciar como as respostas são coletadas/.test(e.innerText.trim())).pop();let q=e;while(q&&!(q.scrollHeight>q.clientHeight+50&&/auto|scroll/.test(getComputedStyle(q).overflowY)))q=q.parentElement;q.scrollBy({top:e.getBoundingClientRect().top-300,behavior:'smooth'})})()"
+       "js": "(()=>{const ve=e=>e.checkVisibility({visibilityProperty:true})&&e.getBoundingClientRect().height>0,cx=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};const e=[...document.querySelectorAll('div,span')].filter(e=>ve(e)&&!e.children.length&&/^Gerenciar como as respostas são coletadas/.test(e.innerText.trim())).pop();let q=e;while(q&&!(q.scrollHeight>q.clientHeight+50&&/auto|scroll/.test(getComputedStyle(q).overflowY)))q=q.parentElement;q.scrollBy({top:e.getBoundingClientRect().top-215,behavior:'smooth'})})()"
       },
       {
        "esperar": 1.5
       },
       {
        "clicar": "[aria-label=\"Ver as configurações das respostas\"]"
-      },
-      {
-       "esperar": 1.5
-      },
-      {
-       "js": "(()=>{const ve=e=>e.checkVisibility({visibilityProperty:true})&&e.getBoundingClientRect().height>0,cx=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};const e=[...document.querySelectorAll('div,span')].filter(e=>ve(e)&&!e.children.length&&/^Coletar endereços de e-mail$/.test(e.innerText.trim())).pop();let q=e;while(q&&!(q.scrollHeight>q.clientHeight+50&&/auto|scroll/.test(getComputedStyle(q).overflowY)))q=q.parentElement;q.scrollBy({top:e.getBoundingClientRect().top-250,behavior:'smooth'})})()"
       },
       {
        "esperar": 1.5
