@@ -1,6 +1,6 @@
 # Aula 15: A pilha de respostas (correção com critérios)
 
-**Situação:** gravada em 26/12/2026 (4min13s, 17 tarjas), prova técnica aprovada em todos os itens; aguardando o aval do Jair.
+**Situação:** CERTIFICADA em 26/12/2026, com aval do Jair (4min13s, 17 tarjas; prova técnica aprovada em todos os itens).
 
 **Ao final, o professor consegue:** usar a IA gratuita para uma primeira leitura de respostas discursivas e redações, com critérios claros, e decidir ele mesmo a nota.
 
