@@ -291,7 +291,7 @@
    ],
    "falas": [
     {
-     "texto": "Copie a tabela e cole na aba Ano do planejador, que vem com a aula.",
+     "texto": "Copie a tabela, abra o planejador que vem com a aula e, na aba Ano, cole.",
      "destaque": {
       "palavra": "cole",
       "alvo": [
@@ -679,6 +679,9 @@
     "(async()=>{const g=async a=>(await (await fetch('/spreadsheets/d/'+location.pathname.split('/')[3]+'/gviz/tq?tqx=out:csv&headers=0&sheet=Bim%201&range='+a+'&t='+Math.random())).text()).trim().replace(/\"/g,'');const q={\"G8\": \"Não\", \"G9\": \"Não\"};const r=await Promise.all(Object.keys(q).map(g));return Object.values(q).every((v,i)=>v===r[i])})()"
    ],
    "falas": [
+    {
+     "texto": "Continue descendo até o fim da tabela. Erro adora se esconder nas últimas linhas."
+    },
     {
      "texto": "E a semana sete? O assunto é consumo consciente. Mas o código trata do surgimento das cidades!",
      "conferido": "linha 8",
