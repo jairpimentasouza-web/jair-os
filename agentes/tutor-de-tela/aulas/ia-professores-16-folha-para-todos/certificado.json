@@ -192,6 +192,9 @@
   "data": "2026-12-26",
   "nota": "15 tarjas e folha geral vistas em 26/12/2026: contornos no lugar, textos legiveis, sem dado pessoal"
  },
- "aval_humano": null,
- "situacao": "aguardando aval do Jair"
+ "aval_humano": {
+  "data": "2026-12-26",
+  "por": "Jair"
+ },
+ "situacao": "CERTIFICADO"
 }

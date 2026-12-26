@@ -1,6 +1,6 @@
 # Aula 16: Folha para todos (atividades inclusivas e acessíveis)
 
-**Situação:** gravada em 26/12/2026 (4min09s, 15 tarjas), prova técnica aprovada em todos os itens; aguardando o aval do Jair.
+**Situação:** CERTIFICADA em 26/12/2026, com aval do Jair (4min09s, 15 tarjas; prova técnica aprovada em todos os itens).
 
 **Ao final, o professor consegue:** achar o que atrapalha em uma folha de atividade, consertar com a IA gratuita sem baixar a dificuldade e descrever uma imagem sem entregar a resposta.
 
