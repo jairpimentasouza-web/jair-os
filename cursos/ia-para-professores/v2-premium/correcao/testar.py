@@ -11,7 +11,8 @@ for t in range(12):
         z=random.random()
         if z<.08:esp.append('');continue
         v=[random.choice([0,m/2,m,.1 if m>.1 else 0]) if m else None for m in mx];s=float(sum(Q(str(x)) for x in v if x is not None));h=random.choice([s,s,None,min(s+.5,sum(m or 0 for m in mx)),0]);e=None
-        if z<.16:v[random.randrange(nc)]=None;e='Falta ponto da IA'
+        if z>.94:v=[None]*4;s=None;h=random.choice([0,.5]);e='Cole a tabela da IA'
+        elif z<.16:v[random.randrange(nc)]=None;e='Falta ponto da IA'
         elif z<.24:v[random.randrange(nc)]=3;e='Ponto fora do critério'
         elif z<.28:v[random.randrange(nc)]=-1;e='Ponto fora do critério'
         elif z<.34:s=None;e='Falta o total da IA'

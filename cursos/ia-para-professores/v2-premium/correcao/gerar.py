@@ -26,8 +26,8 @@ def gera(ex,arq):
         v=ex['res'][r-2] if ex and r-2<len(ex['res']) else [None]*8
         for c in range(1,9):cel(w,r,c,v[c-1],al='left' if c==7 else 'center')
         ac='OR('+','.join(f"N({c}{r})>N(Critérios!$C${i})" for i,c in enumerate('BCDE',2))+f',MIN(B{r}:F{r})<0)'
-        cel(w,r,9,f'=IF(COUNTA(A{r}:F{r},H{r})=0,"",IF(COUNT(B{r}:E{r})<COUNTIF(Critérios!$C$2:$C$5,">0"),"Falta ponto da IA",IF({ac},"Ponto fora do critério",IF(COUNT(F{r})=0,"Falta o total da IA",IF(ABS(SUM(B{r}:E{r})-F{r})>0.001,"A soma não bate",IF(COUNT(H{r})=0,"Falta a sua nota",IF(ABS(F{r}-H{r})<0.001,"Bateu","Releia")))))))',CZ)
-    for f,p in [('I2="Bateu"',VD),('I2="Falta a sua nota"',LA),('AND(I2<>"",I2<>"Bateu",I2<>"Falta a sua nota")',VM)]:w.conditional_formatting.add(f'I2:I{N+1}',FormulaRule(formula=[f],fill=p))
+        cel(w,r,9,f'=IF(COUNTA(A{r}:F{r},H{r})=0,"",IF(COUNTA(B{r}:F{r})=0,"Cole a tabela da IA",IF(COUNT(B{r}:E{r})<COUNTIF(Critérios!$C$2:$C$5,">0"),"Falta ponto da IA",IF({ac},"Ponto fora do critério",IF(COUNT(F{r})=0,"Falta o total da IA",IF(ABS(SUM(B{r}:E{r})-F{r})>0.001,"A soma não bate",IF(COUNT(H{r})=0,"Falta a sua nota",IF(ABS(F{r}-H{r})<0.001,"Bateu","Releia"))))))))',CZ)
+    for f,p in [('I2="Bateu"',VD),('OR(I2="Falta a sua nota",I2="Cole a tabela da IA")',LA),('AND(I2<>"",I2<>"Bateu",I2<>"Falta a sua nota",I2<>"Cole a tabela da IA")',VM)]:w.conditional_formatting.add(f'I2:I{N+1}',FormulaRule(formula=[f],fill=p))
     num(w,f'H2:H{N+1}','A sua nota vai de 0 até o valor da questão, na aba Critérios.','Critérios!$C$6')
     w.column_dimensions['K'].width=26;w.column_dimensions['L'].width=9
     for r,(t,f) in enumerate([('Com a sua nota',f'=COUNT(H2:H{N+1})'),('Bateram',f'=COUNTIF(I2:I{N+1},"Bateu")'),('Para reler',f'=COUNTIF(I2:I{N+1},"Releia")')],2):cel(w,r,11,t,CZ,'left');cel(w,r,12,f,CZ)
