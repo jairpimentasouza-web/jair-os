@@ -1,0 +1,998 @@
+{
+ "plataforma": "Gemini e Planilhas Google",
+ "tema": "planejamento_com_bncc",
+ "titulo": "O ano inteiro no papel",
+ "url": "https://docs.google.com/spreadsheets/d/1rWhiXpPCqkL-igNICWsPHThVcoMDTZtO_1NzIr7OmfA/edit",
+ "rodape": "IA para Professores · aula 14 · BNCC: documento oficial do MEC",
+ "preparo": [
+  {
+   "esperar_por": "#t-name-box"
+  },
+  {
+   "esperar": 6
+  },
+  {
+   "clicar": "#t-name-box"
+  },
+  {
+   "tecla": "ControlOrMeta+a"
+  },
+  {
+   "digitar": "'Bim 1'!A2:E17"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 0.3
+  },
+  {
+   "tecla": "Backspace"
+  },
+  {
+   "esperar": 0.4
+  },
+  {
+   "clicar": "#t-name-box"
+  },
+  {
+   "tecla": "ControlOrMeta+a"
+  },
+  {
+   "digitar": "G2:G17"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 0.3
+  },
+  {
+   "tecla": "Backspace"
+  },
+  {
+   "esperar": 0.4
+  },
+  {
+   "clicar": "#t-name-box"
+  },
+  {
+   "tecla": "ControlOrMeta+a"
+  },
+  {
+   "digitar": "Cobertura!G2"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 0.3
+  },
+  {
+   "tecla": "Backspace"
+  },
+  {
+   "esperar": 0.4
+  },
+  {
+   "clicar": "#t-name-box"
+  },
+  {
+   "tecla": "ControlOrMeta+a"
+  },
+  {
+   "digitar": "Ano!A2:G5"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 0.3
+  },
+  {
+   "tecla": "Backspace"
+  },
+  {
+   "esperar": 0.4
+  },
+  {
+   "clicar": "#t-name-box"
+  },
+  {
+   "tecla": "ControlOrMeta+a"
+  },
+  {
+   "digitar": "A1"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 0.3
+  },
+  {
+   "esperar": 3
+  }
+ ],
+ "blocos": {
+  "1": "1. Fevereiro chega sem avisar",
+  "2": "2. O plano do ano",
+  "3": "3. Faltou alguma?",
+  "4": "4. O bimestre, semana por semana",
+  "5": "5. Código certo, assunto errado",
+  "6": "6. O conserto",
+  "7": "7. Seu desafio"
+ },
+ "zoom": true,
+ "cenas": [
+  {
+   "bloco": 1,
+   "papel": "gancho",
+   "falas": [
+    {
+     "texto": "Todo ano é igual: a escola pede o planejamento, e o professor descobre que fevereiro já é amanhã."
+    },
+    {
+     "texto": "Hoje saem duas coisas: o plano do ano e o primeiro bimestre, semana por semana.",
+     "conferido": "roteiro"
+    },
+    {
+     "texto": "E sem copiar o do ano passado trocando só a data. Ninguém aqui faz isso, claro.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 2,
+   "acoes": [
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "digitar": "Sou professor de Geografia do 6º ano. Monte o plano do ano c"
+    },
+    {
+     "fora": [
+      {
+       "colar": "om as 13 habilidades da BNCC, de EF06GE01 a EF06GE13, sem repetir e sem deixar nenhuma de fora. Tenho 2 aulas por semana: 20 aulas no 1º bimestre, 18 no 2º, 20 no 3º e 18 no 4º. Em cada bimestre, guarde 2 aulas para avaliação e 2 para recuperação. Responda só com uma tabela curta: bimestre, tema, códigos, aulas de conteúdo, avaliação, recuperação e total."
+      },
+      {
+       "esperar": 0.8
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"recuperação e total\")"
+   ],
+   "falas": [
+    {
+     "texto": "No Gemini gratuito, dê os seus números: quantas aulas você tem em cada bimestre.",
+     "destaque": {
+      "palavra": "aulas",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"Tenho 2 aulas\");if(i>=0){const j=n.data.indexOf(\"18 no 4º.\",i)+9,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "digitar",
+      "nome": "Suas aulas",
+      "funcao": "os números são seus"
+     }
+    },
+    {
+     "texto": "E peça para guardar as aulas de avaliação e de recuperação.",
+     "destaque": {
+      "palavra": "guardar",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"Em cada bimestre\");if(i>=0){const j=n.data.indexOf(\"para recuperação.\",i)+17,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "dica",
+      "nome": "Avaliação e recuperação",
+      "funcao": "reserve desde o começo"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 2,
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar_por": "message-content table"
+    },
+    {
+     "esperar_parar": 60
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "js": "(()=>{const a=[...document.querySelectorAll('message-content table')].filter(t=>t.offsetParent).pop();let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-110})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "(()=>{const m=[...document.querySelectorAll('message-content table')].filter(t=>t.offsetParent).pop().innerText.match(/EF06GE\\d\\d/g)||[];return m.length>=13&&new Set(m.slice(0,13)).size===13})()",
+    "[...[...document.querySelectorAll('message-content table')].filter(t=>t.offsetParent).pop().rows].map(r=>[...r.cells].map(c=>c.innerText.trim())).slice(1,5).map(r=>+r[6]).join()==='20,18,20,18'",
+    "[...[...document.querySelectorAll('message-content table')].filter(t=>t.offsetParent).pop().rows].map(r=>[...r.cells].map(c=>c.innerText.trim())).slice(1,5).every(r=>+r[3]+ +r[4]+ +r[5]===+r[6])",
+    "/EF06GE07/.test([...document.querySelectorAll('message-content table')].filter(t=>t.offsetParent).pop().rows[1].innerText)"
+   ],
+   "falas": [
+    {
+     "texto": "Saiu a tabela do ano: treze habilidades, em quatro bimestres.",
+     "conferido": "13 códigos sem repetir, lidos na página",
+     "destaque": {
+      "palavra": "tabela",
+      "alvo": {
+       "js": "(()=>{const b=[...document.querySelectorAll('message-content table')].filter(t=>t.offsetParent).pop().rows[0].getBoundingClientRect();if(b.top<40||b.top>400)throw new Error('cab '+b.top);return [b.x-8,b.y-2,b.width+12,48]})()"
+      },
+      "simbolo": "tabela",
+      "nome": "Plano do ano",
+      "funcao": "treze habilidades"
+     }
+    },
+    {
+     "texto": "Recuperação já reservada em fevereiro. O professor de novembro agradece.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 3,
+   "acoes": [
+    {
+     "clicar": [
+      45,
+      212,
+      78,
+      40
+     ]
+    },
+    {
+     "esperar": 0.5
+    },
+    {
+     "colar": "1º\tPaisagens, sociedades e trabalho\tEF06GE01, EF06GE02, EF06GE06, EF06GE07\t16\t2\t2\t20\n2º\tCartografia, escalas e dinâmica atmosférica\tEF06GE03, EF06GE08, EF06GE09\t14\t2\t2\t18\n3º\tCiclo da água, solos, relevo e vegetação\tEF06GE04, EF06GE05, EF06GE10\t16\t2\t2\t20\n4º\tBiodiversidade, águas urbanas e clima\tEF06GE11, EF06GE12, EF06GE13\t14\t2\t2\t18"
+    },
+    {
+     "esperar": 1.2
+    },
+    {
+     "clicar": [
+      1330,
+      470,
+      10,
+      10
+     ]
+    },
+    {
+     "esperar": 0.5
+    },
+    {
+     "fora": [
+      {
+       "esperar": 3
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "(async()=>{const g=async a=>(await (await fetch('/spreadsheets/d/'+location.pathname.split('/')[3]+'/gviz/tq?tqx=out:csv&headers=0&sheet=Ano&range='+a+'&t='+Math.random())).text()).trim().replace(/\"/g,'');const q={\"G2:G5\": \"20\\n18\\n20\\n18\", \"I2:I5\": \"Fechou\\nFechou\\nFechou\\nFechou\"};const r=await Promise.all(Object.keys(q).map(g));return Object.values(q).every((v,i)=>v===r[i])})()"
+   ],
+   "falas": [
+    {
+     "texto": "Copie a tabela e cole na aba Ano do planejador, que vem com a aula.",
+     "destaque": {
+      "palavra": "cole",
+      "alvo": [
+       45,
+       212,
+       904,
+       40
+      ],
+      "simbolo": "copiar",
+      "nome": "Aba Ano",
+      "funcao": "cole a tabela aqui"
+     }
+    },
+    {
+     "texto": "Ele soma e compara com as aulas que você tem. Fechou nos quatro bimestres!",
+     "conferido": "I2:I5 lidas",
+     "destaque": {
+      "palavra": "Fechou",
+      "alvo": [
+       1039,
+       212,
+       127,
+       175
+      ],
+      "simbolo": "resultado",
+      "nome": "Conferência",
+      "funcao": "a soma bateu"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 3,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "clicar": ".docs-sheet-tab:has-text('Cobertura')"
+      },
+      {
+       "esperar": 1.5
+      }
+     ]
+    },
+    {
+     "clicar": [
+      1149,
+      212,
+      141,
+      32
+     ]
+    },
+    {
+     "digitar": "EF06GE"
+    },
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar": 1.2
+    },
+    {
+     "mover": [
+      1330,
+      470,
+      10,
+      10
+     ]
+    },
+    {
+     "fora": [
+      {
+       "esperar": 3
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "(async()=>{const g=async a=>(await (await fetch('/spreadsheets/d/'+location.pathname.split('/')[3]+'/gviz/tq?tqx=out:csv&headers=0&sheet=Cobertura&range='+a+'&t='+Math.random())).text()).trim().replace(/\"/g,'');const q={\"B2:B14\": \"1\\n1\\n1\\n1\\n1\\n1\\n1\\n1\\n1\\n1\\n1\\n1\\n1\", \"A14\": \"EF06GE13\", \"A15\": \"\"};const r=await Promise.all(Object.keys(q).map(g));return Object.values(q).every((v,i)=>v===r[i])})()"
+   ],
+   "falas": [
+    {
+     "texto": "Na aba Cobertura, escreva o começo do código. Este é o de Geografia, sexto ano.",
+     "conferido": "EF06GE",
+     "destaque": {
+      "palavra": "começo",
+      "alvo": [
+       1149,
+       212,
+       141,
+       32
+      ],
+      "simbolo": "digitar",
+      "nome": "Começo do código",
+      "funcao": "ano e disciplina"
+     }
+    },
+    {
+     "texto": "Agora ele procura uma por uma. No plano do ano entraram as treze, sem repetir.",
+     "conferido": "B2:B14 = 1",
+     "destaque": {
+      "palavra": "plano",
+      "alvo": [
+       137,
+       168,
+       84,
+       150
+      ],
+      "simbolo": "buscar",
+      "nome": "No plano do ano",
+      "funcao": "cada uma aparece uma vez"
+     }
+    },
+    {
+     "texto": "É a chamada das habilidades. E aqui nenhuma responde pela colega.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "acoes": [
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "digitar": "Agora detalhe só o 1º bimestre, em 10 semanas de 2 aulas. Ta"
+    },
+    {
+     "fora": [
+      {
+       "colar": "bela curta: semana, assunto, código, atividade simples sem internet e número de aulas. Um código por linha. Nas semanas de avaliação e de recuperação, deixe o código vazio."
+      },
+      {
+       "esperar": 0.8
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"código vazio\")"
+   ],
+   "falas": [
+    {
+     "texto": "De volta ao Gemini, na mesma conversa, peça só o primeiro bimestre, em dez semanas.",
+     "conferido": "pedido",
+     "destaque": {
+      "palavra": "bimestre",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"Agora detalhe\");if(i>=0){const j=n.data.indexOf(\"2 aulas.\",i)+8,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "digitar",
+      "nome": "Um bimestre",
+      "funcao": "peça por partes"
+     }
+    },
+    {
+     "texto": "Um código por linha, e atividades que não precisem de internet.",
+     "conferido": "pedido"
+    },
+    {
+     "texto": "Porque a internet da escola também tem os seus dias de planejamento.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar_por": "message-content table >> nth=1"
+    },
+    {
+     "esperar_parar": 60
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "js": "(()=>{const a=[...document.querySelectorAll('message-content table')].filter(t=>t.offsetParent).pop();let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-90})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "[...[...document.querySelectorAll('message-content table')].filter(t=>t.offsetParent).pop().rows].map(r=>[...r.cells].map(c=>c.innerText.trim())).length===11",
+    "[...[...document.querySelectorAll('message-content table')].filter(t=>t.offsetParent).pop().rows].map(r=>[...r.cells].map(c=>c.innerText.trim())).some(r=>/GE07/.test(r[2])&&!/cidade|urban/i.test(r[1]))"
+   ],
+   "falas": [
+    {
+     "texto": "Pronto: dez semanas, cada uma com assunto, código e atividade. Bonito, não é? Mas ainda falta conferir.",
+     "conferido": "10 linhas",
+     "destaque": {
+      "palavra": "semanas",
+      "alvo": {
+       "js": "(()=>{const b=[...document.querySelectorAll('message-content table')].filter(t=>t.offsetParent).pop().rows[0].getBoundingClientRect();if(b.top<40||b.top>400)throw new Error('cab '+b.top);return [b.x-8,b.y-2,b.width+12,48]})()"
+      },
+      "simbolo": "tabela",
+      "nome": "Dez semanas",
+      "funcao": "assunto, código e atividade"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 5,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "clicar": ".docs-sheet-tab:has-text('Bim 1')"
+      },
+      {
+       "esperar": 1.5
+      },
+      {
+       "clicar": "#t-name-box"
+      },
+      {
+       "tecla": "ControlOrMeta+a"
+      },
+      {
+       "digitar": "A2"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "esperar": 0.4
+      }
+     ]
+    },
+    {
+     "clicar": [
+      45,
+      212,
+      64,
+      50
+     ]
+    },
+    {
+     "colar": "1\tIdentidade e pertencimento espacial\tEF06GE01\tDesenho de mapa mental do trajeto casa-escola com pontos de referência\t2\n2\tLugar, paisagem e mudanças ao longo do tempo\tEF06GE01\tComparação de fotos ou desenhos de um mesmo ponto do bairro em épocas distintas\t2\n3\tPaisagens naturais e paisagens antrópicas\tEF06GE02\tClassificação de imagens impressas ou recortes de revistas entre paisagens naturais e modificadas\t2\n4\tTransformação da paisagem pelo trabalho humano\tEF06GE02\tEntrevista curta com familiares sobre mudanças visíveis na rua ou bairro\t2\n5\tTrabalho, produção e circulação de mercadorias\tEF06GE06\tRastreamento em caderno da origem de produtos do cotidiano (alimentos ou roupas)\t2\n6\tRelações entre campo e cidade no trabalho\tEF06GE06\tTabela comparativa de profissões e serviços típicos do campo e da cidade\t2\n7\tConsumo consciente e impacto no espaço\tEF06GE07\tRegistro em caderno do lixo gerado em casa por um dia e proposta de redução\t2\n8\tTransformação do espaço e desigualdade socioespacial\tEF06GE07\tDebate guiado e registro sobre acesso a serviços e áreas verdes no entorno\t2\n9\tAvaliação do 1º bimestre\t\tProva escrita ou produção cartográfica avaliativa em sala\t2\n10\tRecuperação do 1º bimestre\t\tRetomada dos temas com exercícios dirigidos e nova verificação de aprendizagem\t2"
+    },
+    {
+     "esperar": 1.5
+    },
+    {
+     "clicar": [
+      1330,
+      470,
+      10,
+      10
+     ]
+    },
+    {
+     "esperar": 0.5
+    },
+    {
+     "fora": [
+      {
+       "esperar": 3
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "(async()=>{const g=async a=>(await (await fetch('/spreadsheets/d/'+location.pathname.split('/')[3]+'/gviz/tq?tqx=out:csv&headers=0&sheet=Bim%201&range='+a+'&t='+Math.random())).text()).trim().replace(/\"/g,'');const q={\"C8\": \"EF06GE07\", \"E18\": \"20\", \"F8\": \"Explicar as mudanças na interação humana com a natureza a partir do surgimento das cidades.\", \"F4\": \"Analisar modificações de paisagens por diferentes tipos de sociedade, com destaque para os povos originários.\"};const r=await Promise.all(Object.keys(q).map(g));return Object.values(q).every((v,i)=>v===r[i])})()"
+   ],
+   "falas": [
+    {
+     "texto": "Cole as semanas na aba do bimestre. Ao lado de cada código, aparece o texto oficial.",
+     "destaque": {
+      "palavra": "texto",
+      "alvo": [
+       745,
+       212,
+       379,
+       105
+      ],
+      "simbolo": "ver",
+      "nome": "Texto oficial",
+      "funcao": "direto da BNCC"
+     }
+    },
+    {
+     "texto": "Agora leia os dois lados. Na semana três, o texto destaca os povos originários. E o assunto, nem uma palavra.",
+     "conferido": "linha 4",
+     "destaque": {
+      "palavra": "três",
+      "alvo": [
+       108,
+       322,
+       1016,
+       50
+      ],
+      "simbolo": "atencao",
+      "nome": "Faltou um pedaço",
+      "funcao": "cadê os povos originários?"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 5,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "clicar": "#t-name-box"
+      },
+      {
+       "tecla": "ControlOrMeta+a"
+      },
+      {
+       "digitar": "G11"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "esperar": 0.6
+      }
+     ]
+    },
+    {
+     "clicar": [
+      1128,
+      382,
+      60,
+      28
+     ]
+    },
+    {
+     "digitar": "Não"
+    },
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar": 0.5
+    },
+    {
+     "digitar": "Não"
+    },
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar": 0.6
+    },
+    {
+     "mover": [
+      1330,
+      470,
+      10,
+      10
+     ]
+    },
+    {
+     "fora": [
+      {
+       "esperar": 3
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "(async()=>{const g=async a=>(await (await fetch('/spreadsheets/d/'+location.pathname.split('/')[3]+'/gviz/tq?tqx=out:csv&headers=0&sheet=Bim%201&range='+a+'&t='+Math.random())).text()).trim().replace(/\"/g,'');const q={\"G8\": \"Não\", \"G9\": \"Não\"};const r=await Promise.all(Object.keys(q).map(g));return Object.values(q).every((v,i)=>v===r[i])})()"
+   ],
+   "falas": [
+    {
+     "texto": "E a semana sete? O assunto é consumo consciente. Mas o código trata do surgimento das cidades!",
+     "conferido": "linha 8",
+     "destaque": {
+      "palavra": "sete",
+      "alvo": [
+       108,
+       382,
+       1016,
+       32
+      ],
+      "simbolo": "atencao",
+      "nome": "Não combina",
+      "funcao": "código certo, assunto errado"
+     }
+    },
+    {
+     "texto": "Nos meus testes, isso aconteceu em cinco de nove conversas. Por isso, leia todas as linhas.",
+     "conferido": "5 de 9 conversas completas lidas em 26/12/2026"
+    },
+    {
+     "texto": "Não combinou? Marque não, para voltar depois.",
+     "destaque": {
+      "palavra": "Marque",
+      "alvo": [
+       1123,
+       382,
+       85,
+       69
+      ],
+      "simbolo": "dica",
+      "nome": "Combina?",
+      "funcao": "quem decide é você"
+     }
+    },
+    {
+     "texto": "É como o aluno que acerta a página, só que no livro de outra matéria.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 6,
+   "acoes": [
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "digitar": "O texto oficial da EF06GE07 é: \"Explicar"
+    },
+    {
+     "fora": [
+      {
+       "colar": " as mudanças na interação humana com a natureza a partir do surgimento das cidades.\" Refaça só as linhas da EF06GE07 para combinar com esse texto."
+      },
+      {
+       "esperar": 0.8
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"combinar com esse texto\")"
+   ],
+   "falas": [
+    {
+     "texto": "Agora o conserto. Copie o texto oficial da planilha, cole no pedido e mande refazer só aquelas linhas.",
+     "destaque": {
+      "palavra": "oficial",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"O texto oficial\");if(i>=0){const j=n.data.indexOf(\"das cidades.\",i)+12,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "copiar",
+      "nome": "Texto oficial",
+      "funcao": "a IA segue o texto"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 6,
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar_por": "message-content table >> nth=2"
+    },
+    {
+     "esperar_parar": 60
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "js": "(()=>{const a=[...document.querySelectorAll('message-content table')].filter(t=>t.offsetParent).pop();let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-150})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "[...[...document.querySelectorAll('message-content table')].filter(t=>t.offsetParent).pop().rows].map(r=>[...r.cells].map(c=>c.innerText.trim())).filter(r=>/GE07/.test(r[2])).every(r=>/cidade|urban/i.test(r[1]))",
+    "[...[...document.querySelectorAll('message-content table')].filter(t=>t.offsetParent).pop().rows].map(r=>[...r.cells].map(c=>c.innerText.trim())).filter(r=>/GE07/.test(r[2])).length>0"
+   ],
+   "falas": [
+    {
+     "texto": "Ele refez as linhas. E o assunto agora fala de cidade e de natureza.",
+     "conferido": "texto da tabela",
+     "destaque": {
+      "palavra": "assunto",
+      "alvo": {
+       "js": "(()=>{const r=[...[...document.querySelectorAll('message-content table')].filter(t=>t.offsetParent).pop().rows].filter(r=>/GE07/.test(r.innerText)),a=r[0].getBoundingClientRect(),z=r[r.length-1].getBoundingClientRect();return [a.x-6,a.y,a.width+10,Math.min(z.bottom-a.y,130)]})()"
+      },
+      "simbolo": "resultado",
+      "nome": "Linhas refeitas",
+      "funcao": "agora com o texto oficial"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 6,
+   "acoes": [
+    {
+     "clicar": [
+      45,
+      382,
+      64,
+      32
+     ]
+    },
+    {
+     "colar": "7\tSurgimento das cidades e novas relações com a natureza\tEF06GE07\tDesenho comparativo de uma área natural e uma área urbana com recursos retirados da natureza\t2\n8\tImpactos ambientais das cidades na água, no solo e no ar\tEF06GE07\tMapeamento no caderno de problemas ambientais do bairro ligados ao crescimento urbano\t2"
+    },
+    {
+     "esperar": 1.3
+    },
+    {
+     "clicar": [
+      1128,
+      382,
+      60,
+      28
+     ]
+    },
+    {
+     "digitar": "Sim"
+    },
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar": 0.5
+    },
+    {
+     "digitar": "Sim"
+    },
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar": 0.6
+    },
+    {
+     "mover": [
+      1330,
+      470,
+      10,
+      10
+     ]
+    },
+    {
+     "fora": [
+      {
+       "esperar": 3
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "(async()=>{const g=async a=>(await (await fetch('/spreadsheets/d/'+location.pathname.split('/')[3]+'/gviz/tq?tqx=out:csv&headers=0&sheet=Bim%201&range='+a+'&t='+Math.random())).text()).trim().replace(/\"/g,'');const q={\"G8\": \"Sim\", \"G9\": \"Sim\", \"B8\": \"Surgimento das cidades e novas relações com a natureza\", \"E18\": \"20\"};const r=await Promise.all(Object.keys(q).map(g));return Object.values(q).every((v,i)=>v===r[i])})()"
+   ],
+   "falas": [
+    {
+     "texto": "Cole por cima e compare de novo. Agora combina? Marque sim.",
+     "destaque": {
+      "palavra": "Marque",
+      "alvo": [
+       1123,
+       382,
+       85,
+       69
+      ],
+      "simbolo": "resultado",
+      "nome": "Agora combina",
+      "funcao": "assunto e texto juntos"
+     }
+    },
+    {
+     "texto": "Repita com as outras linhas. E confira o currículo da sua rede, que pode ter habilidades a mais."
+    },
+    {
+     "texto": "Precisa pagar? Para este planejamento, não. Tudo aqui foi feito na versão gratuita.",
+     "conferido": "gravado no Gemini sem login"
+    },
+    {
+     "texto": "Sobrou dinheiro para o café, que ainda não tem versão gratuita.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 7,
+   "papel": "desafio",
+   "acoes": [
+    {
+     "fora": [
+      {
+       "clicar": ".docs-sheet-tab:has-text('Cobertura')"
+      },
+      {
+       "esperar": 1.2
+      }
+     ]
+    },
+    {
+     "clicar": [
+      1149,
+      212,
+      141,
+      32
+     ]
+    },
+    {
+     "digitar": "EF07HI"
+    },
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar": 1.2
+    },
+    {
+     "mover": [
+      1330,
+      470,
+      10,
+      10
+     ]
+    },
+    {
+     "fora": [
+      {
+       "esperar": 3
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "(async()=>{const g=async a=>(await (await fetch('/spreadsheets/d/'+location.pathname.split('/')[3]+'/gviz/tq?tqx=out:csv&headers=0&sheet=Cobertura&range='+a+'&t='+Math.random())).text()).trim().replace(/\"/g,'');const q={\"A2\": \"EF07HI01\"};const r=await Promise.all(Object.keys(q).map(g));return Object.values(q).every((v,i)=>v===r[i])})()"
+   ],
+   "falas": [
+    {
+     "texto": "Seu desafio: planeje um bimestre da sua disciplina e confira todas as linhas.",
+     "conferido": "desafio"
+    },
+    {
+     "texto": "Troque o começo do código, e a lista muda. Esta é a de História, sétimo ano.",
+     "conferido": "EF07HI",
+     "destaque": {
+      "palavra": "começo",
+      "alvo": [
+       1149,
+       212,
+       141,
+       32
+      ],
+      "simbolo": "digitar",
+      "nome": "Sua disciplina",
+      "funcao": "do Ensino Fundamental"
+     }
+    },
+    {
+     "texto": "E marque o tempo na calculadora da aula treze, com a conferência incluída.",
+     "conferido": "aula 13"
+    }
+   ]
+  },
+  {
+   "bloco": 7,
+   "papel": "despedida",
+   "falas": [
+    {
+     "texto": "Plano pronto é bússola, não é algema. Mudou o calendário, mude o plano. Até a próxima!"
+    },
+    {
+     "texto": "Porque, entre o plano e a gincana, a gincana sempre vence.",
+     "leve": true
+    }
+   ]
+  }
+ ],
+ "mascaras": [
+  {
+   "alvo": "a[aria-label^=\"Conta do Google\"]",
+   "modo": "esconder"
+  }
+ ]
+}

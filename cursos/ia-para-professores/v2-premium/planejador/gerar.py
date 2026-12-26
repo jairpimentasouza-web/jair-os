@@ -28,7 +28,7 @@ def gera(ex,arq):
     cor(a,'I2:I5',[('I2="Fechou"',VD),('AND(I2<>"",I2<>"Fechou")',VM)])
     dv=DataValidation(type='whole',operator='between',formula1='0',formula2='200',allow_blank=True,showErrorMessage=True,errorTitle='Confira o valor',error='Escreva só o número de aulas, de 0 a 200.');a.add_data_validation(dv);dv.add('D2:H5')
     for b in range(1,5):
-        w=folha(wb,f'Bim {b}',['Semana','Assunto','Código','Atividade','Aulas','Texto oficial da BNCC','Combina?'],[9,32,13,38,8,54,12])
+        w=folha(wb,f'Bim {b}',['Sem.','Assunto','Código','Atividade','Aulas','Texto oficial da BNCC','Combina?'],[9,32,13,38,8,54,12])
         for r in range(2,LIN+2):
             v=ex['sem'][r-2] if ex and b==1 and r-2<len(ex['sem']) else [None]*5
             for c in range(1,6):cel(w,r,c,v[c-1],AM,'left' if c in(2,4) else 'center')
