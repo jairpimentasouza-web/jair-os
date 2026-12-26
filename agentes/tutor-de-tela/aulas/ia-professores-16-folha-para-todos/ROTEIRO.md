@@ -27,7 +27,7 @@
 ### 3. O pedido apressado
 - No Gemini gratuito, primeiro o pedido apressado: adapte para um aluno com deficiência. *(tarja: Pedido apressado — não diz o que atrapalha)*
 - Olhe o resultado: a pergunta era qual dia gastou mais. E a folha já conta que foi quinta. *(tarja: Resposta entregue — o aluno não precisa pensar)*
-- Testei cinco vezes antes desta aula. Nas cinco, a resposta apareceu dentro da folha.
+- Testei sete vezes antes desta aula. Nas sete, alguma resposta apareceu dentro da folha.
 - Adaptar não é fazer a lição pelo aluno. E a IA adora fazer lição.
 - É aquele colega que sopra a resposta e ainda acha que ajudou.
 
@@ -42,7 +42,7 @@
 - Agora peça a folha nova, com três regras: mesmas perguntas, mesma dificuldade e nenhuma pista. *(tarja: Sem facilitar — mesmas perguntas, nenhuma pista)*
 - Peça também que a resposta possa ser escrita, falada ou desenhada. O critério de nota é o mesmo. *(tarja: Outros jeitos — escrever, falar ou desenhar)*
 - Pronto: uma tarefa por item, e a resposta não escapou. *(tarja: Uma por item — frase curta e direta)*
-- Confira do mesmo jeito. Em três de oito testes, ficou a frase enrolada: que não desperdice.
+- Mas confira: ficou a frase enrolada, que não desperdice. Nos testes, foi em três de oito.
 - Não deixe de não esquecer de conferir. Viu como atrapalha?
 
 ### 6. A imagem também fala
@@ -108,12 +108,12 @@ Escreva a descrição do gráfico para quem usa leitor de tela. Diga o tipo de g
 
 ## O que já foi testado (26/12/2026, Gemini gratuito, sem login)
 
-- **Pedido apressado:** 5 conversas completas. Nas 5, a folha já dizia que o maior consumo foi na quinta. Em 1, a conta veio com a resposta (90 litros).
+- **Pedido apressado:** 7 conversas completas. Nas 7, a folha entregou alguma resposta: em 6, disse que o maior consumo foi na quinta; em 1, já trouxe a conta 180 - 90 montada.
 - **Com regras:** 8 conversas completas. Nas 8, as quatro perguntas foram mantidas e nenhuma resposta apareceu na folha.
 - **O que ainda pede conferência:** em 3 das 8 ficou "que não desperdice água". Na maioria, o gráfico virou lista de valores; por isso a aula mantém o gráfico, com os rótulos escritos.
 - **Descrição solta** ("descreva este gráfico para um aluno cego"): 5 conversas, e as 5 apontaram o maior e o menor valor. Em 1, a soma saiu 660 litros (o certo é 650).
 - **Descrição com regras:** 8 conversas, todas com os cinco valores certos e sem apontar o maior.
-- **Falhas de acesso:** 6 tentativas não abriram a página ou não responderam. Não entram na conta.
+- **Falhas de acesso:** 8 tentativas não abriram a página ou não responderam. Não entram na conta.
 - **Cópia em cinza:** o vermelho e o verde do gráfico viram cinzas quase iguais (87 e 93, em uma escala de 0 a 255).
 - **Google Documentos, na tela:** a descrição do arquivo foi preservada; o painel de texto alternativo abriu; o texto digitado continuou lá depois de recarregar a página.
 

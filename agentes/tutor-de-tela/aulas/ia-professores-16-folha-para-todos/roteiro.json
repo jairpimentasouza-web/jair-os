@@ -1,0 +1,798 @@
+{
+ "plataforma": "Gemini e Google Documentos",
+ "tema": "atividades_acessiveis",
+ "titulo": "Folha para todos",
+ "url": "https://docs.google.com/document/d/1uFmJLZ1DDptcDs8dOl0nsEeUhefLG32ZOnqdYO-IUXI/edit?hl=pt-BR",
+ "rodape": "IA para Professores · aula 16 · Dados inventados para a aula",
+ "preparo": [
+  {
+   "esperar_por": ".kix-appview-editor"
+  },
+  {
+   "esperar": 6
+  },
+  {
+   "js": "document.querySelector('.kix-appview-editor').scrollTop=0"
+  },
+  {
+   "esperar": 1
+  }
+ ],
+ "blocos": {
+  "1": "1. A folha que atrapalha",
+  "2": "2. Olhe a folha antes do aluno",
+  "3": "3. O pedido apressado",
+  "4": "4. Procure a barreira",
+  "5": "5. Conserte sem facilitar",
+  "6": "6. A imagem também fala",
+  "7": "7. Seu desafio"
+ },
+ "zoom": true,
+ "cenas": [
+  {
+   "bloco": 1,
+   "papel": "gancho",
+   "acoes": [
+    {
+     "mover": [
+      1150,
+      470,
+      10,
+      10
+     ]
+    }
+   ],
+   "verificar": [
+    "Math.abs(document.querySelector('.kix-appview-editor').scrollTop-0)<3"
+   ],
+   "falas": [
+    {
+     "texto": "Você já entregou uma folha caprichada, e metade da turma perguntou: professor, é para fazer o quê?"
+    },
+    {
+     "texto": "Às vezes, a dificuldade não está no aluno. Está na folha."
+    },
+    {
+     "texto": "Hoje a inteligência artificial ajuda a achar o que atrapalha, e você decide o conserto."
+    },
+    {
+     "texto": "Sem culpa: todo mundo tem uma folha dessas guardada, e com muito carinho.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 2,
+   "verificar": [
+    "Math.abs(document.querySelector('.kix-appview-editor').scrollTop-0)<3"
+   ],
+   "falas": [
+    {
+     "texto": "Esta folha eu inventei. É uma frase só, com quatro tarefas dentro.",
+     "conferido": "texto da folha: determine, calcule, justifique, cite",
+     "destaque": {
+      "palavra": "tarefas",
+      "alvo": [
+       428,
+       300,
+       650,
+       156
+      ],
+      "simbolo": "atencao",
+      "nome": "Quatro tarefas",
+      "funcao": "tudo em uma frase"
+     }
+    },
+    {
+     "texto": "Parece bula de remédio, só que com água.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 2,
+   "acoes": [
+    {
+     "js": "(async()=>{const e=document.querySelector('.kix-appview-editor'),a=e.scrollTop,n=30;for(let i=1;i<=n;i++){const k=i/n;e.scrollTop=a+(560-a)*k*k*(3-2*k);await new Promise(r=>setTimeout(r,28))}})()"
+    },
+    {
+     "esperar": 0.6
+    }
+   ],
+   "verificar": [
+    "Math.abs(document.querySelector('.kix-appview-editor').scrollTop-560)<3"
+   ],
+   "falas": [
+    {
+     "texto": "Ela diz: vermelho é calor, verde é frio. Agora veja a cópia em preto e branco.",
+     "destaque": {
+      "palavra": "cópia",
+      "alvo": [
+       432,
+       218,
+       430,
+       224
+      ],
+      "simbolo": "imagem",
+      "nome": "Cópia em cinza",
+      "funcao": "a cor sumiu"
+     }
+    },
+    {
+     "texto": "Quem não distingue essas cores tem o mesmo problema. Um conserto só ajuda muita gente."
+    }
+   ]
+  },
+  {
+   "bloco": 3,
+   "acoes": [
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "digitar": "Adapte esta atividade para um aluno com "
+    },
+    {
+     "fora": [
+      {
+       "colar": "deficiência.\n\nAtividade: Observe com atenção o gráfico ao lado, no qual as barras vermelhas representam os dias de calor e as verdes os dias de frio, e, considerando o que foi discutido em aula, determine em que dia houve o maior consumo de água, calcule a diferença entre o maior e o menor consumo e justifique essa diferença, não deixando de citar uma atitude que não desperdice água.\n\nGráfico: consumo de água de uma casa, em litros. Segunda 120 (verde), terça 150 (vermelha), quarta 90 (verde), quinta 180 (vermelha), sexta 110 (verde)."
+      },
+      {
+       "esperar": 0.8
+      },
+      {
+       "js": "(()=>{const e=document.querySelector('[contenteditable=true]'),p=[...e.querySelectorAll('p,li,div')].find(x=>x.textContent.startsWith(\"Adapte esta at\"));e.scrollTop+=p.getBoundingClientRect().top-e.getBoundingClientRect().top-2})()"
+      },
+      {
+       "esperar": 0.4
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"sexta 110 (verde)\")"
+   ],
+   "falas": [
+    {
+     "texto": "No Gemini gratuito, primeiro o pedido apressado: adapte para um aluno com deficiência.",
+     "destaque": {
+      "palavra": "apressado",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"Adapte esta\");if(i>=0){const j=n.data.indexOf(\"deficiência.\",i)+12,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "digitar",
+      "nome": "Pedido apressado",
+      "funcao": "não diz o que atrapalha"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 3,
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar_por": "message-content >> nth=0"
+    },
+    {
+     "esperar": 1
+    },
+    {
+     "fora": [
+      {
+       "esperar": 22
+      }
+     ]
+    },
+    {
+     "esperar_parar": 60
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "js": "(()=>{const a=([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>!e.querySelector('li,p')&&e.offsetParent).find(e=>/quinta/i.test(e.innerText)&&/maior consumo|resposta/i.test(e.innerText)&&!/\\( *\\)/.test(e.innerText)));let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-190})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "!!([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>!e.querySelector('li,p')&&e.offsetParent).find(e=>/quinta/i.test(e.innerText)&&/maior consumo|resposta/i.test(e.innerText)&&!/\\( *\\)/.test(e.innerText)))"
+   ],
+   "falas": [
+    {
+     "texto": "Olhe o resultado: a pergunta era qual dia gastou mais. E a folha já conta que foi quinta.",
+     "conferido": "folha lida na página",
+     "destaque": {
+      "palavra": "quinta",
+      "alvo": {
+       "js": "(()=>{const a=([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>!e.querySelector('li,p')&&e.offsetParent).find(e=>/quinta/i.test(e.innerText)&&/maior consumo|resposta/i.test(e.innerText)&&!/\\( *\\)/.test(e.innerText))).getBoundingClientRect(),z=([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>!e.querySelector('li,p')&&e.offsetParent).find(e=>/quinta/i.test(e.innerText)&&/maior consumo|resposta/i.test(e.innerText)&&!/\\( *\\)/.test(e.innerText))).getBoundingClientRect(),h=Math.min(z.bottom-a.top,90);if(a.top<40||a.top+h>500)throw new Error('fora '+a.top+' '+h);return [Math.min(a.x,z.x)-26,a.y-5,Math.max(a.width,z.width)+34,h+10]})()"
+      },
+      "simbolo": "atencao",
+      "nome": "Resposta entregue",
+      "funcao": "o aluno não precisa pensar"
+     }
+    },
+    {
+     "texto": "Testei sete vezes antes desta aula. Nas sete, alguma resposta apareceu dentro da folha.",
+     "conferido": "7 conversas de 26/12/2026"
+    },
+    {
+     "texto": "Adaptar não é fazer a lição pelo aluno. E a IA adora fazer lição."
+    },
+    {
+     "texto": "É aquele colega que sopra a resposta e ainda acha que ajudou.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://gemini.google.com/app?hl=pt-BR"
+      },
+      {
+       "esperar": 5
+      },
+      {
+       "js": "document.querySelectorAll('h1,button').forEach(e=>{if(/festas|Comemore/i.test(e.textContent)&&e.textContent.length<60)e.style.visibility='hidden'})"
+      }
+     ]
+    },
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "digitar": "Sou professor de Ciências do 6º ano. Quero uma"
+    },
+    {
+     "fora": [
+      {
+       "colar": " folha que toda a turma consiga usar. Não fale de aluno, de diagnóstico nem de laudo: analise só a folha.\n\nAponte as barreiras: frase longa, várias tarefas juntas, informação que depende só de cor, de posição ou de imagem, e palavra difícil. Não reescreva ainda. Responda com uma tabela curta: trecho copiado, barreira e conserto.\n\nAtividade: Observe com atenção o gráfico ao lado, no qual as barras vermelhas representam os dias de calor e as verdes os dias de frio, e, considerando o que foi discutido em aula, determine em que dia houve o maior consumo de água, calcule a diferença entre o maior e o menor consumo e justifique essa diferença, não deixando de citar uma atitude que não desperdice água.\n\nGráfico: consumo de água de uma casa, em litros. Segunda 120 (verde), terça 150 (vermelha), quarta 90 (verde), quinta 180 (vermelha), sexta 110 (verde)."
+      },
+      {
+       "esperar": 0.8
+      },
+      {
+       "js": "(()=>{const e=document.querySelector('[contenteditable=true]'),p=[...e.querySelectorAll('p,li,div')].find(x=>x.textContent.startsWith(\"Sou professor \"));e.scrollTop+=p.getBoundingClientRect().top-e.getBoundingClientRect().top-2})()"
+      },
+      {
+       "esperar": 0.4
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"trecho copiado, barreira e conserto\")"
+   ],
+   "falas": [
+    {
+     "texto": "Conversa nova. Agora peça para analisar só a folha, sem falar de aluno, diagnóstico ou laudo.",
+     "destaque": {
+      "palavra": "folha",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"Não fale de aluno\");if(i>=0){const j=n.data.indexOf(\"só a folha.\",i)+11,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "privado",
+      "nome": "Só a folha",
+      "funcao": "nada sobre o aluno"
+     }
+    },
+    {
+     "texto": "E diga o que procurar: frase longa, tarefas juntas, cor, posição, imagem e palavra difícil.",
+     "destaque": {
+      "palavra": "procurar",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"Aponte as barreiras\");if(i>=0){const j=n.data.indexOf(\"palavra difícil.\",i)+16,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "buscar",
+      "nome": "O que procurar",
+      "funcao": "lista de barreiras"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar_por": "message-content >> nth=0"
+    },
+    {
+     "esperar": 1
+    },
+    {
+     "fora": [
+      {
+       "esperar": 22
+      }
+     ]
+    },
+    {
+     "esperar_parar": 60
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "js": "(()=>{const a=([...[...document.querySelectorAll('message-content table')].filter(t=>t.offsetParent).pop().rows].find(r=>/ao lado/.test(r.innerText)&&r.innerText.length<330));let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-200})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "!!([...[...document.querySelectorAll('message-content table')].filter(t=>t.offsetParent).pop().rows].find(r=>/ao lado/.test(r.innerText)&&r.innerText.length<330))&&([...[...document.querySelectorAll('message-content table')].filter(t=>t.offsetParent).pop().rows].find(r=>/ao lado/.test(r.innerText)&&r.innerText.length<330)).cells.length===3"
+   ],
+   "falas": [
+    {
+     "texto": "Saiu uma tabela: o trecho, a barreira e o conserto.",
+     "conferido": "tabela",
+     "destaque": {
+      "palavra": "trecho",
+      "alvo": {
+       "js": "(()=>{const b=([...[...document.querySelectorAll('message-content table')].filter(t=>t.offsetParent).pop().rows].find(r=>/ao lado/.test(r.innerText)&&r.innerText.length<330)).getBoundingClientRect();if(b.top<40||b.bottom>480)throw new Error('linha '+b.top);return [b.x-6,b.y+1,b.width+10,b.height-2]})()"
+      },
+      "simbolo": "tabela",
+      "nome": "Trecho e conserto",
+      "funcao": "a barreira de cada parte"
+     }
+    },
+    {
+     "texto": "Até a expressão ao lado apareceu. Para quem escuta a folha, ao lado de quê?"
+    },
+    {
+     "texto": "Talvez ao lado do bebedouro, já que o assunto é água.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 5,
+   "acoes": [
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "digitar": "Agora reescreva a folha com esses consertos."
+    },
+    {
+     "fora": [
+      {
+       "colar": " Regras: as mesmas perguntas e a mesma dificuldade; uma tarefa por item, numerada; frases curtas; nada que dependa só de cor. Não dê pista nem resposta. No fim, diga que a resposta pode ser escrita, falada ou desenhada. Responda só com a folha, em texto."
+      },
+      {
+       "esperar": 0.8
+      },
+      {
+       "js": "(()=>{const e=document.querySelector('[contenteditable=true]'),p=[...e.querySelectorAll('p,li,div')].find(x=>x.textContent.startsWith(\"Agora reescrev\"));e.scrollTop+=p.getBoundingClientRect().top-e.getBoundingClientRect().top-2})()"
+      },
+      {
+       "esperar": 0.4
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"falada ou desenhada\")"
+   ],
+   "falas": [
+    {
+     "texto": "Agora peça a folha nova, com três regras: mesmas perguntas, mesma dificuldade e nenhuma pista.",
+     "conferido": "pedido",
+     "destaque": {
+      "palavra": "regras",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"Regras: as mesmas\");if(i>=0){const j=n.data.indexOf(\"nem resposta.\",i)+13,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "dica",
+      "nome": "Sem facilitar",
+      "funcao": "mesmas perguntas, nenhuma pista"
+     }
+    },
+    {
+     "texto": "Peça também que a resposta possa ser escrita, falada ou desenhada. O critério de nota é o mesmo.",
+     "destaque": {
+      "palavra": "falada",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"No fim, diga\");if(i>=0){const j=n.data.indexOf(\"desenhada.\",i)+10,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "microfone",
+      "nome": "Outros jeitos",
+      "funcao": "escrever, falar ou desenhar"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 5,
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar_por": "message-content >> nth=1"
+    },
+    {
+     "esperar": 1
+    },
+    {
+     "fora": [
+      {
+       "esperar": 22
+      }
+     ]
+    },
+    {
+     "esperar_parar": 60
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "js": "(()=>{const a=([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>!e.querySelector('li,p')&&e.offsetParent).find(e=>/maior consumo/i.test(e.innerText)&&!/diferen/i.test(e.innerText)));let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-190})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "(()=>{const t=[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().innerText,i=t.search(/maior consumo/i);return i>0&&!/quinta|180/i.test(t.slice(i))&&/diferença/i.test(t)&&/desenh/i.test(t)})()",
+    "!!([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>!e.querySelector('li,p')&&e.offsetParent).find(e=>/maior consumo/i.test(e.innerText)&&!/diferen/i.test(e.innerText)))&&!!([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>!e.querySelector('li,p')&&e.offsetParent).find(e=>/atitude|forma de economizar/i.test(e.innerText)))"
+   ],
+   "falas": [
+    {
+     "texto": "Pronto: uma tarefa por item, e a resposta não escapou.",
+     "conferido": "folha lida na página",
+     "destaque": {
+      "palavra": "tarefa",
+      "alvo": {
+       "js": "(()=>{const a=([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>!e.querySelector('li,p')&&e.offsetParent).find(e=>/maior consumo/i.test(e.innerText)&&!/diferen/i.test(e.innerText))).getBoundingClientRect(),z=([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>!e.querySelector('li,p')&&e.offsetParent).find(e=>/atitude|forma de economizar/i.test(e.innerText))).getBoundingClientRect(),h=Math.min(z.bottom-a.top,230);if(a.top<40||a.top+h>500)throw new Error('fora '+a.top+' '+h);return [Math.min(a.x,z.x)-26,a.y-5,Math.max(a.width,z.width)+34,h+10]})()"
+      },
+      "simbolo": "resultado",
+      "nome": "Uma por item",
+      "funcao": "frase curta e direta"
+     }
+    },
+    {
+     "texto": "Mas confira: ficou a frase enrolada, que não desperdice. Nos testes, foi em três de oito.",
+     "conferido": "item 4 da folha e 8 conversas de 26/12/2026"
+    },
+    {
+     "texto": "Não deixe de não esquecer de conferir. Viu como atrapalha?",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 6,
+   "acoes": [
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "digitar": "Escreva a descrição do gráfico para quem usa"
+    },
+    {
+     "fora": [
+      {
+       "colar": " leitor de tela. Diga o tipo de gráfico, o assunto, a unidade e o valor de cada dia, na ordem, com calor ou frio. Não diga qual é o maior nem o menor, porque isso é a pergunta. No máximo 60 palavras, em um parágrafo só."
+      },
+      {
+       "esperar": 0.8
+      },
+      {
+       "js": "(()=>{const e=document.querySelector('[contenteditable=true]'),p=[...e.querySelectorAll('p,li,div')].find(x=>x.textContent.startsWith(\"Escreva a desc\"));e.scrollTop+=p.getBoundingClientRect().top-e.getBoundingClientRect().top-2})()"
+      },
+      {
+       "esperar": 0.4
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"um parágrafo só\")"
+   ],
+   "falas": [
+    {
+     "texto": "Falta o gráfico. Quem usa leitor de tela precisa de uma descrição da imagem."
+    },
+    {
+     "texto": "Peça os valores de cada dia, e avise: não diga qual é o maior, porque isso é a pergunta.",
+     "destaque": {
+      "palavra": "diga",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"Não diga qual\");if(i>=0){const j=n.data.indexOf(\"é a pergunta.\",i)+13,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "ocultar",
+      "nome": "Descrição sem resposta",
+      "funcao": "valores, sem apontar o maior"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 6,
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar_por": "message-content >> nth=2"
+    },
+    {
+     "esperar": 1
+    },
+    {
+     "fora": [
+      {
+       "esperar": 22
+      }
+     ]
+    },
+    {
+     "esperar_parar": 60
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "js": "(()=>{const a=[...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>!e.querySelector('li,p')&&e.offsetParent)[0];let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-200})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "(()=>{const t=[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().innerText;return /120[^]*150[^]*90[^]*180[^]*110/.test(t)&&!/maior|menor/i.test(t)})()"
+   ],
+   "falas": [
+    {
+     "texto": "Sem esse aviso, nos cinco testes, ela contou qual era o maior. Em um, até a soma saiu errada.",
+     "conferido": "5 conversas de 26/12/2026"
+    },
+    {
+     "texto": "Confira cada número e copie.",
+     "destaque": {
+      "palavra": "número",
+      "alvo": {
+       "js": "(()=>{const a=[...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>!e.querySelector('li,p')&&e.offsetParent)[0].getBoundingClientRect(),z=[...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>!e.querySelector('li,p')&&e.offsetParent)[0].getBoundingClientRect(),h=Math.min(z.bottom-a.top,150);if(a.top<40||a.top+h>500)throw new Error('fora '+a.top+' '+h);return [Math.min(a.x,z.x)-26,a.y-5,Math.max(a.width,z.width)+34,h+10]})()"
+      },
+      "simbolo": "copiar",
+      "nome": "Confira os valores",
+      "funcao": "cinco dias, cinco números"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 6,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "js": "(async()=>{const e=document.querySelector('.kix-appview-editor'),a=e.scrollTop,n=30;for(let i=1;i<=n;i++){const k=i/n;e.scrollTop=a+(1214-a)*k*k*(3-2*k);await new Promise(r=>setTimeout(r,28))}})()"
+      },
+      {
+       "esperar": 1.2
+      }
+     ]
+    },
+    {
+     "clicar": [
+      700,
+      380,
+      50,
+      20
+     ]
+    },
+    {
+     "esperar": 0.5
+    },
+    {
+     "clicar": "[role=button]:has-text('Opções de imagem') >> visible=true"
+    },
+    {
+     "esperar": 1.2
+    },
+    {
+     "clicar": "[role=button]:has-text('Texto alternativo') >> visible=true"
+    },
+    {
+     "esperar": 0.6
+    },
+    {
+     "fora": [
+      {
+       "js": "document.querySelector('textarea[aria-label=\"Descreva a imagem\"]').scrollIntoView({block:'center'})"
+      },
+      {
+       "esperar": 0.6
+      }
+     ]
+    },
+    {
+     "clicar": "textarea[aria-label=\"Descreva a imagem\"]"
+    },
+    {
+     "escrever": "Gráfico de barras sobre o consumo de água de uma casa, em litros, de segunda a sexta-feira: segunda 120 litros, frio; terça 150 litros, calor; quarta 90 litros, frio; quinta 180 litros, calor; sexta 110 litros, frio."
+    },
+    {
+     "esperar": 0.6
+    }
+   ],
+   "verificar": [
+    "document.querySelector('textarea[aria-label=\"Descreva a imagem\"]').value===\"Gráfico de barras sobre o consumo de água de uma casa, em litros, de segunda a sexta-feira: segunda 120 litros, frio; terça 150 litros, calor; quarta 90 litros, frio; quinta 180 litros, calor; sexta 110 litros, frio.\""
+   ],
+   "falas": [
+    {
+     "texto": "No Google Documentos, clique na imagem, abra opções de imagem e cole em texto alternativo.",
+     "destaque": {
+      "palavra": "alternativo",
+      "alvo": "textarea[aria-label=\"Descreva a imagem\"]",
+      "simbolo": "digitar",
+      "nome": "Texto alternativo",
+      "funcao": "o leitor de tela lê"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 6,
+   "acoes": [
+    {
+     "clicar": "button[aria-label='Fechar página lateral'] >> visible=true"
+    },
+    {
+     "esperar": 0.5
+    },
+    {
+     "clicar": [
+      1200,
+      480,
+      10,
+      10
+     ]
+    },
+    {
+     "fora": [
+      {
+       "js": "(async()=>{const e=document.querySelector('.kix-appview-editor'),a=e.scrollTop,n=30;for(let i=1;i<=n;i++){const k=i/n;e.scrollTop=a+(1214-a)*k*k*(3-2*k);await new Promise(r=>setTimeout(r,28))}})()"
+      },
+      {
+       "esperar": 3
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "Math.abs(document.querySelector('.kix-appview-editor').scrollTop-1214)<3"
+   ],
+   "falas": [
+    {
+     "texto": "E veja o gráfico novo: calor e frio estão escritos nas barras. Funciona até em preto e branco.",
+     "destaque": {
+      "palavra": "escritos",
+      "alvo": [
+       612,
+       316,
+       66,
+       42
+      ],
+      "simbolo": "ver",
+      "nome": "Escrito na barra",
+      "funcao": "não depende da cor"
+     }
+    },
+    {
+     "texto": "Pode mandar para a copiadora da escola. Se ela acordar de bom humor.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 7,
+   "papel": "desafio",
+   "acoes": [
+    {
+     "fora": [
+      {
+       "js": "(async()=>{const e=document.querySelector('.kix-appview-editor'),a=e.scrollTop,n=30;for(let i=1;i<=n;i++){const k=i/n;e.scrollTop=a+(2390-a)*k*k*(3-2*k);await new Promise(r=>setTimeout(r,28))}})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "Math.abs(document.querySelector('.kix-appview-editor').scrollTop-2390)<3"
+   ],
+   "falas": [
+    {
+     "texto": "Precisa pagar? Para isto, não. Tudo aqui foi feito na versão gratuita.",
+     "conferido": "gravado no Gemini sem login"
+    },
+    {
+     "texto": "Seu desafio: escolha uma folha antiga, ache três barreiras e conserte.",
+     "conferido": "desafio"
+    },
+    {
+     "texto": "Use esta conferência antes de imprimir. E marque o tempo na calculadora da aula treze.",
+     "conferido": "aula 13",
+     "destaque": {
+      "palavra": "conferência",
+      "alvo": [
+       430,
+       176,
+       560,
+       388
+      ],
+      "simbolo": "dica",
+      "nome": "Conferência",
+      "funcao": "nove perguntas antes de imprimir"
+     }
+    },
+    {
+     "texto": "Ela não substitui o plano do estudante nem a equipe da escola. E pergunte a quem vai usar."
+    }
+   ]
+  },
+  {
+   "bloco": 7,
+   "papel": "despedida",
+   "falas": [
+    {
+     "texto": "Folha boa é aquela que sai da frente e deixa o aluno pensar. Até a próxima!"
+    },
+    {
+     "texto": "E, se perguntarem de novo o que é para fazer, respire: pode ser só costume.",
+     "leve": true
+    }
+   ]
+  }
+ ],
+ "mascaras": [
+  {
+   "alvo": "a[aria-label^=\"Conta do Google\"]",
+   "modo": "esconder"
+  }
+ ]
+}
