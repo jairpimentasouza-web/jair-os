@@ -373,3 +373,9 @@ de vida, preservando sua autonomia pedagógica.
 IA PARA PROFESSORES
 MENOS TRABALHO. MAIS VIDA.
 Prof. Jair Pimenta.
+
+## Entrega no Drive (regra desde 26/12/2026)
+
+- Aula certificada vai para o Drive no mesmo dia, em "02 — Videoaulas", com a legenda. As versões novas de 1 a 9 ficam na subpasta "Aulas 1 a 9 — versão nova (V2)".
+- O conector aceita até cerca de 7,5 MB por arquivo. A cópia do Drive é comprimida para até 7,2 MB (1920x1080, áudio de 64 kbps, pico perto de −1 dB). O original, maior, é entregue na conversa.
+- Enviado em 26/12/2026: aulas 1 a 9 V2 e 13 a 16. Faltam a 10 V2 e a 12, que esperam o login gratuito.
