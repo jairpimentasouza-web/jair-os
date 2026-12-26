@@ -198,6 +198,9 @@
   "data": "2026-12-26",
   "nota": "15 tarjas e folhas gerais do vídeo inteiro olhadas; contas do exemplo refeitas; planilha e resposta do Gemini reais; sem dado pessoal"
  },
- "aval_humano": null,
- "situacao": "aguardando aval do Jair"
+ "aval_humano": {
+  "data": "2026-12-26",
+  "por": "Jair"
+ },
+ "situacao": "CERTIFICADO"
 }

@@ -1,6 +1,6 @@
 # Aula 13: O teste de sete dias
 
-**Situação:** gravada em 25/12/2026 (3min59s, 15 tarjas), prova técnica aprovada e imagens revisadas em 26/12/2026; aguardando o aval do Jair.
+**Situação:** gravada em 25/12/2026 (3min59s, 15 tarjas), prova técnica aprovada e imagens revisadas em 26/12/2026. CERTIFICADA com aval do Jair em 26/12/2026.
 
 **Ao final, o professor consegue:** medir, por sete dias, quanto tempo a IA economiza de verdade, separar as tarefas em que ela ajuda das que atrapalha e decidir se vale pagar.
 
