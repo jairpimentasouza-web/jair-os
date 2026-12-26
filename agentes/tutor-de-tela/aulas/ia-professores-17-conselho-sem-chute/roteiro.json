@@ -823,7 +823,7 @@
    ],
    "falas": [
     {
-     "texto": "Leia em voz alta e compare. Em três de sete testes, entrou um detalhe errado ou fora dos registros.",
+     "texto": "Leia em voz alta e compare. Em três de sete testes, entrou um detalhe errado ou inventado.",
      "conferido": "7 conversas de 26/12/2026",
      "destaque": {
       "palavra": "compare",
@@ -833,6 +833,22 @@
       "simbolo": "ver",
       "nome": "Compare com a ficha",
       "funcao": "detalhe a mais, corte"
+     }
+    },
+    {
+     "texto": "Aqui, ela diz que ele erra sem desenho. Nenhum registro fala de desenho na prova. Então, corte.",
+     "conferido": "registros 4 e 6",
+     "destaque": {
+      "palavra": "erra",
+      "alvo": [
+       754,
+       355,
+       484,
+       24
+      ],
+      "simbolo": "atencao",
+      "nome": "Fora dos registros",
+      "funcao": "ninguém anotou isso"
      }
     },
     {

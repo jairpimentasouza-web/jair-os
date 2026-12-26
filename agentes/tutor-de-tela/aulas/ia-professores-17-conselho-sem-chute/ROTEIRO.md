@@ -49,7 +49,8 @@
 ### 6. Sua vez de falar
 - Falta a sua fala: um avanço, uma dificuldade, o que já foi tentado e o próximo passo. *(tarja: Quatro partes — até sessenta palavras)*
 - Peça que diga quem fez cada coisa. Sem isso, nos testes, sumiu que o próprio aluno explicou no quadro. *(tarja: Quem fez — aluno ou professor)*
-- Leia em voz alta e compare. Em três de sete testes, entrou um detalhe errado ou fora dos registros. *(tarja: Compare com a ficha — detalhe a mais, corte)*
+- Leia em voz alta e compare. Em três de sete testes, entrou um detalhe errado ou inventado. *(tarja: Compare com a ficha — detalhe a mais, corte)*
+- Aqui, ela diz que ele erra sem desenho. Nenhum registro fala de desenho na prova. Então, corte. *(tarja: Fora dos registros — ninguém anotou isso)*
 - Se a frase não tem registro, ela não vai para o conselho.
 - Igual àquele colega que entra na reunião sem ser convidado. *(leve)*
 
