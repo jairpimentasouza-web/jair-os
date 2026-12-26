@@ -245,11 +245,11 @@
   "fila": [],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A20",
-    "titulo": "Atas e resumos de reunião",
-    "duracao": "3:39",
-    "data": "2026-12-25",
-    "arquivo": "Aula_Claude_A20_atas_e_resumos_v1.mp4"
+    "id": "A21",
+    "titulo": "Propostas comerciais e orçamentos",
+    "duracao": "3:28",
+    "data": "2026-12-26",
+    "arquivo": "Aula_Claude_A21_propostas_comerciais_v1.mp4"
   },
   "drive_pendente": [],
   "drive_pastas": {
@@ -343,7 +343,6 @@
     "A01",
     "A03",
     "A04",
-    "A21",
     "A22",
     "A23",
     "A26",
@@ -517,7 +516,8 @@
     "24/12: A16 entregue (Claude anônimo, blocos 35, 36 e 37). A conta passou de 75% do limite semanal e o Claude mostra um aviso acima da caixa de texto: semSkill() agora esconde esse aviso, mas só a partir da marca inicio. REGRA: nenhum trecho pode começar antes de (\"inicio\",0.4). Conferir com densa.ps1 VIDEO ID (3 quadros por segundo); a folha de 2 em 2 segundos deixou passar. Próxima: A19. Blocos livres no Claude: 38, 39, 26-29, 16-19, 8-10.",
     "24/12: A19 entregue (Claude anônimo, blocos 38 e 39). No Drive, as aulas 18 a 50 se chamam \"Aula NN - ...\"; entregar.ps1 agora aceita os dois nomes. 75 itens de drive_pendente conferidos no Drive com o tamanho exato e baixados da lista. Próxima: A20. Blocos livres no Claude: 26-29, 16-19, 8-10.",
     "24/12: A18 conferida no Drive (7395492 bytes); a versão antiga \"Aula 18 - ...\" foi para _versoes_antigas. drive_pendente zerado.",
-    "25/12: A20 entregue (Claude anônimo, bloco 27 = 1ª tomada do 26). A 2ª tomada saiu PRETA no OBS com alguém usando o Asus: antes de gravar, conferir se o PC está ocioso (GetLastInputInfo por alguns segundos); depois de gravar, rodar blackdetect no mkv, porque os prints dos blocos não mostram esse defeito. Próxima: A21. Blocos livres no Claude: 28, 29, 16-19, 8-10."
+    "25/12: A20 entregue (Claude anônimo, bloco 27 = 1ª tomada do 26). A 2ª tomada saiu PRETA no OBS com alguém usando o Asus: antes de gravar, conferir se o PC está ocioso (GetLastInputInfo por alguns segundos); depois de gravar, rodar blackdetect no mkv, porque os prints dos blocos não mostram esse defeito. Próxima: A21. Blocos livres no Claude: 28, 29, 16-19, 8-10.",
+    "26/12: A21 entregue (Claude anônimo, bloco 28). Próxima: X3 (blocos 108 a 110 do Grok; o 108 de 24/12 bateu no limite gratuito e precisa ser regravado), depois I1 a S2 e A22. Blocos livres no Claude: 29, 16-19, 8-10."
   ],
   "v2": {
     "atualizado": "2026-12-25",
