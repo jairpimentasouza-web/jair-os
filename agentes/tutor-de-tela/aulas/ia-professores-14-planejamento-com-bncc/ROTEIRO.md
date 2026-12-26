@@ -1,6 +1,6 @@
 # Aula 14: O ano inteiro no papel (planejamento com IA e BNCC)
 
-**Situação:** gravada em 26/12/2026 (3min52s, 17 tarjas), prova técnica aprovada e imagens revisadas. Aguardando aval do Jair.
+**Situação:** gravada em 26/12/2026 (3min52s, 17 tarjas), prova técnica aprovada e imagens revisadas. CERTIFICADA com aval do Jair em 26/12/2026.
 
 **Ao final, o professor consegue:** montar o plano do ano e o de um bimestre com a IA gratuita, e conferir cada habilidade com o texto oficial da BNCC.
 
