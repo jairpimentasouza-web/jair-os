@@ -675,7 +675,7 @@
    ],
    "falas": [
     {
-     "texto": "Cada semana tem uma atividade de vinte minutos e um jeito de verificar.",
+     "texto": "Cada semana tem uma atividade de vinte minutos e um jeito de verificar se funcionou.",
      "conferido": "pedido: 20 minutos",
      "destaque": {
       "palavra": "verificar",
@@ -841,9 +841,9 @@
      "destaque": {
       "palavra": "erra",
       "alvo": [
-       754,
+       769,
        355,
-       484,
+       469,
        24
       ],
       "simbolo": "atencao",

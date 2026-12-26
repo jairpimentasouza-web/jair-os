@@ -43,7 +43,7 @@
 ### 5. A recuperação tem alvo
 - Agora a recuperação. Refazer a matéria inteira é castigo, para ele e para você. *(leve)*
 - O alvo é um só: somar frações com denominadores diferentes. E o plano parte do desenho, que já funcionou. *(tarja: Um alvo só — três semanas)*
-- Cada semana tem uma atividade de vinte minutos e um jeito de verificar. *(tarja: Como verificar — o que olhar no fim)*
+- Cada semana tem uma atividade de vinte minutos e um jeito de verificar se funcionou. *(tarja: Como verificar — o que olhar no fim)*
 - No fim, quatro contas com gabarito. Refaça as quatro: em um dos testes, o gabarito aceitava uma conta errada. *(tarja: Refaça as contas — gabarito também erra)*
 
 ### 6. Sua vez de falar
