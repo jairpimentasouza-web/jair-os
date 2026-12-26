@@ -133,7 +133,7 @@ Portanto o celular é bom e ruim.
 
 - Pasta: `cursos/ia-para-professores/v2-premium/correcao/` (exemplo e versão limpa).
 - Abas: Critérios, Correção e Como usar. A tabela da IA é colada inteira; o professor escreve a sua nota.
-- Avisa: Bateu, Releia, A soma não bate, Ponto fora do critério, Falta ponto da IA, Falta o total da IA Cole a tabela da IA Cole a tabela da IA e Falta a sua nota.
+- Avisa: Bateu, Releia, A soma não bate, Ponto fora do critério, Falta ponto da IA, Falta o total da IA, Cole a tabela da IA e Falta a sua nota.
 
 ## O que já foi testado (26/12/2026, Gemini gratuito, sem login)
 
