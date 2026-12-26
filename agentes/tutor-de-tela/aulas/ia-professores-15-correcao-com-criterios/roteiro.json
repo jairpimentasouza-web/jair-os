@@ -110,7 +110,7 @@
    ],
    "falas": [
     {
-     "texto": "Primeiro, o pedido apressado: corrija e dê nota de zero a quatro.",
+     "texto": "Primeiro, um teste com o pedido apressado: corrija e dê nota de zero a quatro.",
      "conferido": "pedido",
      "destaque": {
       "palavra": "apressado",
@@ -650,7 +650,7 @@
    ],
    "falas": [
     {
-     "texto": "Agora peça a devolutiva: um acerto, um ponto para melhorar e uma pergunta para pensar.",
+     "texto": "Agora falta o recado para o aluno. Peça a devolutiva: um acerto, um ponto para melhorar e uma pergunta para pensar.",
      "destaque": {
       "palavra": "devolutiva",
       "alvo": {
@@ -759,9 +759,9 @@
    ],
    "falas": [
     {
-     "texto": "E redação? O caminho é o mesmo: critérios e trecho copiado, sem nota e sem reescrever o texto.",
+     "texto": "E a redação, aquele texto longo? O caminho é o mesmo: critérios e trecho copiado, sem nota e sem reescrever.",
      "destaque": {
-      "palavra": "redação",
+      "palavra": "critérios",
       "alvo": {
        "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"Não dê nota\");if(i>=0){const j=n.data.indexOf(\"o texto.\",i)+8,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
       },
