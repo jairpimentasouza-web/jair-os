@@ -238,7 +238,7 @@ def main(arq, pasta):
     alvo = f"loudnorm=I={VZ['lufs']}:TP=-1.5:LRA=11"
     e = subprocess.run([FFMPEG, '-hide_banner', '-i', os.path.join(W, 'voz.wav'), '-af', alvo + ':print_format=json', '-f', 'null', '-'], capture_output=True, text=True, encoding='utf-8', errors='ignore').stderr
     m = json.loads(e[e.rindex('{'):e.rindex('}') + 1])
-    af = alvo + f":measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true,aresample={SR}"
+    af = alvo + f":measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true,aresample={SR},alimiter=limit=0.8:level=false"  # o AAC pode passar um pouco do pico pedido
     v = 1
     while os.path.exists(os.path.join(pasta, f"Aula_{R['plataforma'].replace(' ', '_')}_{R['tema']}_v{v}.mp4")): v += 1
     nome = f"Aula_{R['plataforma'].replace(' ', '_')}_{R['tema']}_v{v}"; final = os.path.join(pasta, nome + '.mp4')

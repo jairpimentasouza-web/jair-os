@@ -472,7 +472,7 @@
    ],
    "falas": [
     {
-     "texto": "Pronto: uma tarefa por item, e a resposta não escapou.",
+     "texto": "Pronto, a folha nova chegou: uma tarefa por item, e a resposta não escapou.",
      "conferido": "folha lida na página",
      "destaque": {
       "palavra": "tarefa",
@@ -663,7 +663,10 @@
    ],
    "falas": [
     {
-     "texto": "No Google Documentos, clique na imagem, abra opções de imagem e cole em texto alternativo.",
+     "texto": "Agora, essa descrição precisa morar dentro da imagem."
+    },
+    {
+     "texto": "No Google Documentos, clique na imagem, abra opções de imagem e cole em texto alternativo. É isso que o leitor lê.",
      "destaque": {
       "palavra": "alternativo",
       "alvo": "textarea[aria-label=\"Descreva a imagem\"]",
@@ -711,8 +714,8 @@
      "destaque": {
       "palavra": "escritos",
       "alvo": [
-       612,
-       316,
+       924,
+       362,
        66,
        42
       ],
@@ -762,7 +765,7 @@
       "alvo": [
        430,
        176,
-       560,
+       606,
        388
       ],
       "simbolo": "dica",

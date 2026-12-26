@@ -1,6 +1,6 @@
 # Aula 16: Folha para todos (atividades inclusivas e acessíveis)
 
-**Situação:** roteiro proposto em 26/12/2026; testes feitos no Gemini gratuito e no Google Documentos; aguardando aprovação do Jair para gravar.
+**Situação:** gravada em 26/12/2026 (4min09s, 15 tarjas), prova técnica aprovada em todos os itens; aguardando o aval do Jair.
 
 **Ao final, o professor consegue:** achar o que atrapalha em uma folha de atividade, consertar com a IA gratuita sem baixar a dificuldade e descrever uma imagem sem entregar a resposta.
 
@@ -10,7 +10,7 @@
 
 **Diferença para a aula 5:** lá, a lista em três níveis e o texto em duas escritas. Aqui, a mesma atividade para todos, com cor, imagem, instruções e formas de resposta.
 
-## Roteiro proposto, bloco a bloco
+## Roteiro gravado, bloco a bloco
 
 ### 1. A folha que atrapalha
 - Você já entregou uma folha caprichada, e metade da turma perguntou: professor, é para fazer o quê?
@@ -41,7 +41,7 @@
 ### 5. Conserte sem facilitar
 - Agora peça a folha nova, com três regras: mesmas perguntas, mesma dificuldade e nenhuma pista. *(tarja: Sem facilitar — mesmas perguntas, nenhuma pista)*
 - Peça também que a resposta possa ser escrita, falada ou desenhada. O critério de nota é o mesmo. *(tarja: Outros jeitos — escrever, falar ou desenhar)*
-- Pronto: uma tarefa por item, e a resposta não escapou. *(tarja: Uma por item — frase curta e direta)*
+- Pronto, a folha nova chegou: uma tarefa por item, e a resposta não escapou. *(tarja: Uma por item — frase curta e direta)*
 - Mas confira: ficou a frase enrolada, que não desperdice. Nos testes, foi em três de oito.
 - Não deixe de não esquecer de conferir. Viu como atrapalha?
 
@@ -50,7 +50,8 @@
 - Peça os valores de cada dia, e avise: não diga qual é o maior, porque isso é a pergunta. *(tarja: Descrição sem resposta — valores, sem apontar o maior)*
 - Sem esse aviso, nos cinco testes, ela contou qual era o maior. Em um, até a soma saiu errada.
 - Confira cada número e copie. *(tarja: Confira os valores — cinco dias, cinco números)*
-- No Google Documentos, clique na imagem, abra opções de imagem e cole em texto alternativo. *(tarja: Texto alternativo — o leitor de tela lê)*
+- Agora, essa descrição precisa morar dentro da imagem.
+- No Google Documentos, clique na imagem, abra opções de imagem e cole em texto alternativo. É isso que o leitor lê. *(tarja: Texto alternativo — o leitor de tela lê)*
 - E veja o gráfico novo: calor e frio estão escritos nas barras. Funciona até em preto e branco. *(tarja: Escrito na barra — não depende da cor)*
 - Pode mandar para a copiadora da escola. Se ela acordar de bom humor.
 
@@ -116,6 +117,9 @@ Escreva a descrição do gráfico para quem usa leitor de tela. Diga o tipo de g
 - **Falhas de acesso:** 8 tentativas não abriram a página ou não responderam. Não entram na conta.
 - **Cópia em cinza:** o vermelho e o verde do gráfico viram cinzas quase iguais (87 e 93, em uma escala de 0 a 255).
 - **Google Documentos, na tela:** a descrição do arquivo foi preservada; o painel de texto alternativo abriu; o texto digitado continuou lá depois de recarregar a página.
+
+- **Na conversa gravada:** o pedido apressado escreveu "Maior consumo: ____ litros (Quinta-feira)"; com regras, as quatro perguntas saíram sem resposta, mas ficou "que não desperdice água". Os números 7, 8 e 5 da fala são só dos testes, feitos antes da gravação.
+- **Texto alternativo:** no vídeo, a digitação da descrição foi cortada para não esperar; o texto na tela é o que o Gemini escreveu na gravação.
 
 ## Limites que a aula diz com clareza (ou não promete)
 
