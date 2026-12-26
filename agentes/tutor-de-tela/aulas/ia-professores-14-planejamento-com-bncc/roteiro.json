@@ -540,10 +540,10 @@
     },
     {
      "clicar": [
-      45,
-      212,
-      64,
-      50
+      46,
+      210,
+      62,
+      14
      ]
     },
     {
@@ -566,13 +566,13 @@
     {
      "fora": [
       {
-       "esperar": 3
+       "esperar": 8
       }
      ]
     }
    ],
    "verificar": [
-    "(async()=>{const g=async a=>(await (await fetch('/spreadsheets/d/'+location.pathname.split('/')[3]+'/gviz/tq?tqx=out:csv&headers=0&sheet=Bim%201&range='+a+'&t='+Math.random())).text()).trim().replace(/\"/g,'');const q={\"C8\": \"EF06GE07\", \"E18\": \"20\", \"F8\": \"Explicar as mudanças na interação humana com a natureza a partir do surgimento das cidades.\", \"F4\": \"Analisar modificações de paisagens por diferentes tipos de sociedade, com destaque para os povos originários.\"};const r=await Promise.all(Object.keys(q).map(g));return Object.values(q).every((v,i)=>v===r[i])})()"
+    "(async()=>{const g=async a=>(await (await fetch('/spreadsheets/d/'+location.pathname.split('/')[3]+'/gviz/tq?tqx=out:csv&headers=0&sheet=Bim%201&range='+a+'&t='+Math.random())).text()).trim().replace(/\"/g,'');const q={\"C8\": \"EF06GE07\", \"E18\": \"20\", \"A2\": \"1\", \"A11\": \"10\", \"F8\": \"Explicar as mudanças na interação humana com a natureza a partir do surgimento das cidades.\", \"F4\": \"Analisar modificações de paisagens por diferentes tipos de sociedade, com destaque para os povos originários.\"};const r=await Promise.all(Object.keys(q).map(g));return Object.values(q).every((v,i)=>v===r[i])})()"
    ],
    "falas": [
     {
@@ -867,7 +867,7 @@
     }
    ],
    "verificar": [
-    "(async()=>{const g=async a=>(await (await fetch('/spreadsheets/d/'+location.pathname.split('/')[3]+'/gviz/tq?tqx=out:csv&headers=0&sheet=Bim%201&range='+a+'&t='+Math.random())).text()).trim().replace(/\"/g,'');const q={\"G8\": \"Sim\", \"G9\": \"Sim\", \"B8\": \"Surgimento das cidades e novas relações com a natureza\", \"E18\": \"20\"};const r=await Promise.all(Object.keys(q).map(g));return Object.values(q).every((v,i)=>v===r[i])})()"
+    "(async()=>{const g=async a=>(await (await fetch('/spreadsheets/d/'+location.pathname.split('/')[3]+'/gviz/tq?tqx=out:csv&headers=0&sheet=Bim%201&range='+a+'&t='+Math.random())).text()).trim().replace(/\"/g,'');const q={\"G8\": \"Sim\", \"G9\": \"Sim\", \"A10\": \"9\", \"B8\": \"Surgimento das cidades e novas relações com a natureza\", \"E18\": \"20\"};const r=await Promise.all(Object.keys(q).map(g));return Object.values(q).every((v,i)=>v===r[i])})()"
    ],
    "falas": [
     {
