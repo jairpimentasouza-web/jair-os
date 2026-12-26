@@ -587,7 +587,7 @@
      }
     },
     {
-     "texto": "No exemplo, uma parada de quinze minutos por semana. Em quatro semanas, uma hora.",
+     "texto": "No exemplo, uma parada de quinze minutos por semana. Dá uma hora por mês, contando quatro semanas.",
      "conferido": "1×15×4 = 60 min; B12",
      "destaque": {
       "palavra": "hora",
@@ -654,6 +654,10 @@
     {
      "texto": "E atenção: o plano pago também tem limite. Ele só é maior.",
      "conferido": "gemini.google/br/subscriptions: 2x maiores"
+    },
+    {
+     "texto": "Limite por limite, o da sua paciência com planilha também conta.",
+     "leve": true
     }
    ]
   },

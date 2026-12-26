@@ -1,6 +1,6 @@
 # Aula 13: O teste de sete dias
 
-**Situação:** roteiro proposto em 25/12/2026, aguardando aprovação do Jair. Ainda não gravado.
+**Situação:** gravada em 25/12/2026 (3min59s, 15 tarjas), prova técnica aprovada e imagens revisadas em 26/12/2026; aguardando o aval do Jair.
 
 **Ao final, o professor consegue:** medir, por sete dias, quanto tempo a IA economiza de verdade, separar as tarefas em que ela ajuda das que atrapalha e decidir se vale pagar.
 
@@ -8,54 +8,55 @@
 
 **Ferramentas:** Calculadora de Tempo e Custo do kit (Planilhas Google) e Gemini gratuito. Os tempos do exemplo são inventados, e isso é dito e mostrado na aula.
 
-## Roteiro, bloco a bloco
+## Roteiro gravado, bloco a bloco
 
 ### 1. Será que compensa mesmo?
-- Você chegou até aqui. Agora, a pergunta honesta: a IA está economizando o seu tempo, ou só mudando ele de lugar?
-- Memória de professor lembra o nome de quarenta alunos, mas não lembra quanto demorou uma prova. *(leve)*
+- Você já usa a IA. Agora, a pergunta honesta: ela economiza o seu tempo, ou só muda ele de lugar?
+- Memória de professor guarda o nome de quarenta alunos, mas não lembra quanto demorou uma prova.
 - Hoje quem responde é o relógio, em um teste de sete dias.
 
 ### 2. Uma linha por tarefa
 - Esta é a calculadora que vem com a aula. Você preenche só as colunas amarelas. *(tarja: Colunas amarelas — aqui você digita)*
-- Primeiro, o tempo sem IA, de uma tarefa parecida, medido no relógio. *(tarja: Sem IA — medido, não lembrado)*
+- Uma linha por tarefa. Primeiro, o tempo sem IA, medido no relógio, e não na memória. *(tarja: Sem IA — medido, não lembrado)*
 - Depois, o tempo com IA, em duas partes: pedir e conferir. *(tarja: Pedir e conferir — as duas contam)*
-- Quem esquece de contar a conferência está fazendo dieta sem contar a sobremesa. *(leve)*
-- Dia de descanso fica vazio. Vazio é um ótimo resultado.
+- Quem esquece a conferência faz dieta sem contar a sobremesa.
+- Dia de descanso fica vazio. E vazio é um ótimo resultado.
 
 ### 3. O resultado da semana
-- Os tempos deste exemplo eu inventei, só para mostrar a conta. Os que valem são os seus. *(tarja: Tempos inventados — use os seus)*
-- A prova levava noventa minutos. Com IA, dez para pedir e quarenta para conferir: cinquenta. *(tarja: Ganhou — quarenta minutos)*
-- Já a planilha perdeu: eram quarenta minutos, e foram quarenta e cinco. *(tarja: Perdeu — cinco minutos a mais)*
-- Sim, a IA também perde. Só não conte para ela, que fica sentida. *(leve)*
-- Na semana do exemplo, noventa e cinco minutos de ganho.
+- Atenção: os tempos deste exemplo eu inventei, só para mostrar a conta. Os que valem são os seus.
+- A prova levava noventa minutos. Com IA, dez para pedir e quarenta para conferir: cinquenta. *(tarja: Ganhou — quarenta minutos a menos)*
+- Já a planilha de notas perdeu: eram quarenta minutos, e foram quarenta e cinco. *(tarja: Perdeu — cinco minutos a mais)*
+- Sim, a IA também perde. Só não conte para ela, que fica sentida.
 
 ### 4. Conserte ou desista
-- Uma tarefa perdeu? Descreva o que aconteceu e peça ajuda ao próprio Gemini, na versão gratuita. *(tarja: O que aconteceu — tarefa e minutos)*
-- Ele sugere dizer as colunas exatas e dar exemplos já calculados. *(tarja: Para conferir rápido — um pedido mais exato)*
-- E diz quando desistir. Se você já tem um modelo pronto, duplicar é mais rápido.
-- Desistir na hora certa também é produtividade. Vale para reunião. *(leve)*
+- Uma tarefa perdeu? Conte o que aconteceu e peça ajuda ao próprio Gemini, na versão gratuita. *(tarja: O que aconteceu — a tarefa e os minutos)*
+- Ele sugere um pedido mais exato, com tudo definido antes, para sobrar menos coisa para conferir. *(tarja: Pedido mais exato — menos coisa para conferir)*
+- E diz também quando desistir dessa tarefa. Leia e decida: nem sempre vale insistir. *(tarja: Hora de desistir — também é resposta)*
+- Desistir na hora certa é produtividade. Pena que não vale para reunião.
 
 ### 5. Vale pagar?
-- Aqui muita gente erra: divide o preço do plano por todo o tempo que economizou.
-- Só que quase todo esse tempo você já ganhou de graça!
-- Anote quantas vezes o limite do gratuito parou você, e quantos minutos perdeu. *(tarja: Paradas — o que o limite custou)*
-- No exemplo, uma parada de quinze minutos por semana. No mês, uma hora.
-- O plano custa vinte e quatro reais e noventa e nove centavos. É o preço dessa hora a mais. *(tarja: Hora a mais — R$ 24,99)*
-- E atenção: o plano pago também tem limite. Ele só é maior.
+- Vale pagar por um plano? Aqui, muita gente divide o preço por todo o tempo que economizou.
+- No exemplo, foram noventa e cinco minutos na semana. Só que eles vieram de graça! *(tarja: Ganho da semana — tudo no gratuito)*
+- O que interessa é outra coisa: quantas vezes o limite do gratuito parou você, e quanto tempo perdeu. *(tarja: As paradas — o que o limite custou)*
+- No exemplo, uma parada de quinze minutos por semana. Dá uma hora por mês, contando quatro semanas. *(tarja: Hora a mais — o que o pago traria)*
+- O AI Plus custa vinte e quatro reais e noventa e nove centavos por mês. É o preço dessa hora. *(tarja: Preço da hora — R$ 24,99 no exemplo)*
 - Se vale? A planilha não responde. Depende do que você faria com essa hora. *(tarja: Você decide — a conta só informa)*
+- E atenção: o plano pago também tem limite. Ele só é maior.
+- Limite por limite, o da sua paciência com planilha também conta.
 
 ### 6. E se o limite nunca parou você?
-- Troque para zero paradas e veja: nenhuma hora a mais. O gratuito está dando conta. *(tarja: Zero paradas — o gratuito basta)*
-- Parabéns, você acaba de economizar sem cupom. *(leve)*
+- E se o limite nunca parou você? Troque para zero paradas e veja.
+- Nenhuma hora a mais. O gratuito está dando conta. *(tarja: O gratuito basta — nada para pagar)*
+- Parabéns, você acaba de economizar sem cupom.
 - Se um dia assinar, escolha uma ferramenta só, por um mês, e repita o teste.
-- E lembre: uma semana é um teste curto. Semana de conselho de classe não conta como normal.
+- Uma semana é um teste curto. E semana de conselho de classe não conta como normal.
 
 ### 7. Seu desafio
-- Seu desafio são sete dias: uma linha por tarefa, com o relógio do celular.
-- No fim, escolha três usos para manter e um para largar.
-- E o tempo que sobrar já tem dono: família, descanso, ou aquele livro parado na página doze.
-- Você começou perguntando qual IA usar. Agora sabe quando usar e, melhor ainda, quando desligar.
-- Até a próxima! E, por favor, não abra uma planilha para medir o almoço de domingo. *(leve)*
+- Seu desafio são sete dias: uma linha por tarefa, com o relógio do celular. *(tarja: Uma linha por tarefa — durante sete dias)*
+- No fim, escolha três usos da IA para manter e um para largar.
+- O tempo que sobrar já tem dono: família, descanso, ou aquele livro parado na página doze.
+- Agora você sabe quando usar a IA e, melhor ainda, quando desligar. Até a próxima!
+- E, por favor, não abra uma planilha para medir o almoço de domingo.
 
 ## Pedido para o Gemini
 
@@ -89,8 +90,8 @@ Plano pago: 1 parada × 15 min × 4 semanas = 60 min = 1 hora. R$ 24,99 ÷ 1 hor
 
 ## O que já foi testado (25/12/2026)
 
-- Calculadora: 560 tarefas em 60 planilhas, comparadas com uma segunda conta feita à parte, sem erro. Teste no LibreOffice; no Google, falta conferir na tela.
-- Pedido ao Gemini gratuito, sem login: duas respostas, as duas com três frases. Uma citou o modelo pronto como hora de desistir; a outra, regras que mudam muito. A fala será ajustada à gravação.
+- Calculadora: 560 tarefas em 60 planilhas, comparadas com uma segunda conta feita à parte, sem erro. Teste no LibreOffice. No Google, conferido na tela: a conta do exemplo e os dois avisos de valor inválido.
+- Pedido ao Gemini gratuito, sem login: 5 respostas lidas entre testes e tomadas. Todas pedem um pedido mais exato, mas o motivo para desistir muda; por isso a fala manda ler e decidir.
 
 ## Limites que a aula diz com clareza
 
