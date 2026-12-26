@@ -1,6 +1,6 @@
 # Aula 17: Conselho sem chute (relatório, recuperação e fala no conselho)
 
-**Situação:** roteiro proposto em 26/12/2026; pedidos testados no Gemini gratuito e ficha testada; aguardando aprovação do Jair para gravar.
+**Situação:** gravada e aprovada na parte técnica e na revisão visual em 26/12/2026 (4min08s, 18 tarjas); aguardando o aval do Jair para o vídeo.
 
 **Ao final, o professor consegue:** registrar fatos em vez de palpites, gerar um relatório em que cada frase aponta o registro de origem, montar uma recuperação com um alvo só e preparar uma fala curta para o conselho.
 
@@ -10,7 +10,7 @@
 
 **Diferença para as aulas 8 e 9:** a 8 acha quem precisa de ajuda pela nota e monta plano por grupo; a 9 escreve para a família. Aqui, os registros de um estudante viram relatório, recuperação individual e fala para o conselho.
 
-## Roteiro proposto, bloco a bloco
+## Roteiro gravado, bloco a bloco
 
 ### 1. Três minutos por aluno
 - Conselho de classe. Chega a sua vez, e perguntam: e este aluno, professor?
@@ -114,6 +114,7 @@ Agora escreva o que eu vou dizer no conselho, em até 60 palavras: um avanço, u
 - **Primeira versão do plano e da fala, com dois problemas:** em 1 das 5, o gabarito trouxe "também aceito" com uma conta que dá 1 no lugar de 5/6. Em 3 das 5 falas, sumiu que foi o próprio estudante quem explicou no quadro.
 - **Versão corrigida** (cada registro começa por quem fez; gabarito só com conta e resultado; "diga quem fez cada coisa"): 7 conversas completas. Nas 7, os gabaritos conferidos estavam certos e ninguém trocou quem fez o quê.
 - **O que ainda pede conferência:** em 3 das 7 falas entrou um detalhe errado ou fora dos registros: "na prova sem desenho", "monitoria com o professor" e "frações iguais" no lugar de "denominadores iguais".
+- **Na conversa gravada:** o relatório citou os registros certos e o gabarito confere (3/4, 1/2, 1/2 e 11/12). A fala trouxe "erra somas com denominadores diferentes sem desenho": nenhum registro fala de desenho na prova. A aula aponta esse detalhe na tela.
 - **Falhas de acesso:** 4 conversas não responderam. Não entram na conta.
 - **Ficha:** fórmulas conferidas no LibreOffice e na versão do Planilhas Google. Ainda não foi usada por outro professor.
 
