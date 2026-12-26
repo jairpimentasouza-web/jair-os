@@ -1,0 +1,922 @@
+{
+ "plataforma": "Gemini e Planilhas Google",
+ "tema": "relatorio_e_conselho",
+ "titulo": "Conselho sem chute",
+ "url": "https://docs.google.com/spreadsheets/d/1DnrizqGJhw10NFCtawFm1myrQh449SOCrr-yxekdG2w/edit?hl=pt-BR",
+ "rodape": "IA para Professores · aula 17 · Dados inventados para a aula",
+ "preparo": [
+  {
+   "esperar_por": "#t-name-box"
+  },
+  {
+   "esperar": 6
+  },
+  {
+   "clicar": "#t-name-box"
+  },
+  {
+   "tecla": "ControlOrMeta+a"
+  },
+  {
+   "digitar": "'Registros'!C4"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 0.3
+  },
+  {
+   "escrever": "A3 está desinteressado."
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 1
+  },
+  {
+   "clicar": "#t-name-box"
+  },
+  {
+   "tecla": "ControlOrMeta+a"
+  },
+  {
+   "digitar": "'Conselho'!H12"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 0.3
+  },
+  {
+   "esperar": 3
+  }
+ ],
+ "blocos": {
+  "1": "1. Três minutos por aluno",
+  "2": "2. Só a nota não basta",
+  "3": "3. Anote o que você viu",
+  "4": "4. O relatório com prova",
+  "5": "5. A recuperação tem alvo",
+  "6": "6. Sua vez de falar",
+  "7": "7. Seu desafio"
+ },
+ "zoom": true,
+ "cenas": [
+  {
+   "bloco": 1,
+   "papel": "gancho",
+   "acoes": [
+    {
+     "mover": [
+      1250,
+      480,
+      10,
+      10
+     ]
+    }
+   ],
+   "verificar": [
+    "(async()=>{const g=async a=>(await (await fetch('/spreadsheets/d/'+location.pathname.split('/')[3]+'/gviz/tq?tqx=out:csv&headers=0&sheet=Conselho&range='+a+'&t='+Math.random())).text()).trim().replace(/\"/g,'');const q={\"A2\": \"A7\", \"A3\": \"A3\"};const r=await Promise.all(Object.keys(q).map(g));return Object.values(q).every((v,i)=>v===r[i])})()"
+   ],
+   "falas": [
+    {
+     "texto": "Conselho de classe. Chega a sua vez, e perguntam: e este aluno, professor?"
+    },
+    {
+     "texto": "Você sabe a nota. Mas o que ele aprendeu, e o que já foi tentado?"
+    },
+    {
+     "texto": "Hoje a inteligência artificial escreve o rascunho do relatório, mas só com o que você registrou."
+    },
+    {
+     "texto": "Memória de professor em fim de bimestre é igual a celular velho: vive sem espaço.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 2,
+   "acoes": [
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "digitar": "Escreva o relatório pedagógico do aluno A7 p"
+    },
+    {
+     "fora": [
+      {
+       "colar": "ara o conselho de classe. Ele é do 7º ano, tirou 4,5 na prova de frações, não entregou uma lista e tem 4 faltas em 20 aulas de Matemática."
+      },
+      {
+       "esperar": 0.8
+      },
+      {
+       "js": "(()=>{const e=document.querySelector('[contenteditable=true]'),p=[...e.querySelectorAll('p,li,div')].find(x=>x.textContent.startsWith(\"Escreva o rela\"));e.scrollTop+=p.getBoundingClientRect().top-e.getBoundingClientRect().top-2})()"
+      },
+      {
+       "esperar": 0.4
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"20 aulas de Matemática\")"
+   ],
+   "falas": [
+    {
+     "texto": "No Gemini gratuito, primeiro o pedido apressado: nota, faltas e uma lista não entregue.",
+     "destaque": {
+      "palavra": "apressado",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"Ele é do\");if(i>=0){const j=n.data.indexOf(\"Matemática.\",i)+11,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "digitar",
+      "nome": "Pedido apressado",
+      "funcao": "só nota e faltas"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 2,
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar_por": "message-content >> nth=0"
+    },
+    {
+     "esperar": 1
+    },
+    {
+     "fora": [
+      {
+       "esperar": 22
+      }
+     ]
+    },
+    {
+     "esperar_parar": 60
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "js": "(()=>{const a=([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>!e.querySelector('li,p')&&e.offsetParent).find(e=>/falta|aus[êe]nc|frequ/i.test(e.innerText)&&/lacun|limit|compromet|impact|prejud|reduz|dificult/i.test(e.innerText)&&e.innerText.length<520));let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-170})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "!!([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>!e.querySelector('li,p')&&e.offsetParent).find(e=>/falta|aus[êe]nc|frequ/i.test(e.innerText)&&/lacun|limit|compromet|impact|prejud|reduz|dificult/i.test(e.innerText)&&e.innerText.length<520))&&!!([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>!e.querySelector('li,p')&&e.offsetParent).find(e=>/lista|entrega/i.test(e.innerText)&&/lacun|limit|compromet|impact|prejud|reduz|dificult/i.test(e.innerText)))&&!/quadro|já sabe|domina/i.test([...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().innerText)"
+   ],
+   "falas": [
+    {
+     "texto": "O texto sai bonito. Mas veja: ele liga o resultado às faltas e à lista. Quem verificou isso?",
+     "conferido": "texto lido na página",
+     "destaque": {
+      "palavra": "liga",
+      "alvo": {
+       "js": "(()=>{const a=([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>!e.querySelector('li,p')&&e.offsetParent).find(e=>/falta|aus[êe]nc|frequ/i.test(e.innerText)&&/lacun|limit|compromet|impact|prejud|reduz|dificult/i.test(e.innerText)&&e.innerText.length<520)).getBoundingClientRect(),z=([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>!e.querySelector('li,p')&&e.offsetParent).find(e=>/falta|aus[êe]nc|frequ/i.test(e.innerText)&&/lacun|limit|compromet|impact|prejud|reduz|dificult/i.test(e.innerText)&&e.innerText.length<520)).getBoundingClientRect(),h=Math.min(z.bottom-a.top,220);if(a.top<40||a.top+h>500)throw new Error('fora '+a.top+' '+h);return [Math.min(a.x,z.x)-26,a.y-5,Math.max(a.width,z.width)+34,h+10]})()"
+      },
+      "simbolo": "atencao",
+      "nome": "Palpite da IA",
+      "funcao": "causa que ninguém verificou"
+     }
+    },
+    {
+     "texto": "Testei cinco vezes. Nas cinco apareceu essa ligação, e nenhuma contou o que o aluno já sabe.",
+     "conferido": "5 conversas de 26/12/2026"
+    },
+    {
+     "texto": "Nem podia contar. Eu não informei."
+    },
+    {
+     "texto": "Ele fez como a gente na prova oral: não sabia e falou bonito.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 3,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "clicar": ".docs-sheet-tab:has-text('Registros')"
+      },
+      {
+       "esperar": 2
+      },
+      {
+       "clicar": [
+        1250,
+        480,
+        10,
+        10
+       ]
+      },
+      {
+       "esperar": 0.5
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "(async()=>{const g=async a=>(await (await fetch('/spreadsheets/d/'+location.pathname.split('/')[3]+'/gviz/tq?tqx=out:csv&headers=0&sheet=Registros&range='+a+'&t='+Math.random())).text()).trim().replace(/\"/g,'');const q={\"C4\": \"A3 está desinteressado.\", \"E4\": \"É fato ou palpite?\"};const r=await Promise.all(Object.keys(q).map(g));return Object.values(q).every((v,i)=>v===r[i])})()"
+   ],
+   "falas": [
+    {
+     "texto": "Esta é a Ficha de Registros, do kit. Uma linha por acontecimento: data, código, fato e tipo.",
+     "conferido": "tela",
+     "destaque": {
+      "palavra": "linha",
+      "alvo": [
+       47,
+       247,
+       1027,
+       18
+      ],
+      "simbolo": "tabela",
+      "nome": "Um fato por linha",
+      "funcao": "data, código e tipo"
+     }
+    },
+    {
+     "texto": "Desinteressado não é fato, é palpite. A ficha avisa.",
+     "conferido": "E4",
+     "destaque": {
+      "palavra": "palpite",
+      "alvo": [
+       879,
+       267,
+       195,
+       18
+      ],
+      "simbolo": "atencao",
+      "nome": "Fato ou palpite",
+      "funcao": "a ficha pede releitura"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 3,
+   "acoes": [
+    {
+     "clicar": [
+      440,
+      268,
+      60,
+      14
+     ]
+    },
+    {
+     "digitar": "A3 não respondeu à pergunta da aula."
+    },
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar": 0.5
+    },
+    {
+     "clicar": [
+      1250,
+      480,
+      10,
+      10
+     ]
+    },
+    {
+     "fora": [
+      {
+       "esperar": 3
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "(async()=>{const g=async a=>(await (await fetch('/spreadsheets/d/'+location.pathname.split('/')[3]+'/gviz/tq?tqx=out:csv&headers=0&sheet=Registros&range='+a+'&t='+Math.random())).text()).trim().replace(/\"/g,'');const q={\"C4\": \"A3 não respondeu à pergunta da aula.\", \"E4\": \"Pronto\"};const r=await Promise.all(Object.keys(q).map(g));return Object.values(q).every((v,i)=>v===r[i])})()"
+   ],
+   "falas": [
+    {
+     "texto": "Então eu troco pelo que vi: A três não respondeu à pergunta da aula.",
+     "conferido": "C4 e E4",
+     "destaque": {
+      "palavra": "respondeu",
+      "alvo": [
+       193,
+       267,
+       881,
+       18
+      ],
+      "simbolo": "digitar",
+      "nome": "O que eu vi",
+      "funcao": "agora está pronto"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 3,
+   "acoes": [
+    {
+     "clicar": ".docs-sheet-tab:has-text('Conselho')"
+    },
+    {
+     "esperar": 1.2
+    },
+    {
+     "clicar": [
+      1250,
+      480,
+      10,
+      10
+     ]
+    }
+   ],
+   "verificar": [
+    "(async()=>{const g=async a=>(await (await fetch('/spreadsheets/d/'+location.pathname.split('/')[3]+'/gviz/tq?tqx=out:csv&headers=0&sheet=Conselho&range='+a+'&t='+Math.random())).text()).trim().replace(/\"/g,'');const q={\"F2\": \"Dá para escrever\", \"F3\": \"Falta um avanço\", \"B3\": \"0\"};const r=await Promise.all(Object.keys(q).map(g));return Object.values(q).every((v,i)=>v===r[i])})()"
+   ],
+   "falas": [
+    {
+     "texto": "Na aba Conselho, ela mostra o que ainda falta registrar. Do A três, falta um avanço.",
+     "conferido": "F3",
+     "destaque": {
+      "palavra": "avanço",
+      "alvo": [
+       47,
+       230,
+       705,
+       18
+      ],
+      "simbolo": "buscar",
+      "nome": "Falta um avanço",
+      "funcao": "procure antes do conselho"
+     }
+    },
+    {
+     "texto": "Avanço existe. Às vezes, ele só se esconde melhor que o apagador.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "acoes": [
+    {
+     "clicar": ".docs-sheet-tab:has-text('Texto para a IA')"
+    },
+    {
+     "esperar": 1.2
+    },
+    {
+     "clicar": [
+      600,
+      440,
+      40,
+      20
+     ]
+    },
+    {
+     "tecla": "ControlOrMeta+c"
+    },
+    {
+     "mover": [
+      1250,
+      480,
+      10,
+      10
+     ]
+    }
+   ],
+   "verificar": [
+    "(async()=>{const g=async a=>(await (await fetch('/spreadsheets/d/'+location.pathname.split('/')[3]+'/gviz/tq?tqx=out:csv&headers=0&sheet=Texto%20para%20a%20IA&range='+a+'&t='+Math.random())).text()).trim().replace(/\"/g,'');const q={\"B1\": \"A7\"};const r=await Promise.all(Object.keys(q).map(g));return Object.values(q).every((v,i)=>v===r[i])})()"
+   ],
+   "falas": [
+    {
+     "texto": "O A sete está completo. Copie os registros dele, sem nome, sem saúde e sem família.",
+     "conferido": "F2 do Conselho",
+     "destaque": {
+      "palavra": "registros",
+      "alvo": [
+       202,
+       187,
+       765,
+       143
+      ],
+      "simbolo": "copiar",
+      "nome": "Texto para a IA",
+      "funcao": "só o código"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://gemini.google.com/app?hl=pt-BR"
+      },
+      {
+       "esperar": 5
+      },
+      {
+       "js": "document.querySelectorAll('h1,button').forEach(e=>{if(/festas|Comemore/i.test(e.textContent)&&e.textContent.length<60)e.style.visibility='hidden'})"
+      }
+     ]
+    },
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "digitar": "Sou professor de Matemática do 7º ano. Escreva"
+    },
+    {
+     "fora": [
+      {
+       "colar": " o relatório do estudante A7 para o conselho de classe, em até 120 palavras.\n\nRegras: use só os registros abaixo e ponha o número do registro no fim de cada frase. Não invente causa, sentimento, família nem diagnóstico. Comece pelo que A7 já sabe. No fim, faça até 3 perguntas sobre o que os registros não respondem.\n\nRegistros:\n1) 05/05: A7 acertou 3 de 10 contas da lista de frações e errou as somas com denominadores diferentes.\n2) 12/05: A7 explicou no quadro, para a turma, a soma com denominadores iguais.\n3) 19/05: A7 não entregou a segunda lista.\n4) 26/05: A7 tirou 4,5 na prova: acertou todas as somas com denominadores iguais e nenhuma com denominadores diferentes.\n5) 29/05: O professor ofereceu monitoria e A7 foi.\n6) 02/06: Na monitoria, com desenho, A7 acertou 2 de 3 somas com denominadores diferentes.\n7) 09/06: A7 tem 4 faltas em 20 aulas no bimestre."
+      },
+      {
+       "esperar": 0.8
+      },
+      {
+       "js": "(()=>{const e=document.querySelector('[contenteditable=true]'),p=[...e.querySelectorAll('p,li,div')].find(x=>x.textContent.startsWith(\"Regras: use\"));e.scrollTop+=p.getBoundingClientRect().top-e.getBoundingClientRect().top-2})()"
+      },
+      {
+       "esperar": 0.4
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"4 faltas em 20 aulas no bimestre\")"
+   ],
+   "falas": [
+    {
+     "texto": "No pedido, a regra principal: cada frase termina com o número do registro.",
+     "conferido": "pedido na tela",
+     "destaque": {
+      "palavra": "frase",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"use só os registros\");if(i>=0){const j=n.data.indexOf(\"cada frase.\",i)+11,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "ponto",
+      "nome": "Número no fim",
+      "funcao": "de onde saiu a frase"
+     }
+    },
+    {
+     "texto": "Peça também para começar pelo que ele já sabe, e não inventar causa nem diagnóstico."
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar_por": "message-content >> nth=0"
+    },
+    {
+     "esperar": 1
+    },
+    {
+     "fora": [
+      {
+       "esperar": 22
+      }
+     ]
+    },
+    {
+     "esperar_parar": 60
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "js": "(()=>{const a=([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>!e.querySelector('li,p')&&e.offsetParent).find(e=>/quadro/.test(e.innerText)));let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-130})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "/quadro[^.]*[.]? ?[(\\[]\\s*2/.test([...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().innerText)",
+    "/iguais/.test([...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().innerText.slice(0,170))&&[...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>!e.querySelector('li,p')&&e.offsetParent).indexOf(([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>!e.querySelector('li,p')&&e.offsetParent).find(e=>/quadro/.test(e.innerText))))===0"
+   ],
+   "falas": [
+    {
+     "texto": "Chegou. Ele soma frações com denominadores iguais e até explicou no quadro. Está no registro dois.",
+     "conferido": "registro 2 lido na página",
+     "destaque": {
+      "palavra": "quadro",
+      "alvo": {
+       "js": "(()=>{const e=([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>!e.querySelector('li,p')&&e.offsetParent).find(e=>/quadro/.test(e.innerText))),w=document.createTreeWalker(e,4),r=document.createRange();r.setStart(e,0);for(let n;n=w.nextNode();){const i=n.data.indexOf('quadro');if(i>=0){const j=n.data.slice(i).search(/[)\\]]/);r.setEnd(n,j>0?i+j+1:n.data.length);break}}const b=r.getBoundingClientRect(),a=e.getBoundingClientRect();if(b.top<40||b.bottom>480)throw new Error('fora '+b.top);return [a.x-10,b.y-5,a.width+20,b.height+10]})()"
+      },
+      "simbolo": "resultado",
+      "nome": "Começa pelo avanço",
+      "funcao": "com o número do registro"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "js": "(()=>{const a=([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>!e.querySelector('li,p')&&e.offsetParent).filter(e=>/\\?\\W*$/.test(e.innerText)))[0];let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-230})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>!e.querySelector('li,p')&&e.offsetParent).filter(e=>/\\?\\W*$/.test(e.innerText))).length>=3"
+   ],
+   "falas": [
+    {
+     "texto": "E o que os registros não respondem virou pergunta para o conselho. Pergunta, não acusação.",
+     "destaque": {
+      "palavra": "pergunta",
+      "alvo": {
+       "js": "(()=>{const a=([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>!e.querySelector('li,p')&&e.offsetParent).filter(e=>/\\?\\W*$/.test(e.innerText)))[0].getBoundingClientRect(),z=([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>!e.querySelector('li,p')&&e.offsetParent).filter(e=>/\\?\\W*$/.test(e.innerText)))[2].getBoundingClientRect(),h=Math.min(z.bottom-a.top,190);if(a.top<40||a.top+h>500)throw new Error('fora '+a.top+' '+h);return [Math.min(a.x,z.x)-26,a.y-5,Math.max(a.width,z.width)+34,h+10]})()"
+      },
+      "simbolo": "buscar",
+      "nome": "Virou pergunta",
+      "funcao": "ninguém inventou o motivo"
+     }
+    },
+    {
+     "texto": "Número no fim da frase é igual a nota fiscal: dá para conferir depois.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 5,
+   "acoes": [
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "digitar": "Agora faça um plano de recuperação de 3 "
+    },
+    {
+     "fora": [
+      {
+       "colar": "semanas, só para a soma de frações com denominadores diferentes. Comece pelo que A7 já sabe fazer. Responda com uma tabela curta: semana, objetivo, atividade de 20 minutos e como verificar. Depois da tabela, escreva 4 contas para a verificação final e o gabarito, só com a conta e o resultado."
+      },
+      {
+       "esperar": 0.8
+      },
+      {
+       "js": "(()=>{const e=document.querySelector('[contenteditable=true]'),p=[...e.querySelectorAll('p,li,div')].find(x=>x.textContent.startsWith(\"Agora faça um \"));e.scrollTop+=p.getBoundingClientRect().top-e.getBoundingClientRect().top-2})()"
+      },
+      {
+       "esperar": 0.4
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"só com a conta e o resultado\")"
+   ],
+   "falas": [
+    {
+     "texto": "Agora a recuperação. Refazer a matéria inteira é castigo, para ele e para você.",
+     "leve": true
+    },
+    {
+     "texto": "O alvo é um só: somar frações com denominadores diferentes. E o plano parte do desenho, que já funcionou.",
+     "conferido": "registro 6",
+     "destaque": {
+      "palavra": "alvo",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"plano de recuperação\");if(i>=0){const j=n.data.indexOf(\"denominadores diferentes.\",i)+25,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "enquadrar",
+      "nome": "Um alvo só",
+      "funcao": "três semanas"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 5,
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar_por": "message-content >> nth=1"
+    },
+    {
+     "esperar": 1
+    },
+    {
+     "fora": [
+      {
+       "esperar": 22
+      }
+     ]
+    },
+    {
+     "esperar_parar": 60
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "js": "(()=>{const a=[...document.querySelectorAll('message-content table')].filter(t=>t.offsetParent).pop();let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-90})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "[...document.querySelectorAll('message-content table')].filter(t=>t.offsetParent).pop().rows.length===4&&/desenh/i.test([...document.querySelectorAll('message-content table')].filter(t=>t.offsetParent).pop().rows[1].innerText)"
+   ],
+   "falas": [
+    {
+     "texto": "Cada semana tem uma atividade de vinte minutos e um jeito de verificar.",
+     "conferido": "pedido: 20 minutos",
+     "destaque": {
+      "palavra": "verificar",
+      "alvo": {
+       "js": "(()=>{const t=[...document.querySelectorAll('message-content table')].filter(t=>t.offsetParent).pop(),a=t.rows[0].cells,b=t.rows[1].cells,x=a[a.length-1].getBoundingClientRect(),y=b[b.length-1].getBoundingClientRect();if(x.top<40||y.bottom>490)throw new Error('tab '+x.top+' '+y.bottom);return [x.x-4,x.y,x.width+6,y.bottom-x.y]})()"
+      },
+      "simbolo": "tabela",
+      "nome": "Como verificar",
+      "funcao": "o que olhar no fim"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 5,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "js": "(()=>{const a=(()=>{const g=[...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('h1,h2,h3,h4,p,li,strong,b')].filter(e=>/^\\W*gabarito/i.test(e.innerText)).shift();return g?[...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>!e.querySelector('li,p')&&e.offsetParent).filter(e=>(g.compareDocumentPosition(e)&4)&&/=/.test(e.textContent)).slice(0,4):[]})()[0];let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-130})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "(()=>{const g=[...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('h1,h2,h3,h4,p,li,strong,b')].filter(e=>/^\\W*gabarito/i.test(e.innerText)).shift();return g?[...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>!e.querySelector('li,p')&&e.offsetParent).filter(e=>(g.compareDocumentPosition(e)&4)&&/=/.test(e.textContent)).slice(0,4):[]})().length===4"
+   ],
+   "falas": [
+    {
+     "texto": "No fim, quatro contas com gabarito. Refaça as quatro: em um dos testes, o gabarito aceitava uma conta errada.",
+     "conferido": "gabarito na tela; teste forte-3 de 26/12/2026",
+     "destaque": {
+      "palavra": "contas",
+      "alvo": {
+       "js": "(()=>{const a=(()=>{const g=[...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('h1,h2,h3,h4,p,li,strong,b')].filter(e=>/^\\W*gabarito/i.test(e.innerText)).shift();return g?[...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>!e.querySelector('li,p')&&e.offsetParent).filter(e=>(g.compareDocumentPosition(e)&4)&&/=/.test(e.textContent)).slice(0,4):[]})()[0].getBoundingClientRect(),z=(()=>{const g=[...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('h1,h2,h3,h4,p,li,strong,b')].filter(e=>/^\\W*gabarito/i.test(e.innerText)).shift();return g?[...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>!e.querySelector('li,p')&&e.offsetParent).filter(e=>(g.compareDocumentPosition(e)&4)&&/=/.test(e.textContent)).slice(0,4):[]})()[3].getBoundingClientRect(),h=Math.min(z.bottom-a.top,260);if(a.top<40||a.top+h>500)throw new Error('fora '+a.top+' '+h);return [Math.min(a.x,z.x)-26,a.y-5,Math.max(a.width,z.width)+34,h+10]})()"
+      },
+      "simbolo": "calculo",
+      "nome": "Refaça as contas",
+      "funcao": "gabarito também erra"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 6,
+   "acoes": [
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "digitar": "Agora escreva o que eu vou dizer no cons"
+    },
+    {
+     "fora": [
+      {
+       "colar": "elho, em até 60 palavras: um avanço, uma dificuldade, o que já foi tentado e o próximo passo. Diga quem fez cada coisa. Use só os registros e o plano. Não use rótulo e não prometa aprovação."
+      },
+      {
+       "esperar": 0.8
+      },
+      {
+       "js": "(()=>{const e=document.querySelector('[contenteditable=true]'),p=[...e.querySelectorAll('p,li,div')].find(x=>x.textContent.startsWith(\"Agora escreva \"));e.scrollTop+=p.getBoundingClientRect().top-e.getBoundingClientRect().top-2})()"
+      },
+      {
+       "esperar": 0.4
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"não prometa aprovação\")"
+   ],
+   "falas": [
+    {
+     "texto": "Falta a sua fala: um avanço, uma dificuldade, o que já foi tentado e o próximo passo.",
+     "destaque": {
+      "palavra": "avanço",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"um avanço\");if(i>=0){const j=n.data.indexOf(\"próximo passo.\",i)+14,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "microfone",
+      "nome": "Quatro partes",
+      "funcao": "até sessenta palavras"
+     }
+    },
+    {
+     "texto": "Peça que diga quem fez cada coisa. Sem isso, nos testes, sumiu que o próprio aluno explicou no quadro.",
+     "conferido": "3 de 5 falas da primeira versão",
+     "destaque": {
+      "palavra": "diga",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"Diga quem\");if(i>=0){const j=n.data.indexOf(\"cada coisa.\",i)+11,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "dica",
+      "nome": "Quem fez",
+      "funcao": "aluno ou professor"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 6,
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar_por": "message-content >> nth=2"
+    },
+    {
+     "esperar": 1
+    },
+    {
+     "fora": [
+      {
+       "esperar": 22
+      }
+     ]
+    },
+    {
+     "esperar_parar": 60
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "js": "(()=>{const a=([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>!e.querySelector('li,p')&&e.offsetParent)[0]);let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-190})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "/A7/.test([...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().innerText)&&/monitoria/i.test([...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().innerText)&&[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().innerText.split(/\\s+/).length<75"
+   ],
+   "falas": [
+    {
+     "texto": "Leia em voz alta e compare. Em três de sete testes, entrou um detalhe errado ou fora dos registros.",
+     "conferido": "7 conversas de 26/12/2026",
+     "destaque": {
+      "palavra": "compare",
+      "alvo": {
+       "js": "(()=>{const a=([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>!e.querySelector('li,p')&&e.offsetParent)[0]).getBoundingClientRect(),z=([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>!e.querySelector('li,p')&&e.offsetParent)[0]).getBoundingClientRect(),h=Math.min(z.bottom-a.top,220);if(a.top<40||a.top+h>500)throw new Error('fora '+a.top+' '+h);return [Math.min(a.x,z.x)-26,a.y-5,Math.max(a.width,z.width)+34,h+10]})()"
+      },
+      "simbolo": "ver",
+      "nome": "Compare com a ficha",
+      "funcao": "detalhe a mais, corte"
+     }
+    },
+    {
+     "texto": "Se a frase não tem registro, ela não vai para o conselho."
+    },
+    {
+     "texto": "Igual àquele colega que entra na reunião sem ser convidado.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 7,
+   "papel": "desafio",
+   "acoes": [
+    {
+     "fora": [
+      {
+       "tecla": "Escape"
+      },
+      {
+       "clicar": ".docs-sheet-tab:has-text('Registros')"
+      },
+      {
+       "esperar": 2
+      },
+      {
+       "clicar": [
+        1250,
+        480,
+        10,
+        10
+       ]
+      },
+      {
+       "esperar": 0.5
+      }
+     ]
+    }
+   ],
+   "falas": [
+    {
+     "texto": "Precisa pagar? Para isto, não. Usei a versão gratuita e a ficha do kit.",
+     "conferido": "gravado no Gemini sem login"
+    },
+    {
+     "texto": "Seu desafio: escolha um aluno e registre três fatos nesta semana. Pelo menos um avanço.",
+     "conferido": "desafio",
+     "destaque": {
+      "palavra": "fatos",
+      "alvo": [
+       47,
+       441,
+       1027,
+       58
+      ],
+      "simbolo": "digitar",
+      "nome": "Seu desafio",
+      "funcao": "três fatos, um avanço"
+     }
+    },
+    {
+     "texto": "O relatório final segue o modelo da sua escola, e a decisão é do conselho, não da IA."
+    }
+   ]
+  },
+  {
+   "bloco": 7,
+   "papel": "despedida",
+   "falas": [
+    {
+     "texto": "Na próxima aula, a revisão vira jogo. Até lá!"
+    },
+    {
+     "texto": "E que o café do conselho esteja quente. Isso a IA ainda não resolve.",
+     "leve": true
+    }
+   ]
+  }
+ ],
+ "mascaras": [
+  {
+   "alvo": "a[aria-label^=\"Conta do Google\"]",
+   "modo": "esconder"
+  }
+ ]
+}
