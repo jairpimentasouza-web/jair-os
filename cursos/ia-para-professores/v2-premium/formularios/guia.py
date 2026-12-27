@@ -24,7 +24,7 @@ def guia():
     d.add_heading('3. Teste sozinho e depois libere para a turma', 1)
     passos(d, ['Clique em **Publicar** e, na janela, em **Gerenciar**. Em “Visualização de participante”, troque **Qualquer pessoa com o link** por **Remover link**. Clique em **Concluído** e em **Publicar**. Agora só você entra.',
                'Clique em **Publicado** e em **Copiar link do participante**. Abra o link e responda com o código **TESTE**. Envie uma vez com tudo certo e outra errando.',
-               'Clique em **Ver pontuação** e confira. Na prova, os pontos não devem aparecer.',
+               'Clique em **Ver pontuação** e confira. Na prova, o botão se chama **Ver precisão** e mostra só as respostas do aluno, sem pontos nem gabarito.',
                'Abra **Respostas**. Ao lado de “Link para as Planilhas”, clique nos três pontinhos e em **Excluir todas as respostas**.',
                'Volte a **Publicado**, **Gerenciar**, e escolha quem pode responder. Mande o link do participante para a turma.'])
     par(d, '**Sem ideia de perguntas?** Use o pedido 23 do Banco de 100 Pedidos. Refaça as contas antes de usar.')
@@ -36,10 +36,10 @@ def guia():
     par(d, 'O formulário só aceita o que você escreveu na lista. “Fusão” e “fusao” são respostas diferentes para ele. Coloque as variações com e sem acento. Depois, leia as que ele marcou como erradas: às vezes, o aluno acertou de outro jeito.')
     d.add_heading('6. Cuide dos dados', 1)
     lista(d, ['O aluno usa **código**, nunca o nome. A lista de códigos fica fora do formulário.', 'O código ajuda, mas não garante anonimato. Não envie as respostas para uma IA.', 'Pergunte à escola se você pode usar a sua conta ou se deve usar a dela.', 'Ao publicar, veja em **Gerenciar** quem pode responder.', 'A nota final é sua. Confira antes de lançar.'])
-    d.add_heading('7. Antes de mandar para a turma', 1)
+    d.add_heading('7. Antes de mandar para a turma', 1).paragraph_format.page_break_before = True
     tabela(d, ['Conferi?', 'O quê'], [['☐', t] for t in ['Refiz cada conta e li cada pergunta em voz alta.', 'Não sobrou nenhum “Troque” ou “Escreva aqui”.', 'Cada questão tem uma resposta certa marcada e os pontos.', 'Respondi como TESTE e a correção bateu.', 'Na prova, não apareceu nota, gabarito nem dica.', 'Apaguei o teste.', 'Tenho uma versão em papel para quem está sem internet.']], [2.5, 14.5], [[AM, None]] * 7)
     d.add_heading('8. Limites', 1)
-    lista(d, ['Ele corrige sozinho questões fechadas e respostas curtas. Resposta longa precisa de você.', 'Ele não impede cola: o aluno pode abrir outra janela.', 'Precisa de internet e de celular ou computador.', 'As telas do Google mudam. Se um botão sumir, procure na ajuda oficial.'])
+    lista(d, ['Ele corrige sozinho questões fechadas e respostas curtas. Resposta longa precisa de você.', 'Ele não impede cola: o aluno pode abrir outra janela. Também pode enviar mais de uma vez: na prova, confira se há código repetido.', 'Precisa de internet e de celular ou computador.', 'As telas do Google mudam. Se um botão sumir, procure na ajuda oficial.'])
     p = par(d, '**Ajuda oficial, consultada em 27/12/2026:** ')
     for i, (t, u) in enumerate(AJUDA):
         if i: p.add_run('; ')
