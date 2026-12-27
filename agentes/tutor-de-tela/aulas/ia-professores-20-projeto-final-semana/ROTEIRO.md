@@ -25,11 +25,11 @@
 - Na aba Dados, escreva matéria, ano e tema. O exemplo é Português: fato e opinião. *(tarja: Sua turma — sem nome de aluno)*
 
 ### 3. Segunda: a base
-- Copie o pedido um e cole em uma conversa nova. *(tarja: Pedido 1 — já montado para você)*
+- Vá ao Gemini, abra uma conversa nova e cole o pedido um. *(tarja: Pedido 1 — já montado para você)*
 - Vêm três aulas em uma tabela: objetivo, o que ensinar, exemplo e tarefa. *(tarja: Base da semana — três aulas em sequência)*
 - Confira com calma, porque o resto da semana sai daqui. Erro de segunda aparece na sexta. *(tarja: Confira aqui — o resto depende disto)*
 - Igual a café derramado em prova: se espalha. *(leve)*
-- Está certo? Marque Sim, e a terça abre. *(tarja: Conferi — libera a próxima etapa)*
+- Está certo? Marque Sim, e a terça abre. Uma etapa conferida libera a seguinte. *(tarja: Conferi — libera a próxima etapa)*
 
 ### 4. Terça: a prova
 - Na mesma conversa, cole o pedido dois. São seis perguntas, duas de cada aula. *(tarja: De qual aula — cada pergunta tem origem)*

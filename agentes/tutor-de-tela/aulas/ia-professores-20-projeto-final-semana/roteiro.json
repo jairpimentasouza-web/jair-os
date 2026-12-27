@@ -273,7 +273,7 @@
    ],
    "falas": [
     {
-     "texto": "Copie o pedido um e cole em uma conversa nova.",
+     "texto": "Vá ao Gemini, abra uma conversa nova e cole o pedido um.",
      "conferido": "pedido na tela",
      "destaque": {
       "palavra": "pedido",
@@ -421,7 +421,7 @@
    ],
    "falas": [
     {
-     "texto": "Está certo? Marque Sim, e a terça abre.",
+     "texto": "Está certo? Marque Sim, e a terça abre. Uma etapa conferida libera a seguinte.",
      "conferido": "G3 na tela",
      "destaque": {
       "palavra": "abre",
