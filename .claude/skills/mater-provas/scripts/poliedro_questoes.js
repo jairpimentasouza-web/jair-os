@@ -429,7 +429,7 @@ function comandoMontar([pasta, ids], o) {
       ...(q.resolucao ? { resolucao: q.resolucao.replaceAll('[figura]', '') } : {}),
     };
   });
-  gravar(o.saida, JSON.stringify({ tipo: '', bimestre: '', serie: '', disciplina: '', professor: 'Jair Pimenta', questoes }, null, 2));
+  gravar(o.saida, JSON.stringify({ titulo: '', subtitulo: '', tipo: 'LISTA', questoes }, null, 2));
   return { spec: o.saida, questoes: questoes.length, avisos };
 }
 

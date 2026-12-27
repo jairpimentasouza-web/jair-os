@@ -1,13 +1,18 @@
 ---
 name: mater-provas
-description: Produz testes, provas e listas de exercícios, de qualquer disciplina, da Escola Mater / Colégio São Conrado no modelo oficial do Drive (MODELO AVALIAÇÕES - Fund II e Médio). Use para qualquer teste, prova, lista, avaliação, recuperação ou 2ª chamada do Mater/São Conrado — preenche o cabeçalho oficial, digita as questões em Tahoma 11, gera DOCX + PDF do aluno, gabarito do professor e manifesto, com gate de qualidade e inspeção visual de todas as páginas.
+description: Produz listas de exercícios, testes e provas de qualquer disciplina para o professor Jair, em folha limpa sem cabeçalho de escola, com questões de fonte autorizada (Banco de Questões e livros da Poliedro, vestibulares, acervo do Jair OS). Gera DOCX + PDF do aluno, gabarito comentado do professor e manifesto, com gate de qualidade e inspeção visual de todas as páginas. Use para qualquer lista, teste, prova, simulado ou avaliação, inclusive organizados pela taxonomia de Bloom.
 ---
 
-# Mater Provas — testes e provas no modelo oficial
+# Listas, testes e provas
 
-O gerador abre o próprio `.docx` oficial do Drive, preenche só os campos vermelhos do
-cabeçalho e escreve as questões com a formatação do corpo do modelo. Nada do layout é
-recriado à mão. Especificações medidas no arquivo: `referencia/padrao-modelo-oficial.md`.
+**Padrão: folha limpa, sem cabeçalho de escola.** O Jair não trabalha mais no Mater / São Conrado: não use o
+cabeçalho, o nome nem o logo do colégio, e não peça bimestre, a menos que ele peça expressamente.
+Na especificação bastam `titulo` (e `subtitulo` opcional) e `questoes`; rode `gerar` sem `--modelo` e pule a
+etapa 2. O que fala de cabeçalho oficial, Tahoma e `referencia/padrao-modelo-oficial.md` só vale com `--modelo`.
+
+**Taxonomia de Bloom:** ordene as questões por nível, ponha `bloom` em cada uma (vai para a tabela do gabarito) e
+`secao` na primeira de cada nível (vira subtítulo na lista). Classifique pelo que a resolução exige, não pelo
+verbo do enunciado, e diga ao professor quando a banca não cobre bem um nível (objetivas quase nunca avaliam "Criar").
 
 Script: `.claude/skills/mater-provas/scripts/mater_provas.py` (abaixo, `$MP`).
 Trabalhe em `saidas/` (ignorada pelo git; o repositório é público) ou no scratchpad.
@@ -38,7 +43,7 @@ testes recentes do Jair valeram 1,5 — confirme o total se ele não disser. Per
 faltar numa única mensagem. Com o MCP `jair_os` conectado, chame `jair_os_contexto` e use
 `jair_os_buscar_conhecimento` / `jair_os_buscar_memoria` antes de perguntar.
 
-### 2. Modelo oficial (Drive)
+### 2. Modelo oficial do Mater (só se o professor pedir)
 Baixe com `mcp__Google_Drive__download_file_content` (`fileId: 1ZfmTSo7m8h9kpnhzaut7GaoN6jAor9sY`).
 O arquivo tem ~3 MB, então o resultado é salvo num `.txt` em `tool-results/` — passe esse caminho:
 
@@ -137,8 +142,7 @@ Por questão: `tipo` (objetiva/discursiva), `fonte`, `valor`, `enunciado`, `alte
 
 ### 6. Gerar
 ```bash
-python3 $MP gerar saidas/<avaliacao>/spec.yaml --modelo saidas/MODELO_AVALIACOES.modelo.docx \
-  --saida saidas/<avaliacao>          # --so-validar para conferir só a especificação
+python3 $MP gerar saidas/<avaliacao>/spec.yaml --saida saidas/<avaliacao>   # --so-validar para conferir só a especificação
 ```
 Saída: `<Série> – Avaliação – <Disciplina>.docx/.pdf`, `… – GABARITO PROFESSOR.docx/.pdf`,
 `… – manifesto.json` e `previa/pagina-N.png`. Leva 1 a 3 s. `gate: BLOQUEADO` lista os erros:

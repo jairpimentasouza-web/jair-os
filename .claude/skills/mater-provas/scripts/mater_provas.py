@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Testes e provas no modelo oficial da Escola Mater / Colégio São Conrado.
+"""Listas, testes e provas: folha limpa, sem cabeçalho de escola (padrão), ou, com --modelo, no
+modelo oficial da Escola Mater / Colégio São Conrado.
 
 O gerador não recria o layout: abre o próprio MODELO AVALIAÇÕES (Drive), preenche
 somente os campos em vermelho do cabeçalho, remove o conteúdo de exemplo e escreve
@@ -33,6 +34,7 @@ from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.image.image import Image as DocxImage
 from docx.oxml import OxmlElement
+from docx.oxml.parser import oxml_parser
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor, Twips
 from docx.text.run import Run
@@ -95,6 +97,8 @@ def titulo_disciplina(texto):
 
 
 def nome_base(spec):
+    if spec.get("titulo"):
+        return re.sub(r'[\\/:*?"<>|]+', "-", str(spec.get("nome_arquivo") or spec["titulo"]))
     # regra do modelo: "Turma(Série/Ano) – Avaliação – Disciplina"
     return spec.get("nome_arquivo") or f"{spec['serie']} – {'Lista' if str(spec['tipo']).upper().startswith('LISTA') else 'Avaliação'} – {titulo_disciplina(spec['disciplina'])}"
 
@@ -250,6 +254,40 @@ def remover_exemplo_do_corpo(doc):
     for el in filhos[alvo + 1:]:
         if el.tag in (qn("w:p"), qn("w:tbl")):
             corpo.remove(el)
+
+
+def folha_limpa(spec):
+    """Documento sem cabeçalho de escola: título, subtítulo opcional e número de página."""
+    doc = Document()
+    sec = doc.sections[0]
+    sec.page_width, sec.page_height = Twips(int(PAGINA["w"])), Twips(int(PAGINA["h"]))
+    sec.left_margin = sec.right_margin = sec.bottom_margin = Cm(1.8)
+    sec.top_margin = Cm(1.5)
+    # lista "a)" para as alternativas
+    numeracao = doc.part.numbering_part.element
+    ids = [int(a.get(qn("w:abstractNumId"))) for a in numeracao.findall(qn("w:abstractNum"))]
+    abstrato = etree.fromstring(
+        f'<w:abstractNum xmlns:w="{numeracao.nsmap["w"]}" w:abstractNumId="{max(ids, default=0) + 1}">'
+        '<w:multiLevelType w:val="singleLevel"/><w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="lowerLetter"/>'
+        '<w:lvlText w:val="%1)"/><w:lvlJc w:val="left"/></w:lvl></w:abstractNum>', parser=oxml_parser)
+    primeiro = numeracao.find(qn("w:num"))
+    if primeiro is None:
+        numeracao.append(abstrato)
+    else:
+        primeiro.addprevious(abstrato)
+    for texto, tamanho, negrito in ((spec["titulo"], 15, True), (spec.get("subtitulo"), 10.5, False)):
+        if texto:
+            p = doc.add_paragraph()
+            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            p.paragraph_format.space_after = Pt(2)
+            run = p.add_run(str(texto))
+            run.font.name, run.font.size, run.bold = FONTE_CORPO, Pt(tamanho), negrito
+    rodape = sec.footer.paragraphs[0]
+    rodape.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    campo = OxmlElement("w:fldSimple")
+    campo.set(qn("w:instr"), "PAGE")
+    rodape._p.append(campo)
+    return doc
 
 
 # ---------------------------------------------------------------- texto e fórmulas
@@ -435,6 +473,10 @@ class Corpo:
 
     def questao(self, numero, q):
         """Enunciado, figuras, alternativas/itens e espaço de resposta ficam juntos na mesma página."""
+        if q.get("secao"):
+            p = self.paragrafo(manter_com_proximo=True)
+            p.paragraph_format.space_after = Pt(4)
+            adicionar_run(p, str(q["secao"]), negrito=True)
         paragrafos = paragrafos_de(q["enunciado"])
         valor = f" ({valor_br(q['valor'])})" if q.get("valor") is not None else ""
         imagens = q.get("imagens") or ([q["imagem"]] if q.get("imagem") else [])
@@ -474,10 +516,13 @@ class Corpo:
 
 # ---------------------------------------------------------------- validação da especificação
 
-def validar_spec(spec, base):
+def validar_spec(spec, base, com_modelo=True):
     erros, avisos = [], []
+    if not com_modelo:
+        spec["tipo"] = spec.get("tipo") or "LISTA"
     sem_nota = lista_sem_nota(spec)
-    for campo in ("tipo", "bimestre", "serie", "disciplina", "professor", "total_pontos", "questoes"):
+    obrigatorios = ("tipo", "bimestre", "serie", "disciplina", "professor", "total_pontos", "questoes")
+    for campo in obrigatorios if com_modelo else ("titulo", "total_pontos", "questoes"):
         if campo == "total_pontos" and sem_nota:
             continue
         if not spec.get(campo):
@@ -567,7 +612,7 @@ def validar_spec(spec, base):
         avisos.append(f"objetivas com quantidades diferentes de alternativas: {sorted(qtd_alternativas)}")
     segmento = str(spec.get("segmento", "medio")).lower()
     lista = str(spec["tipo"]).upper().startswith("LISTA")
-    if not lista and segmento in SEGMENTOS_COM_SITUACAO_PROBLEMA and not tem_situacao_problema:
+    if com_modelo and not lista and segmento in SEGMENTOS_COM_SITUACAO_PROBLEMA and not tem_situacao_problema:
         erros.append("o modelo exige ao menos uma questão com situação-problema (marque situacao_problema: true)")
     if distribuicao:
         maior = max(distribuicao.values())
@@ -619,7 +664,7 @@ def auditar_pdf(pdf, spec, erros, avisos):
     info = subprocess.run(["pdfinfo", str(pdf)], capture_output=True, text=True).stdout
     paginas = int(re.search(r"Pages:\s+(\d+)", info).group(1))
     fontes = subprocess.run(["pdffonts", str(pdf)], capture_output=True, text=True).stdout
-    if "Tahoma" not in fontes:
+    if FONTE_CORPO == "Tahoma" and "Tahoma" not in fontes:
         avisos.append("o PDF foi renderizado sem Tahoma (fonte substituta); confira o DOCX no Word")
     texto = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True).stdout
     for campo in ("XºAno", "Xª Série", "MATÉRIA", "SEU NOME", "TESTE/PROVA", "3,0/7,0", "/03/2026"):
@@ -660,12 +705,16 @@ def gerar_gabarito(spec, formulas, destino):
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     r = p.add_run("GABARITO DO PROFESSOR — USO INTERNO, NÃO DISTRIBUIR")
     r.bold = True
-    doc.add_paragraph(f"Escola Mater / Colégio São Conrado — {tipo} {spec['bimestre']}º BIM — {spec['serie']} — "
-                      f"{spec['disciplina'].upper()} — Prof. {spec['professor']} — Total: "
-                      f"{valor_br(spec.get('total_pontos'), 'total_pontos')}")
+    if spec.get("titulo"):
+        doc.add_paragraph(str(spec["titulo"])).alignment = WD_ALIGN_PARAGRAPH.CENTER
+    else:
+        doc.add_paragraph(f"Escola Mater / Colégio São Conrado — {tipo} {spec['bimestre']}º BIM — {spec['serie']} — "
+                          f"{spec['disciplina'].upper()} — Prof. {spec['professor']} — Total: "
+                          f"{valor_br(spec.get('total_pontos'), 'total_pontos')}")
+    com_bloom = any(q.get("bloom") for q in spec["questoes"])
     tabela = doc.add_table(rows=1, cols=4)
     tabela.style = "Table Grid"
-    for celula, texto in zip(tabela.rows[0].cells, ("Questão", "Valor", "Resposta", "Fonte")):
+    for celula, texto in zip(tabela.rows[0].cells, ("Questão", "Nível de Bloom" if com_bloom else "Valor", "Resposta", "Fonte")):
         celula.paragraphs[0].add_run(texto).bold = True
     for n, q in enumerate(spec["questoes"], 1):
         resposta = str(q.get("gabarito") or q.get("resposta_esperada") or "—")
@@ -673,13 +722,15 @@ def gerar_gabarito(spec, formulas, destino):
             resposta = resposta.strip().lower().rstrip(")") + ")"
         linha = tabela.add_row().cells
         linha[0].text = str(n)
-        linha[1].text = valor_br(q.get("valor"))
+        linha[1].text = str(q.get("bloom") or "—") if com_bloom else valor_br(q.get("valor"))
         escrever_texto(linha[2].paragraphs[0], resposta, formulas)
         linha[3].text = "AUTORAL (revisar)" if q.get("autoral") else str(q.get("fonte", ""))
     tabela.autofit = False
-    for linha in tabela.rows:
-        for celula, largura in zip(linha.cells, (1.8, 1.6, 7.6, 6.0)):
-            celula.width = Cm(largura)
+    larguras = [Cm(x) for x in ((2.2, 3.6, 2.4, 8.8) if com_bloom else (1.8, 1.6, 7.6, 6.0))]
+    for coluna, largura in zip(tabela.columns, larguras):  # o LibreOffice lê a grade; o Word, as células
+        coluna.width = largura
+        for celula in coluna.cells:
+            celula.width = largura
     doc.add_paragraph()
     titulo = doc.add_paragraph()
     titulo.add_run("Resoluções").bold = True
@@ -863,11 +914,14 @@ def comando_gerar(args):
     spec_path = Path(args.spec)
     spec = carregar_spec(spec_path)
     base = spec_path.parent
-    if not Path(args.modelo).is_file():
+    if not args.modelo:
+        global FONTE_CORPO
+        FONTE_CORPO = "Arial"
+    elif not Path(args.modelo).is_file():
         raise ErroModelo(f"modelo não encontrado em {args.modelo}: baixe-o do Drive (file ID {DRIVE_FILE_ID}) "
                          "e rode o subcomando 'modelo'")
-    erros, avisos, resumo = validar_spec(spec, base)
-    erros_modelo, avisos_modelo = conferir_modelo(args.modelo)
+    erros, avisos, resumo = validar_spec(spec, base, com_modelo=bool(args.modelo))
+    erros_modelo, avisos_modelo = conferir_modelo(args.modelo) if args.modelo else ([], [])
     erros += erros_modelo
     avisos += [f"modelo: {a}" for a in avisos_modelo]
     if erros or args.so_validar:
@@ -888,10 +942,13 @@ def comando_gerar(args):
         raise ErroModelo("há fórmulas \\( \\), mas o LibreOffice está sem o módulo Math e as apagaria do PDF: "
                          "sudo apt-get install -y libreoffice-math")
 
-    doc = Document(args.modelo)
-    preencher_cabecalho(doc, spec, preto=args.cabecalho_preto)
-    cabecalho_so_na_primeira_pagina(doc)
-    remover_exemplo_do_corpo(doc)
+    if args.modelo:
+        doc = Document(args.modelo)
+        preencher_cabecalho(doc, spec, preto=args.cabecalho_preto)
+        cabecalho_so_na_primeira_pagina(doc)
+        remover_exemplo_do_corpo(doc)
+    else:
+        doc = folha_limpa(spec)
     corpo = Corpo(doc, formulas, base)
     corpo.linhas_em_branco(1)
     for n, q in enumerate(spec["questoes"], 1):
@@ -918,14 +975,14 @@ def comando_gerar(args):
     manifesto = {
         "gate": "BLOQUEADO" if erros else "APROVADO (falta inspeção visual de todas as páginas)",
         "gerado_em": dt.datetime.now().isoformat(timespec="seconds"),
-        "modelo": {"drive_file_id": DRIVE_FILE_ID, "titulo": DRIVE_TITULO, "sha256": sha256(args.modelo)},
+        "modelo": {"drive_file_id": DRIVE_FILE_ID, "titulo": DRIVE_TITULO, "sha256": sha256(args.modelo)} if args.modelo else None,
         "avaliacao": {k: spec.get(k) for k in ("tipo", "bimestre", "serie", "disciplina", "professor",
                                                "data", "total_pontos", "segmento", "politica_questoes")},
         "paginas": paginas,
         **resumo,
         "questoes": [{"numero": n, "tipo": q.get("tipo"), "valor": q.get("valor"), "fonte": q.get("fonte"),
                       "rotulo": q.get("rotulo"), "autoral": bool(q.get("autoral")),
-                      "situacao_problema": bool(q.get("situacao_problema")),
+                      "situacao_problema": bool(q.get("situacao_problema")), "bloom": q.get("bloom"),
                       "gabarito": q.get("gabarito") or q.get("resposta_esperada")}
                      for n, q in enumerate(spec["questoes"], 1)],
         "arquivos": {p.name: {"sha256": sha256(p), "bytes": p.stat().st_size}
@@ -951,7 +1008,7 @@ def main():
     m.set_defaults(func=comando_modelo)
     g = sub.add_parser("gerar", help="gera a avaliação a partir de uma especificação JSON/YAML")
     g.add_argument("spec")
-    g.add_argument("--modelo", required=True, help="MODELO AVALIAÇÕES - Fund II e Médio.docx")
+    g.add_argument("--modelo", help="só para o cabeçalho do Mater: MODELO AVALIAÇÕES - Fund II e Médio.docx (sem ele, folha limpa)")
     g.add_argument("--saida", required=True, help="pasta de saída")
     g.add_argument("--so-validar", action="store_true", help="só valida a especificação e o modelo")
     g.add_argument("--cabecalho-preto", action="store_true", help="campos preenchidos em preto (padrão: cor do modelo)")
