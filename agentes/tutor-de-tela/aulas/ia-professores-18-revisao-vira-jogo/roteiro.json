@@ -18,7 +18,7 @@
    "tecla": "ControlOrMeta+a"
   },
   {
-   "digitar": "'Perguntas'!I6"
+   "digitar": "'Perguntas'!H1"
   },
   {
    "tecla": "Enter"
@@ -357,10 +357,10 @@
     },
     {
      "clicar": [
-      1494,
-      300,
+      1425,
+      180,
       10,
-      10
+      8
      ]
     },
     {
@@ -458,10 +458,10 @@
     },
     {
      "clicar": [
-      1494,
-      300,
+      1425,
+      180,
       10,
-      10
+      8
      ]
     },
     {
@@ -520,10 +520,10 @@
     },
     {
      "clicar": [
-      1494,
-      300,
+      1425,
+      180,
       10,
-      10
+      8
      ]
     },
     {
@@ -1217,11 +1217,26 @@
        "esperar": 2
       },
       {
+       "clicar": "#t-name-box"
+      },
+      {
+       "tecla": "ControlOrMeta+a"
+      },
+      {
+       "digitar": "'Perguntas'!A2"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
        "clicar": [
-        1494,
-        300,
+        1425,
+        180,
         10,
-        10
+        8
        ]
       },
       {
