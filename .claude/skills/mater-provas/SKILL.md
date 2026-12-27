@@ -86,6 +86,22 @@ imprima essas variáveis. O gancho de início de sessão informa se estão confi
    recriada se não existir.
 5. Montar a prova com as questões do acervo e `fonte: "Poliedro, <livro>, p. N, exercício M"`.
 
+### 3a-2. Banco de Questões da Poliedro (todas as matérias, 217 bancas)
+`$PQ` = `.claude/skills/mater-provas/scripts/poliedro_questoes.js`, mesma credencial do livro digital.
+1. Escolher: `node $PQ materias`, `node $PQ fontes uerj`, `node $PQ assuntos Física "Eletricidade"`.
+2. Trazer: `node $PQ buscar saidas/banco/fisica --materia Física --assunto "Eletricidade" --fonte enem --limite 40`
+   (`--vestibulares`, `--com-figura`, `--dificuldade`, `--tipo`, `--serie`). Vêm o enunciado literal (HTML e
+   texto), alternativas, gabarito, resolução, banca/ano, as figuras originais e um cartão PNG por questão.
+3. Ver os cartões com Read. `pendencias` marca o que exige conferência: figura indisponível, sem gabarito ou
+   figuras das alternativas separadas pelo robô (defeito da origem). O gabarito é o da Poliedro: resolva antes de usar.
+4. Montar: `node $PQ montar saidas/banco/fisica <id,id,...> --saida saidas/<avaliacao>/spec.json`, preencha o
+   cabeçalho e, em prova, os valores; depois siga para a etapa 6. Questão com tabela: use o cartão como figura.
+5. Guardar: `node $PQ gravar saidas/banco/fisica` envia ao acervo (`jair_os.questions`, `audit_status: pending`) e
+   as figuras ao depósito privado. Precisa da chave secreta do Supabase como credencial de rede do ambiente
+   (host do projeto, cabeçalho `apikey`); sem ela, sai com código 2.
+Traga por assunto, conforme a necessidade das aulas (até 300 por execução); não copie o banco inteiro. O conteúdo
+é da Poliedro e das bancas: não vai para o git, site público, curso à venda nem plataforma de assinatura.
+
 ### 3b. Ilustrações em alta definição (quando o professor pedir)
 Desenhe a figura em SVG e renderize com `python3 $MP figura fig.svg --largura-cm 10` (PNG a 400 dpi,
 16 tons de cinza; `--cores` mantém cor). Regras:

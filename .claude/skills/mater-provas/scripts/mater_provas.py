@@ -99,6 +99,11 @@ def nome_base(spec):
     return spec.get("nome_arquivo") or f"{spec['serie']} – {'Lista' if str(spec['tipo']).upper().startswith('LISTA') else 'Avaliação'} – {titulo_disciplina(spec['disciplina'])}"
 
 
+def texto_alternativa(alt):
+    """A alternativa é um texto ou {texto, imagem: {arquivo, largura_cm, origem}} (gráfico, esquema)."""
+    return str(alt.get("texto") or "") if isinstance(alt, dict) else str(alt)
+
+
 def paragrafos_de(texto):
     if isinstance(texto, list):
         return [str(t).strip() for t in texto if str(t).strip()]
@@ -450,7 +455,10 @@ class Corpo:
             lista = self.nova_lista()
             for alt in q["alternativas"]:
                 p = self.paragrafo(lista=lista, manter_com_proximo=True)
-                escrever_texto(p, str(alt), self.formulas)
+                escrever_texto(p, texto_alternativa(alt), self.formulas)
+                if isinstance(alt, dict) and alt.get("imagem"):
+                    img = alt["imagem"]
+                    p.add_run().add_picture(str(self.base / img["arquivo"]), width=Cm(float(img.get("largura_cm", 4))))
         if q.get("itens"):
             lista = self.nova_lista()
             for item in q["itens"]:
@@ -525,12 +533,13 @@ def validar_spec(spec, base):
             avisos.append(f"{rot}: discursiva sem resposta esperada no gabarito do professor")
         if not q.get("resolucao"):
             avisos.append(f"{rot}: sem resolução registrada (a auditoria científica precisa da resolução)")
-        texto_total = " ".join(paragrafos_de(q.get("enunciado")) + [str(a) for a in q.get("alternativas") or []])
+        texto_total = " ".join(paragrafos_de(q.get("enunciado")) + [texto_alternativa(a) for a in q.get("alternativas") or []])
         if re.search(r"formul[áa]rio|gloss[áa]rio", texto_total, re.I):
             erros.append(f"{rot}: o modelo proíbe fórmulas/glossário na prova")
         if q.get("situacao_problema"):
             tem_situacao_problema = True
-        for img in q.get("imagens") or ([q["imagem"]] if q.get("imagem") else []):
+        figuras_alternativas = [a["imagem"] for a in q.get("alternativas") or [] if isinstance(a, dict) and a.get("imagem")]
+        for img in (q.get("imagens") or ([q["imagem"]] if q.get("imagem") else [])) + figuras_alternativas:
             caminho = base / str(img.get("arquivo", ""))
             if not caminho.is_file():
                 erros.append(f"{rot}: imagem não encontrada: {caminho}")
@@ -766,7 +775,7 @@ def comando_livro(args):
 
 
 def impressao_digital(q):
-    texto = " ".join(paragrafos_de(q.get("enunciado")) + [str(a) for a in q.get("alternativas") or []])
+    texto = " ".join(paragrafos_de(q.get("enunciado")) + [texto_alternativa(a) for a in q.get("alternativas") or []])
     texto = re.sub(r"[*^_{}\\]", "", texto)
     return hashlib.sha256(re.sub(r"\s+", " ", texto).strip().lower().encode("utf-8")).hexdigest()
 
@@ -782,7 +791,7 @@ def comando_acervo_sql(args):
     for q in acervo["questoes"]:
         if not paragrafos_de(q.get("enunciado")) or q.get("pagina") is None:
             raise ErroModelo(f"questão sem enunciado ou página: {q.get('numero')}")
-        alternativas = [{"label": LETRAS[i].upper(), "text": str(a)} for i, a in enumerate(q.get("alternativas") or [])]
+        alternativas = [{"label": LETRAS[i].upper(), "text": texto_alternativa(a)} for i, a in enumerate(q.get("alternativas") or [])]
         metadados = {"livro_id": acervo.get("livro_id"), "livro": acervo.get("livro"), "pagina": q["pagina"],
                      "numero": q.get("numero"), "capitulo": acervo.get("capitulo"),
                      "transcrito_por": "claude-code mater-provas", "transcrito_em": dt.date.today().isoformat()}
@@ -871,7 +880,7 @@ def comando_gerar(args):
     nome = nome_base(spec)
     textos = []
     for q in spec["questoes"]:
-        textos += paragrafos_de(q.get("enunciado")) + [str(a) for a in q.get("alternativas") or []]
+        textos += paragrafos_de(q.get("enunciado")) + [texto_alternativa(a) for a in q.get("alternativas") or []]
         textos += [str(i.get("texto", "")) for i in q.get("itens") or []]
         textos += paragrafos_de(q.get("resolucao")) + [str(q.get("gabarito") or q.get("resposta_esperada") or "")]
     formulas = converter_formulas([f for t in textos for f in formulas_do_texto(t)])
