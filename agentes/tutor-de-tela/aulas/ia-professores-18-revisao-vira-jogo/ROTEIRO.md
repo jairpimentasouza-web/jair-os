@@ -1,6 +1,6 @@
 # Aula 18: A revisão vira jogo (quiz em equipes e bingo)
 
-**Situação:** roteiro proposto em 27/12/2026; pedidos testados no Gemini gratuito e planilha testada; aguardando aprovação do Jair para gravar.
+**Situação:** gravada e aprovada na parte técnica e na revisão visual em 27/12/2026 (3min58s, 17 tarjas); aguardando o aval do Jair.
 
 **Ao final, o professor consegue:** pedir doze perguntas em tabela, achar a alternativa que daria briga, jogar em equipes no projetor, imprimir cartelas de bingo e saber que assunto retomar.
 
