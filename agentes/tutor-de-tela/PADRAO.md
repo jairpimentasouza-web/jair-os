@@ -9,12 +9,12 @@ Aula em vídeo que ensina um site ou sistema web **na tela real**: cursor visív
 - 1920x1080, 30 fps, fundo #101418, título do bloco no topo, rodapé discreto. Só a página: sem barra do navegador.
 - Esperas e trocas de site são cortadas. A ação acontece na hora em que a voz a explica (`acao_na_fala`).
 - **Zoom** (`"zoom": true` no roteiro): a câmera chega perto do que está sendo explicado, até 1,6 vez, e volta com calma. O contorno acompanha; o critério D7 mede se ele ficou no lugar. Aulas sem `zoom` saem iguais à versão 1.0.0.
-- **Cartões** (`"cartoes": true`): cada bloco abre com o título grande por 1,3 s. Curto de propósito: a aula é a tela, não o cartão.
+- **Cartões** (`"cartoes": true`; aprovado pelo Jair em 27/12/2026 para as próximas aulas): cada bloco abre com o título grande por 1,3 s. Curto de propósito: a aula é a tela, não o cartão.
 - Aula com zoom é gravada com `--nitido` (tela em dobro), para a letra continuar nítida de perto.
 
 ## Voz
 - pt-BR-ThalitaMultilingualNeural, −16%, 0,6 s entre frases, −16 LUFS. Frases de até 22 palavras.
-- **Ritmo por aula** (`"voz": {"velocidade": "-8%", "pausa_frase": 0.42}`): mais solto, dentro da faixa do padrão (−16 a −6%; 0,35 a 0,6 s). A voz não muda. Sem isso, a aula sai como antes.
+- **Ritmo por aula** (aprovado pelo Jair em 27/12/2026 para as próximas aulas; `"voz": {"velocidade": "-8%", "pausa_frase": 0.42}`): mais solto, dentro da faixa do padrão (−16 a −6%; 0,35 a 0,6 s). A voz não muda. Sem isso, a aula sai como antes.
 - Números, siglas e valores por extenso. Falar só do que está na tela.
 
 ## Tarja
