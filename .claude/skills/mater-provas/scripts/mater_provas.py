@@ -486,7 +486,12 @@ class Corpo:
                 adicionar_run(p, f"Questão {numero} – ", negrito=True)
                 if q.get("rotulo"):
                     adicionar_run(p, f"{q['rotulo'].strip()} ")
-            escrever_texto(p, texto, self.formulas)
+            # cada linha vira um parágrafo: quebra dentro de texto justificado estica as palavras
+            primeira, *demais = texto.split("\n")
+            escrever_texto(p, primeira, self.formulas)
+            for linha in demais:
+                p = self.paragrafo(WD_ALIGN_PARAGRAPH.JUSTIFY, manter_com_proximo=True)
+                escrever_texto(p, linha, self.formulas)
             if valor and i == len(paragrafos) - 1:
                 adicionar_run(p, valor)
             # a figura entra depois do parágrafo indicado (padrão: depois do enunciado inteiro)
@@ -711,10 +716,13 @@ def gerar_gabarito(spec, formulas, destino):
         doc.add_paragraph(f"Escola Mater / Colégio São Conrado — {tipo} {spec['bimestre']}º BIM — {spec['serie']} — "
                           f"{spec['disciplina'].upper()} — Prof. {spec['professor']} — Total: "
                           f"{valor_br(spec.get('total_pontos'), 'total_pontos')}")
-    com_bloom = any(q.get("bloom") for q in spec["questoes"])
+    # segunda coluna: nível de Bloom, assunto ou valor, conforme o que a especificação traz
+    coluna, rotulo = next(((c, r) for c, r in (("bloom", "Nível de Bloom"), ("assunto", "Assunto"))
+                           if any(q.get(c) for q in spec["questoes"])), (None, "Valor"))
+    abertas = any(q.get("tipo") == "discursiva" for q in spec["questoes"])
     tabela = doc.add_table(rows=1, cols=4)
     tabela.style = "Table Grid"
-    for celula, texto in zip(tabela.rows[0].cells, ("Questão", "Nível de Bloom" if com_bloom else "Valor", "Resposta", "Fonte")):
+    for celula, texto in zip(tabela.rows[0].cells, ("Questão", rotulo, "Resposta", "Fonte")):
         celula.paragraphs[0].add_run(texto).bold = True
     for n, q in enumerate(spec["questoes"], 1):
         resposta = str(q.get("gabarito") or q.get("resposta_esperada") or "—")
@@ -722,11 +730,11 @@ def gerar_gabarito(spec, formulas, destino):
             resposta = resposta.strip().lower().rstrip(")") + ")"
         linha = tabela.add_row().cells
         linha[0].text = str(n)
-        linha[1].text = str(q.get("bloom") or "—") if com_bloom else valor_br(q.get("valor"))
+        linha[1].text = str(q.get(coluna) or "—") if coluna else valor_br(q.get("valor"))
         escrever_texto(linha[2].paragraphs[0], resposta, formulas)
         linha[3].text = "AUTORAL (revisar)" if q.get("autoral") else str(q.get("fonte", ""))
     tabela.autofit = False
-    larguras = [Cm(x) for x in ((2.2, 3.6, 2.4, 8.8) if com_bloom else (1.8, 1.6, 7.6, 6.0))]
+    larguras = [Cm(x) for x in ((2.2, 3.4, 6.8, 4.6) if coluna and abertas else (2.2, 3.6, 2.4, 8.8) if coluna else (1.8, 1.6, 7.6, 6.0))]
     for coluna, largura in zip(tabela.columns, larguras):  # o LibreOffice lê a grade; o Word, as células
         coluna.width = largura
         for celula in coluna.cells:

@@ -405,10 +405,16 @@ function comandoMontar([pasta, ids], o) {
     const urls = enderecosDeImagem(q.html.enunciado);
     const paragrafos = [], imagens = [];
     for (const bruto of q.enunciado.split(/\n\n+/)) {
-      const n = bruto.split('[figura]').length - 1;
+      // figura no começo do parágrafo pertence ao parágrafo anterior
+      const noComeco = (/^(\s*\[figura\])+/.exec(bruto)?.[0].match(/\[figura\]/g) || []).length;
+      const total = bruto.split('[figura]').length - 1;
+      const por = quantas => {
+        for (let i = 0; i < quantas; i++) { const img = imagem(urls.shift(), { apos_paragrafo: Math.max(paragrafos.length, 1) }); if (img) imagens.push(img); }
+      };
+      por(noComeco);
       const texto = limparLinhas(bruto.replaceAll('[figura]', ''));
       if (texto) paragrafos.push(texto);
-      for (let i = 0; i < n; i++) { const img = imagem(urls.shift(), { apos_paragrafo: Math.max(paragrafos.length, 1) }); if (img) imagens.push(img); }
+      por(total - noComeco);
     }
     const objetiva = q.formato === 'Simples Escolha';
     if (/[^\s\[\]][ \t]*\[figura\]|\[figura\][ \t]*[^\s\[\]]/.test(q.enunciado)) avisos.push(`${id}: tem símbolo em figura no meio da frase; digite-o ou use o cartão ${q.cartao}`);

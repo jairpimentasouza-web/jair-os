@@ -10,6 +10,10 @@ cabeçalho, o nome nem o logo do colégio, e não peça bimestre, a menos que el
 Na especificação bastam `titulo` (e `subtitulo` opcional) e `questoes`; rode `gerar` sem `--modelo` e pule a
 etapa 2. O que fala de cabeçalho oficial, Tahoma e `referencia/padrao-modelo-oficial.md` só vale com `--modelo`.
 
+**UERJ discursiva:** o banco anexa a tabela de constantes e o formulário da capa a toda questão e troca Ω por `?`.
+Tire as tabelas, escreva só o dado necessário (`Dado: …`) e corrija o símbolo. Busque também fora do assunto óbvio:
+várias de eletricidade estão classificadas em Mecânica. `assunto` por questão vira coluna do gabarito.
+
 **Taxonomia de Bloom:** ordene as questões por nível, ponha `bloom` em cada uma (vai para a tabela do gabarito) e
 `secao` na primeira de cada nível (vira subtítulo na lista). Classifique pelo que a resolução exige, não pelo
 verbo do enunciado, e diga ao professor quando a banca não cobre bem um nível (objetivas quase nunca avaliam "Criar").
