@@ -87,18 +87,19 @@ def gera(ex,arq,conferidas=0):
     for i,t in enumerate(T,1):
         g=t in('Planilha de Jogos','Cuidados') or t.startswith(('Jogo em','Bingo (')) ;x=h.cell(i,1,t);x.font=Font(name='Arial',size=16 if i==1 else 11,bold=g,color='1F3A5F' if g else '000000');x.alignment=Alignment(wrap_text=True,vertical='top')
     wb.save(arq)
+# Tabela da conversa gravada na aula 18, com as quatro correções do professor
 EX=[
-('Qual rio deixava as terras do Egito férteis com as suas cheias?','Rio Nilo','Rio Tigre','Rio Jordão','Rio Indo','As cheias deixavam uma lama rica em nutrientes nas margens.'),
-('Qual era o título do governante supremo do Egito Antigo?','Faraó','Sultão','Cônsul','Cacique','O faraó reunia o poder político e o religioso.'),
-('Como se chama a escrita egípcia feita com desenhos e símbolos?','Hieróglifos','Cuneiforme','Runas nórdicas','Alfabeto fenício','Os sinais podiam representar ideias ou sons.'),
-('Que material, feito de uma planta do Nilo, servia para escrever?','Papiro','Pergaminho','Argila','Seda','O caule da planta era cortado em tiras e prensado até virar folha.'),
-('Que grandes construções de pedra serviam de túmulo para os faraós?','Pirâmides','Zigurates','Aquedutos','Coliseus','Elas guardavam o corpo e os bens do faraó.'),
-('Que técnica preservava o corpo para a vida após a morte?','Mumificação','Cremação','Fossilização','Congelamento','Para os egípcios, o corpo precisava ser conservado para a outra vida.'),
-('Que deus com cabeça de chacal era ligado aos mortos?','Anúbis','Rá','Hórus','Thoth','Ele aparece nas cenas da pesagem do coração.'),
-('Que achado, com o mesmo texto em três escritas, ajudou a decifrar a escrita egípcia?','Pedra de Roseta','Pedra do Sol','Código de Hamurabi','Obelisco de Luxor','Uma das escritas era o grego, que os estudiosos já conheciam.'),
-('Quem registrava impostos e colheitas por escrito?','Escribas','Artesãos','Soldados','Camponeses','Pouca gente sabia ler e escrever, e isso dava prestígio.'),
-('Que grupo formava a maioria da população e trabalhava na lavoura?','Camponeses','Sacerdotes','Nobres','Escribas','Eles plantavam, colhiam e também eram chamados para obras.'),
-('Que recipientes guardavam os órgãos retirados do corpo?','Vasos canopos','Ânforas gregas','Urnas de cinzas','Potes de mel','Eram quatro vasos, colocados no túmulo com a múmia.'),
-('Que figura tem corpo de leão e cabeça humana e fica em Gizé?','Esfinge','Minotauro','Grifo','Centauro','Ela foi esculpida na rocha, perto das pirâmides.')]
+('Qual rio tornou possível a agricultura no deserto egípcio?', 'Rio Nilo', 'Rio Tigre', 'Rio Jordão', 'Rio Indo', 'As cheias anuais do Nilo fertilizavam as margens e permitiam o cultivo.'),
+('Como era chamado o governante máximo do Egito Antigo?', 'Faraó', 'Vizir', 'Escriba', 'Sacerdote', 'O faraó concentrava poderes políticos, militares e religiosos.'),
+('Qual sistema de escrita usava desenhos e símbolos sagrados?', 'Hieróglifos', 'Escrita cuneiforme', 'Alfabeto fenício', 'Runas nórdicas', 'Os egípcios combinavam sinais figurativos e fonéticos em templos e túmulos.'),
+('Com que planta do Nilo os egípcios faziam folhas para escrever?', 'Papiro', 'Bambu', 'Oliveira', 'Trigo', 'As fibras do caule do papiro eram prensadas para formar folhas de escrita.'),
+('Qual grande monumento servia de túmulo real para faraós?', 'Pirâmide', 'Zigurate', 'Coliseu', 'Acrópole', 'As pirâmides protegiam o corpo do faraó e seus bens para a vida após a morte.'),
+('Como se chamava o processo de conservar corpos para o além?', 'Mumificação', 'Cremação', 'Fossilização', 'Incineração', 'A mumificação evitava a decomposição e preservava o corpo para a alma.'),
+('Qual deus egípcio era associado ao sol e à criação?', 'Rá', 'Anúbis', 'Osíris', 'Thoth', 'Rá representava o sol que percorria o céu todos os dias.'),
+('Qual deus com cabeça de chacal guiava almas no julgamento?', 'Anúbis', 'Ísis', 'Seth', 'Bastet', 'Anúbis acompanhava a pesagem do coração no tribunal de Osíris.'),
+('Qual grupo social registrava impostos, leis e colheitas?', 'Escribas', 'Camponeses', 'Artesãos', 'Soldados', 'Poucos dominavam a escrita, o que tornava os escribas essenciais ao Estado.'),
+('Qual pedra ajudou a decifrar os hieróglifos egípcios?', 'Pedra de Roseta', 'Estela de Hamurabi', 'Disco de Festos', 'Pedra da Lua', 'Ela trazia o mesmo texto em três escritas, incluindo grego antigo.'),
+('Que liga de cobre e estanho era usada em ferramentas e armas?', 'Bronze', 'Alumínio', 'Titânio', 'Platina', 'A liga de cobre e estanho era mais resistente que o cobre puro.'),
+('Qual era o principal alimento básico dos trabalhadores egípcios?', 'Pão', 'Batata', 'Milho', 'Arroz', 'O pão de trigo ou cevada acompanhava cerveja na dieta diária.')]
 if __name__=='__main__':
     a=sys.argv[1];os.makedirs(a,exist_ok=True);gera(EX,a+'/Planilha-de-Jogos-exemplo.xlsx',12);gera(None,a+'/Planilha-de-Jogos-limpa.xlsx')
