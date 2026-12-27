@@ -25,7 +25,7 @@
 - Na aba Dados, escreva matéria, ano e tema. O exemplo é Português: fato e opinião. *(tarja: Sua turma — sem nome de aluno)*
 
 ### 3. Segunda: a base
-- Vá ao Gemini, abra uma conversa nova e cole o pedido um. *(tarja: Pedido 1 — já montado para você)*
+- Vá ao Gemini, abra uma conversa nova e cole o pedido um, que já vem pronto no kit. *(tarja: Pedido 1 — já montado para você)*
 - Vêm três aulas em uma tabela: objetivo, o que ensinar, exemplo e tarefa. *(tarja: Base da semana — três aulas em sequência)*
 - Confira com calma, porque o resto da semana sai daqui. Erro de segunda aparece na sexta. *(tarja: Confira aqui — o resto depende disto)*
 - Igual a café derramado em prova: se espalha. *(leve)*
