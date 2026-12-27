@@ -321,11 +321,20 @@ def grau_legacy(spec):
     return serie, f"{serie} EM" if "SÉRIE" in serie else serie
 
 
+def periodo_legacy(spec):
+    """'1º BIMESTRE'; recuperação e prova final informam o período por extenso ('1º SEMESTRE', '2027')."""
+    return str(spec.get("periodo") or f"{spec['bimestre']}º BIMESTRE").upper()
+
+
+def unidade_legacy(spec):
+    return f"Legacy School - {spec.get('unidade') or 'Barra da Tijuca'}"
+
+
 def cabecalho_legacy(doc, spec):
     """Preenche o cabeçalho oficial, apaga as instruções do modelo e ajusta margens e rodapé."""
     serie, grau = grau_legacy(spec)
     campos = {"TEACHER:": f" TEACHER: {str(spec['professor']).upper()}", "GRADE:": f" GRADE: {grau}",
-              LEGACY_FAIXA: f"{str(spec['tipo']).upper()} - {spec['disciplina'].upper()} - {serie} - {spec['bimestre']}º BIMESTRE"}
+              LEGACY_FAIXA: f"{str(spec['tipo']).upper()} - {spec['disciplina'].upper()} - {serie} - {periodo_legacy(spec)}"}
     if spec.get("data"):
         campos["DATE:"] = f" DATE: {spec['data']}"
     faixa = None
@@ -361,8 +370,8 @@ def cabecalho_legacy(doc, spec):
     for rodape in (sec.first_page_footer, sec.footer):
         p = rodape.paragraphs[0]
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        nome = f"{titulo_disciplina(spec['disciplina'])} | {grau.replace('SÉRIE', 'Série')} | {str(spec['tipo']).upper()} - {spec['bimestre']}º Bimestre"
-        texto_colorido(p, f"Legacy School - Barra da Tijuca | {nome} | Página ", 8, "555555")
+        nome = f"{titulo_disciplina(spec['disciplina'])} | {grau.replace('SÉRIE', 'Série')} | {str(spec['tipo']).upper()} - {periodo_legacy(spec).capitalize()}"
+        texto_colorido(p, f"{unidade_legacy(spec)} | {nome} | Página ", 8, "555555")
         for tipo, conteudo in (("begin", None), (None, "PAGE"), ("end", None)):
             r = texto_colorido(p, "", 8, "555555")
             el = OxmlElement("w:fldChar" if tipo else "w:instrText")
@@ -614,6 +623,8 @@ class Corpo:
 class CorpoLegacy(Corpo):
     """Corpo das provas da Legacy: 'QUESTÃO 01 | 0,8 ponto', alternativas A–E e caixas de resposta."""
 
+    adaptada = False
+
     def tabela(self, colunas, borda=None):
         t = self.doc.add_table(rows=1, cols=colunas)
         t.autofit = False
@@ -650,6 +661,14 @@ class CorpoLegacy(Corpo):
         t.rows[0].height_rule, t.rows[0].height = WD_ROW_HEIGHT_RULE.AT_LEAST, Cm(0.6 * linhas)
         texto_colorido(self.formatar(t.cell(0, 0).paragraphs[0]), rotulo, 8, "777777")
 
+    def orientacao(self, texto):
+        t = self.tabela(1, LEGACY_CINZA)
+        p = self.formatar(t.cell(0, 0).paragraphs[0], 4)
+        p.paragraph_format.space_before = Pt(4)
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        escrever_texto(p, texto, self.formulas)
+        self.respiro(10)
+
     def alternativas(self, alternativas):
         textos = [texto_alternativa(a) for a in alternativas]
         figuras = [a.get("imagem") if isinstance(a, dict) else None for a in alternativas]
@@ -675,8 +694,8 @@ class CorpoLegacy(Corpo):
                     p.add_run().add_picture(str(self.base / figura["arquivo"]), width=Cm(min(float(figura.get("largura_cm", 4)), 5)))
             return
         for letra, texto, figura in zip("ABCDE", textos, figuras):
-            p = self.formatar(self.doc.add_paragraph(), 1)
-            p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+            p = self.formatar(self.doc.add_paragraph(), 6 if self.adaptada else 1)
+            p.alignment = self.alinhamento()
             p.paragraph_format.left_indent, p.paragraph_format.first_line_indent = Cm(1), Cm(-0.6)
             p.paragraph_format.tab_stops.add_tab_stop(Cm(1))
             adicionar_run(p, f"{letra}.", negrito=True)
@@ -702,8 +721,8 @@ class CorpoLegacy(Corpo):
         imagens = q.get("imagens") or ([q["imagem"]] if q.get("imagem") else [])
         for i, texto in enumerate(paragrafos):
             for j, linha in enumerate(texto.split("\n")):
-                p = self.formatar(self.doc.add_paragraph(), 3)
-                p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+                p = self.formatar(self.doc.add_paragraph(), 6 if self.adaptada else 3)
+                p.alignment = self.alinhamento()
                 if i == j == 0 and q.get("rotulo"):
                     adicionar_run(p, f"{q['rotulo'].strip()} ", negrito=True)
                 escrever_texto(p, linha, self.formulas)
@@ -731,12 +750,15 @@ class CorpoLegacy(Corpo):
             if not discursiva:
                 self.respiro(5)
             self.caixa("Resolução:" if discursiva else "Cálculos:", linhas)
-        self.respiro(11, manter=False)
+        self.respiro(20 if self.adaptada else 11, manter=False)
+
+    def alinhamento(self):  # texto adaptado fica à esquerda: o justificado abre buracos entre as palavras
+        return WD_ALIGN_PARAGRAPH.LEFT if self.adaptada else WD_ALIGN_PARAGRAPH.JUSTIFY
 
     def encerrar(self):
         p = self.doc.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        texto_colorido(p, "Boa prova!", 10, LEGACY_CINZA, italico=True)
+        texto_colorido(p, "Boa prova!", 10, LEGACY_CINZA, italico=not self.adaptada)
 
 
 def pontos_br(valor):
@@ -750,7 +772,7 @@ def validar_spec(spec, base, com_modelo=True, legacy=False):
     if not com_modelo:
         spec["tipo"] = spec.get("tipo") or "LISTA"
     sem_nota = lista_sem_nota(spec)
-    obrigatorios = ("tipo", "bimestre", "serie", "disciplina", "professor", "total_pontos", "questoes")
+    obrigatorios = ("tipo", "periodo" if legacy and spec.get("periodo") else "bimestre", "serie", "disciplina", "professor", "total_pontos", "questoes")
     for campo in obrigatorios if com_modelo else ("titulo", "total_pontos", "questoes"):
         if campo == "total_pontos" and sem_nota:
             continue
@@ -808,8 +830,12 @@ def validar_spec(spec, base, com_modelo=True, legacy=False):
         if not q.get("resolucao"):
             avisos.append(f"{rot}: sem resolução registrada (a auditoria científica precisa da resolução)")
         texto_total = " ".join(paragrafos_de(q.get("enunciado")) + [texto_alternativa(a) for a in q.get("alternativas") or []])
-        if legacy and tipo == "objetiva" and len(q.get("alternativas") or []) != 5:
-            erros.append(f"{rot}: a Legacy pede 5 alternativas do 9º ano à 3ª série")
+        n_alt = len(q.get("alternativas") or [])
+        if legacy and tipo == "objetiva" and not (3 <= n_alt <= 5 if spec.get("adaptada") else n_alt == 5):
+            erros.append(f"{rot}: a Legacy pede " + ("de 3 a 5 alternativas na prova adaptada" if spec.get("adaptada")
+                                                     else "5 alternativas do 9º ano à 3ª série"))
+        if legacy and spec.get("adaptada") and re.search(r"(?<![*\\])\*(?!\*)[^*\n]+\*(?!\*)", texto_total):
+            erros.append(f"{rot}: a prova adaptada não usa itálico")
         if not legacy and re.search(r"formul[áa]rio|gloss[áa]rio", texto_total, re.I):
             erros.append(f"{rot}: o modelo proíbe fórmulas/glossário na prova")
         if q.get("situacao_problema"):
@@ -843,6 +869,10 @@ def validar_spec(spec, base, com_modelo=True, legacy=False):
         avisos.append(f"objetivas com quantidades diferentes de alternativas: {sorted(qtd_alternativas)}")
     segmento = str(spec.get("segmento", "medio")).lower()
     lista = str(spec["tipo"]).upper().startswith("LISTA")
+    if legacy and spec.get("adaptada") and "ADAPTADA" not in str(spec["tipo"]).upper():
+        erros.append("a prova adaptada precisa trazer ADAPTADA no tipo")
+    if legacy and str(spec["tipo"]).upper() == "AV1 ADAPTADA" and total != 8:
+        erros.append("a AV1 da Legacy vale 8,0 pontos (os outros 2,0 são do Estudo Orientado)")
     if legacy and str(spec["tipo"]).upper() == "AV1":
         if total != 8:
             erros.append("a AV1 da Legacy vale 8,0 pontos (os outros 2,0 são do Estudo Orientado)")
@@ -952,7 +982,9 @@ def gerar_gabarito(spec, formulas, destino, legacy=False):
     if spec.get("titulo"):
         doc.add_paragraph(str(spec["titulo"])).alignment = WD_ALIGN_PARAGRAPH.CENTER
     else:
-        doc.add_paragraph(f"{'Legacy School - Barra da Tijuca' if legacy else 'Escola Mater / Colégio São Conrado'} — {tipo} {spec['bimestre']}º BIM — {spec['serie']} — "
+        escola = unidade_legacy(spec) if legacy else "Escola Mater / Colégio São Conrado"
+        periodo = periodo_legacy(spec) if legacy and spec.get("periodo") else f"{spec['bimestre']}º BIM"
+        doc.add_paragraph(f"{escola} — {tipo} {periodo} — {spec['serie']} — "
                           f"{spec['disciplina'].upper()} — Prof. {spec['professor']} — Total: "
                           f"{valor_br(spec.get('total_pontos'), 'total_pontos')}")
     # segunda coluna: nível de Bloom, assunto ou valor, conforme o que a especificação traz
@@ -1203,7 +1235,10 @@ def comando_gerar(args):
         doc = folha_limpa(spec)
     corpo = (CorpoLegacy if legacy else Corpo)(doc, formulas, base)
     if legacy:
+        corpo.adaptada = bool(spec.get("adaptada"))
         corpo.respiro(8)
+        if spec.get("orientacao"):
+            corpo.orientacao(spec["orientacao"])
     else:
         corpo.linhas_em_branco(1)
     for n, q in enumerate(spec["questoes"], 1):

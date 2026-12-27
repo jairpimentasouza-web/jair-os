@@ -10,12 +10,19 @@ cabeçalho, o nome nem o logo do colégio, e não peça bimestre, a menos que el
 Na especificação bastam `titulo` (e `subtitulo` opcional) e `questoes`; rode `gerar` sem `--modelo` e pule a
 etapa 2. O que fala de cabeçalho oficial, Tahoma e `referencia/padrao-modelo-oficial.md` só vale com `--modelo`.
 
-**Legacy School (Barra): escola atual.** Quando o pedido for para a Legacy, use o cabeçalho oficial: baixe do Drive
+**Legacy School: escola atual.** Quando o pedido for para a Legacy, use o cabeçalho oficial: baixe do Drive
 (`fileId: 1Pxvbr2UF7SnnWZNvPK73qvgYAQBcozrH`) para `saidas/` e passe em `--modelo`; o gerador reconhece a escola pelo
 arquivo e monta orientações, faixa do título, moldura e rodapé. O modelo e o logo não vão para o git.
 - AV1: 8,0 pontos, 10 questões de 0,8, cinco alternativas, objetivas e ao menos uma discursiva, 4 a 5 páginas.
 - Nível pedido pelo professor: a maioria bem fácil, algumas médias e só as 2 últimas de vestibular difícil. Essa
   ordem vale mais que a ordem dos níveis de Bloom quando as duas conflitam; `bloom` continua em cada questão.
+- Recuperação semestral: 10 questões de 1,0 com os dois bimestres, inéditas em relação às AV1. Prova final: 8 de
+  1,25, duas por bimestre. A AV2 é da rede: não faça.
+- `periodo` ("1º SEMESTRE", "2027") substitui `bimestre`; `unidade` ("Recreio") vai ao rodapé e ao gabarito
+  (padrão: Barra da Tijuca). Confirme a unidade pelo pedido.
+- Adaptada: `adaptada: true` e `tipo` com "ADAPTADA"; mesma numeração e pontos da regular, 3 alternativas, frases
+  curtas, FÓRMULA ou LEMBRE-SE antes do enunciado, comando em caixa alta e negrito, sem itálico. `orientacao`
+  escreve o quadro antes da questão 1. Fonte: "Adaptada de …".
 - `itens` com `espaco_linhas` abre uma caixa por item; `nova_pagina: true` força a quebra. Questão dividida entre
   páginas é erro do gate: reduza a figura ou as linhas da caixa.
 - O conteúdo de cada bimestre vem do planejamento da Legacy no Drive/Jair OS, não do Mater.
@@ -176,10 +183,8 @@ Corrija e gere de novo até passar.
 
 ### 8. Entrega
 - Envie com `SendUserFile` o PDF e o DOCX do aluno e, em mensagem separada, o gabarito.
-- E-mail: os conectores do Gmail e do Drive recebem o arquivo em base64 dentro da chamada
-  (~1 token por caractere). A prova (DOCX ~80 KB, PDF ~200 KB) não cabe: não tente anexar.
-  Ofereça um link que o professor autorizar, ou o encaminhamento pelo app.
+- Drive: `create_file` aceita o arquivo por referência, sem digitar base64:
+  `base64Content: sha256:<hash>:<caminho absoluto>`, com `contentMimeType`, `parentId` e
+  `disableConversionToGoogleType: true`. Gabaritos em pasta separada; confira a listagem no fim.
 - Resuma: nº de questões, soma, páginas, distribuição do gabarito, fontes usadas e avisos do gate.
-- Drive (pasta `Colégio São Conrado/Avaliações <N>º Bimestre <ano>/<Série> — <Disciplina>/`, gabarito
-  em `Gabaritos — Professor/`): mesma limitação do base64; só arquivos pequenos.
 - Registrar no Jair OS (`jair_os_salvar_memoria`) só quando o Jair pedir.
