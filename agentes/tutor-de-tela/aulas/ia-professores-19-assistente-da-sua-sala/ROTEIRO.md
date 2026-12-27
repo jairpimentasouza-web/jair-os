@@ -1,6 +1,6 @@
 # Aula 19: O assistente que conhece a sua sala
 
-**Situação:** roteiro proposto em 27/12/2026; ficha testada no Gemini gratuito; aguardando aprovação do Jair para gravar.
+**Situação:** gravada e aprovada na parte técnica e na revisão visual em 27/12/2026 (3min43s, 16 tarjas); aguardando o aval do Jair.
 
 **Ao final, o professor consegue:** montar um texto de instruções com a própria realidade, colar em qualquer IA, testar se ela obedece e corrigir a ficha quando não obedecer.
 
@@ -135,7 +135,7 @@ Pode ser. Faça a atividade.
 - Trocar "ofereça outro caminho" por "sugira outro caminho em uma frase e espere a minha resposta" funcionou em 4 de 4. É a versão do kit. Os outros testes da prova foram refeitos com ela.
 
 **Planilha**
-- Fórmulas, avisos e texto montado conferidos no LibreOffice, com campo vazio e número errado plantados. No Drive, as fórmulas também calcularam certo. Falta copiar a coluna na tela do Planilhas Google (será feito na gravação) e usar com um professor de verdade.
+- Fórmulas, avisos e texto montado conferidos no LibreOffice, com campo vazio e número errado plantados. No Drive, as fórmulas também calcularam certo. Na gravação, a coluna foi copiada na tela do Planilhas Google. Falta usar com um professor de verdade.
 
 ## Contas, versões pagas e mudanças (consulta em 27/12/2026)
 
