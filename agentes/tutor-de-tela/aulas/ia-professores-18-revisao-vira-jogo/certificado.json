@@ -202,6 +202,9 @@
   "data": "2026-12-27",
   "nota": "Folhas de tarjas e geral olhadas: 17 contornos sem cortar letras, tabela da própria conversa gravada, troca, placar e bingo corretos"
  },
- "aval_humano": null,
- "situacao": "aguardando aval do Jair"
+ "aval_humano": {
+  "data": "2026-12-27",
+  "por": "Jair"
+ },
+ "situacao": "CERTIFICADO"
 }

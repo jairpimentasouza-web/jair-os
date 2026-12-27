@@ -15,7 +15,7 @@
 |---|---|
 | 1. Auditoria e correção das aulas 1 a 10 | auditoria concluída; zoom, planilha nova e aulas 1 a 9 V2 certificadas com aval; aula 10 em espera (login em conta Google gratuita); roteiro da aula 12 proposto |
 | 2. Aulas 11, 12 e 13 | aula 11 certificada com aval; aula 12 gravada em parte (falta o Google Agenda, que precisa de login gratuito); aula 13 certificada com aval |
-| 3. Aulas bônus 14 a 20 | aulas 14, 15, 16 e 17 certificadas; aula 18 gravada, aguardando o aval do Jair; modelo Folha para Todos testado; planejador BNCC testado |
+| 3. Aulas bônus 14 a 20 | aulas 14 a 18 certificadas; modelo Folha para Todos testado; planejador BNCC testado |
 | 4. Kit Professor Inteligente | não iniciado |
 | 5. Apostila Premium | não iniciado; a atual cobre as aulas 1 a 11 |
 | 6. Preparação para a Hotmart | não iniciado |
@@ -378,4 +378,4 @@ Prof. Jair Pimenta.
 
 - Aula certificada vai para o Drive no mesmo dia, em "02 — Videoaulas", com a legenda. As versões novas de 1 a 9 ficam na subpasta "Aulas 1 a 9 — versão nova (V2)".
 - O conector aceita até cerca de 7,5 MB por arquivo. A cópia do Drive é comprimida para até 7,2 MB (1920x1080, áudio de 64 kbps, pico perto de −1 dB). O original, maior, é entregue na conversa.
-- Enviado em 26/12/2026: aulas 1 a 9 V2 e 13 a 16. Faltam a 10 V2 e a 12, que esperam o login gratuito. Enviado em 27/12/2026: aula 17. Antes de enviar, conferir a duração da imagem e a do som separadamente (ffprobe por faixa) e olhar um quadro do fim: uma compressão interrompida deixa o som inteiro e a imagem cortada.
+- Enviado em 26/12/2026: aulas 1 a 9 V2 e 13 a 16. Faltam a 10 V2 e a 12, que esperam o login gratuito. Enviado em 27/12/2026: aulas 17 e 18. Antes de enviar, conferir a duração da imagem e a do som separadamente (ffprobe por faixa) e olhar um quadro do fim: uma compressão interrompida deixa o som inteiro e a imagem cortada.
