@@ -1,0 +1,1005 @@
+{
+ "plataforma": "Gemini e Planilhas Google",
+ "tema": "projeto_final_semana",
+ "titulo": "Projeto final: uma semana a partir de um tema",
+ "url": "https://docs.google.com/spreadsheets/d/1ueBMM-ngINpS8AczYAYfbVWDCRPpYkovWnyIFsUJkpk/edit?hl=pt-BR",
+ "rodape": "IA para Professores · aula 20 · Turma e acertos inventados para a aula",
+ "preparo": [
+  {
+   "esperar_por": "#t-name-box"
+  },
+  {
+   "esperar": 7
+  },
+  {
+   "clicar": "#t-name-box"
+  },
+  {
+   "tecla": "ControlOrMeta+a"
+  },
+  {
+   "digitar": "'Semana'!F2:F6"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 0.3
+  },
+  {
+   "tecla": "Delete"
+  },
+  {
+   "esperar": 1
+  },
+  {
+   "clicar": "#t-name-box"
+  },
+  {
+   "tecla": "ControlOrMeta+a"
+  },
+  {
+   "digitar": "'Acertos'!C2:C7"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 0.3
+  },
+  {
+   "tecla": "Delete"
+  },
+  {
+   "esperar": 1
+  },
+  {
+   "clicar": [
+    1300,
+    300,
+    10,
+    10
+   ]
+  },
+  {
+   "esperar": 2
+  }
+ ],
+ "blocos": {
+  "1": "1. A semana em pedaços",
+  "2": "2. O Painel da Semana",
+  "3": "3. Segunda: a base",
+  "4": "4. Terça: a prova",
+  "5": "5. Quarta: os acertos",
+  "6": "6. Quinta e sexta",
+  "7": "7. Seu projeto final"
+ },
+ "cartoes": true,
+ "voz": {
+  "velocidade": "-8%",
+  "pausa_frase": 0.42
+ },
+ "zoom": true,
+ "cenas": [
+  {
+   "bloco": 1,
+   "papel": "gancho",
+   "acoes": [
+    {
+     "fora": [
+      {
+       "clicar": ".docs-sheet-tab:has-text('Semana')"
+      },
+      {
+       "esperar": 1.5
+      },
+      {
+       "clicar": [
+        1300,
+        300,
+        10,
+        10
+       ]
+      },
+      {
+       "esperar": 0.5
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "(async()=>{const g=async a=>(await (await fetch('/spreadsheets/d/'+location.pathname.split('/')[3]+'/gviz/tq?tqx=out:csv&headers=0&sheet=Semana&range='+a+'&t='+Math.random())).text()).trim().replace(/\"/g,'');const q={\"B2\": \"Base da semana\"};const r=await Promise.all(Object.keys(q).map(g));return Object.values(q).every((v,i)=>v===r[i])})()"
+   ],
+   "falas": [
+    {
+     "texto": "Segunda você cria a aula. Terça, inventa a prova. Quarta, corrige. E cada tarefa começa do zero.",
+     "conferido": "dias da semana, não é contagem"
+    },
+    {
+     "texto": "É como fazer cinco almoços e lavar a cozinha cinco vezes.",
+     "leve": true,
+     "conferido": "texto do pedido na tela ou contagem do próprio roteiro"
+    },
+    {
+     "texto": "No projeto final, uma tarefa alimenta a outra. A semana inteira sai de uma conversa só."
+    }
+   ]
+  },
+  {
+   "bloco": 2,
+   "verificar": [
+    "(async()=>{const g=async a=>(await (await fetch('/spreadsheets/d/'+location.pathname.split('/')[3]+'/gviz/tq?tqx=out:csv&headers=0&sheet=Semana&range='+a+'&t='+Math.random())).text()).trim().replace(/\"/g,'');const q={\"G2\": \"Pode fazer\", \"G3\": \"Espere: confira Base da semana\", \"G7\": \"Cabe no seu limite\"};const r=await Promise.all(Object.keys(q).map(g));return Object.values(q).every((v,i)=>v===r[i])})()"
+   ],
+   "falas": [
+    {
+     "texto": "No kit, abra o Painel da Semana. São cinco dias, e cada etapa nasce da anterior.",
+     "conferido": "cinco linhas na tela",
+     "destaque": {
+      "palavra": "nasce",
+      "alvo": [
+       314,
+       222,
+       162,
+       240
+      ],
+      "simbolo": "link",
+      "nome": "Nasce de",
+      "funcao": "a etapa anterior alimenta esta"
+     }
+    },
+    {
+     "texto": "Repare: terça está travada. Ela só abre quando você confere a segunda.",
+     "conferido": "G3 na tela; dias da semana",
+     "destaque": {
+      "palavra": "travada",
+      "alvo": [
+       758,
+       272,
+       283,
+       40
+      ],
+      "simbolo": "privado",
+      "nome": "Espere",
+      "funcao": "falta conferir a etapa anterior"
+     }
+    },
+    {
+     "texto": "Finalmente alguém nesta escola que espera a sua assinatura.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 2,
+   "falas": [
+    {
+     "texto": "Aqui fica o seu limite de minutos. Se a semana passar dele, o painel avisa para cortar algo.",
+     "destaque": {
+      "palavra": "limite",
+      "alvo": [
+       484,
+       472,
+       557,
+       40
+      ],
+      "simbolo": "calculo",
+      "nome": "Seu limite",
+      "funcao": "você decide os minutos"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 2,
+   "acoes": [
+    {
+     "clicar": ".docs-sheet-tab:has-text('Dados')"
+    },
+    {
+     "esperar": 1.5
+    },
+    {
+     "clicar": [
+      1300,
+      300,
+      10,
+      10
+     ]
+    },
+    {
+     "esperar": 0.4
+    }
+   ],
+   "verificar": [
+    "(async()=>{const g=async a=>(await (await fetch('/spreadsheets/d/'+location.pathname.split('/')[3]+'/gviz/tq?tqx=out:csv&headers=0&sheet=Dados&range='+a+'&t='+Math.random())).text()).trim().replace(/\"/g,'');const q={\"B2\": \"Português\", \"B4\": \"fato e opinião\"};const r=await Promise.all(Object.keys(q).map(g));return Object.values(q).every((v,i)=>v===r[i])})()"
+   ],
+   "falas": [
+    {
+     "texto": "Na aba Dados, escreva matéria, ano e tema. O exemplo é Português: fato e opinião.",
+     "destaque": {
+      "palavra": "matéria",
+      "alvo": [
+       300,
+       190,
+       314,
+       102
+      ],
+      "simbolo": "digitar",
+      "nome": "Sua turma",
+      "funcao": "sem nome de aluno"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 3,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://gemini.google.com/app?hl=pt-BR"
+      },
+      {
+       "esperar": 5
+      },
+      {
+       "js": "document.querySelectorAll('h1,button').forEach(e=>{if(/festas|Comemore/i.test(e.textContent)&&e.textContent.length<60)e.style.visibility='hidden'})"
+      }
+     ]
+    },
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "colar": "Sou professor de Português, 7º ano. Tema da semana: fato e opinião.\nTenho 3 aulas de 50 minutos. Na sala: quadro e caderno.\nMonte a base da semana em uma tabela com 5 colunas: Aula, Objetivo, O que ensinar, Exemplo, Tarefa no caderno.\nUma linha por aula. Cada aula usa o que a anterior ensinou.\nFrases curtas. Não invente fonte nem código da BNCC. Responda só com a tabela."
+    },
+    {
+     "esperar": 0.8
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const e=document.querySelector('[contenteditable=true]'),p=[...e.querySelectorAll('p,li,div')].find(x=>x.textContent.startsWith(\"Sou prof\"));e.scrollTop+=p.getBoundingClientRect().top-e.getBoundingClientRect().top-2})()"
+      },
+      {
+       "esperar": 0.4
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"fato e opinião\")",
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"Responda só com a tabela\")"
+   ],
+   "falas": [
+    {
+     "texto": "Copie o pedido um e cole em uma conversa nova.",
+     "conferido": "pedido na tela",
+     "destaque": {
+      "palavra": "pedido",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"Sou professor\");if(i>=0){const j=n.data.indexOf(\"caderno.\",i)+8,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "copiar",
+      "nome": "Pedido 1",
+      "funcao": "já montado para você"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 3,
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar_por": "message-content >> nth=0"
+    },
+    {
+     "esperar": 1
+    },
+    {
+     "fora": [
+      {
+       "esperar": 22
+      }
+     ]
+    },
+    {
+     "esperar_parar": 60
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "js": "(()=>{const a=[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelector('table');let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-60})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelector('table').rows.length===4&&[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelector('table').rows[0].cells.length===5",
+    "!/EF\\d\\d/.test([...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().innerText)"
+   ],
+   "falas": [
+    {
+     "texto": "Vêm três aulas em uma tabela: objetivo, o que ensinar, exemplo e tarefa.",
+     "conferido": "tabela na tela",
+     "destaque": {
+      "palavra": "aulas",
+      "alvo": {
+       "js": "(()=>{const L=[...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelector('table').rows].slice(1).map(r=>r.cells[0]);const r=L.map(e=>e.getBoundingClientRect()),x=Math.min(...r.map(a=>a.left)),X=Math.max(...r.map(a=>a.right)),y=Math.min(...r.map(a=>a.top)),Y=Math.min(490,Math.max(...r.map(a=>a.bottom)));if(y<40||Y-y<14)throw new Error('fora '+y+' '+Y);return [x+2,y+2,X-x-4,Y-y-4]})()"
+      },
+      "simbolo": "tabela",
+      "nome": "Base da semana",
+      "funcao": "três aulas em sequência"
+     }
+    },
+    {
+     "texto": "Confira com calma, porque o resto da semana sai daqui. Erro de segunda aparece na sexta.",
+     "conferido": "dias da semana, não é contagem",
+     "destaque": {
+      "palavra": "resto",
+      "alvo": {
+       "js": "(()=>{const L=[...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelector('table').rows].slice(1).map(r=>r.cells[2]);const r=L.map(e=>e.getBoundingClientRect()),x=Math.min(...r.map(a=>a.left)),X=Math.max(...r.map(a=>a.right)),y=Math.min(...r.map(a=>a.top)),Y=Math.min(490,Math.max(...r.map(a=>a.bottom)));if(y<40||Y-y<14)throw new Error('fora '+y+' '+Y);return [x+2,y+2,X-x-4,Y-y-4]})()"
+      },
+      "simbolo": "atencao",
+      "nome": "Confira aqui",
+      "funcao": "o resto depende disto"
+     }
+    },
+    {
+     "texto": "Igual a café derramado em prova: se espalha.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 3,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "clicar": ".docs-sheet-tab:has-text('Semana')"
+      },
+      {
+       "esperar": 1.5
+      }
+     ]
+    },
+    {
+     "clicar": "#t-name-box"
+    },
+    {
+     "tecla": "ControlOrMeta+a"
+    },
+    {
+     "digitar": "'Semana'!F2"
+    },
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar": 0.3
+    },
+    {
+     "digitar": "Sim"
+    },
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar": 0.8
+    },
+    {
+     "clicar": [
+      1300,
+      300,
+      10,
+      10
+     ]
+    },
+    {
+     "fora": [
+      {
+       "esperar": 3
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "(async()=>{const g=async a=>(await (await fetch('/spreadsheets/d/'+location.pathname.split('/')[3]+'/gviz/tq?tqx=out:csv&headers=0&sheet=Semana&range='+a+'&t='+Math.random())).text()).trim().replace(/\"/g,'');const q={\"F2\": \"Sim\", \"G3\": \"Pode fazer\"};const r=await Promise.all(Object.keys(q).map(g));return Object.values(q).every((v,i)=>v===r[i])})()"
+   ],
+   "falas": [
+    {
+     "texto": "Está certo? Marque Sim, e a terça abre.",
+     "conferido": "G3 na tela",
+     "destaque": {
+      "palavra": "abre",
+      "alvo": [
+       758,
+       272,
+       283,
+       40
+      ],
+      "simbolo": "resultado",
+      "nome": "Conferi",
+      "funcao": "libera a próxima etapa"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "acoes": [
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "colar": "Agora faça a prova curta desta semana, usando só o que está na tabela.\nResponda só com uma tabela de 5 colunas: Número, Pergunta, Resposta certa, Por quê, De qual aula.\nSão 6 perguntas, 2 de cada aula, com exemplos novos.\nCada pergunta deve ter uma resposta só.\nSe um assunto não está na tabela, não pergunte."
+    },
+    {
+     "esperar": 0.8
+    },
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar_por": "message-content >> nth=1"
+    },
+    {
+     "esperar": 1
+    },
+    {
+     "fora": [
+      {
+       "esperar": 22
+      }
+     ]
+    },
+    {
+     "esperar_parar": 60
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "js": "(()=>{const a=[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelector('table');let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-60})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "[...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelector('table').rows].slice(1).length===6",
+    "[1,2,3].every(n=>[...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelector('table').rows].slice(1).filter(r=>r.cells[4].innerText.includes(n)).length===2)"
+   ],
+   "falas": [
+    {
+     "texto": "Na mesma conversa, cole o pedido dois. São seis perguntas, duas de cada aula.",
+     "conferido": "tabela na tela",
+     "destaque": {
+      "palavra": "duas",
+      "alvo": {
+       "js": "(()=>{const L=[...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelector('table').rows].slice(1).map(r=>r.cells[4]);const r=L.map(e=>e.getBoundingClientRect()),x=Math.min(...r.map(a=>a.left)),X=Math.max(...r.map(a=>a.right)),y=Math.min(...r.map(a=>a.top)),Y=Math.min(490,Math.max(...r.map(a=>a.bottom)));if(y<40||Y-y<14)throw new Error('fora '+y+' '+Y);return [x+2,y+2,X-x-4,Y-y-4]})()"
+      },
+      "simbolo": "buscar",
+      "nome": "De qual aula",
+      "funcao": "cada pergunta tem origem"
+     }
+    },
+    {
+     "texto": "Agora resolva a prova sem olhar o gabarito. É aqui que mora o perigo.",
+     "destaque": {
+      "palavra": "resolva",
+      "alvo": {
+       "js": "(()=>{const L=[...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelector('table').rows].slice(1).map(r=>r.cells[1]);const r=L.map(e=>e.getBoundingClientRect()),x=Math.min(...r.map(a=>a.left)),X=Math.max(...r.map(a=>a.right)),y=Math.min(...r.map(a=>a.top)),Y=Math.min(490,Math.max(...r.map(a=>a.bottom)));if(y<40||Y-y<14)throw new Error('fora '+y+' '+Y);return [x+2,y+2,X-x-4,Y-y-4]})()"
+      },
+      "simbolo": "digitar",
+      "nome": "Resolva antes",
+      "funcao": "procure duas respostas"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "falas": [
+    {
+     "texto": "Pedi uma resposta só. Mesmo assim, em cinco de nove testes, achei pergunta com mais de uma saída.",
+     "conferido": "9 conversas de Português, 27/12/2026, contagem por leitura"
+    },
+    {
+     "texto": "Olhe a três: Acho a prova difícil. Qual palavra marca opinião? Acho, ou difícil?",
+     "conferido": "pergunta 3 na tela",
+     "destaque": {
+      "palavra": "três",
+      "alvo": [
+       541,
+       304,
+       480,
+       62
+      ],
+      "simbolo": "atencao",
+      "nome": "Duas respostas",
+      "funcao": "ele aceitou só uma"
+     }
+    },
+    {
+     "texto": "Uma pergunta dessas rende debate, recurso e reunião de condomínio.",
+     "leve": true
+    },
+    {
+     "texto": "Achou duas respostas? Troque a frase. Só depois marque Sim.",
+     "conferido": "orientação, não é dado",
+     "destaque": {
+      "palavra": "Troque",
+      "alvo": [
+       541,
+       304,
+       346,
+       62
+      ],
+      "simbolo": "desfazer",
+      "nome": "Troque a frase",
+      "funcao": "uma pergunta, uma resposta"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 5,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "clicar": "#t-name-box"
+      },
+      {
+       "tecla": "ControlOrMeta+a"
+      },
+      {
+       "digitar": "'Semana'!F3"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "digitar": "Sim"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "clicar": ".docs-sheet-tab:has-text('Acertos')"
+      },
+      {
+       "esperar": 1.5
+      },
+      {
+       "clicar": "#t-name-box"
+      },
+      {
+       "tecla": "ControlOrMeta+a"
+      },
+      {
+       "digitar": "'Acertos'!C2"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      }
+     ]
+    },
+    {
+     "digitar": "27"
+    },
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar": 0.3
+    },
+    {
+     "digitar": "25"
+    },
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar": 0.3
+    },
+    {
+     "digitar": "12"
+    },
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar": 0.3
+    },
+    {
+     "digitar": "11"
+    },
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar": 0.3
+    },
+    {
+     "digitar": "22"
+    },
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar": 0.3
+    },
+    {
+     "digitar": "24"
+    },
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar": 0.3
+    },
+    {
+     "clicar": [
+      1300,
+      300,
+      10,
+      10
+     ]
+    },
+    {
+     "fora": [
+      {
+       "esperar": 3
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "(async()=>{const g=async a=>(await (await fetch('/spreadsheets/d/'+location.pathname.split('/')[3]+'/gviz/tq?tqx=out:csv&headers=0&sheet=Acertos&range='+a+'&t='+Math.random())).text()).trim().replace(/\"/g,'');const q={\"C2\": \"27\", \"C7\": \"24\", \"H3\": \"Retomar esta aula\", \"H2\": \"Pode seguir\"};const r=await Promise.all(Object.keys(q).map(g));return Object.values(q).every((v,i)=>v===r[i])})()"
+   ],
+   "falas": [
+    {
+     "texto": "Aplicou a prova? Anote quantos acertaram cada pergunta. Só a quantidade, nunca o nome.",
+     "destaque": {
+      "palavra": "quantidade",
+      "alvo": [
+       233,
+       211,
+       87,
+       228
+      ],
+      "simbolo": "calculo",
+      "nome": "Acertos",
+      "funcao": "só a quantidade"
+     }
+    },
+    {
+     "texto": "O painel calcula a média de cada aula. Aqui, a aula dois ficou para trás.",
+     "conferido": "G3 e H3 na tela",
+     "destaque": {
+      "palavra": "dois",
+      "alvo": [
+       457,
+       251,
+       423,
+       28
+      ],
+      "simbolo": "atencao",
+      "nome": "Retomar esta aula",
+      "funcao": "média abaixo de 60%"
+     }
+    },
+    {
+     "texto": "Muita gente errou a mesma pergunta? Desconfie primeiro da pergunta."
+    },
+    {
+     "texto": "Ela também tem o direito de tirar nota baixa.",
+     "leve": true
+    },
+    {
+     "texto": "Os sessenta por cento são uma escolha desta planilha. Quem conhece a turma é você.",
+     "conferido": "regra da planilha"
+    }
+   ]
+  },
+  {
+   "bloco": 6,
+   "acoes": [
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "colar": "Corrigi a prova. Acertos em 30 alunos:\nPergunta 1, aula 1: 27\nPergunta 2, aula 1: 25\nPergunta 3, aula 2: 12\nPergunta 4, aula 2: 11\nPergunta 5, aula 3: 22\nPergunta 6, aula 3: 24\nDiga qual aula precisa voltar e por quê, em uma frase. Depois faça:\n1. Uma retomada de 15 minutos só dessa aula, com exemplos novos e os minutos.\n2. Um recado curto para a turma, sem nota e sem nome de aluno."
+    },
+    {
+     "esperar": 0.8
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const e=document.querySelector('[contenteditable=true]'),p=[...e.querySelectorAll('p,li,div')].find(x=>x.textContent.startsWith(\"Corrigi\"));e.scrollTop+=p.getBoundingClientRect().top-e.getBoundingClientRect().top-2})()"
+      },
+      {
+       "esperar": 0.4
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"Pergunta 4, aula 2: 11\")"
+   ],
+   "falas": [
+    {
+     "texto": "Cole o pedido três, na mesma conversa. Ele já leva os acertos da turma.",
+     "conferido": "pedido na tela",
+     "destaque": {
+      "palavra": "acertos",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"Pergunta 1\");if(i>=0){const j=n.data.indexOf(\"aula 3: 24\",i)+10,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "enviar",
+      "nome": "Pedido 3",
+      "funcao": "leva os acertos junto"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 6,
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar_por": "message-content >> nth=2"
+    },
+    {
+     "esperar": 1
+    },
+    {
+     "fora": [
+      {
+       "esperar": 22
+      }
+     ]
+    },
+    {
+     "esperar_parar": 60
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "js": "(()=>{const a=([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>!e.querySelector('li,p')&&e.offsetParent).find(e=>/aula 2/i.test(e.innerText)));let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-120})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "/aula 2/i.test(([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>!e.querySelector('li,p')&&e.offsetParent).find(e=>/aula 2/i.test(e.innerText))).innerText)",
+    "(()=>{return ([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p,h1,h2,h3,h4,td')].filter(e=>e.offsetParent&&!e.querySelector('li,p')&&/^\\W*(minutos?\\s*)?\\d+\\s*(min\\w*\\s*)?([–-]|a)\\s*\\d+/i.test(e.innerText))).reduce((s,e)=>{const m=e.innerText.match(/(\\d+)\\D+?(\\d+)/);return s+(+m[2])-(+m[1])},0)})()===15"
+   ],
+   "falas": [
+    {
+     "texto": "Compare: a aula escolhida por ele é a mesma do painel?",
+     "destaque": {
+      "palavra": "escolhida",
+      "alvo": {
+       "js": "(()=>{const a=([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>!e.querySelector('li,p')&&e.offsetParent).find(e=>/aula 2/i.test(e.innerText))).getBoundingClientRect(),z=([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>!e.querySelector('li,p')&&e.offsetParent).find(e=>/aula 2/i.test(e.innerText))).getBoundingClientRect(),h=Math.min(z.bottom-a.top,120);if(a.top<40||a.top+h>500)throw new Error('fora '+a.top+' '+h);return [Math.min(a.x,z.x)-26,a.y-5,Math.max(a.width,z.width)+34,h+10]})()"
+      },
+      "simbolo": "ver",
+      "nome": "Aula a retomar",
+      "funcao": "compare com o painel"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 6,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "js": "(()=>{const a=([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p,h1,h2,h3,h4,td')].filter(e=>e.offsetParent&&!e.querySelector('li,p')&&/^\\W*(minutos?\\s*)?\\d+\\s*(min\\w*\\s*)?([–-]|a)\\s*\\d+/i.test(e.innerText)))[0];let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-70})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "(()=>{return ([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p,h1,h2,h3,h4,td')].filter(e=>e.offsetParent&&!e.querySelector('li,p')&&/^\\W*(minutos?\\s*)?\\d+\\s*(min\\w*\\s*)?([–-]|a)\\s*\\d+/i.test(e.innerText))).reduce((s,e)=>{const m=e.innerText.match(/(\\d+)\\D+?(\\d+)/);return s+(+m[2])-(+m[1])},0)})()===15"
+   ],
+   "falas": [
+    {
+     "texto": "Vêm uma retomada de quinze minutos e um recado para a turma, sem nota e sem nome.",
+     "conferido": "soma lida na página",
+     "destaque": {
+      "palavra": "quinze",
+      "alvo": {
+       "js": "(()=>{const L=([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p,h1,h2,h3,h4,td')].filter(e=>e.offsetParent&&!e.querySelector('li,p')&&/^\\W*(minutos?\\s*)?\\d+\\s*(min\\w*\\s*)?([–-]|a)\\s*\\d+/i.test(e.innerText))).filter(e=>e.getBoundingClientRect().bottom<488);const r=L.map(e=>e.getBoundingClientRect()),x=Math.min(...r.map(a=>a.left)),X=Math.max(...r.map(a=>a.right)),y=Math.min(...r.map(a=>a.top)),Y=Math.min(490,Math.max(...r.map(a=>a.bottom)));if(y<40||Y-y<14)throw new Error('fora '+y+' '+Y);return [x+2,y+2,X-x-4,Y-y-4]})()"
+      },
+      "simbolo": "calculo",
+      "nome": "Quinze minutos",
+      "funcao": "some e confira"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 6,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "clicar": ".docs-sheet-tab:has-text('Semana')"
+      },
+      {
+       "esperar": 1.5
+      },
+      {
+       "clicar": "#t-name-box"
+      },
+      {
+       "tecla": "ControlOrMeta+a"
+      },
+      {
+       "digitar": "'Semana'!F4"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "digitar": "Sim"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.4
+      },
+      {
+       "digitar": "Sim"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.6
+      },
+      {
+       "clicar": [
+        1300,
+        300,
+        10,
+        10
+       ]
+      },
+      {
+       "esperar": 0.4
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "(async()=>{const g=async a=>(await (await fetch('/spreadsheets/d/'+location.pathname.split('/')[3]+'/gviz/tq?tqx=out:csv&headers=0&sheet=Semana&range='+a+'&t='+Math.random())).text()).trim().replace(/\"/g,'');const q={\"F5\": \"Sim\", \"G6\": \"Pode fazer\"};const r=await Promise.all(Object.keys(q).map(g));return Object.values(q).every((v,i)=>v===r[i])})()"
+   ],
+   "falas": [
+    {
+     "texto": "Sexta tem uma tarefa só: guardar o que funcionou e fechar o computador.",
+     "conferido": "dia da semana"
+    },
+    {
+     "texto": "Fechar mesmo. Abaixar o brilho da tela não conta.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 7,
+   "papel": "desafio",
+   "falas": [
+    {
+     "texto": "Fiz tudo no gratuito, sem entrar na conta do Gemini. São três pedidos, e a conversa aguentou.",
+     "conferido": "12 conversas de 27/12/2026 e esta gravação"
+    },
+    {
+     "texto": "Seu projeto final: escolha uma turma, um tema e faça esta semana de verdade.",
+     "destaque": {
+      "palavra": "projeto",
+      "alvo": [
+       49,
+       222,
+       425,
+       40
+      ],
+      "simbolo": "ponto",
+      "nome": "Projeto final",
+      "funcao": "uma turma, um tema"
+     }
+    },
+    {
+     "texto": "Pause o vídeo e comece agora, pela segunda-feira.",
+     "conferido": "dia da semana"
+    },
+    {
+     "texto": "Anote os minutos usados, contando a conferência. É o seu relógio que diz se compensou.",
+     "destaque": {
+      "palavra": "minutos",
+      "alvo": [
+       576,
+       222,
+       80,
+       240
+      ],
+      "simbolo": "calculo",
+      "nome": "Minutos usados",
+      "funcao": "anote os seus"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 7,
+   "papel": "despedida",
+   "falas": [
+    {
+     "texto": "A IA prepara, você confere, e quem ensina continua sendo você. Foi muito bom ter a sua companhia!"
+    },
+    {
+     "texto": "E se sexta alguém perguntar por você: aula encerrada.",
+     "leve": true
+    }
+   ]
+  }
+ ],
+ "mascaras": [
+  {
+   "alvo": "a[aria-label^=\"Conta do Google\"]",
+   "modo": "esconder"
+  }
+ ]
+}
