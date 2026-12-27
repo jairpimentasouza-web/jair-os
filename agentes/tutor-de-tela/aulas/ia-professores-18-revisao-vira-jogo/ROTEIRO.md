@@ -28,14 +28,14 @@
 - Então peça só as perguntas, em tabela: a pergunta, a resposta certa, três erradas e o porquê. *(tarja: Seis colunas — uma linha por pergunta)*
 - As regras: resposta curta, nenhuma repetida, e a pergunta não entrega a resposta. *(tarja: Regras do jogo — curtas e claras)*
 - Peça também que nenhuma errada seja sinônimo da certa. Guarde essa regra, ela já volta.
-- Chegaram as doze. Nos catorze testes completos, o formato veio certo. *(tarja: Doze perguntas — prontas para copiar)*
+- Chegaram as doze. Nos dezessete testes completos, o formato veio certo. *(tarja: Doze perguntas — prontas para copiar)*
 - Tabela arrumada é igual a gaveta arrumada: precisa abrir para ver. *(leve)*
 
 ### 4. A alternativa que dá briga
 - Copie a tabela e cole na Planilha de Jogos, do kit. *(tarja: Aba Perguntas — cole na primeira célula)*
 - Ela confere o que é mecânico: campo vazio, resposta repetida, pergunta que entrega a resposta. *(tarja: Conferência — leia e marque)*
-- Agora, a linha da múmia. Certa: mumificação. Errada: embalsamamento. Mas isso é quase a mesma coisa! *(tarja: Duas certas — aqui dá briga)*
-- Aconteceu em onze de catorze testes, até quando eu proibi sinônimo.
+- Olhe a múmia. Certa: mumificação. Errada: embalsamamento naval. Naval não existe, e embalsamar é quase a mesma coisa! *(tarja: Duas certas — aqui dá briga)*
+- Aconteceu em treze de dezessete testes, até quando eu proibi sinônimo.
 - A planilha não percebe. Você, sim. Troque por fossilização. *(tarja: Troca do professor — só uma célula)*
 - Se você não achar, a turma acha. E cobra o ponto com juros. *(leve)*
 - Leu a linha inteira? Marque Sim. Só entra no jogo o que você conferiu. *(tarja: Eu conferi — agora está pronta)*

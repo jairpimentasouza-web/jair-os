@@ -1,0 +1,1279 @@
+{
+ "plataforma": "Gemini e Planilhas Google",
+ "tema": "jogo_de_revisao",
+ "titulo": "A revisão vira jogo",
+ "url": "https://docs.google.com/spreadsheets/d/1QWNzEOCiCWFVnjCehdqiwatgE7_nBAJVfcokz52HNNk/edit?hl=pt-BR",
+ "rodape": "IA para Professores · aula 18 · Equipes e pontos inventados para a aula",
+ "preparo": [
+  {
+   "esperar_por": "#t-name-box"
+  },
+  {
+   "esperar": 7
+  },
+  {
+   "clicar": "#t-name-box"
+  },
+  {
+   "tecla": "ControlOrMeta+a"
+  },
+  {
+   "digitar": "'Perguntas'!I6"
+  },
+  {
+   "tecla": "Enter"
+  },
+  {
+   "esperar": 0.3
+  },
+  {
+   "esperar": 2
+  }
+ ],
+ "blocos": {
+  "1": "1. Revisão sem bocejo",
+  "2": "2. Jogo bonito, trabalho dobrado",
+  "3": "3. Peça uma tabela",
+  "4": "4. A alternativa que dá briga",
+  "5": "5. O jogo no projetor",
+  "6": "6. O bingo no papel",
+  "7": "7. Seu desafio"
+ },
+ "zoom": true,
+ "cenas": [
+  {
+   "bloco": 1,
+   "papel": "gancho",
+   "acoes": [
+    {
+     "fora": [
+      {
+       "clicar": ".docs-sheet-tab:has-text('Painel')"
+      },
+      {
+       "esperar": 2
+      },
+      {
+       "clicar": [
+        1300,
+        480,
+        10,
+        10
+       ]
+      },
+      {
+       "esperar": 0.5
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "(async()=>{const g=async a=>(await (await fetch('/spreadsheets/d/'+location.pathname.split('/')[3]+'/gviz/tq?tqx=out:csv&headers=0&sheet=Painel&range='+a+'&t='+Math.random())).text()).trim().replace(/\"/g,'');const q={\"B4\": \"Mumificação\"};const r=await Promise.all(Object.keys(q).map(g));return Object.values(q).every((v,i)=>v===r[i])})()"
+   ],
+   "falas": [
+    {
+     "texto": "Véspera de prova. Você fala revisão, e a turma ouve soneca.",
+     "leve": true
+    },
+    {
+     "texto": "Hoje a revisão vira jogo: doze perguntas, um placar no projetor e um bingo no papel.",
+     "conferido": "12 linhas da planilha"
+    },
+    {
+     "texto": "Sem celular de aluno e sem pagar nada."
+    },
+    {
+     "texto": "E com uma conferência que pega o erro antes que a turma pegue."
+    }
+   ]
+  },
+  {
+   "bloco": 2,
+   "acoes": [
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "digitar": "Crie um jogo de revisão sobre o Egito Antigo para o 6º ano."
+    },
+    {
+     "esperar": 0.5
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"Egito Antigo para o 6º ano\")"
+   ],
+   "falas": [
+    {
+     "texto": "No Gemini gratuito, primeiro o pedido apressado: crie um jogo de revisão sobre o Egito Antigo.",
+     "destaque": {
+      "palavra": "apressado",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"Crie um jogo\");if(i>=0){const j=n.data.indexOf(\"6º ano.\",i)+7,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "digitar",
+      "nome": "Pedido apressado",
+      "funcao": "só o tema"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 2,
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar_por": "message-content >> nth=0"
+    },
+    {
+     "esperar": 1
+    },
+    {
+     "fora": [
+      {
+       "esperar": 22
+      }
+     ]
+    },
+    {
+     "esperar_parar": 60
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "js": "(()=>{const a=([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>e.offsetParent).find(e=>/ponto|pontua/i.test(e.innerText)));let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-200})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "/ponto/i.test([...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().innerText)&&/\\?/.test([...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().innerText)&&/regra|como jogar|como funciona/i.test([...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().innerText)&&[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().innerText.length>1500"
+   ],
+   "falas": [
+    {
+     "texto": "Vem um jogo inteiro, com regras, pontos e perguntas. Parece ótimo.",
+     "conferido": "texto lido na página",
+     "destaque": {
+      "palavra": "inteiro",
+      "alvo": {
+       "js": "(()=>{const a=([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>e.offsetParent).find(e=>/ponto|pontua/i.test(e.innerText))).getBoundingClientRect(),z=([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>e.offsetParent).find(e=>/ponto|pontua/i.test(e.innerText))).getBoundingClientRect(),h=Math.min(z.bottom-a.top,220);if(a.top<40||a.top+h>500)throw new Error('fora '+a.top+' '+h);return [Math.min(a.x,z.x)-26,a.y-5,Math.max(a.width,z.width)+34,h+10]})()"
+      },
+      "simbolo": "ver",
+      "nome": "Muito texto",
+      "funcao": "falta montar o jogo"
+     }
+    },
+    {
+     "texto": "Mas alguém ainda precisa separar as respostas, conferir tudo e montar o material."
+    },
+    {
+     "texto": "Adivinha quem, às onze da noite.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 3,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://gemini.google.com/app?hl=pt-BR"
+      },
+      {
+       "esperar": 5
+      },
+      {
+       "js": "document.querySelectorAll('h1,button').forEach(e=>{if(/festas|Comemore/i.test(e.textContent)&&e.textContent.length<60)e.style.visibility='hidden'})"
+      }
+     ]
+    },
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "digitar": "Sou professor de História do 6º ano. Crie 12 p"
+    },
+    {
+     "fora": [
+      {
+       "colar": "erguntas de revisão sobre o Egito Antigo para um jogo em equipes.\n\nResponda só com uma tabela de 6 colunas: Pergunta, Resposta certa, Errada 1, Errada 2, Errada 3, Por quê.\n\nRegras:\n- Resposta certa com até 3 palavras.\n- Cada resposta certa aparece uma vez só, sem repetir.\n- A resposta não pode aparecer na própria pergunta.\n- As erradas são do mesmo assunto, parecem possíveis e têm tamanho parecido com a certa.\n- Nenhuma errada pode ser sinônimo da certa nem outra resposta que um aluno possa defender.\n- O porquê tem uma frase curta, para eu ler em voz alta."
+      },
+      {
+       "esperar": 0.8
+      },
+      {
+       "js": "(()=>{const e=document.querySelector('[contenteditable=true]'),p=[...e.querySelectorAll('p,li,div')].find(x=>x.textContent.startsWith(\"Responda só\"));e.scrollTop+=p.getBoundingClientRect().top-e.getBoundingClientRect().top-2})()"
+      },
+      {
+       "esperar": 0.4
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"para eu ler em voz alta\")"
+   ],
+   "falas": [
+    {
+     "texto": "Então peça só as perguntas, em tabela: a pergunta, a resposta certa, três erradas e o porquê.",
+     "conferido": "pedido na tela",
+     "destaque": {
+      "palavra": "tabela",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"Responda só com\");if(i>=0){const j=n.data.indexOf(\"Por quê.\",i)+8,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "tabela",
+      "nome": "Seis colunas",
+      "funcao": "uma linha por pergunta"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 3,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "js": "(()=>{const e=document.querySelector('[contenteditable=true]'),p=[...e.querySelectorAll('p,li,div')].find(x=>x.textContent.startsWith(\"Resposta certa com\"));e.scrollTop+=p.getBoundingClientRect().top-e.getBoundingClientRect().top-2})()"
+      },
+      {
+       "esperar": 0.6
+      }
+     ]
+    }
+   ],
+   "falas": [
+    {
+     "texto": "As regras: resposta curta, nenhuma repetida, e a pergunta não entrega a resposta.",
+     "conferido": "pedido na tela",
+     "destaque": {
+      "palavra": "regras",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"Resposta certa com\");if(i>=0){const j=n.data.indexOf(\"própria pergunta.\",i)+17,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "dica",
+      "nome": "Regras do jogo",
+      "funcao": "curtas e claras"
+     }
+    },
+    {
+     "texto": "Peça também que nenhuma errada seja sinônimo da certa. Guarde essa regra, ela já volta.",
+     "conferido": "pedido na tela"
+    }
+   ]
+  },
+  {
+   "bloco": 3,
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar_por": "message-content >> nth=0"
+    },
+    {
+     "esperar": 1
+    },
+    {
+     "fora": [
+      {
+       "esperar": 22
+      }
+     ]
+    },
+    {
+     "esperar_parar": 60
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "js": "(()=>{const a=[...document.querySelectorAll('message-content table')].filter(t=>t.offsetParent).pop().rows[0];let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-90})()"
+      },
+      {
+       "esperar": 1
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "[...document.querySelectorAll('message-content table')].filter(t=>t.offsetParent).pop().rows.length===13&&[...[...document.querySelectorAll('message-content table')].filter(t=>t.offsetParent).pop().rows].every(r=>r.cells.length===6)",
+    "!!([...[...document.querySelectorAll('message-content table')].filter(t=>t.offsetParent).pop().rows].find(r=>/mumifica/i.test(r.cells[1].innerText)))&&/embals/i.test([2,3,4].map(i=>([...[...document.querySelectorAll('message-content table')].filter(t=>t.offsetParent).pop().rows].find(r=>/mumifica/i.test(r.cells[1].innerText))).cells[i].innerText).join())"
+   ],
+   "falas": [
+    {
+     "texto": "Chegaram as doze. Nos dezessete testes completos, o formato veio certo.",
+     "conferido": "12 linhas na página; 17 tabelas de 26 e 27/12/2026",
+     "destaque": {
+      "palavra": "doze",
+      "alvo": {
+       "js": "(()=>{const t=[...document.querySelectorAll('message-content table')].filter(t=>t.offsetParent).pop(),a=t.rows[0].getBoundingClientRect(),b=t.rows[2].getBoundingClientRect(),w=t.parentElement.getBoundingClientRect();if(a.top<40||b.bottom>490)throw new Error('tab '+a.top+' '+b.bottom);const x=Math.max(a.x,w.x);return [x-6,a.y-2,Math.min(a.right,w.right,1530)-x+10,b.bottom-a.y+4]})()"
+      },
+      "simbolo": "resultado",
+      "nome": "Doze perguntas",
+      "funcao": "prontas para copiar"
+     }
+    },
+    {
+     "texto": "Tabela arrumada é igual a gaveta arrumada: precisa abrir para ver.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "acoes": [
+    {
+     "clicar": [
+      60,
+      176,
+      120,
+      14
+     ]
+    },
+    {
+     "colar": "Pergunta\tResposta certa\tErrada 1\tErrada 2\tErrada 3\tPor quê\nQual rio tornou possível a agricultura no deserto egípcio?\tRio Nilo\tRio Tigre\tRio Jordão\tRio Indo\tAs cheias anuais do Nilo fertilizavam as margens e permitiam o cultivo.\nComo era chamado o governante máximo do Egito Antigo?\tFaraó\tVizir\tEscriba\tSacerdote\tO faraó concentrava poderes políticos, militares e religiosos.\nQual sistema de escrita usava desenhos e símbolos sagrados?\tHieróglifos\tEscrita cuneiforme\tAlfabeto fenício\tRunas nórdicas\tOs egípcios combinavam sinais figurativos e fonéticos em templos e túmulos.\nEm que tipo de planta os egípcios produziam papel?\tPapiro\tBambu\tOliveira\tTrigo\tAs fibras do caule do papiro eram prensadas para formar folhas de escrita.\nQual grande monumento servia de túmulo real para faraós?\tPirâmide\tZigurate\tColiseu\tAcrópole\tAs pirâmides protegiam o corpo do faraó e seus bens para a vida após a morte.\nComo se chamava o processo de conservar corpos para o além?\tMumificação\tCremação\tEmbalsamamento naval\tIncineração\tA mumificação evitava a decomposição e preservava o corpo para a alma.\nQual deus egípcio era associado ao sol e à criação?\tRá\tAnúbis\tOsíris\tHórus\tRá representava o sol que percorria o céu todos os dias.\nQual deus com cabeça de chacal guiava almas no julgamento?\tAnúbis\tÍsis\tSeth\tBastet\tAnúbis acompanhava a pesagem do coração no tribunal de Osíris.\nQual grupo social registrava impostos, leis e colheitas?\tEscribas\tCamponeses\tArtesãos\tSoldados\tPoucos dominavam a escrita, o que tornava os escribas essenciais ao Estado.\nQual pedra ajudou a decifrar os hieróglifos egípcios?\tPedra de Roseta\tEstela de Hamurabi\tDisco de Festos\tPedra da Lua\tEla trazia o mesmo texto em três escritas, incluindo grego antigo.\nQual metal era mais usado em ferramentas e armas egípcias?\tBronze\tAlumínio\tTitânio\tPlatina\tA liga de cobre e estanho era mais resistente que o cobre puro.\nQual era o principal alimento básico dos trabalhadores egípcios?\tPão\tBatata\tMilho\tArroz\tO pão de trigo ou cevada acompanhava cerveja na dieta diária."
+    },
+    {
+     "esperar": 1.5
+    },
+    {
+     "clicar": [
+      1494,
+      300,
+      10,
+      10
+     ]
+    },
+    {
+     "esperar": 0.5
+    },
+    {
+     "fora": [
+      {
+       "esperar": 5
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "(async()=>{const g=async a=>(await (await fetch('/spreadsheets/d/'+location.pathname.split('/')[3]+'/gviz/tq?tqx=out:csv&headers=0&sheet=Perguntas&range='+a+'&t='+Math.random())).text()).trim().replace(/\"/g,'');const q={\"B2\": \"Rio Nilo\", \"D7\": \"Embalsamamento naval\", \"B13\": \"Pão\", \"G7\": \"Leia e marque\"};const r=await Promise.all(Object.keys(q).map(g));return Object.values(q).every((v,i)=>v===r[i])})()"
+   ],
+   "falas": [
+    {
+     "texto": "Copie a tabela e cole na Planilha de Jogos, do kit.",
+     "destaque": {
+      "palavra": "cole",
+      "alvo": [
+       47,
+       167,
+       320,
+       34
+      ],
+      "simbolo": "copiar",
+      "nome": "Aba Perguntas",
+      "funcao": "cole na primeira célula"
+     }
+    },
+    {
+     "texto": "Ela confere o que é mecânico: campo vazio, resposta repetida, pergunta que entrega a resposta.",
+     "conferido": "fórmulas testadas com erros plantados",
+     "destaque": {
+      "palavra": "confere",
+      "alvo": [
+       1222,
+       208,
+       167,
+       290
+      ],
+      "simbolo": "buscar",
+      "nome": "Conferência",
+      "funcao": "leia e marque"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "falas": [
+    {
+     "texto": "Olhe a múmia. Certa: mumificação. Errada: embalsamamento naval. Naval não existe, e embalsamar é quase a mesma coisa!",
+     "conferido": "linha 7 na tela",
+     "destaque": {
+      "palavra": "naval",
+      "alvo": [
+       368,
+       417,
+       398,
+       40
+      ],
+      "simbolo": "atencao",
+      "nome": "Duas certas",
+      "funcao": "aqui dá briga"
+     }
+    },
+    {
+     "texto": "Aconteceu em treze de dezessete testes, até quando eu proibi sinônimo.",
+     "conferido": "17 tabelas de 26 e 27/12/2026"
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "acoes": [
+    {
+     "clicar": [
+      650,
+      428,
+      90,
+      16
+     ]
+    },
+    {
+     "digitar": "Fossilização"
+    },
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar": 0.5
+    },
+    {
+     "clicar": [
+      1494,
+      300,
+      10,
+      10
+     ]
+    },
+    {
+     "fora": [
+      {
+       "esperar": 3
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "(async()=>{const g=async a=>(await (await fetch('/spreadsheets/d/'+location.pathname.split('/')[3]+'/gviz/tq?tqx=out:csv&headers=0&sheet=Perguntas&range='+a+'&t='+Math.random())).text()).trim().replace(/\"/g,'');const q={\"D7\": \"Fossilização\"};const r=await Promise.all(Object.keys(q).map(g));return Object.values(q).every((v,i)=>v===r[i])})()"
+   ],
+   "falas": [
+    {
+     "texto": "A planilha não percebe. Você, sim. Troque por fossilização.",
+     "conferido": "D7",
+     "destaque": {
+      "palavra": "Troque",
+      "alvo": [
+       634,
+       417,
+       132,
+       40
+      ],
+      "simbolo": "digitar",
+      "nome": "Troca do professor",
+      "funcao": "só uma célula"
+     }
+    },
+    {
+     "texto": "Se você não achar, a turma acha. E cobra o ponto com juros.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "acoes": [
+    {
+     "clicar": [
+      1400,
+      428,
+      40,
+      16
+     ]
+    },
+    {
+     "digitar": "Sim"
+    },
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar": 0.6
+    },
+    {
+     "clicar": [
+      1494,
+      300,
+      10,
+      10
+     ]
+    },
+    {
+     "fora": [
+      {
+       "esperar": 3
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "(async()=>{const g=async a=>(await (await fetch('/spreadsheets/d/'+location.pathname.split('/')[3]+'/gviz/tq?tqx=out:csv&headers=0&sheet=Perguntas&range='+a+'&t='+Math.random())).text()).trim().replace(/\"/g,'');const q={\"G7\": \"Pronta\", \"H7\": \"Sim\"};const r=await Promise.all(Object.keys(q).map(g));return Object.values(q).every((v,i)=>v===r[i])})()"
+   ],
+   "falas": [
+    {
+     "texto": "Leu a linha inteira? Marque Sim. Só entra no jogo o que você conferiu.",
+     "conferido": "G7",
+     "destaque": {
+      "palavra": "Sim",
+      "alvo": [
+       1222,
+       417,
+       251,
+       40
+      ],
+      "simbolo": "resultado",
+      "nome": "Eu conferi",
+      "funcao": "agora está pronta"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 5,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "clicar": "#t-name-box"
+      },
+      {
+       "tecla": "ControlOrMeta+a"
+      },
+      {
+       "digitar": "'Perguntas'!A5"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "escrever": "Com que planta do Nilo os egípcios faziam folhas para escrever?"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.4
+      },
+      {
+       "clicar": "#t-name-box"
+      },
+      {
+       "tecla": "ControlOrMeta+a"
+      },
+      {
+       "digitar": "'Perguntas'!E8"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "escrever": "Thoth"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.4
+      },
+      {
+       "clicar": "#t-name-box"
+      },
+      {
+       "tecla": "ControlOrMeta+a"
+      },
+      {
+       "digitar": "'Perguntas'!A12"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "escrever": "Que liga de cobre e estanho era usada em ferramentas e armas?"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.4
+      },
+      {
+       "clicar": "#t-name-box"
+      },
+      {
+       "tecla": "ControlOrMeta+a"
+      },
+      {
+       "digitar": "'Perguntas'!H2"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "escrever": "Sim"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.4
+      },
+      {
+       "clicar": "#t-name-box"
+      },
+      {
+       "tecla": "ControlOrMeta+a"
+      },
+      {
+       "digitar": "'Perguntas'!H3"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "escrever": "Sim"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.4
+      },
+      {
+       "clicar": "#t-name-box"
+      },
+      {
+       "tecla": "ControlOrMeta+a"
+      },
+      {
+       "digitar": "'Perguntas'!H4"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "escrever": "Sim"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.4
+      },
+      {
+       "clicar": "#t-name-box"
+      },
+      {
+       "tecla": "ControlOrMeta+a"
+      },
+      {
+       "digitar": "'Perguntas'!H5"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "escrever": "Sim"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.4
+      },
+      {
+       "clicar": "#t-name-box"
+      },
+      {
+       "tecla": "ControlOrMeta+a"
+      },
+      {
+       "digitar": "'Perguntas'!H6"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "escrever": "Sim"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.4
+      },
+      {
+       "clicar": "#t-name-box"
+      },
+      {
+       "tecla": "ControlOrMeta+a"
+      },
+      {
+       "digitar": "'Perguntas'!H8"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "escrever": "Sim"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.4
+      },
+      {
+       "clicar": "#t-name-box"
+      },
+      {
+       "tecla": "ControlOrMeta+a"
+      },
+      {
+       "digitar": "'Perguntas'!H9"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "escrever": "Sim"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.4
+      },
+      {
+       "clicar": "#t-name-box"
+      },
+      {
+       "tecla": "ControlOrMeta+a"
+      },
+      {
+       "digitar": "'Perguntas'!H10"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "escrever": "Sim"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.4
+      },
+      {
+       "clicar": "#t-name-box"
+      },
+      {
+       "tecla": "ControlOrMeta+a"
+      },
+      {
+       "digitar": "'Perguntas'!H11"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "escrever": "Sim"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.4
+      },
+      {
+       "clicar": "#t-name-box"
+      },
+      {
+       "tecla": "ControlOrMeta+a"
+      },
+      {
+       "digitar": "'Perguntas'!H12"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "escrever": "Sim"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.4
+      },
+      {
+       "clicar": "#t-name-box"
+      },
+      {
+       "tecla": "ControlOrMeta+a"
+      },
+      {
+       "digitar": "'Perguntas'!H13"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.3
+      },
+      {
+       "escrever": "Sim"
+      },
+      {
+       "tecla": "Enter"
+      },
+      {
+       "esperar": 0.4
+      },
+      {
+       "clicar": ".docs-sheet-tab:has-text('Painel')"
+      },
+      {
+       "esperar": 2
+      },
+      {
+       "clicar": [
+        1300,
+        480,
+        10,
+        10
+       ]
+      },
+      {
+       "esperar": 0.5
+      }
+     ]
+    },
+    {
+     "clicar": [
+      62,
+      222,
+      30,
+      16
+     ]
+    },
+    {
+     "digitar": "6"
+    },
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar": 0.8
+    },
+    {
+     "clicar": [
+      1300,
+      480,
+      10,
+      10
+     ]
+    }
+   ],
+   "verificar": [
+    "(async()=>{const g=async a=>(await (await fetch('/spreadsheets/d/'+location.pathname.split('/')[3]+'/gviz/tq?tqx=out:csv&headers=0&sheet=Perguntas&range='+a+'&t='+Math.random())).text()).trim().replace(/\"/g,'');const q={\"G2\": \"Pronta\", \"G5\": \"Pronta\", \"G8\": \"Pronta\", \"G12\": \"Pronta\", \"G13\": \"Pronta\"};const r=await Promise.all(Object.keys(q).map(g));return Object.values(q).every((v,i)=>v===r[i])})()",
+    "(async()=>{const g=async a=>(await (await fetch('/spreadsheets/d/'+location.pathname.split('/')[3]+'/gviz/tq?tqx=out:csv&headers=0&sheet=Painel&range='+a+'&t='+Math.random())).text()).trim().replace(/\"/g,'');const q={\"B2\": \"Como se chamava o processo de conservar corpos para o além?\", \"B3\": \"Fossilização\", \"B4\": \"Mumificação\"};const r=await Promise.all(Object.keys(q).map(g));return Object.values(q).every((v,i)=>v===r[i])})()"
+   ],
+   "falas": [
+    {
+     "texto": "Na aba Painel, escreva o número da pergunta. Ela aparece grande, com quatro alternativas.",
+     "conferido": "B2:B6",
+     "destaque": {
+      "palavra": "número",
+      "alvo": [
+       47,
+       195,
+       523,
+       70
+      ],
+      "simbolo": "digitar",
+      "nome": "Número da pergunta",
+      "funcao": "a turma vê aqui"
+     }
+    },
+    {
+     "texto": "Cada equipe tem quatro papéis: A, B, C e D. No sinal, todas levantam a letra juntas.",
+     "conferido": "texto do pedido na tela ou contagem do próprio roteiro"
+    }
+   ]
+  },
+  {
+   "bloco": 5,
+   "acoes": [
+    {
+     "clicar": [
+      62,
+      474,
+      30,
+      16
+     ]
+    },
+    {
+     "digitar": "6"
+    },
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar": 0.8
+    },
+    {
+     "clicar": [
+      1300,
+      480,
+      10,
+      10
+     ]
+    },
+    {
+     "esperar": 0.4
+    }
+   ],
+   "verificar": [
+    "(async()=>{const g=async a=>(await (await fetch('/spreadsheets/d/'+location.pathname.split('/')[3]+'/gviz/tq?tqx=out:csv&headers=0&sheet=Painel&range='+a+'&t='+Math.random())).text()).trim().replace(/\"/g,'');const q={\"B7\": \"B) Mumificação. A mumificação evitava a decomposição e preservava o corpo para a alma.\"};const r=await Promise.all(Object.keys(q).map(g));return Object.values(q).every((v,i)=>v===r[i])})()"
+   ],
+   "falas": [
+    {
+     "texto": "Repita o número embaixo, e a resposta aparece, com a explicação.",
+     "conferido": "B7",
+     "destaque": {
+      "palavra": "resposta",
+      "alvo": [
+       47,
+       443,
+       523,
+       78
+      ],
+      "simbolo": "ver",
+      "nome": "Resposta",
+      "funcao": "só quando você quiser"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 5,
+   "acoes": [
+    {
+     "clicar": [
+      851,
+      280,
+      18,
+      14
+     ]
+    },
+    {
+     "digitar": "B"
+    },
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar": 0.3
+    },
+    {
+     "digitar": "B"
+    },
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar": 0.3
+    },
+    {
+     "digitar": "D"
+    },
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar": 0.3
+    },
+    {
+     "digitar": "C"
+    },
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar": 0.3
+    },
+    {
+     "clicar": [
+      1300,
+      480,
+      10,
+      10
+     ]
+    },
+    {
+     "fora": [
+      {
+       "esperar": 3
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "(async()=>{const g=async a=>(await (await fetch('/spreadsheets/d/'+location.pathname.split('/')[3]+'/gviz/tq?tqx=out:csv&headers=0&sheet=Painel&range='+a+'&t='+Math.random())).text()).trim().replace(/\"/g,'');const q={\"J3\": \"B\", \"J6\": \"C\", \"J7\": \"Retomar\", \"Q3\": \"1\", \"Q4\": \"1\", \"Q5\": \"0\", \"Q6\": \"0\"};const r=await Promise.all(Object.keys(q).map(g));return Object.values(q).every((v,i)=>v===r[i])})()"
+   ],
+   "falas": [
+    {
+     "texto": "Depois, escreva a letra de cada equipe. Os pontos se somam sozinhos.",
+     "conferido": "Q3:Q6",
+     "destaque": {
+      "palavra": "letra",
+      "alvo": [
+       586,
+       267,
+       565,
+       174
+      ],
+      "simbolo": "calculo",
+      "nome": "Placar",
+      "funcao": "uma letra por equipe"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 5,
+   "falas": [
+    {
+     "texto": "E o mais útil: se metade errou, aparece Retomar. É por ali que a próxima aula começa.",
+     "conferido": "J7; duas de quatro equipes",
+     "destaque": {
+      "palavra": "Retomar",
+      "alvo": [
+       586,
+       443,
+       293,
+       78
+      ],
+      "simbolo": "desfazer",
+      "nome": "Retomar",
+      "funcao": "volte antes da prova"
+     }
+    },
+    {
+     "texto": "Esse placar não aceita reclamação. Nem bombom.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 6,
+   "acoes": [
+    {
+     "clicar": ".docs-sheet-tab:has-text('Bingo')"
+    },
+    {
+     "esperar": 1.8
+    },
+    {
+     "clicar": [
+      1300,
+      480,
+      10,
+      10
+     ]
+    },
+    {
+     "esperar": 0.4
+    }
+   ],
+   "verificar": [
+    "(async()=>{const g=async a=>(await (await fetch('/spreadsheets/d/'+location.pathname.split('/')[3]+'/gviz/tq?tqx=out:csv&headers=0&sheet=Bingo&range='+a+'&t='+Math.random())).text()).trim().replace(/\"/g,'');const q={\"B2\": \"Rá\"};const r=await Promise.all(Object.keys(q).map(g));return Object.values(q).every((v,i)=>v===r[i])})()"
+   ],
+   "falas": [
+    {
+     "texto": "Sem projetor? Aba Bingo: quarenta cartelas diferentes, com as mesmas respostas. Imprima quatro por folha.",
+     "conferido": "40 conjuntos; PDF do Google com 10 folhas",
+     "destaque": {
+      "palavra": "quarenta",
+      "alvo": [
+       47,
+       167,
+       740,
+       372
+      ],
+      "simbolo": "baixar",
+      "nome": "Quarenta cartelas",
+      "funcao": "quatro por folha"
+     }
+    },
+    {
+     "texto": "Sorteie um número e leia a pergunta, nunca a resposta. Quem sabe, marca."
+    }
+   ]
+  },
+  {
+   "bloco": 6,
+   "falas": [
+    {
+     "texto": "Ganha quem encher a cartela e explicar três respostas. Assim, a sorte não ganha sozinha.",
+     "conferido": "regra escrita na cartela",
+     "destaque": {
+      "palavra": "cartela",
+      "alvo": [
+       47,
+       167,
+       355,
+       92
+      ],
+      "simbolo": "dica",
+      "nome": "Encheu? Explique",
+      "funcao": "três respostas"
+     }
+    },
+    {
+     "texto": "É o bingo da festa junina, só que sem o frango assado.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 7,
+   "papel": "desafio",
+   "acoes": [
+    {
+     "fora": [
+      {
+       "clicar": ".docs-sheet-tab:has-text('Perguntas')"
+      },
+      {
+       "esperar": 2
+      },
+      {
+       "clicar": [
+        1494,
+        300,
+        10,
+        10
+       ]
+      },
+      {
+       "esperar": 0.5
+      }
+     ]
+    }
+   ],
+   "falas": [
+    {
+     "texto": "Precisa pagar? Para isto, não. Existem sites de quiz com versão gratuita, mas confira os limites antes da aula.",
+     "conferido": "páginas oficiais em 27/12/2026"
+    },
+    {
+     "texto": "Seu desafio: peça doze perguntas da sua matéria e ache uma alternativa que daria briga.",
+     "conferido": "desafio",
+     "destaque": {
+      "palavra": "alternativa",
+      "alvo": [
+       501,
+       208,
+       398,
+       290
+      ],
+      "simbolo": "buscar",
+      "nome": "Seu desafio",
+      "funcao": "ache a que dá briga"
+     }
+    },
+    {
+     "texto": "O jogo mostra o que retomar. Nota é outra conversa."
+    }
+   ]
+  },
+  {
+   "bloco": 7,
+   "papel": "despedida",
+   "falas": [
+    {
+     "texto": "Na próxima aula, um assistente que já conhece o seu jeito de trabalhar. Até lá!"
+    },
+    {
+     "texto": "E boa sorte para encerrar o jogo quando o sinal tocar.",
+     "leve": true
+    }
+   ]
+  }
+ ],
+ "mascaras": [
+  {
+   "alvo": "a[aria-label^=\"Conta do Google\"]",
+   "modo": "esconder"
+  }
+ ]
+}
