@@ -18,12 +18,14 @@ import copy
 import datetime as dt
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
@@ -79,13 +81,22 @@ def formatar_br(d):
     return texto.replace(".", ",")
 
 
+def lista_sem_nota(spec):
+    """Lista de exercícios sem total de pontos: sai sem valores nas questões e com VALOR em branco."""
+    return str(spec.get("tipo", "")).upper().startswith("LISTA") and not spec.get("total_pontos")
+
+
+def valor_br(valor, campo="valor"):
+    return "—" if valor is None else formatar_br(decimal_br(valor, campo))
+
+
 def titulo_disciplina(texto):
     return " ".join(p if p.isdigit() else p.capitalize() for p in texto.split())
 
 
 def nome_base(spec):
     # regra do modelo: "Turma(Série/Ano) – Avaliação – Disciplina"
-    return spec.get("nome_arquivo") or f"{spec['serie']} – Avaliação – {titulo_disciplina(spec['disciplina'])}"
+    return spec.get("nome_arquivo") or f"{spec['serie']} – {'Lista' if str(spec['tipo']).upper().startswith('LISTA') else 'Avaliação'} – {titulo_disciplina(spec['disciplina'])}"
 
 
 def paragrafos_de(texto):
@@ -185,7 +196,7 @@ def preencher_cabecalho(doc, spec, preto):
         "  /03/2026": spec.get("data") or f"___/___/{spec.get('ano', dt.date.today().year)}",
         "SEU NOME": spec["professor"],
         "TESTE/PROVA X": f"{tipo} {spec['bimestre']}",
-        "3,0/7,0": formatar_br(decimal_br(spec["total_pontos"], "total_pontos")),
+        "3,0/7,0": valor_br(spec.get("total_pontos"), "total_pontos"),
     }
     usados = set()
     for run in runs_da_tabela(doc.tables[0]):
@@ -420,7 +431,7 @@ class Corpo:
     def questao(self, numero, q):
         """Enunciado, figuras, alternativas/itens e espaço de resposta ficam juntos na mesma página."""
         paragrafos = paragrafos_de(q["enunciado"])
-        valor = f" ({formatar_br(decimal_br(q['valor'], 'valor'))})"
+        valor = f" ({valor_br(q['valor'])})" if q.get("valor") is not None else ""
         imagens = q.get("imagens") or ([q["imagem"]] if q.get("imagem") else [])
         for i, texto in enumerate(paragrafos):
             p = self.paragrafo(WD_ALIGN_PARAGRAPH.JUSTIFY, manter_com_proximo=True)
@@ -429,7 +440,7 @@ class Corpo:
                 if q.get("rotulo"):
                     adicionar_run(p, f"{q['rotulo'].strip()} ")
             escrever_texto(p, texto, self.formulas)
-            if i == len(paragrafos) - 1:
+            if valor and i == len(paragrafos) - 1:
                 adicionar_run(p, valor)
             # a figura entra depois do parágrafo indicado (padrão: depois do enunciado inteiro)
             for img in imagens:
@@ -457,7 +468,10 @@ class Corpo:
 
 def validar_spec(spec, base):
     erros, avisos = [], []
+    sem_nota = lista_sem_nota(spec)
     for campo in ("tipo", "bimestre", "serie", "disciplina", "professor", "total_pontos", "questoes"):
+        if campo == "total_pontos" and sem_nota:
+            continue
         if not spec.get(campo):
             erros.append(f"campo obrigatório ausente: {campo}")
     if erros:
@@ -477,12 +491,14 @@ def validar_spec(spec, base):
             erros.append(f"{rot}: tipo deve ser 'objetiva' ou 'discursiva'")
         if not paragrafos_de(q.get("enunciado")):
             erros.append(f"{rot}: enunciado vazio")
+        if sem_nota and (q.get("valor") is not None or any(i.get("valor") is not None for i in q.get("itens") or [])):
+            erros.append(f"{rot}: tem valor, mas a lista não tem total_pontos (informe o total ou tire os valores)")
         try:
-            valor = decimal_br(q.get("valor"), f"{rot} valor")
+            valor = Decimal(1) if sem_nota else decimal_br(q.get("valor"), f"{rot} valor")
             if valor <= 0:
                 raise ValueError(f"{rot}: valor deve ser positivo")
             soma += valor
-            if q.get("itens") and all(i.get("valor") is not None for i in q["itens"]):
+            if not sem_nota and q.get("itens") and all(i.get("valor") is not None for i in q["itens"]):
                 soma_itens = sum(decimal_br(i["valor"], f"{rot} item") for i in q["itens"])
                 if soma_itens != valor:
                     erros.append(f"{rot}: itens somam {formatar_br(soma_itens)}, valor da questão é {formatar_br(valor)}")
@@ -535,19 +551,20 @@ def validar_spec(spec, base):
                 avisos.append(f"{rot}: imagem sem 'origem' declarada")
             elif re.search(r"\bfoto", origem) and not re.search(r"\bsem\s+fotos?\b", origem):
                 erros.append(f"{rot}: o modelo não aceita fotos de documentos/livros")
-    total = decimal_br(spec["total_pontos"], "total_pontos")
+    total = soma if sem_nota else decimal_br(spec["total_pontos"], "total_pontos")
     if soma != total:
         erros.append(f"soma dos valores ({formatar_br(soma)}) diferente do total de pontos ({formatar_br(total)})")
     if len(qtd_alternativas) > 1:
         avisos.append(f"objetivas com quantidades diferentes de alternativas: {sorted(qtd_alternativas)}")
     segmento = str(spec.get("segmento", "medio")).lower()
-    if segmento in SEGMENTOS_COM_SITUACAO_PROBLEMA and not tem_situacao_problema:
+    lista = str(spec["tipo"]).upper().startswith("LISTA")
+    if not lista and segmento in SEGMENTOS_COM_SITUACAO_PROBLEMA and not tem_situacao_problema:
         erros.append("o modelo exige ao menos uma questão com situação-problema (marque situacao_problema: true)")
     if distribuicao:
         maior = max(distribuicao.values())
         if len(distribuicao) > 1 and maior > 2 * min(distribuicao.values()) + 1:
             avisos.append(f"gabarito concentrado: {dict(sorted(distribuicao.items()))}")
-    return erros, avisos, {"soma": formatar_br(soma), "distribuicao_gabarito": dict(sorted(distribuicao.items())),
+    return erros, avisos, {"soma": None if sem_nota else formatar_br(soma), "distribuicao_gabarito": dict(sorted(distribuicao.items())),
                            "imagens": imagens}
 
 
@@ -636,7 +653,7 @@ def gerar_gabarito(spec, formulas, destino):
     r.bold = True
     doc.add_paragraph(f"Escola Mater / Colégio São Conrado — {tipo} {spec['bimestre']}º BIM — {spec['serie']} — "
                       f"{spec['disciplina'].upper()} — Prof. {spec['professor']} — Total: "
-                      f"{formatar_br(decimal_br(spec['total_pontos'], 'total_pontos'))}")
+                      f"{valor_br(spec.get('total_pontos'), 'total_pontos')}")
     tabela = doc.add_table(rows=1, cols=4)
     tabela.style = "Table Grid"
     for celula, texto in zip(tabela.rows[0].cells, ("Questão", "Valor", "Resposta", "Fonte")):
@@ -647,7 +664,7 @@ def gerar_gabarito(spec, formulas, destino):
             resposta = resposta.strip().lower().rstrip(")") + ")"
         linha = tabela.add_row().cells
         linha[0].text = str(n)
-        linha[1].text = formatar_br(decimal_br(q["valor"], "valor"))
+        linha[1].text = valor_br(q.get("valor"))
         escrever_texto(linha[2].paragraphs[0], resposta, formulas)
         linha[3].text = "AUTORAL (revisar)" if q.get("autoral") else str(q.get("fonte", ""))
     tabela.autofit = False
@@ -730,13 +747,21 @@ def comando_livro(args):
     inicio, fim = int(inicio), int(fim or inicio)
     saida = Path(args.saida)
     saida.mkdir(parents=True, exist_ok=True)
-    for n in range(inicio, min(fim, total) + 1):
-        texto = subprocess.run(["pdftotext", "-layout", "-f", str(n), "-l", str(n), str(pdf), "-"],
-                               capture_output=True, text=True, check=True).stdout
-        (saida / f"pagina-{n:03d}.txt").write_text(texto, encoding="utf-8")
+    fim = min(fim, total)
+    if not 1 <= inicio <= fim:
+        raise ErroModelo(f"intervalo de páginas inválido: o PDF tem {total} página(s)")
+    texto = subprocess.run(["pdftotext", "-layout", "-f", str(inicio), "-l", str(fim), str(pdf), "-"],
+                           capture_output=True, text=True, check=True).stdout
+    for n, pagina in zip(range(inicio, fim + 1), texto.split("\f")):
+        (saida / f"pagina-{n:03d}.txt").write_text(pagina, encoding="utf-8")
+
+    def imagem(n):
         subprocess.run(["pdftoppm", "-r", str(args.dpi), "-png", "-singlefile", "-f", str(n), "-l", str(n),
-                        str(pdf), str(saida / f"pagina-{n:03d}")], check=True)
-    print(json.dumps({"saida": str(saida), "paginas": list(range(inicio, min(fim, total) + 1))}, ensure_ascii=False))
+                        str(pdf), str(saida / f"pagina-{n:03d}")], check=True, capture_output=True)
+
+    with ThreadPoolExecutor(min(os.cpu_count() or 1, 8)) as fila:
+        list(fila.map(imagem, range(inicio, fim + 1)))
+    print(json.dumps({"saida": str(saida), "paginas": list(range(inicio, fim + 1))}, ensure_ascii=False))
     return 0
 
 
@@ -749,6 +774,10 @@ def impressao_digital(q):
 def comando_acervo_sql(args):
     acervo = carregar_spec(args.acervo)
     fonte = acervo.get("fonte_jair_os", "Poliedro P+ Conteudos")
+    if not acervo.get("disciplina"):
+        raise ErroModelo("informe a 'disciplina' do acervo (ex.: Matemática)")
+    if "$mp$" in fonte:
+        raise ErroModelo("o texto contém a sequência reservada $mp$")
     linhas = []
     for q in acervo["questoes"]:
         if not paragrafos_de(q.get("enunciado")) or q.get("pagina") is None:
@@ -761,7 +790,7 @@ def comando_acervo_sql(args):
             "ref": f"POLIEDRO-{str(acervo.get('livro_id', 'livro'))[:8]}-p{q['pagina']}-ex{q.get('numero', '?')}",
             "banca": q.get("banca") or "POLIEDRO",
             "ano": str(int(q["ano"])) if q.get("ano") else "null",
-            "materia": acervo.get("disciplina", "Física"),
+            "materia": acervo["disciplina"],
             "assunto": q.get("assunto") or acervo.get("assunto", ""),
             "subassunto": q.get("subassunto", ""),
             "series": "{" + ",".join(f'"{x}"' for x in acervo.get("series", [])) + "}",
@@ -786,7 +815,14 @@ def comando_acervo_sql(args):
             "'{series}'::text[], '{tipo}', $mp${enunciado}$mp$, $mp${opcoes}$mp$::jsonb, $mp${gabarito}$mp$, "
             "$mp${resolucao}$mp$, {imagem}, '{oficial}', '{fidelidade}', '{tags}'::text[], '{fp}', $mp${meta}$mp$::jsonb)"
             .format(**valores))
+    # A fonte é recriada se tiver sido apagada: sem ela, o insert não gravaria nada e não daria erro.
+    chave_fonte = f"poliedro:{hashlib.sha256(fonte.encode('utf-8')).hexdigest()[:16]}"
     sql = (
+        "insert into jair_os.question_sources (owner_id, drive_file_id, drive_url, title, source_kind, ingestion_status)\n"
+        f"select d.owner_id, '{chave_fonte}', 'https://livro-digital.p4ed.com/', $mp${fonte}$mp$, 'collection', 'partial'\n"
+        "from (select distinct owner_id from jair_os.question_sources) d\n"
+        f"where not exists (select 1 from jair_os.question_sources where title = $mp${fonte}$mp$)\n"
+        "on conflict (owner_id, drive_file_id) do nothing;\n"
         "insert into jair_os.questions (owner_id, source_id, source_question_ref, exam_board, exam_year, subject, topic, "
         "subtopic, series_suggested, question_type, statement, options, answer_key, solution, has_image, official_status, "
         "fidelity_status, audit_status, tags, fingerprint, metadata)\n"
@@ -852,10 +888,14 @@ def comando_gerar(args):
     for n, q in enumerate(spec["questoes"], 1):
         corpo.questao(n, q)
 
-    with tempfile.TemporaryDirectory() as tmp:
+    gab_docx = saida / f"{nome} – GABARITO PROFESSOR.docx"
+    gerar_gabarito(spec, formulas, gab_docx)
+    with tempfile.TemporaryDirectory() as tmp, ThreadPoolExecutor(2) as fila:
         com_fontes = Path(tmp) / f"{nome}.docx"
         doc.save(com_fontes)
+        gabarito = fila.submit(renderizar_pdf, gab_docx, saida)
         pdf = renderizar_pdf(com_fontes, tmp)  # renderiza com as fontes do modelo embutidas
+        gab_pdf = gabarito.result()
         shutil.move(str(pdf), saida / f"{nome}.pdf")
         docx_final = saida / f"{nome}.docx"
         if args.docx_com_fontes:
@@ -865,10 +905,6 @@ def comando_gerar(args):
     pdf = saida / f"{nome}.pdf"
     paginas = auditar_pdf(pdf, spec, erros, avisos)
     previas = gerar_previas(pdf, saida / "previa")
-
-    gab_docx = saida / f"{nome} – GABARITO PROFESSOR.docx"
-    gerar_gabarito(spec, formulas, gab_docx)
-    gab_pdf = renderizar_pdf(gab_docx, saida)
 
     manifesto = {
         "gate": "BLOQUEADO" if erros else "APROVADO (falta inspeção visual de todas as páginas)",

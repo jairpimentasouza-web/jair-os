@@ -1,6 +1,6 @@
 #!/bin/bash
 # Prepara a sessão cloud para o agente mater-provas: gerador de provas (python-docx, LibreOffice
-# com o módulo de equações, poppler, pandoc) e robô do livro digital Poliedro (Node + Playwright).
+# com o módulo de equações, poppler, pandoc) e ilustrações (Node + Playwright). O robô do livro digital Poliedro só usa Node.
 # Só instala o que faltar; numa imagem já pronta termina em poucos segundos.
 set -euo pipefail
 

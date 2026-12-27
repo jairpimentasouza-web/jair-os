@@ -1,6 +1,6 @@
 ---
 name: mater-provas
-description: Produz testes e provas da Escola Mater / Colégio São Conrado no modelo oficial do Drive (MODELO AVALIAÇÕES - Fund II e Médio). Use para qualquer teste, prova, avaliação, recuperação ou 2ª chamada do Mater/São Conrado — preenche o cabeçalho oficial, digita as questões em Tahoma 11, gera DOCX + PDF do aluno, gabarito do professor e manifesto, com gate de qualidade e inspeção visual de todas as páginas.
+description: Produz testes, provas e listas de exercícios, de qualquer disciplina, da Escola Mater / Colégio São Conrado no modelo oficial do Drive (MODELO AVALIAÇÕES - Fund II e Médio). Use para qualquer teste, prova, lista, avaliação, recuperação ou 2ª chamada do Mater/São Conrado — preenche o cabeçalho oficial, digita as questões em Tahoma 11, gera DOCX + PDF do aluno, gabarito do professor e manifesto, com gate de qualidade e inspeção visual de todas as páginas.
 ---
 
 # Mater Provas — testes e provas no modelo oficial
@@ -23,6 +23,8 @@ Trabalhe em `saidas/` (ignorada pelo git; o repositório é público) ou no scra
 - **Sem formulário ou glossário** na prova. Constantes que o enunciado original traz ("Dado: g = 10 m/s²") ficam.
 - Fundamental II e Médio: ao menos uma questão com `situacao_problema: true`.
 - Soma dos valores = total de pontos do cabeçalho.
+- Lista de exercícios: `tipo: LISTA`. Sem `total_pontos`, sai sem valores nas questões e sem exigir
+  situação-problema; com `total_pontos`, vale a regra da soma.
 - Gabarito e resoluções só no arquivo do professor, nunca no do aluno.
 - Gate `BLOQUEADO` ou página não inspecionada = não entrega.
 
@@ -58,13 +60,20 @@ Credenciais numa variável de ambiente do ambiente cloud: `POLIEDRO_ACESSO` = `u
 (ou `POLIEDRO_LOGIN` + `POLIEDRO_SENHA`). Use variável comum, não "segredo de rede": o robô digita a
 senha no formulário. O professor cadastra no menu do ambiente; nunca peça a senha na conversa nem
 imprima essas variáveis. O gancho de início de sessão informa se estão configuradas.
-1. Baixar (o id é o `b=` do link `livro-digital.p4ed.com/visualizador/pdf?b=<id>`; o livro vem em
-   um PDF por capítulo):
-   `node .claude/skills/mater-provas/scripts/poliedro_livro.js <id> saidas/poliedro Magnetismo Gabarito`.
-   Sem filtro só lista capítulos e materiais em `livro.json`; `--tudo` baixa todos. O material
-   "Gabarito" traz as respostas do livro e o "Manual Prof" as resoluções. A sessão fica em
-   `.sessao-poliedro.json`. Saídas 2 (sem credenciais), 3 (login recusado), 4 (código/captcha),
-   5 (livro não carregou) e 6 (filtro sem correspondência): relate ao professor e pare.
+1. Achar e baixar (`$PL` = `.claude/skills/mater-provas/scripts/poliedro_livro.js`; 1 a 2 s, sem navegador):
+   - `node $PL assunto "trigonometria"`: em quais livros e capítulos está o assunto, em todas as
+     disciplinas da conta. Palavras extras filtram o livro (`assunto "função" livro 3`).
+   - `node $PL estante [palavras]`: lista os livros da conta (disciplina, série, id).
+   - `node $PL <livro> saidas/poliedro Magnetismo Gabarito`: baixa os capítulos. `<livro>` é o id (`b=`
+     do link do visualizador) ou palavras do nome (`"lumen física livro 6"`). Sem filtro só lista em
+     `livro.json`; `--tudo` baixa todos. PDF já baixado e sem mudança é reaproveitado.
+   - Não achou? A busca olha só os títulos dos capítulos: tente um sinônimo. Na 3ª série os capítulos de
+     todas as matérias estão nos livros "ENEM 6 – Livro N" (disciplina "Integrado"), então não filtre
+     pela disciplina. `--atualizar` refaz a lista guardada (livros: 1 dia; capítulos: 7 dias).
+   O material "Gabarito" traz as respostas do livro e o "Manual Prof" as resoluções. A sessão fica em
+   `~/.cache/jair-poliedro`, fora do repositório. Saídas 2 (sem credenciais), 3 (login recusado),
+   4 (código/captcha) e 5 (a Poliedro não entregou): relate ao professor e pare. Saída 6 (nada ou mais de
+   um livro corresponde): a resposta traz as opções; refine a busca.
 2. Localizar o capítulo: `python3 $MP livro <pdf> --buscar 'ímã|bússola|polo magnético'`, depois
    `--paginas A-B --saida saidas/poliedro/paginas` (texto + PNG 150 dpi por página).
 3. Transcrever conferindo com o PNG (o texto extraído ajuda, mas erra símbolos e expoentes):
@@ -73,10 +82,9 @@ imprima essas variáveis. O gancho de início de sessão informa se estão confi
 4. Guardar no Jair OS: `python3 $MP acervo-sql acervo.yaml --saida acervo.sql` e rode o SQL com o
    `execute_sql` do MCP Supabase (projeto ativo com o schema `jair_os`), em lotes de até ~20
    questões. Grava em `jair_os.questions` ligado à fonte "Poliedro P+ Conteudos", sem duplicar
-   (impressão digital) e com `audit_status: pending`.
+   (impressão digital) e com `audit_status: pending`. `disciplina` é obrigatória no acervo; a fonte é
+   recriada se não existir.
 5. Montar a prova com as questões do acervo e `fonte: "Poliedro, <livro>, p. N, exercício M"`.
-
-Livro já informado: `69ef5f10ef177fd8764a397e` — Lumen Física – Livro 6 (2ª série EM, 2026): Frente A (magnetismo → física moderna) e Frente B (óptica).
 
 ### 3b. Ilustrações em alta definição (quando o professor pedir)
 Desenhe a figura em SVG e renderize com `python3 $MP figura fig.svg --largura-cm 10` (PNG a 400 dpi,
@@ -117,14 +125,14 @@ python3 $MP gerar saidas/<avaliacao>/spec.yaml --modelo saidas/MODELO_AVALIACOES
   --saida saidas/<avaliacao>          # --so-validar para conferir só a especificação
 ```
 Saída: `<Série> – Avaliação – <Disciplina>.docx/.pdf`, `… – GABARITO PROFESSOR.docx/.pdf`,
-`… – manifesto.json` e `previa/pagina-N.png`. Leva ~10 s. `gate: BLOQUEADO` lista os erros:
+`… – manifesto.json` e `previa/pagina-N.png`. Leva 1 a 3 s. `gate: BLOQUEADO` lista os erros:
 corrija a especificação e rode de novo. Opções: `--cabecalho-preto`, `--docx-com-fontes`
 (o DOCX padrão sai sem as fontes embutidas do modelo: ~35 KB em vez de ~3 MB; Tahoma e Arial
 existem no Windows, macOS e Google Docs).
 
 Dependências: `python-docx`, `PyYAML`, `lxml`, LibreOffice (`soffice`), `poppler-utils`; para
 `\( \)` também `pandoc` e `libreoffice-math` (`sudo apt-get install -y libreoffice-math`); para
-`figura` e para o robô da Poliedro, Node com `playwright` e Pillow.
+`figura`, Node com `playwright` e Pillow; para o robô da Poliedro, só Node 20 ou mais novo.
 
 ### 7. Inspeção visual (obrigatória)
 Abra **todas** as `previa/pagina-N.png` com Read e confira: cabeçalho preenchido e só na
