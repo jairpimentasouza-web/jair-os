@@ -114,7 +114,8 @@
      "texto": "Hoje você monta um assistente que já começa sabendo a sua turma, o seu tempo e a sua sala."
     },
     {
-     "texto": "Sem pagar nada. E sem depender de um botão que pode sumir."
+     "texto": "Sem pagar nada. E sem depender de um botão que pode sumir.",
+     "sem_destaque": "sentido figurado; não é botão desta tela"
     }
    ]
   },
@@ -154,7 +155,8 @@
      "conferido": "ajuda oficial da OpenAI: 11/12/2026"
     },
     {
-     "texto": "Botão muda. Já o texto que você guardou continua seu, e cola em qualquer lugar."
+     "texto": "Botão muda. Já o texto que você guardou continua seu, e cola em qualquer lugar.",
+     "sem_destaque": "sentido figurado; não é botão desta tela"
     },
     {
      "texto": "Moral da história: guarde a receita, não a panela.",
