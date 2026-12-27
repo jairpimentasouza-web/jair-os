@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Listas, testes e provas: folha limpa, sem cabeçalho de escola (padrão), ou, com --modelo, no
-modelo oficial da Escola Mater / Colégio São Conrado.
+cabeçalho oficial da escola: Legacy School (atual) ou Escola Mater / Colégio São Conrado (antiga).
+A escola é reconhecida pelo próprio arquivo do modelo.
 
 O gerador não recria o layout: abre o próprio MODELO AVALIAÇÕES (Drive), preenche
 somente os campos em vermelho do cabeçalho, remove o conteúdo de exemplo e escreve
@@ -31,7 +32,8 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 from docx import Document
-from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.enum.table import WD_ROW_HEIGHT_RULE
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_LINE_SPACING
 from docx.image.image import Image as DocxImage
 from docx.oxml import OxmlElement
 from docx.oxml.parser import oxml_parser
@@ -256,14 +258,8 @@ def remover_exemplo_do_corpo(doc):
             corpo.remove(el)
 
 
-def folha_limpa(spec):
-    """Documento sem cabeçalho de escola: título, subtítulo opcional e número de página."""
-    doc = Document()
-    sec = doc.sections[0]
-    sec.page_width, sec.page_height = Twips(int(PAGINA["w"])), Twips(int(PAGINA["h"]))
-    sec.left_margin = sec.right_margin = sec.bottom_margin = Cm(1.8)
-    sec.top_margin = Cm(1.5)
-    # lista "a)" para as alternativas
+def garantir_lista_de_letras(doc):
+    """Cria a lista "a)" das alternativas em numbering.xml."""
     numeracao = doc.part.numbering_part.element
     ids = [int(a.get(qn("w:abstractNumId"))) for a in numeracao.findall(qn("w:abstractNum"))]
     abstrato = etree.fromstring(
@@ -275,6 +271,16 @@ def folha_limpa(spec):
         numeracao.append(abstrato)
     else:
         primeiro.addprevious(abstrato)
+
+
+def folha_limpa(spec):
+    """Documento sem cabeçalho de escola: título, subtítulo opcional e número de página."""
+    doc = Document()
+    sec = doc.sections[0]
+    sec.page_width, sec.page_height = Twips(int(PAGINA["w"])), Twips(int(PAGINA["h"]))
+    sec.left_margin = sec.right_margin = sec.bottom_margin = Cm(1.8)
+    sec.top_margin = Cm(1.5)
+    garantir_lista_de_letras(doc)
     for texto, tamanho, negrito in ((spec["titulo"], 15, True), (spec.get("subtitulo"), 10.5, False)):
         if texto:
             p = doc.add_paragraph()
@@ -288,6 +294,92 @@ def folha_limpa(spec):
     campo.set(qn("w:instr"), "PAGE")
     rodape._p.append(campo)
     return doc
+
+
+# ---------------------------------------------------------------- Legacy School
+
+LEGACY_DRIVE_ID = "1Pxvbr2UF7SnnWZNvPK73qvgYAQBcozrH"
+LEGACY_TITULO = "_CABEÇALHO AVALIAÇÃO EF II E MEDIO (com borda).docx"
+LEGACY_FAIXA = "AV1 - MATÉRIA - 0º ANO ou 0ª SÉRIE - 1º BIMESTRE"
+LEGACY_CINZA = "534F59"  # cor da faixa do cabeçalho
+LEGACY_MARGEM = 1134  # 2 cm: a mesma das provas em uso na escola (o arquivo do cabeçalho traz 3 cm)
+LEGACY_LARGURA = 11910 - 2 * LEGACY_MARGEM
+
+
+def textos_do_xml(el):
+    return "".join(t.text or "" for t in el.iter(qn("w:t")))
+
+
+def modelo_legacy(caminho):
+    """O cabeçalho da Legacy se reconhece pela faixa 'AV1 - MATÉRIA - …'."""
+    return any(LEGACY_FAIXA == textos_do_xml(t._tbl).strip() for t in Document(caminho).tables)
+
+
+def grau_legacy(spec):
+    """'1ª SÉRIE EM' no campo GRADE; '1ª SÉRIE' na faixa."""
+    serie = str(spec["serie"]).upper().replace(" EM", "").strip()
+    return serie, f"{serie} EM" if "SÉRIE" in serie else serie
+
+
+def cabecalho_legacy(doc, spec):
+    """Preenche o cabeçalho oficial, apaga as instruções do modelo e ajusta margens e rodapé."""
+    serie, grau = grau_legacy(spec)
+    campos = {"TEACHER:": f" TEACHER: {str(spec['professor']).upper()}", "GRADE:": f" GRADE: {grau}",
+              LEGACY_FAIXA: f"{str(spec['tipo']).upper()} - {spec['disciplina'].upper()} - {serie} - {spec['bimestre']}º BIMESTRE"}
+    if spec.get("data"):
+        campos["DATE:"] = f" DATE: {spec['data']}"
+    faixa = None
+    for tabela in doc.tables:
+        for t in tabela._tbl.iter(qn("w:t")):
+            for inicio in [c for c in campos if (t.text or "").strip().startswith(c)]:
+                t.text = campos.pop(inicio)
+                t.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
+                if inicio == LEGACY_FAIXA:
+                    faixa = tabela._tbl
+    if campos:
+        raise ErroModelo(f"campos do cabeçalho da Legacy não encontrados: {sorted(campos)}")
+    corpo = doc.element.body
+    depois = list(corpo)[list(corpo).index(faixa) + 1:]
+    for el in depois:
+        if el.tag in (qn("w:p"), qn("w:tbl")):
+            corpo.remove(el)
+    # margens de 2 cm; o logo está preso à margem, então recua a diferença para não sair do lugar
+    sec = doc.sections[0]
+    antiga, topo = sec.left_margin, sec.top_margin
+    sec.left_margin = sec.right_margin = sec.top_margin = sec.bottom_margin = Twips(LEGACY_MARGEM)
+    for h in corpo.iter(qn("wp:positionH")):
+        if h.get("relativeFrom") == "column":
+            desloc = h.find(qn("wp:posOffset"))
+            desloc.text = str(int(desloc.text) + antiga - sec.left_margin)
+    # na 1ª página um cabeçalho de página vazio mantém a altura original, onde as tabelas do modelo se ancoram
+    sec.different_first_page_header_footer = True
+    calco = sec.first_page_header.paragraphs[0].paragraph_format
+    calco.space_before = calco.space_after = Pt(0)
+    calco.line_spacing = Twips(round((topo - sec.header_distance) / 635))
+    calco.line_spacing_rule = WD_LINE_SPACING.EXACTLY
+    sec.footer_distance = Cm(1.1)
+    for rodape in (sec.first_page_footer, sec.footer):
+        p = rodape.paragraphs[0]
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        nome = f"{titulo_disciplina(spec['disciplina'])} | {grau.replace('SÉRIE', 'Série')} | {str(spec['tipo']).upper()} - {spec['bimestre']}º Bimestre"
+        texto_colorido(p, f"Legacy School - Barra da Tijuca | {nome} | Página ", 8, "555555")
+        for tipo, conteudo in (("begin", None), (None, "PAGE"), ("end", None)):
+            r = texto_colorido(p, "", 8, "555555")
+            el = OxmlElement("w:fldChar" if tipo else "w:instrText")
+            if tipo:
+                el.set(qn("w:fldCharType"), tipo)
+            else:
+                el.text = conteudo
+            r._r.append(el)
+    # lista "a)" exigida pelo Corpo (o modelo só tem marcadores)
+    garantir_lista_de_letras(doc)
+
+
+def texto_colorido(p, texto, tamanho, cor, negrito=False, italico=False):
+    r = p.add_run(texto)
+    r.font.name, r.font.size, r.bold, r.italic = "Arial", Pt(tamanho), negrito, italico
+    r.font.color.rgb = RGBColor.from_string(cor)
+    return r
 
 
 # ---------------------------------------------------------------- texto e fórmulas
@@ -519,9 +611,141 @@ class Corpo:
         self.doc.paragraphs[-1].paragraph_format.keep_with_next = False
 
 
+class CorpoLegacy(Corpo):
+    """Corpo das provas da Legacy: 'QUESTÃO 01 | 0,8 ponto', alternativas A–E e caixas de resposta."""
+
+    def tabela(self, colunas, borda=None):
+        t = self.doc.add_table(rows=1, cols=colunas)
+        t.autofit = False
+        pr = t._tbl.tblPr
+        bordas = OxmlElement("w:tblBorders")
+        for lado in ("top", "left", "bottom", "right"):
+            el = OxmlElement(f"w:{lado}")
+            for k, v in (("val", "single" if borda else "nil"), ("sz", "6"), ("space", "0"), ("color", borda or "auto")):
+                el.set(qn(f"w:{k}"), v)
+            bordas.append(el)
+        pr.append(bordas)
+        largura = Twips(LEGACY_LARGURA // colunas)
+        for coluna in t.columns:
+            coluna.width = largura
+            for celula in coluna.cells:
+                celula.width = largura
+        t.rows[0]._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
+        return t
+
+    def formatar(self, p, depois=0):
+        f = p.paragraph_format
+        f.space_before, f.space_after, f.line_spacing = Pt(0), Pt(depois), ENTRELINHA
+        f.keep_with_next = f.keep_together = True
+        return p
+
+    def respiro(self, pontos, manter=True):
+        f = self.doc.add_paragraph().paragraph_format
+        f.space_before = f.space_after = Pt(0)
+        f.line_spacing, f.line_spacing_rule = Pt(pontos), WD_LINE_SPACING.EXACTLY
+        f.keep_with_next = manter
+
+    def caixa(self, rotulo, linhas):
+        t = self.tabela(1, "8A94A8")
+        t.rows[0].height_rule, t.rows[0].height = WD_ROW_HEIGHT_RULE.AT_LEAST, Cm(0.6 * linhas)
+        texto_colorido(self.formatar(t.cell(0, 0).paragraphs[0]), rotulo, 8, "777777")
+
+    def alternativas(self, alternativas):
+        textos = [texto_alternativa(a) for a in alternativas]
+        figuras = [a.get("imagem") if isinstance(a, dict) else None for a in alternativas]
+        visivel = [re.sub(r"\\\(|\\\)|\\[a-zA-Z]+|[{}^_\\]", "", t) for t in textos]
+        if len(alternativas) == 5 and (all(figuras) or max(map(len, visivel)) <= 14):  # lado a lado
+            colunas = 3 if all(figuras) else 5  # gráficos precisam de largura para os números dos eixos
+            t = self.tabela(colunas)
+            if all(figuras):
+                t.add_row()._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
+            for celula, letra, texto, figura in zip([c for linha in t.rows for c in linha.cells], "ABCDE", textos, figuras):
+                margens = OxmlElement("w:tcMar")
+                for lado in ("left", "right"):
+                    el = OxmlElement(f"w:{lado}")
+                    el.set(qn("w:w"), "40")
+                    el.set(qn("w:type"), "dxa")
+                    margens.append(el)
+                celula._tc.get_or_add_tcPr().append(margens)
+                p = self.formatar(celula.paragraphs[0])
+                adicionar_run(p, f"{letra}. ", negrito=True)
+                escrever_texto(p, texto, self.formulas)
+                if figura:
+                    p = self.formatar(celula.add_paragraph())
+                    p.add_run().add_picture(str(self.base / figura["arquivo"]), width=Cm(min(float(figura.get("largura_cm", 4)), 5)))
+            return
+        for letra, texto, figura in zip("ABCDE", textos, figuras):
+            p = self.formatar(self.doc.add_paragraph(), 1)
+            p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+            p.paragraph_format.left_indent, p.paragraph_format.first_line_indent = Cm(1), Cm(-0.6)
+            p.paragraph_format.tab_stops.add_tab_stop(Cm(1))
+            adicionar_run(p, f"{letra}.", negrito=True)
+            p.add_run("\t")
+            escrever_texto(p, texto, self.formulas)
+            if figura:
+                p.add_run().add_picture(str(self.base / figura["arquivo"]), width=Cm(float(figura.get("largura_cm", 4))))
+
+    def questao(self, numero, q):
+        valor = decimal_br(q["valor"], "valor")
+        p = self.formatar(self.doc.add_paragraph(), 3)
+        p.paragraph_format.page_break_before = bool(q.get("nova_pagina"))
+        texto_colorido(p, f"QUESTÃO {numero:02d}", 11, LEGACY_CINZA, negrito=True)
+        texto_colorido(p, f"  |  {pontos_br(valor)}", 11, LEGACY_CINZA)
+        bordas = OxmlElement("w:pBdr")
+        base = OxmlElement("w:bottom")
+        for k, v in (("val", "single"), ("sz", "6"), ("space", "1"), ("color", LEGACY_CINZA)):
+            base.set(qn(f"w:{k}"), v)
+        bordas.append(base)
+        ppr = p._p.get_or_add_pPr()
+        ppr.insert_element_before(bordas, "w:shd", "w:tabs", "w:suppressAutoHyphens", "w:spacing", "w:ind", "w:jc", "w:rPr")
+        paragrafos = paragrafos_de(q["enunciado"])
+        imagens = q.get("imagens") or ([q["imagem"]] if q.get("imagem") else [])
+        for i, texto in enumerate(paragrafos):
+            for j, linha in enumerate(texto.split("\n")):
+                p = self.formatar(self.doc.add_paragraph(), 3)
+                p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+                if i == j == 0 and q.get("rotulo"):
+                    adicionar_run(p, f"{q['rotulo'].strip()} ", negrito=True)
+                escrever_texto(p, linha, self.formulas)
+            for img in imagens:
+                if int(img.get("apos_paragrafo", len(paragrafos))) == i + 1:
+                    self.imagem(img)
+        discursiva = q.get("tipo") == "discursiva"
+        linhas = int(q.get("espaco_linhas", 6 if discursiva and not q.get("itens") else 0))
+        if q.get("alternativas"):
+            self.alternativas(q["alternativas"])
+        for letra, item in zip("ABCDEFGH", q.get("itens") or []):
+            p = self.formatar(self.doc.add_paragraph(), 3)
+            p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+            adicionar_run(p, f"{letra}. ", negrito=True)
+            for j, linha in enumerate(str(item["texto"]).split("\n")):
+                if j:  # quebra dentro de texto justificado estica as palavras
+                    p = self.formatar(self.doc.add_paragraph(), 3)
+                    p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+                escrever_texto(p, linha, self.formulas)
+            if item.get("valor") is not None:
+                adicionar_run(p, f" ({pontos_br(decimal_br(item['valor'], 'valor do item'))})", negrito=True)
+            self.caixa("Resolução:", int(item.get("espaco_linhas", 4)))
+            self.respiro(5)
+        if linhas:
+            if not discursiva:
+                self.respiro(5)
+            self.caixa("Resolução:" if discursiva else "Cálculos:", linhas)
+        self.respiro(11, manter=False)
+
+    def encerrar(self):
+        p = self.doc.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        texto_colorido(p, "Boa prova!", 10, LEGACY_CINZA, italico=True)
+
+
+def pontos_br(valor):
+    return f"{formatar_br(valor)} ponto{'s' if valor >= 2 else ''}"
+
+
 # ---------------------------------------------------------------- validação da especificação
 
-def validar_spec(spec, base, com_modelo=True):
+def validar_spec(spec, base, com_modelo=True, legacy=False):
     erros, avisos = [], []
     if not com_modelo:
         spec["tipo"] = spec.get("tipo") or "LISTA"
@@ -584,7 +808,9 @@ def validar_spec(spec, base, com_modelo=True):
         if not q.get("resolucao"):
             avisos.append(f"{rot}: sem resolução registrada (a auditoria científica precisa da resolução)")
         texto_total = " ".join(paragrafos_de(q.get("enunciado")) + [texto_alternativa(a) for a in q.get("alternativas") or []])
-        if re.search(r"formul[áa]rio|gloss[áa]rio", texto_total, re.I):
+        if legacy and tipo == "objetiva" and len(q.get("alternativas") or []) != 5:
+            erros.append(f"{rot}: a Legacy pede 5 alternativas do 9º ano à 3ª série")
+        if not legacy and re.search(r"formul[áa]rio|gloss[áa]rio", texto_total, re.I):
             erros.append(f"{rot}: o modelo proíbe fórmulas/glossário na prova")
         if q.get("situacao_problema"):
             tem_situacao_problema = True
@@ -617,7 +843,12 @@ def validar_spec(spec, base, com_modelo=True):
         avisos.append(f"objetivas com quantidades diferentes de alternativas: {sorted(qtd_alternativas)}")
     segmento = str(spec.get("segmento", "medio")).lower()
     lista = str(spec["tipo"]).upper().startswith("LISTA")
-    if com_modelo and not lista and segmento in SEGMENTOS_COM_SITUACAO_PROBLEMA and not tem_situacao_problema:
+    if legacy and str(spec["tipo"]).upper() == "AV1":
+        if total != 8:
+            erros.append("a AV1 da Legacy vale 8,0 pontos (os outros 2,0 são do Estudo Orientado)")
+        if {q.get("tipo") for q in spec["questoes"]} != {"objetiva", "discursiva"}:
+            erros.append("a AV1 da Legacy pede ao menos uma objetiva e uma discursiva")
+    if com_modelo and not legacy and not lista and segmento in SEGMENTOS_COM_SITUACAO_PROBLEMA and not tem_situacao_problema:
         erros.append("o modelo exige ao menos uma questão com situação-problema (marque situacao_problema: true)")
     if distribuicao:
         maior = max(distribuicao.values())
@@ -665,25 +896,33 @@ def renderizar_pdf(docx, pasta):
     return Path(pasta) / (Path(docx).stem + ".pdf")
 
 
-def auditar_pdf(pdf, spec, erros, avisos):
+def auditar_pdf(pdf, spec, erros, avisos, legacy=False):
     info = subprocess.run(["pdfinfo", str(pdf)], capture_output=True, text=True).stdout
     paginas = int(re.search(r"Pages:\s+(\d+)", info).group(1))
     fontes = subprocess.run(["pdffonts", str(pdf)], capture_output=True, text=True).stdout
     if FONTE_CORPO == "Tahoma" and "Tahoma" not in fontes:
         avisos.append("o PDF foi renderizado sem Tahoma (fonte substituta); confira o DOCX no Word")
     texto = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True).stdout
-    for campo in ("XºAno", "Xª Série", "MATÉRIA", "SEU NOME", "TESTE/PROVA", "3,0/7,0", "/03/2026"):
+    for campo in ("XºAno", "Xª Série", "MATÉRIA", "SEU NOME", "TESTE/PROVA", "3,0/7,0", "/03/2026") if not legacy else (
+            "MATÉRIA", "0º ANO", "0ª SÉRIE", "Parnasianismo", "Formatação do texto"):
         if campo in texto:
             erros.append(f"campo do modelo não preenchido no PDF: {campo!r}")
     posicoes = []
     for n in range(1, len(spec["questoes"]) + 1):
-        achados = [m.start() for m in re.finditer(rf"Questão {n} –", texto)]
+        titulo = f"QUESTÃO {n:02d}" if legacy else f"Questão {n} –"
+        achados = [m.start() for m in re.finditer(titulo, texto)]
         if len(achados) != 1:
-            erros.append(f"'Questão {n} –' aparece {len(achados)} vez(es) no PDF")
+            erros.append(f"'{titulo}' aparece {len(achados)} vez(es) no PDF")
         else:
             posicoes.append(achados[0])
     if posicoes != sorted(posicoes):
         erros.append("questões fora de ordem no PDF")
+    if legacy:  # o manual da escola proíbe dividir questão entre páginas
+        ultima = 0
+        for n, pagina in enumerate(texto.split("\f")[:paginas], 1):
+            if n > 1 and not pagina.strip().startswith("QUESTÃO"):
+                erros.append(f"questão {ultima} dividida entre as páginas {n - 1} e {n}: use nova_pagina: true nela")
+            ultima = max([ultima, *map(int, re.findall(r"QUESTÃO (\d+)", pagina))])
     return paginas
 
 
@@ -695,7 +934,7 @@ def gerar_previas(pdf, pasta):
     return sorted(pasta.glob("pagina-*.png"))
 
 
-def gerar_gabarito(spec, formulas, destino):
+def gerar_gabarito(spec, formulas, destino, legacy=False):
     doc = Document()
     sec = doc.sections[0]
     sec.page_width, sec.page_height = Twips(int(PAGINA["w"])), Twips(int(PAGINA["h"]))
@@ -713,7 +952,7 @@ def gerar_gabarito(spec, formulas, destino):
     if spec.get("titulo"):
         doc.add_paragraph(str(spec["titulo"])).alignment = WD_ALIGN_PARAGRAPH.CENTER
     else:
-        doc.add_paragraph(f"Escola Mater / Colégio São Conrado — {tipo} {spec['bimestre']}º BIM — {spec['serie']} — "
+        doc.add_paragraph(f"{'Legacy School - Barra da Tijuca' if legacy else 'Escola Mater / Colégio São Conrado'} — {tipo} {spec['bimestre']}º BIM — {spec['serie']} — "
                           f"{spec['disciplina'].upper()} — Prof. {spec['professor']} — Total: "
                           f"{valor_br(spec.get('total_pontos'), 'total_pontos')}")
     # segunda coluna: nível de Bloom, assunto ou valor, conforme o que a especificação traz
@@ -922,14 +1161,16 @@ def comando_gerar(args):
     spec_path = Path(args.spec)
     spec = carregar_spec(spec_path)
     base = spec_path.parent
+    global FONTE_CORPO
     if not args.modelo:
-        global FONTE_CORPO
         FONTE_CORPO = "Arial"
     elif not Path(args.modelo).is_file():
-        raise ErroModelo(f"modelo não encontrado em {args.modelo}: baixe-o do Drive (file ID {DRIVE_FILE_ID}) "
-                         "e rode o subcomando 'modelo'")
-    erros, avisos, resumo = validar_spec(spec, base, com_modelo=bool(args.modelo))
-    erros_modelo, avisos_modelo = conferir_modelo(args.modelo) if args.modelo else ([], [])
+        raise ErroModelo(f"modelo não encontrado em {args.modelo}: baixe-o do Drive (Legacy: file ID {LEGACY_DRIVE_ID}; Mater: {DRIVE_FILE_ID})")
+    legacy = bool(args.modelo) and modelo_legacy(args.modelo)
+    if legacy:
+        FONTE_CORPO = "Arial"
+    erros, avisos, resumo = validar_spec(spec, base, com_modelo=bool(args.modelo), legacy=legacy)
+    erros_modelo, avisos_modelo = conferir_modelo(args.modelo) if args.modelo and not legacy else ([], [])
     erros += erros_modelo
     avisos += [f"modelo: {a}" for a in avisos_modelo]
     if erros or args.so_validar:
@@ -950,20 +1191,28 @@ def comando_gerar(args):
         raise ErroModelo("há fórmulas \\( \\), mas o LibreOffice está sem o módulo Math e as apagaria do PDF: "
                          "sudo apt-get install -y libreoffice-math")
 
-    if args.modelo:
+    if legacy:
+        doc = Document(args.modelo)
+        cabecalho_legacy(doc, spec)
+    elif args.modelo:
         doc = Document(args.modelo)
         preencher_cabecalho(doc, spec, preto=args.cabecalho_preto)
         cabecalho_so_na_primeira_pagina(doc)
         remover_exemplo_do_corpo(doc)
     else:
         doc = folha_limpa(spec)
-    corpo = Corpo(doc, formulas, base)
-    corpo.linhas_em_branco(1)
+    corpo = (CorpoLegacy if legacy else Corpo)(doc, formulas, base)
+    if legacy:
+        corpo.respiro(8)
+    else:
+        corpo.linhas_em_branco(1)
     for n, q in enumerate(spec["questoes"], 1):
         corpo.questao(n, q)
+    if legacy:
+        corpo.encerrar()
 
     gab_docx = saida / f"{nome} – GABARITO PROFESSOR.docx"
-    gerar_gabarito(spec, formulas, gab_docx)
+    gerar_gabarito(spec, formulas, gab_docx, legacy)
     with tempfile.TemporaryDirectory() as tmp, ThreadPoolExecutor(2) as fila:
         com_fontes = Path(tmp) / f"{nome}.docx"
         doc.save(com_fontes)
@@ -977,13 +1226,14 @@ def comando_gerar(args):
         else:
             docx_sem_fontes_embutidas(com_fontes, docx_final)
     pdf = saida / f"{nome}.pdf"
-    paginas = auditar_pdf(pdf, spec, erros, avisos)
+    paginas = auditar_pdf(pdf, spec, erros, avisos, legacy)
     previas = gerar_previas(pdf, saida / "previa")
 
     manifesto = {
         "gate": "BLOQUEADO" if erros else "APROVADO (falta inspeção visual de todas as páginas)",
         "gerado_em": dt.datetime.now().isoformat(timespec="seconds"),
-        "modelo": {"drive_file_id": DRIVE_FILE_ID, "titulo": DRIVE_TITULO, "sha256": sha256(args.modelo)} if args.modelo else None,
+        "modelo": {"drive_file_id": LEGACY_DRIVE_ID if legacy else DRIVE_FILE_ID,
+                   "titulo": LEGACY_TITULO if legacy else DRIVE_TITULO, "sha256": sha256(args.modelo)} if args.modelo else None,
         "avaliacao": {k: spec.get(k) for k in ("tipo", "bimestre", "serie", "disciplina", "professor",
                                                "data", "total_pontos", "segmento", "politica_questoes")},
         "paginas": paginas,
@@ -1016,7 +1266,7 @@ def main():
     m.set_defaults(func=comando_modelo)
     g = sub.add_parser("gerar", help="gera a avaliação a partir de uma especificação JSON/YAML")
     g.add_argument("spec")
-    g.add_argument("--modelo", help="só para o cabeçalho do Mater: MODELO AVALIAÇÕES - Fund II e Médio.docx (sem ele, folha limpa)")
+    g.add_argument("--modelo", help="cabeçalho oficial da escola (.docx da Legacy ou do Mater); sem ele, folha limpa")
     g.add_argument("--saida", required=True, help="pasta de saída")
     g.add_argument("--so-validar", action="store_true", help="só valida a especificação e o modelo")
     g.add_argument("--cabecalho-preto", action="store_true", help="campos preenchidos em preto (padrão: cor do modelo)")

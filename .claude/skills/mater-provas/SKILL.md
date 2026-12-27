@@ -1,6 +1,6 @@
 ---
 name: mater-provas
-description: Produz listas de exercícios, testes e provas de qualquer disciplina para o professor Jair, em folha limpa sem cabeçalho de escola, com questões de fonte autorizada (Banco de Questões e livros da Poliedro, vestibulares, acervo do Jair OS). Gera DOCX + PDF do aluno, gabarito comentado do professor e manifesto, com gate de qualidade e inspeção visual de todas as páginas. Use para qualquer lista, teste, prova, simulado ou avaliação, inclusive organizados pela taxonomia de Bloom.
+description: Produz listas de exercícios, testes e provas de qualquer disciplina para o professor Jair, em folha limpa ou com o cabeçalho oficial da Legacy School, com questões de fonte autorizada (Banco de Questões e livros da Poliedro, vestibulares, acervo do Jair OS). Gera DOCX + PDF do aluno, gabarito comentado do professor e manifesto, com gate de qualidade e inspeção visual de todas as páginas. Use para qualquer lista, teste, prova, simulado ou avaliação, inclusive organizados pela taxonomia de Bloom.
 ---
 
 # Listas, testes e provas
@@ -9,6 +9,16 @@ description: Produz listas de exercícios, testes e provas de qualquer disciplin
 cabeçalho, o nome nem o logo do colégio, e não peça bimestre, a menos que ele peça expressamente.
 Na especificação bastam `titulo` (e `subtitulo` opcional) e `questoes`; rode `gerar` sem `--modelo` e pule a
 etapa 2. O que fala de cabeçalho oficial, Tahoma e `referencia/padrao-modelo-oficial.md` só vale com `--modelo`.
+
+**Legacy School (Barra): escola atual.** Quando o pedido for para a Legacy, use o cabeçalho oficial: baixe do Drive
+(`fileId: 1Pxvbr2UF7SnnWZNvPK73qvgYAQBcozrH`) para `saidas/` e passe em `--modelo`; o gerador reconhece a escola pelo
+arquivo e monta orientações, faixa do título, moldura e rodapé. O modelo e o logo não vão para o git.
+- AV1: 8,0 pontos, 10 questões de 0,8, cinco alternativas, objetivas e ao menos uma discursiva, 4 a 5 páginas.
+- Nível pedido pelo professor: a maioria bem fácil, algumas médias e só as 2 últimas de vestibular difícil. Essa
+  ordem vale mais que a ordem dos níveis de Bloom quando as duas conflitam; `bloom` continua em cada questão.
+- `itens` com `espaco_linhas` abre uma caixa por item; `nova_pagina: true` força a quebra. Questão dividida entre
+  páginas é erro do gate: reduza a figura ou as linhas da caixa.
+- O conteúdo de cada bimestre vem do planejamento da Legacy no Drive/Jair OS, não do Mater.
 
 **UERJ discursiva:** o banco anexa a tabela de constantes e o formulário da capa a toda questão e troca Ω por `?`.
 Tire as tabelas, escreva só o dado necessário (`Dado: …`) e corrija o símbolo. Busque também fora do assunto óbvio:
