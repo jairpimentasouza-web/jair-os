@@ -1,6 +1,6 @@
 # Aula 20: Projeto final, uma semana inteira a partir de um tema
 
-**Situação:** roteiro aprovado pelo Jair em 27/12/2026. Vídeo gravado e aprovado na prova técnica; aguarda o aval do Jair.
+**Situação:** roteiro aprovado pelo Jair em 27/12/2026. Vídeo certificado: prova técnica, revisão visual e aval do Jair em 27/12/2026.
 
 **Ao final, o professor consegue:** transformar um tema em base da semana, prova curta, leitura dos acertos, retomada e recado, conferindo cada etapa antes de usar a próxima.
 

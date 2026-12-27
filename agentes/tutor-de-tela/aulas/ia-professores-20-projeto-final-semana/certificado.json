@@ -200,6 +200,9 @@
   "data": "2026-12-27",
   "nota": "19 tarjas e folha geral conferidas: contornos certos, nenhuma letra cortada, sem dado pessoal; cartões de bloco e final com a tela do painel"
  },
- "aval_humano": null,
- "situacao": "aguardando aval do Jair"
+ "aval_humano": {
+  "data": "2026-12-27",
+  "por": "Jair"
+ },
+ "situacao": "CERTIFICADO"
 }
