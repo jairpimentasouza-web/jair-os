@@ -245,11 +245,11 @@
   "fila": [],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A21",
-    "titulo": "Propostas comerciais e orçamentos",
-    "duracao": "3:28",
+    "id": "A23",
+    "titulo": "Planilhas: fórmulas com ajuda da IA",
+    "duracao": "2:51",
     "data": "2026-12-26",
-    "arquivo": "Aula_Claude_A21_propostas_comerciais_v1.mp4"
+    "arquivo": "Aula_Claude_A23_formulas_de_planilha_v2.mp4"
   },
   "drive_pendente": [],
   "drive_pastas": {
@@ -325,7 +325,6 @@
     "A117: juntar no Asus com juntar_videos.ps1 A117 3 6485647 'M*dulo 3*' 'A117 - Webhooks'. A118 (Chamando uma IA por API) movida para fila_tela."
   ],
   "fila_tela": [
-    "X3",
     "I1",
     "I2",
     "I3",
@@ -343,8 +342,6 @@
     "A01",
     "A03",
     "A04",
-    "A22",
-    "A23",
     "A26",
     "A29",
     "A41",
@@ -517,7 +514,8 @@
     "24/12: A19 entregue (Claude anônimo, blocos 38 e 39). No Drive, as aulas 18 a 50 se chamam \"Aula NN - ...\"; entregar.ps1 agora aceita os dois nomes. 75 itens de drive_pendente conferidos no Drive com o tamanho exato e baixados da lista. Próxima: A20. Blocos livres no Claude: 26-29, 16-19, 8-10.",
     "24/12: A18 conferida no Drive (7395492 bytes); a versão antiga \"Aula 18 - ...\" foi para _versoes_antigas. drive_pendente zerado.",
     "25/12: A20 entregue (Claude anônimo, bloco 27 = 1ª tomada do 26). A 2ª tomada saiu PRETA no OBS com alguém usando o Asus: antes de gravar, conferir se o PC está ocioso (GetLastInputInfo por alguns segundos); depois de gravar, rodar blackdetect no mkv, porque os prints dos blocos não mostram esse defeito. Próxima: A21. Blocos livres no Claude: 28, 29, 16-19, 8-10.",
-    "26/12: A21 entregue (Claude anônimo, bloco 28). Próxima: X3 (blocos 108 a 110 do Grok; o 108 de 24/12 bateu no limite gratuito e precisa ser regravado), depois I1 a S2 e A22. Blocos livres no Claude: 29, 16-19, 8-10."
+    "26/12: A21 entregue (Claude anônimo, bloco 28). Próxima: X3 (blocos 108 a 110 do Grok; o 108 de 24/12 bateu no limite gratuito e precisa ser regravado), depois I1 a S2 e A22. Blocos livres no Claude: 29, 16-19, 8-10.",
+    "26/12: A22 (2:53, bloco 29), X3 (3:18, blocos 108 a 110) e A23 (2:51, bloco 16, v2) entregues. X3: percentuais citados pelo Grok não confirmados, e a narração diz isso. Próxima: I1 depende de login Google e I2 da autorização para chat comum do ChatGPT; se seguirem bloqueadas, pular para I3 em diante ou para A01, A03, A04. Blocos livres no Claude: 17-19, 8-10. montagem em sequência: cadeia.ps1 'id1,id2'; folhas em videos\\rev_ID_*."
   ],
   "v2": {
     "atualizado": "2026-12-25",
@@ -540,6 +538,6 @@
       "A123",
       "A149"
     ],
-    "proximo": "A21 (bloco 28) e as 19 aulas sem vídeo, quando o Asus estiver online"
+    "proximo": "fila_tela e as 19 aulas sem vídeo"
   }
 }
