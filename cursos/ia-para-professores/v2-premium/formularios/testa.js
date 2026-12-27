@@ -1,7 +1,7 @@
-// Responde um formulário como aluno (código TESTE), na visualização. Uso: node testa.js modelos.json ID URL_DE_EDICAO [certo|errado]
+// Responde um formulário como aluno (código TESTE). Uso: node testa.js modelos.json ID URL_DE_EDICAO [certo|errado]
 const {chromium}=require('playwright'),fs=require('fs');const [,,arq,id,url,modo='certo']=process.argv;const m=JSON.parse(fs.readFileSync(arq)).find(x=>x.id===id),D=s=>new Promise(r=>setTimeout(r,s*1000));
 (async()=>{const b=await chromium.connectOverCDP('http://127.0.0.1:9333',{timeout:60000}),p=await b.contexts()[0].newPage();p.setDefaultTimeout(9000);await p.setViewportSize({width:1100,height:900});const foto=n=>p.screenshot({path:`teste_${id}_${modo}_${n}.jpg`,type:'jpeg',quality:50,fullPage:true}).catch(()=>{});
-try{await p.goto(url.replace(/\/edit.*/,'/preview'),{waitUntil:'domcontentloaded',timeout:40000});await D(3);const it=p.locator('[role=listitem]').filter({has:p.locator('[role=heading]')});console.log('titulo',await p.title(),'| questoes',await it.count(),'de',m.q.length);
+try{await p.goto(url.replace(/\/edit.*/,'/viewform'),{waitUntil:'domcontentloaded',timeout:40000});await D(3);const it=p.locator('[role=listitem]').filter({has:p.locator('[role=heading]')});console.log('titulo',await p.title(),'| questoes',await it.count(),'de',m.q.length);
 for(let i=0;i<m.q.length;i++){const q=m.q[i],c=it.nth(i),t=await c.innerText();if(!t.includes(q.t))throw Error('questao '+(i+1)+' fora do lugar: '+t.slice(0,80));
  if(!q.op){const r=q.aceitas?(modo==='certo'?q.aceitas[1]:'xyz'):'TESTE';await c.locator('input[type=text]').first().fill(r);continue}
  const vs=await c.locator('[role=radio],[role=checkbox]').evaluateAll(l=>l.map(e=>e.getAttribute('aria-label')||e.getAttribute('data-value')||e.getAttribute('data-answer-value')));if([...vs].sort().join('|')!==[...q.op].sort().join('|'))throw Error('opcoes '+vs);
