@@ -1,0 +1,3 @@
+# Cria os seis formulários no Mac de gravação, um por vez: espera a máquina aliviar e tenta até 3 vezes. Uso: sh lote.sh ID...
+calma(){ for k in $(seq 40); do c=$(uptime | sed 's/.*averages*: *//' | cut -d. -f1); [ "$c" -lt 25 ] && return; sleep 15; done; }
+for i in "$@"; do for n in 1 2 3; do calma; echo "== $i tentativa $n $(date +%H:%M:%S)"; node monta.js modelos.json $i > r_$i.log 2>&1; cat r_$i.log; grep -q "^TOTAL" r_$i.log && break; done; done; echo FIM

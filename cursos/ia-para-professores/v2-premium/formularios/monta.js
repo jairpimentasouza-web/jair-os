@@ -1,6 +1,6 @@
 // Cria um modelo no Formulários Google, no Chrome de gravação já logado. Uso: node monta.js modelos.json ID [LIMITE] [URL de um formulário vazio]
 const {chromium}=require('playwright'),fs=require('fs');const [,,arq,id,lim,url]=process.argv;const m=JSON.parse(fs.readFileSync(arq)).find(x=>x.id===id),D=s=>new Promise(r=>setTimeout(r,s*1000));let passo='';
-(async()=>{const b=await chromium.connectOverCDP('http://127.0.0.1:9333',{timeout:60000}),c=b.contexts()[0],p=await c.newPage();p.setDefaultTimeout(15000);await p.setViewportSize({width:1536,height:900});
+(async()=>{const b=await chromium.connectOverCDP('http://127.0.0.1:9333',{timeout:60000}),c=b.contexts()[0],p=await c.newPage();p.setDefaultTimeout(35000);await p.setViewportSize({width:1536,height:900});
 const V=s=>p.locator(s).filter({visible:true}).last();const foto=n=>p.screenshot({path:`form_${id}_${n}.jpg`,type:'jpeg',quality:55,scale:'css',timeout:30000}).catch(()=>{});
 const quem=(s,cond)=>p.evaluateHandle(([s,cond])=>{const ve=e=>e.checkVisibility({visibilityProperty:true})&&e.getBoundingClientRect().height>0;return [...document.querySelectorAll(s)].filter(e=>ve(e)&&(new Function('e','r','return '+cond))(e,e.getBoundingClientRect())).pop()},[s,cond]);
 const cola=t=>p.evaluate(t=>{const d=new DataTransfer();d.setData('text/plain',t);document.activeElement.dispatchEvent(new ClipboardEvent('paste',{clipboardData:d,bubbles:true,cancelable:true}))},t);
