@@ -245,11 +245,11 @@
   "fila": [],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A41",
-    "titulo": "Atendimento presencial, telefone e WhatsApp",
-    "duracao": "2:58",
+    "id": "A48",
+    "titulo": "Deepfakes, golpes e engenharia social",
+    "duracao": "3:13",
     "data": "2026-12-26",
-    "arquivo": "Aula_Claude_A41_atendimento_whatsapp_v2.mp4"
+    "arquivo": "Aula_Claude_A48_golpes_e_deepfakes_v1.mp4"
   },
   "drive_pendente": [],
   "drive_pastas": {
@@ -339,8 +339,6 @@
     "S2",
     "A01",
     "A26",
-    "A43",
-    "A48",
     "A49",
     "A52",
     "A54",
@@ -512,7 +510,8 @@
     "26/12: A22 (2:53, bloco 29), X3 (3:18, blocos 108 a 110) e A23 (2:51, bloco 16, v2) entregues. X3: percentuais citados pelo Grok não confirmados, e a narração diz isso. Próxima: I1 depende de login Google e I2 da autorização para chat comum do ChatGPT; se seguirem bloqueadas, pular para I3 em diante ou para A01, A03, A04. Blocos livres no Claude: 17-19, 8-10. montagem em sequência: cadeia.ps1 'id1,id2'; folhas em videos\\rev_ID_*.",
     "26/12: V5 (2:44, bloco 17), V6 (3:02, bloco 18), A03 (3:08, bloco 19) e A04 (3:07, bloco 8) entregues, todas v2. No Drive, as aulas 1 a 6 se chamam A0N_videoaula.mp4 (entregar.ps1 não acha: trocar à mão). Molduras de uma linha de texto: altura 19 a 20 px quando a linha vizinha está a 23 px. I1, I2, I3, I4, I5, I6, V1 a V4, S1 e S2 pedem conta própria ou login: pular até o Jair entrar. Próximas no Claude anônimo: A29, A41, A43, A48 (conteúdo em cenas/). Blocos livres no Claude: 9 e 10; depois criar a partir do 160.",
     "26/12 22:20: blocos 160 (A29), 161 (A41), 162 (A43) e 163 (A48) disparados no Asus com fila.ps1; o Asus parou de responder por volta das 22:20, antes de confirmar o fim. Ao voltar: ver videos/fila.ok e bloco160..163.json; se faltar algum, regravar só ele. bloco.js no Asus já aceita blocos 160+ como Claude anônimo (cópia: bloco_antes_160.bak). Depois: roteiros, montagem, revisão e troca no Drive (nomes 'Aula 29 - ...' etc.).",
-    "26/12: A29 (2:45, bloco 160) e A41 (2:58, bloco 161) entregues, v2. A43 (162) e A48 (163) regravadas com o Asus livre; roteiros prontos, em montagem. Molduras de linha simples: y = topo do texto - 3, altura 22 se o passo for 27 px; altura 18 se o passo for 23 px."
+    "26/12: A29 (2:45, bloco 160) e A41 (2:58, bloco 161) entregues, v2. A43 (162) e A48 (163) regravadas com o Asus livre; roteiros prontos, em montagem. Molduras de linha simples: y = topo do texto - 3, altura 22 se o passo for 27 px; altura 18 se o passo for 23 px.",
+    "26/12: A43 (2:51, bloco 162) e A48 (3:13, bloco 163) entregues, v1. A49, A52, A54, A55 gravadas (blocos 164 a 167), roteiros prontos. Novos auxiliares: tela/medir.py (posição das linhas de texto a partir da folha) e, no Asus, etapa.ps1 (grava com o computador livre e monta em sequência)."
   ],
   "v2": {
     "atualizado": "2026-12-25",
