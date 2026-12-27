@@ -28,6 +28,12 @@ try: montar.main(os.path.join(vaza, 'r.json'), vaza); confere('montagem para se 
 except SystemExit as e: confere('montagem para se houver dado pessoal', 'dado pessoal' in str(e))
 montar.main(os.path.join(base, 'r.json'), base)
 c = certificar(os.path.join(base, 'r.json'), base); confere('aula correta é APROVADA', c['tecnico'] == 'APROVADO', str([(x['codigo'], x['falhas']) for x in c['criterios'] if not x['ok']] or ''))
+solta = os.path.join(T, 'solta'); shutil.copytree(base, solta, ignore=shutil.ignore_patterns('montagem', '*.mp4', '*.srt')); shutil.copy(os.path.join(base, 'sessao.mp4'), solta)
+antes = dict(montar.VZ); salva(os.path.join(solta, 'r.json'), {**R, 'url': URL, 'cartoes': True, 'voz': {'velocidade': '-8%', 'pausa_frase': 0.42}})
+montar.main(os.path.join(solta, 'r.json'), solta); cs = certificar(os.path.join(solta, 'r.json'), solta); confere('aula com cartões e voz mais solta é APROVADA', cs['tecnico'] == 'APROVADO', str([(x['codigo'], x['falhas']) for x in cs['criterios'] if not x['ok']] or ''))
+try: montar.voz_da_aula({'voz': {'velocidade': '10%'}}); confere('voz rápida demais é barrada', False)
+except SystemExit: confere('voz rápida demais é barrada', True)
+montar.VZ.update(antes)
 
 M0 = json.load(open(os.path.join(base, 'manifesto.json'), encoding='utf-8')); confere('o zoom foi usado', any(d['camera'][0] > 1 for c in M0['cenas'] for d in c['destaques']))
 sem = os.path.join(T, 'sem_zoom'); shutil.copytree(base, sem); [os.remove(os.path.join(sem, x)) for x in os.listdir(sem) if x.startswith('Aula_')]; salva(os.path.join(sem, 'r.json'), {**R, 'zoom': False}); montar.main(os.path.join(sem, 'r.json'), sem)
@@ -59,4 +65,4 @@ casos = [('volume baixo', 'A4', ['-af', 'volume=-9dB', '-c:v', 'copy']), ('víde
 with ThreadPoolExecutor(3) as ex:
     for r in ex.map(lambda k: caso(*k), casos): confere(*r)
 confere(*caso('fala incompreensível', 'V4', ['-af', 'areverse', '-c:v', 'copy'], fala=True))
-shutil.rmtree(T); print(f'{len(casos) + 6 - len(falhou)} de {len(casos) + 6} provas certas'); sys.exit(bool(falhou))
+shutil.rmtree(T); print(f'{len(casos) + 8 - len(falhou)} de {len(casos) + 8} provas certas'); sys.exit(bool(falhou))

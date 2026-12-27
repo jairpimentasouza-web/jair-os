@@ -133,10 +133,28 @@ def expressao(ks, j):  # quadros-chave (instante, câmera) -> expressão do ffmp
         if a[j] != b[j]: p = f'clip((on/{FPS}-{t0:.3f})/{ZM["duracao"]},0,1)'; e += f'+({b[j]-a[j]:.4f})*{p}*{p}*(3-2*{p})'
     return e
 
+def voz_da_aula(R):  # "voz" no roteiro muda só o ritmo, dentro da faixa do padrão; o nome da voz é sempre o mesmo
+    x = R.get('voz') or {}
+    for k, v in x.items():
+        lim = P['voz_ajuste'].get(k)
+        if not lim or not lim[0] <= float(str(v).rstrip('%')) <= lim[1]: raise SystemExit(f'voz: {k}={v} fora do padrão {lim}')
+    VZ.update(x)
+
+def cartao(titulo, rodape, saida):  # abertura de bloco: título grande sobre fundo claro
+    C = P['cartao']; im = Image.new('RGB', (VD['largura'], VD['altura']), C['fundo']); d = ImageDraw.Draw(im); d.rectangle([0, 0, 36, VD['altura']], fill=C['cor'])
+    num, _, nome = titulo.partition('. '); f = fonte(120, True); linhas = ['']
+    for p in nome.split():
+        if d.textlength((linhas[-1] + ' ' + p).strip(), font=f) > VD['largura'] - 340: linhas.append('')
+        linhas[-1] = (linhas[-1] + ' ' + p).strip()
+    y = 540 - 70 * len(linhas); d.text((170, y - 70), num, font=fonte(64, True), fill='#e5231b', anchor='lm')
+    for n, l in enumerate(linhas): d.text((165, y + 60 + 140 * n), l, font=f, fill=C['cor'], anchor='lm')
+    d.text((170, 980), rodape, font=fonte(34), fill='#5b6470', anchor='lm'); im.save(saida)
+
 def srt(t): ms = round(t * 1000); return f'{ms//3600000:02d}:{ms//60000%60:02d}:{ms//1000%60:02d},{ms%1000:03d}'
 
 def main(arq, pasta):
     R = json.load(open(arq, encoding='utf-8')); G = json.load(open(os.path.join(pasta, 'gravacao.json'), encoding='utf-8')); sessao = os.path.join(pasta, 'sessao.mp4')
+    voz_da_aula(R); CT = P['cartao']['duracao'] if R.get('cartoes') else 0
     if G['privacidade']: raise SystemExit(f"PARADO: dado pessoal na gravação {G['privacidade'][:5]}. Apague a gravação, ajuste as máscaras e regrave.")
     if len(G['cenas']) != len(R['cenas']): raise SystemExit('roteiro e gravação têm números de cenas diferentes: regrave')
     W = os.path.join(pasta, 'montagem'); os.makedirs(W, exist_ok=True)
@@ -149,6 +167,7 @@ def main(arq, pasta):
     for t in {c['bloco'] for c in R['cenas']}:
         im = Image.new('RGB', (VD['largura'], VD['altura']), VD['fundo']); d = ImageDraw.Draw(im)
         d.text((60, 83), R['blocos'][str(t)], font=fonte(52, True), fill='#ffffff', anchor='lm'); d.text((60, 997), R.get('rodape', f"{R['plataforma']} na tela"), font=fonte(32), fill='#9aa0a6', anchor='lm'); im.save(os.path.join(W, f'fundo{t}.png'))
+        if CT: cartao(R['blocos'][str(t)], R.get('rodape', ''), os.path.join(W, f'cartao{t}.png'))
     cenas, som, tg, tarefas, cam_ant = [], [], 0.0, [], CHEIA
     for i, (c, g) in enumerate(zip(R['cenas'], G['cenas'])):
         voz = [next(vozes) for _ in c['falas']]; meus = [d for d in dest if d['cena'] == i]
@@ -156,9 +175,9 @@ def main(arq, pasta):
         ts, a = [], g['ini']
         for x, y in g['cortes']: ts.append((a, x)); a = y
         ts.append((a, g['fim'])); dv = sum(y - x for x, y in ts)
-        ini, t = [], VZ['respiro_inicio']
+        abre = CT if not i or R['cenas'][i - 1]['bloco'] != c['bloco'] else 0; ini, t = [], abre + VZ['respiro_inicio'] * (0.3 if abre else 1)
         for k, (pcm, _) in enumerate(voz): t += VZ['pausa_frase'] if k else 0; ini.append(t); t += len(pcm) / SR
-        vel = 1.0; esp = ini[c['acao_na_fala']] if c.get('acao_na_fala') else 0.0  # a tela espera a frase que explica a ação
+        vel = 1.0; esp = ini[c['acao_na_fala']] if c.get('acao_na_fala') else abre  # a tela espera a frase que explica a ação
         if c.get('acoes'):  # a ação termina antes do primeiro destaque: acelera até o limite e, se faltar, segura a fala
             if meus:
                 k = meus[0]['fala']; h = ini[k] + instante(voz[k][1], meus[0]['palavra']) - 0.1 - esp
@@ -168,7 +187,7 @@ def main(arq, pasta):
                 if falta > 0: ini = [x + (falta if n >= k else 0) for n, x in enumerate(ini)]
             else: vel = min(VD['max_velocidade'], max(1.0, dv / (t + 0.6 - esp)))
         fim = ini[-1] + len(voz[-1][0]) / SR; dur = max(fim + 0.6, esp + dv / vel if c.get('acoes') else 0)
-        if i + 1 == len(R['cenas']) or R['cenas'][i + 1]['bloco'] != c['bloco']: dur += VZ['pausa_bloco']
+        if i + 1 == len(R['cenas']) or R['cenas'][i + 1]['bloco'] != c['bloco']: dur += 0 if CT else VZ['pausa_bloco']  # o cartão já faz a pausa
         n = round(dur * FPS); dur = n / FPS
         pcm = np.zeros(round(dur * SR), np.int16)
         for x, (s, _) in zip(ini, voz): a = int(x * SR); pcm[a:a + len(s)] = s[:len(pcm) - a]
@@ -229,7 +248,11 @@ def main(arq, pasta):
         for k, d in enumerate(ds):
             z = len(ts) + 1 + k; ins += ['-loop', 1, '-framerate', FPS, '-t', f'{dur:.2f}', '-i', d['png']]
             flt.append(f"[{z}:v]format=rgba,fade=t=in:st={d['a']:.3f}:d=0.13:alpha=1[a{k}];[v{k}][a{k}]overlay=0:0:enable='between(t,{d['a']-0.001:.3f},{d['z']:.3f})'[v{k+1}]")
-        tarefas.append([*ins, '-filter_complex', ';'.join(flt), '-map', f'[v{len(ds)}]', '-frames:v', n, '-r', FPS, '-c:v', 'libx264', '-crf', 17, '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-threads', 2, saida])
+        ult = f'v{len(ds)}'
+        if abre:
+            z = len(ts) + 1 + len(ds); ins += ['-loop', 1, '-framerate', FPS, '-t', f'{abre:.2f}', '-i', os.path.join(W, f"cartao{c['bloco']}.png")]
+            flt.append(f"[{z}:v]format=rgba,fade=t=out:st={abre-0.25:.2f}:d=0.25:alpha=1[ab];[{ult}][ab]overlay=0:0:eof_action=pass[vc]"); ult = 'vc'
+        tarefas.append([*ins, '-filter_complex', ';'.join(flt), '-map', f'[{ult}]', '-frames:v', n, '-r', FPS, '-c:v', 'libx264', '-crf', 17, '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-threads', 2, saida])
         for d in ds: d.pop('png')
         cenas.append({'t': tg, 'dur': dur, 'bloco': c['bloco'], 'vel': round(vel, 2), 'parado_em': g['fim'], 'camera': ks, 'falas': [{'t': x, 'dur': len(s) / SR, 'texto': f['texto'], 'palavras': len(p)} for x, (s, p), f in zip(ini, voz, c['falas'])], 'destaques': ds}); tg += dur
     with ThreadPoolExecutor(3) as ex: list(ex.map(lambda a: ff(*a), tarefas))

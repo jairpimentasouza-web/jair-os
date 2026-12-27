@@ -7,7 +7,7 @@ import datetime, difflib, hashlib, json, os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 from PIL import Image, ImageDraw
-from montar import P, VD, VZ, DS, TJ, SY, SH, FFMPEG, ff, norm, fonte
+from montar import P, VD, VZ, DS, TJ, SY, SH, FFMPEG, ff, norm, fonte, voz_da_aula
 CT, TOM, W, H = P['certificacao'], P['tom'], VD['largura'], VD['altura']
 FFPROBE = os.environ.get('FFPROBE', re.sub(r'ffmpeg(\.exe)?$', r'ffprobe\1', FFMPEG))
 NUM = set('zero dois duas três quatro cinco seis sete oito nove dez onze doze treze quatorze catorze quinze dezesseis dezessete dezoito dezenove vinte trinta quarenta cinquenta sessenta setenta oitenta noventa cem cento duzentos trezentos quinhentos mil milhão milhões'.split())
@@ -37,6 +37,7 @@ def fala_norm(t):
 def certificar(arq, pasta, com_fala=True):
     R = json.load(open(arq, encoding='utf-8')); G = json.load(open(os.path.join(pasta, 'gravacao.json'), encoding='utf-8')); M = json.load(open(os.path.join(pasta, 'manifesto.json'), encoding='utf-8'))
     v = os.path.join(pasta, M['video']); res = []
+    voz_da_aula(R)
     def g(cod, nome, falhas, medida=''): res.append({'codigo': cod, 'criterio': nome, 'ok': not falhas, 'medida': medida, 'falhas': list(falhas)[:12]})
     falas = [(i, c, f) for i, c in enumerate(R['cenas']) for f in c['falas']]; ds = [(c, d) for c in M['cenas'] for d in c['destaques']]
     pool = ThreadPoolExecutor(3); whisper = pool.submit(ouvir, v) if com_fala else None

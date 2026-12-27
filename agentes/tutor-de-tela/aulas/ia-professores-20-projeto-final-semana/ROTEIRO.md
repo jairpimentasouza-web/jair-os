@@ -1,6 +1,6 @@
 # Aula 20: Projeto final, uma semana inteira a partir de um tema
 
-**Situação:** roteiro proposto em 27/12/2026, com pedidos e planilha testados. Aguarda aprovação do Jair para gravar.
+**Situação:** roteiro aprovado pelo Jair em 27/12/2026. Cenas do Gemini gravadas e conferidas; faltam as cenas da planilha, que dependem do iMac.
 
 **Ao final, o professor consegue:** transformar um tema em base da semana, prova curta, leitura dos acertos, retomada e recado, conferindo cada etapa antes de usar a próxima.
 
@@ -35,9 +35,9 @@
 - Na mesma conversa, cole o pedido dois. São seis perguntas, duas de cada aula. *(tarja: De qual aula — cada pergunta tem origem)*
 - Agora resolva a prova sem olhar o gabarito. É aqui que mora o perigo. *(tarja: Resolva antes — procure duas respostas)*
 - Pedi uma resposta só. Mesmo assim, em cinco de nove testes, achei pergunta com mais de uma saída.
-- Veja: Acho a prova difícil. Qual palavra marca opinião? Acho... ou difícil?
+- Olhe a três: Acho a prova difícil. Qual palavra marca opinião? Acho, ou difícil? *(tarja: Duas respostas — ele aceitou só uma)*
 - Uma pergunta dessas rende debate, recurso e reunião de condomínio. *(leve)*
-- Achou duas respostas? Troque a frase. Só depois marque Sim.
+- Achou duas respostas? Troque a frase. Só depois marque Sim. *(tarja: Troque a frase — uma pergunta, uma resposta)*
 
 ### 5. Quarta: os acertos
 - Aplicou a prova? Anote quantos acertaram cada pergunta. Só a quantidade, nunca o nome. *(tarja: Acertos — só a quantidade)*
@@ -56,6 +56,7 @@
 ### 7. Seu projeto final
 - Fiz tudo no gratuito, sem entrar na conta do Gemini. São três pedidos, e a conversa aguentou.
 - Seu projeto final: escolha uma turma, um tema e faça esta semana de verdade. *(tarja: Projeto final — uma turma, um tema)*
+- Pause o vídeo e comece agora, pela segunda-feira.
 - Anote os minutos usados, contando a conferência. É o seu relógio que diz se compensou. *(tarja: Minutos usados — anote os seus)*
 - A IA prepara, você confere, e quem ensina continua sendo você. Foi muito bom ter a sua companhia!
 - E se sexta alguém perguntar por você: aula encerrada. *(leve)*
@@ -115,19 +116,24 @@ Diga qual aula precisa voltar e por quê, em uma frase. Depois faça:
 **O erro que a conferência pega**
 - Em 5 das 9 provas de Português, pelo menos uma pergunta aceitava mais de uma resposta, mesmo com o pedido "uma resposta só". Contagem feita por leitura, não por um professor de Português.
 - Exemplo real de um teste: "Na frase 'Acho o recreio muito curto', qual palavra marca opinião?". O gabarito trazia duas.
-- A frase da fala ("Acho a prova difícil") é uma versão curta desse caso, e a aula não a apresenta como resposta da tela.
+- A pergunta 3 mostrada na aula ("Acho a prova difícil") foi escrita pelo Gemini na própria gravação. O gabarito dele aceitou só "Acho". A tomada foi escolhida entre duas porque mostra esse caso.
 - Nos anos iniciais, houve separação de sílabas errada: "cro-a" para "coroa" e "ex-ér-ci-to" para "exército".
 
 **Planilha**
 - Conferida no LibreOffice: etapa pulada, "Não", limite estourado, acerto maior que a turma, texto no lugar de número e perguntas em outra ordem. No Drive, os avisos e os textos montados apareceram certos; a média com acertos preenchidos ainda será vista lá, na gravação.
 - Ainda não foi usada por um professor em uma semana real.
 
+## O que veio do vídeo de referência do Jair (27/12/2026)
+
+- **Aproveitado:** abertura limpa com título grande em cada bloco (1,3 s), narração mais solta e com menos pausa, convite para pausar e praticar.
+- **Descartado:** cartões parados por longos trechos, faixa que cobre a tabela, tela cortada, a mesma frase repetida várias vezes e final em tela preta.
+- **Voz:** a mesma do curso, um pouco mais rápida (-8% em vez de -16%).
+
 ## Limites que a aula diz com clareza (ou não promete)
 
 - Não promete tempo economizado. O professor mede os próprios minutos.
 - Seis perguntas mostram um caminho, não um diagnóstico. A marca de 60% é escolha da planilha.
 - A prova e a correção são do professor. A IA só recebe quantidades, nunca nomes ou notas individuais.
-- **Na gravação:** aparece a resposta que vier. A prova será lida antes de fechar as falas, para mostrar uma pergunta com duas respostas se houver. Se não houver, o caso fica contado como resultado de teste.
 - Os acertos são inventados. Isso aparecerá na tela.
 - **Depende do iMac:** as cenas da planilha são gravadas nele.
 - Nenhuma piada fala de aluno.
