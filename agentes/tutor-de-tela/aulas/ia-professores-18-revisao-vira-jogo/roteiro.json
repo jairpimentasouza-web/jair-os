@@ -179,7 +179,8 @@
     },
     {
      "texto": "Adivinha quem, às onze da noite.",
-     "leve": true
+     "leve": true,
+     "conferido": "força de expressão da brincadeira, não é dado"
     }
    ]
   },
@@ -1167,7 +1168,7 @@
        47,
        167,
        740,
-       372
+       322
       ],
       "simbolo": "baixar",
       "nome": "Quarenta cartelas",
@@ -1256,9 +1257,9 @@
      "destaque": {
       "palavra": "alternativa",
       "alvo": [
-       501,
+       503,
        208,
-       398,
+       392,
        290
       ],
       "simbolo": "buscar",
