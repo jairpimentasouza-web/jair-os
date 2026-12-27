@@ -6,7 +6,7 @@ const quem=(s,cond)=>p.evaluateHandle(([s,cond])=>{const ve=e=>e.checkVisibility
 const cola=t=>p.evaluate(t=>{const d=new DataTransfer();d.setData('text/plain',t);document.activeElement.dispatchEvent(new ClipboardEvent('paste',{clipboardData:d,bubbles:true,cancelable:true}))},t);
 try{passo='abrir';await p.goto(url||'https://docs.google.com/forms/u/0/create',{waitUntil:'domcontentloaded',timeout:40000});await p.waitForSelector('[aria-label="Tipos de pergunta"]',{state:'attached',timeout:40000});await D(3);
 passo='criar teste';await p.locator('[role=tab]:has-text("Configurações")').click();await D(2);const k=V('[aria-label^="Criar teste"]');if(await k.getAttribute('aria-checked')!=='true')await k.click();await D(2.5);
-passo='chaves';for(const t of ['Perguntas erradas','Respostas corretas','Valores']){const e=p.locator(`[role=checkbox][aria-label^="${t}."]`).first();if((await e.getAttribute('aria-checked')==='true')!==!!m.ver){await e.click();await D(1)}}
+passo='chaves';for(const t of ['Perguntas erradas','Respostas corretas','Valores']){const e=p.locator(`[role=checkbox][aria-label^="${t}."]`).first();if((await e.getAttribute('aria-checked')==='true')!==(!!m.ver&&!(m.ver===2&&t==='Respostas corretas'))){await e.click();await D(1)}}
 passo='titulo';await p.locator('[role=tab]:has-text("Perguntas")').click();await D(1.5);
 for(const [k,v] of [[0,m.titulo],[1,m.desc]]){const h=await p.evaluateHandle(k=>[...document.querySelectorAll('[role=textbox]')].filter(e=>e.checkVisibility({visibilityProperty:true})&&e.getBoundingClientRect().width>600)[k],k);await h.asElement().click();await p.keyboard.press('ControlOrMeta+A');await p.keyboard.insertText(v);await D(.8)}
 const L=lim?m.q.slice(0,+lim):m.q;
