@@ -1,6 +1,6 @@
 # Aula 17: Conselho sem chute (relatório, recuperação e fala no conselho)
 
-**Situação:** gravada e aprovada na parte técnica e na revisão visual em 26/12/2026 (4min08s, 18 tarjas); aguardando o aval do Jair para o vídeo.
+**Situação:** gravada e aprovada na parte técnica e na revisão visual em 26/12/2026 (4min08s, 18 tarjas); CERTIFICADA com o aval do Jair em 27/12/2026.
 
 **Ao final, o professor consegue:** registrar fatos em vez de palpites, gerar um relatório em que cada frase aponta o registro de origem, montar uma recuperação com um alvo só e preparar uma fala curta para o conselho.
 

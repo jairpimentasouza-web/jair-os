@@ -192,6 +192,9 @@
   "data": "2026-12-26",
   "nota": "18 tarjas olhadas uma a uma no video final e folhas gerais vistas; contornos certos, sem dado pessoal; gabarito refeito (3/4, 1/2, 1/2, 11/12)"
  },
- "aval_humano": null,
- "situacao": "aguardando aval do Jair"
+ "aval_humano": {
+  "data": "2026-12-27",
+  "por": "Jair"
+ },
+ "situacao": "CERTIFICADO"
 }
