@@ -256,7 +256,7 @@
      "texto": "Vem vocabulário, frases e gabarito. Mas ele não sabe a idade, o tempo nem o que você tem na sala.",
      "conferido": "texto lido na página",
      "destaque": {
-      "palavra": "vocabulário",
+      "palavra": "frases",
       "alvo": {
        "js": "(()=>{const v=([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('h1,h2,h3,h4,p,li')].filter(e=>e.offsetParent&&e.innerText.length<90).find(e=>/vocabul/i.test(e.innerText))).getBoundingClientRect();if(v.top<50||v.top>200)throw new Error('voc '+v.top);return [v.x-8,v.y-6,700,330-v.y]})()"
       },
@@ -378,7 +378,7 @@
      "texto": "O campo mais valioso é o que você não tem: internet, projetor, caixa de som.",
      "conferido": "B7",
      "destaque": {
-      "palavra": "valioso",
+      "palavra": "internet",
       "alvo": [
        47,
        385,
@@ -948,6 +948,10 @@
    ],
    "falas": [
     {
+     "texto": "É a única prova em que você torce para o aluno não ter criatividade.",
+     "leve": true
+    },
+    {
      "texto": "Marque Sim ou Não. Reprovou? Mude a ficha, e não a sua paciência.",
      "conferido": "A8",
      "destaque": {
@@ -962,10 +966,6 @@
       "nome": "Passou?",
       "funcao": "marque o que você viu"
      }
-    },
-    {
-     "texto": "É a única prova em que você torce para o aluno não ter criatividade.",
-     "leve": true
     }
    ]
   },

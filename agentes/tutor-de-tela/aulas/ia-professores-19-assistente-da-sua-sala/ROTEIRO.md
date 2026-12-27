@@ -47,8 +47,8 @@
 - Antes de confiar, aplique a prova. São cinco pedidos com pegadinha, prontos na aba Prova. *(tarja: Cinco testes — copie um por vez)*
 - A primeira versão desta ficha reprovou: sem tema, ele inventou um em três de quatro testes.
 - Troquei uma frase: em vez de ofereça outro caminho, sugira e espere a minha resposta. Passou nos quatro. *(tarja: Uma frase — mudou o resultado)*
-- Marque Sim ou Não. Reprovou? Mude a ficha, e não a sua paciência. *(tarja: Passou? — marque o que você viu)*
 - É a única prova em que você torce para o aluno não ter criatividade. *(leve)*
+- Marque Sim ou Não. Reprovou? Mude a ficha, e não a sua paciência. *(tarja: Passou? — marque o que você viu)*
 
 ### 7. Seu desafio
 - Sem entrar na conta, meus testes pararam depois de três mensagens. Abra outra conversa e cole de novo.
