@@ -1,6 +1,6 @@
 # Aula 19: O assistente que conhece a sua sala
 
-**Situação:** gravada e aprovada na parte técnica e na revisão visual em 27/12/2026 (3min43s, 16 tarjas); aguardando o aval do Jair.
+**Situação:** gravada e aprovada na parte técnica e na revisão visual em 27/12/2026 (3min43s, 16 tarjas); CERTIFICADA com o aval do Jair em 27/12/2026.
 
 **Ao final, o professor consegue:** montar um texto de instruções com a própria realidade, colar em qualquer IA, testar se ela obedece e corrigir a ficha quando não obedecer.
 
