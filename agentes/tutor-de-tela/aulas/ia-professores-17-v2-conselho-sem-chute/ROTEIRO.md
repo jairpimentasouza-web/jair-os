@@ -1,5 +1,7 @@
 # Aula 17 V2: Conselho sem chute
 
+**Situação:** GRAVADA e APROVADA pelo Jair em 28/12/2026. A aula 17 antiga continua guardada.
+
 Gravada em 28/12/2026 no Gemini (sem login) e na Ficha de Registros do kit. Todos os dados são inventados. Duração: 3min25s.
 
 

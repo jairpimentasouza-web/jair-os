@@ -39,7 +39,7 @@ Nada foi regravado. As aulas atuais usam alunos inventados: o problema não é a
 | Aula | O que muda | Quanto regravar |
 |---|---|---|
 | 15, correção | A aula toda: critérios testados com respostas inventadas | FEITA: gravada, certificada e aprovada em 28/12/2026 |
-| 17, conselho | A IA cria o modelo do relatório; o professor preenche com a Ficha | Blocos 2 e 7 a 15 |
+| 17, conselho | A IA cria o modelo do relatório; o professor preenche com a Ficha | FEITA: regravada inteira, certificada e aprovada em 28/12/2026 |
 | 9 V2, recado | Recado e devolutiva com lacunas | Blocos 2 a 8, 11 a 13 e 15 |
 | 8 V2, plano de ajuda | Pedido por dificuldade, sem código | Blocos 9 a 12 e 14 |
 | 1 a 7, 11, 13, 14, 16, 18 a 20 | Nada | Nenhum |
@@ -67,6 +67,6 @@ As aulas 10 V2 e 12 ainda não foram gravadas por inteiro e não levam dado de a
 ## Ordem sugerida
 
 1. Aula 15 (é a que mais contraria a regra). **Feita em 28/12/2026.**
-2. Aula 17.
+2. Aula 17. FEITA em 28/12/2026.
 3. Trechos da aula 9 V2.
 4. Trechos da aula 8 V2.
