@@ -1,6 +1,6 @@
 # Aula 15 V2: Critérios antes da pilha (correção com critérios)
 
-**Situação:** GRAVADA em 28/12/2026. Espera o aval do Jair para o vídeo. A aula 15 atual continua guardada.
+**Situação:** GRAVADA e APROVADA pelo Jair em 28/12/2026. A aula 15 antiga continua guardada.
 
 **Por que muda:** a versão atual ensina a colar respostas de alunos na IA, só com códigos. A Resolução CNE/CP nº 1, de 11/11/2026, trata o código como dado pessoal (glossário, item 70) e, no uso por conta própria em ferramenta externa, veda enviar dados de estudantes e produções alheias (item 87). A nota de questão dissertativa também não pode sair só da IA (art. 41, IX).
 
