@@ -245,11 +245,11 @@
   "fila": [],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A193",
-    "titulo": "Manual de uso",
-    "duracao": "2:18",
+    "id": "A160",
+    "titulo": "Agente de orçamento (parte 2)",
+    "duracao": "2:27",
     "data": "2026-12-28",
-    "arquivo": "Aula_Claude_A193_manual_de_uso_v1.mp4"
+    "arquivo": "Aula_Claude_A160_agente_parte_2_v1.mp4"
   },
   "drive_pendente": [],
   "drive_pastas": {
@@ -340,18 +340,11 @@
     "A01",
     "A26",
     "A75",
-    "A118",
-    "A120",
-    "A122",
     "A127",
-    "A133",
     "A139",
     "A140",
-    "A143",
-    "A147",
     "A156",
-    "A159",
-    "A160"
+    "A159"
   ],
   "regra_tela_real": "07/12/2026 (Jair): todo vídeo com IA é gravação de tela real navegando na plataforma (padrão C1), obrigatório. fila_tela = regravações (trilhas de IA + aulas A que tinham IA simulada em slide) e itens novos com IA; só anda com o Asus online. Ver ROTINA.md seção 1A.",
   "notas": [
@@ -484,7 +477,8 @@
     "28/12: entregues em gravação real A63, A64, A70, A71, A72, A73 e A74 (destaques e privacidade revistos; narração não ouvida). A66 em remontagem (destaque da localidade). Roteiros A77-A80, A91, A92 e A94 prontos; blocos 187-192 para A95-A99 e A106.",
     "28/12 (tarde): entregues A66, A77, A78, A79, A80, A92 e A94. A91 em remontagem (largura de dois destaques). Roteiros A95-A99 e A106 prontos. Blocos 193-199 para A108, A109, A136, A138, A174, A182 e A193 (aulas que ainda não tinham vídeo).",
     "28/12 (noite): entregues A91, A95, A96, A99 e A106. A97 falhou 2x no servico de voz (temporario) e A98 remontada (largura de destaque). Em montagem: A98, A108, A109, A136, A138, A174, A182, A193, A97.",
-    "28/12: entregues A97 (troca) e A108, A109, A136, A138, A174, A182, A193 (primeira versao em video). Testes feitos no chat, nao em fluxo ligado."
+    "28/12: entregues A97 (troca) e A108, A109, A136, A138, A174, A182, A193 (primeira versao em video). Testes feitos no chat, nao em fluxo ligado.",
+    "28/12: entregues A118, A120, A122, A133, A143, A147, A160 (primeira versao). A127 e A159 em remontagem por destaque deslocado."
   ],
   "v2": {
     "atualizado": "2026-12-25",
