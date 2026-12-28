@@ -21,8 +21,9 @@ def gera(ex,arq):
     for i in range(4):
         cel(k,i+2,1,'ABCD'[i],CZ);cel(k,i+2,2,ex['cri'][i] if ex else None,al='left');cel(k,i+2,3,1 if ex else None);k.row_dimensions[i+2].height=32
     cel(k,6,2,'A questão vale',CZ,'right').font=Font(name='Arial',bold=True,size=11);cel(k,6,3,'=SUM(C2:C5)',CZ);num(k,'C2:C5','Escreva só o valor do critério, de 0 a 100.','100')
-    w=wb.create_sheet('Teste dos critérios');cab(w,['Resposta','A','B','C','D','Total da IA','Trecho que justifica','Sua nota','Conferência'],[11,7,7,7,7,10,62,10,26])
+    w=wb.create_sheet('Teste dos critérios');cab(w,['Resposta','A','B','C','D','Total da IA','Resposta inventada','Sua nota','Conferência'],[11,7,7,7,7,10,62,10,26])
     for r in range(2,N+2):
+        if r<7:w.row_dimensions[r].height=46
         v=ex['res'][r-2] if ex and r-2<len(ex['res']) else [None]*8
         for c in range(1,9):cel(w,r,c,v[c-1],al='left' if c==7 else 'center')
         ac='OR('+','.join(f"N({c}{r})>N(Critérios!$C${i})" for i,c in enumerate('BCDE',2))+f',MIN(B{r}:F{r})<0)'
@@ -33,6 +34,7 @@ def gera(ex,arq):
     for r,(t,f) in enumerate([('Com a sua nota',f'=COUNT(H2:H{N+1})'),('Bateram',f'=COUNTIF(I2:I{N+1},"Bateu")'),('Para reler',f'=COUNTIF(I2:I{N+1},"Releia")')],2):cel(w,r,11,t,CZ,'left');cel(w,r,12,f,CZ)
     q=wb.create_sheet('Turma');cab(q,['Código','A','B','C','D','Nota','O que escrever ao aluno (à mão)'],[11,7,7,7,7,10,70])
     for r in range(2,N+2):
+        if r<7:q.row_dimensions[r].height=34
         v=ex['tur'][r-2] if ex and r-2<len(ex['tur']) else [None]*6
         for c in range(1,8):cel(q,r,c,v[c-1] if c<6 else (v[5] if c==7 else None),al='left' if c==7 else 'center')
         ac='OR('+','.join(f"N({c}{r})>N(Critérios!$C${i})" for i,c in enumerate('BCDE',2))+f',MIN(B{r}:E{r})<0)'
@@ -42,8 +44,8 @@ def gera(ex,arq):
     for i,t in enumerate(['Conferência de Correção','1. Na aba Critérios, escreva o que a resposta precisa ter e quanto vale cada critério (até quatro).','2. Peça à IA respostas inventadas para a questão (pedido 32 do Banco). Dê a sua nota antes de olhar a dela e escreva em Sua nota.','3. Escreva os pontos da IA na aba Teste dos critérios, uma linha por resposta inventada.','4. Onde aparecer Releia, leia de novo. O erro pode ser da IA, seu ou do critério. Ajuste o critério.','5. Critério pronto? Leia as respostas da turma e corrija à mão na aba Turma. A soma sai sozinha.','6. A nota é sua. A IA não vê a resposta de nenhum aluno.','Cuidados','Não cole nem fotografe resposta de aluno para a IA, nem com código. Se a escola tiver uma ferramenta autorizada, siga a regra dela e leia tudo.','"Bateu" quer dizer que as duas notas são iguais. Não quer dizer que estejam certas.','O exemplo é inventado: não há aluno real nesta planilha.'],1):
         g=t in('Conferência de Correção','Cuidados');x=u.cell(i,1,t);x.font=Font(name='Arial',size=16 if i==1 else 11,bold=g,color='1F3A5F' if g else '000000');x.alignment=Alignment(wrap_text=True,vertical='top')
     wb.save(arq)
-EX={'tur':[['A01',1,1,1,0,'Você explicou bem a troca de calor. Que outro objeto da sua casa parece frio pelo mesmo motivo?'],['A02',0,0,1,0,'Você lembrou que o metal conduz melhor. As duas colheres estão na mesma temperatura?'],['A03',1,1,None,0,None]],
-'cri':['Diz que as duas colheres estão na mesma temperatura','Diz que o calor sai da mão para a colher','Diz que o metal conduz melhor o calor que a madeira','Dá outro exemplo do dia a dia'],
-'res':[['R1',1,1,1,1,4,'as duas tao na mesma temperatura (...) o metal puxa o calor da mao mais rapido, ele conduz melhor. igual a massaneta da porta',4],['R2',0,0,0,1,1,'O mesmo ocorre com uma panela de alumínio.',0],['R3',0,0,1,0,1,'O metal é bom condutor de calor e a madeira é isolante.',1],['R4',1,1,1,0,3,'As duas têm a mesma temperatura. O calor da mão passa para o metal mais depressa do que para a madeira',3],['R5',0,0,0,0,0,'Nenhum trecho atende aos critérios.',0]]}
+EX={'tur':[['A01',1,1,1,0,'Você disse que a temperatura é igual e comparou os materiais. De onde sai o calor quando a mão encosta no metal?'],['A02',0,1,0,0,'Você lembrou que o metal conduz bem o calor. As duas colheres estão na mesma temperatura?'],['A03',1,1,None,1,None]],
+'cri':['Diz que as duas colheres estão na mesma temperatura','Diz que o metal conduz bem o calor','Diz que a madeira conduz mal o calor. Comparar com o metal já vale','Diz que o calor sai da mão, e mais rápido para o metal'],
+'res':[['R1',1,1,1,1,4,'As duas estão na mesma gaveta, então têm a mesma temperatura. O metal conduz calor rápido e tira calor da minha mão mais depressa, enquanto a madeira é isolante e conduz pouco calor.',4],['R2',0,1,0,1,2,'Porque o metal é bom condutor de calor e puxa o calor da mão mais rápido do que a madeira.',3],['R3',0,0,1,0,1,'A madeira é um isolante térmico, então não troca calor direito com a mão.',1],['R4',0,0,0,0,0,'A colher de metal parece mais fria porque o metal absorve naturalmente o frio do ambiente e o transfere com facilidade para a pele ao encostarmos.',0],['R5',1,1,1,1,4,'as duas ta na mesma gaveta entao tem a mesma temperatura o metal passa o calor rapido da mao e a madeira naõ passa direito',4]]}
 if __name__=='__main__':
     p=sys.argv[1];os.makedirs(p,exist_ok=True);gera(EX,p+'/Conferencia-de-Correcao-exemplo.xlsx');gera(None,p+'/Conferencia-de-Correcao-limpo.xlsx')
