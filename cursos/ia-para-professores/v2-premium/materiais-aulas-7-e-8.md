@@ -55,4 +55,10 @@ A nota e as faltas têm sinais separados: um não esconde o outro. A aba Painel 
 Sou professor de [Matemática] do [7º ano]. A próxima prova é daqui a [duas semanas] e cobra [soma de frações com denominadores diferentes]. Corrigi as provas e encontrei duas dificuldades na turma. Dificuldade 1: [somar também os denominadores]. Dificuldade 2: [não reconhecer frações equivalentes]. Crie um plano em uma tabela com dificuldade, objetivo, atividade de 15 minutos na aula e uma pergunta para saber se funcionou, com a resposta. São 2 atividades por dificuldade. Use só papel e lápis e escreva as frações assim: 1/4. Não invente motivos para a dificuldade. Escreva tudo em texto, para eu imprimir.
 ```
 
-**Confira:** refaça as contas das perguntas e das respostas; veja se o plano treina o que a prova cobra; se faltar, peça mais uma atividade.
+**Se o plano parar na parte fácil,** não comece de novo. Na mesma conversa, peça o que faltou. Foi o que aconteceu na aula:
+
+```text
+Faltou o que a prova cobra. Acrescente 2 atividades de 15 minutos sobre [soma de frações com denominadores diferentes], começando por [1/2 + 1/4]. Mostre só as 2 novas, em uma tabela igual, com a pergunta e a resposta.
+```
+
+**Confira:** refaça as contas das perguntas e das respostas; veja se alguma pergunta do plano treina o que a prova cobra.
