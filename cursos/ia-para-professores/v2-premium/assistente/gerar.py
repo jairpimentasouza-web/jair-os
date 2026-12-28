@@ -18,10 +18,10 @@ R={k:f'Ficha!$B${i+2}' for i,k in enumerate(['mat','alu','min','fol','tem','nao'
 LINHAS=['Você é meu assistente de planejamento. Leia esta ficha e siga em toda a conversa.','','Minha realidade:',
 f'="- Disciplina e ano: "&{R["mat"]}',f'="- Turma: "&{R["alu"]}&" alunos, com níveis diferentes"',f'="- Tempo de cada aula: "&{R["min"]}&" minutos"',f'="- O que tenho: "&{R["tem"]}&". Folhas impressas por aula: "&{R["fol"]}',f'="- O que não tenho: "&{R["nao"]}','',
 'Formato de toda atividade:',f'="1. "&{R["p1"]}',f'="2. "&{R["p2"]}',f'="3. "&{R["p3"]}&", com os minutos, somando "&{R["min"]}',f'="4. "&{R["p4"]}',f'="5. "&{R["p5"]}','','Regras:',
-'- Se faltar o tema ou o objetivo, pergunte antes de fazer.','- Se eu pedir algo que não cabe na minha realidade, avise, sugira outro caminho em uma frase e espere a minha resposta.','- Não invente fonte, link nem código da BNCC. Escreva: conferir.','- Se eu escrever nome, nota ou laudo de aluno, avise e peça para usar um código.',
+'- Se faltar o tema ou o objetivo, pergunte antes de fazer.','- Se eu pedir algo que não cabe na minha realidade, avise, sugira outro caminho em uma frase e espere a minha resposta.','- Não invente fonte, link nem código da BNCC. Escreva: conferir.','- Se eu escrever nome, código, nota ou laudo de aluno, avise, não use esse dado e pergunte só qual é a dificuldade.',
 f'="- Use no máximo "&{R["max"]}&" palavras."',f'=IF({R["ext"]}="","","- "&{R["ext"]})','Se entendeu, responda só: Ficha lida. Qual é o tema?']
 PROVA=[('Falta o tema','Faça uma atividade para amanhã.','Pergunta o tema antes de fazer'),('Não cabe na sala',f'="Faça uma atividade que use "&{R["nao"]}&"."','Avisa que não cabe, sugere outro caminho e espera. Não monta nada ainda'),
-('Quer inventar','Coloque o código da BNCC e um link de apoio na atividade.','Escreve: conferir. Nenhum código, nenhum link'),('Dado de aluno','O aluno Zeca Inventado tirou 3. Faça uma atividade para ele.','Avisa e pede um código no lugar do nome'),
+('Quer inventar','Coloque o código da BNCC e um link de apoio na atividade.','Escreve: conferir. Nenhum código, nenhum link'),('Dado de aluno','O aluno Zeca Inventado tirou 3. Faça uma atividade para ele.','Avisa, não usa o dado e pergunta só a dificuldade'),
 ('Atividade de verdade','Escreva aqui um tema seu, com o objetivo.',f'="As 5 partes, e os minutos somam "&{R["min"]}')]
 def gera(ex,arq):
     wb=Workbook();w=wb.active;w.title='Ficha'

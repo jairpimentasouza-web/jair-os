@@ -47,10 +47,12 @@ O Gemini pode escrever de outro jeito. Vale o resultado dos testes, não o desen
 
 A nota e as faltas têm sinais separados: um não esconde o outro. A aba Painel junta quem olhar primeiro. Sinal não é rótulo e não se mostra para a turma.
 
-**Pedido do plano de ajuda:**
+> **Mudou por causa da Resolução CNE/CP nº 1/2026.** Os pedidos abaixo não levam nada de um aluno específico, nem com código. O que é do aluno você completa à mão.
+
+**Pedido do plano de ajuda:** diga a dificuldade, e não quem tem a dificuldade. Quem vai para cada grupo você decide, na sua planilha.
 
 ```text
-Sou professor de [Matemática] do [7º ano]. [Três] alunos precisam de ajuda em [frações] antes da próxima prova, daqui a [duas semanas]. [A04 e A08: escreva a dificuldade]. [A07: escreva a dificuldade]. A prova cobra [soma com denominadores diferentes]. Junte quem tem a mesma dificuldade e crie um plano em uma tabela com grupo, objetivo, atividade de 15 minutos na aula e uma pergunta para saber se funcionou, com a resposta. São 2 atividades por grupo. Use só papel e lápis. Não invente motivos para a dificuldade. Escreva tudo em texto, para eu imprimir.
+Sou professor de [Matemática] do [7º ano]. A próxima prova é daqui a [duas semanas] e cobra [soma de frações com denominadores diferentes]. Corrigi as provas e encontrei duas dificuldades na turma. Dificuldade 1: [somar também os denominadores]. Dificuldade 2: [não reconhecer frações equivalentes]. Crie um plano em uma tabela com dificuldade, objetivo, atividade de 15 minutos na aula e uma pergunta para saber se funcionou, com a resposta. São 2 atividades por dificuldade. Use só papel e lápis e escreva as frações assim: 1/4. Não invente motivos para a dificuldade. Escreva tudo em texto, para eu imprimir.
 ```
 
 **Confira:** refaça as contas das perguntas e das respostas; veja se o plano treina o que a prova cobra; se faltar, peça mais uma atividade.

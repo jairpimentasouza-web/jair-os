@@ -143,8 +143,8 @@ def guia():
         tabela(d, None, [[p]], [17], [[CZ]])
     d.add_heading('4. Cuidados com as ferramentas deste curso', 1)
     tabela(d, ['Ferramenta', 'Como usar com segurança'], [
-        ['Pedidos 32 e 33 e Conferência de Correção (aula 15)', 'Na IA gratuita, use só com respostas que você inventou, para testar os critérios. Resposta de aluno, só em ferramenta autorizada pela escola, e com a sua leitura completa.'],
-        ['Pedidos 34 e 44, plano de ajuda, devolutivas e Ficha de Registros (aulas 8, 9 e 17)', 'Mesmo com código, não envie os registros do aluno. Use os pedidos 2 e 3 deste guia e complete à mão.'],
+        ['Conferência de Correção (aula 15) e pedidos 32 e 33', 'Teste os critérios só com respostas inventadas. Corrija a turma à mão. Resposta de aluno, só em ferramenta autorizada pela escola, e com a sua leitura completa.'],
+        ['Pedidos 34 e 44, plano de ajuda, devolutivas e Ficha de Registros (aulas 8, 9 e 17)', 'Peça à IA o modelo com lacunas. Complete à mão. Não envie registros do aluno, nem com código.'],
         ['Pedido 56 e Mensagens para Responsáveis', 'Não cole a mensagem da família. Ajuste o texto com a IA antes de preencher os dados do aluno.'],
         ['Pedido 94, anotações que viram ata', 'Só com assunto comum. Reunião sobre aluno ou assunto interno fica fora da IA.'],
         ['Planilha de Notas e Painel de Desempenho', 'Não envie para a IA. Pergunte à escola onde guardar. Não compartilhe por link aberto. A lista de códigos fica em outro lugar.']], [6, 11], [[CZ, None]] * 5)
