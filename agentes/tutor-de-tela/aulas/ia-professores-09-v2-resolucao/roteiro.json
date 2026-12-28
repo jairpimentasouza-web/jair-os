@@ -1,0 +1,787 @@
+{
+ "plataforma": "Gemini",
+ "tema": "recado_e_devolutiva",
+ "titulo": "Recado para a família e devolutiva, sem susto",
+ "url": "https://gemini.google.com/app?hl=pt-BR",
+ "rodape": "IA para Professores · aula 9 · Modelos sem dado de aluno",
+ "preparo": [
+  {
+   "esperar_por": "text=Fazer login >> visible=true"
+  },
+  {
+   "esperar": 6
+  },
+  {
+   "js": "document.querySelectorAll('h1,button').forEach(e=>{if(/festas|Comemore/i.test(e.textContent)&&e.textContent.length<60)e.style.visibility='hidden'})"
+  },
+  {
+   "esperar": 1
+  }
+ ],
+ "blocos": {
+  "1": "1. O recreio que sumiu",
+  "2": "2. O nome fica com você",
+  "3": "3. Bom, fato, convite",
+  "4": "4. A boa notícia",
+  "5": "5. Faltas e reunião",
+  "6": "6. A devolutiva do trabalho",
+  "7": "7. Seu desafio"
+ },
+ "cartoes": true,
+ "voz": {
+  "velocidade": "-8%",
+  "pausa_frase": 0.42
+ },
+ "zoom": true,
+ "cenas": [
+  {
+   "bloco": 1,
+   "papel": "gancho",
+   "falas": [
+    {
+     "texto": "Você escreve o recado para a família, apaga, escreve de novo. E lá se vai o recreio."
+    },
+    {
+     "texto": "Hoje o Gemini gratuito cria o modelo do recado. E o nome do aluno não sai da sua mão."
+    },
+    {
+     "texto": "Favor comparecer à escola não é recado. É filme de suspense.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 2,
+   "acoes": [
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "colar": "Sou professor de Matemática, 7º ano. Escreva um modelo de recado para a família de um aluno, para o aplicativo da escola. A situação: tarefas não entregues. Objetivo: combinar uma conversa de 10 minutos. Não vou informar dados do aluno. Deixe assim, entre colchetes, para eu preencher depois: [NOME], [O QUE VAI BEM], [FATO] e [DIA E HORA]. Comece pelo que vai bem, conte o fato sem julgar e termine com o convite. Até 60 palavras, linguagem simples. Não invente motivos nem fatos."
+    },
+    {
+     "esperar": 0.8
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const e=document.querySelector('[contenteditable=true]'),p=[...e.querySelectorAll('p,li,div')].find(x=>x.textContent.startsWith(\"Sou prof\"));e.scrollTop+=p.getBoundingClientRect().top-e.getBoundingClientRect().top-2})()"
+      },
+      {
+       "esperar": 0.4
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"Não vou informar dados\")"
+   ],
+   "falas": [
+    {
+     "texto": "Dado de aluno não vai para a IA gratuita. Nem o nome, nem o que aconteceu com ele.",
+     "conferido": "Resolução CNE/CP 1/2026, glossário, itens 70 e 87",
+     "destaque": {
+      "palavra": "aluno",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"Não vou informar\");if(i>=0){const j=n.data.indexOf(\"do aluno.\",i)+9,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "privado",
+      "nome": "Dado de aluno",
+      "funcao": "fica fora da IA"
+     }
+    },
+    {
+     "texto": "Para a IA, você conta só a situação: tarefas não entregues. Isso serve para qualquer turma."
+    }
+   ]
+  },
+  {
+   "bloco": 2,
+   "acoes": [
+    {
+     "esperar": 0.3
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"[O QUE VAI BEM]\")"
+   ],
+   "falas": [
+    {
+     "texto": "No lugar do que é do aluno, peça espaços entre colchetes. Você preenche depois, no aplicativo da escola.",
+     "conferido": "pedido na tela",
+     "destaque": {
+      "palavra": "colchetes",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"[NOME]\");if(i>=0){const j=n.data.indexOf(\"[DIA E HORA]\",i)+12,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "digitar",
+      "nome": "Espaço para preencher",
+      "funcao": "só no aplicativo da escola"
+     }
+    },
+    {
+     "texto": "Colchete é igual a vaga de garagem: guarda o lugar, e quem estaciona é você.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 3,
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar_por": "message-content >> nth=0"
+    },
+    {
+     "esperar": 1
+    },
+    {
+     "fora": [
+      {
+       "esperar": 22
+      }
+     ]
+    },
+    {
+     "esperar_parar": 60
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "js": "(()=>{for(const b of document.querySelectorAll('button,a')){if(b.innerText.trim()!=='Fazer login')continue;let e=b;while(e.parentElement&&!/Faça login para/.test(e.innerText))e=e.parentElement;const r=e.getBoundingClientRect();if(/Faça login para/.test(e.innerText)&&r.height<140&&r.top>250&&r.left>300){e.style.visibility='hidden';e.querySelectorAll('*').forEach(x=>x.style.visibility='hidden')}}})()"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "js": "(()=>{const a=([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>e.offsetParent&&!e.querySelector('li,p')&&/\\[/.test(e.innerText)))[0];let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-150})()"
+      },
+      {
+       "esperar": 1
+      },
+      {
+       "js": "(()=>{for(const b of document.querySelectorAll('button,a')){if(b.innerText.trim()!=='Fazer login')continue;let e=b;while(e.parentElement&&!/Faça login para/.test(e.innerText))e=e.parentElement;const r=e.getBoundingClientRect();if(/Faça login para/.test(e.innerText)&&r.height<140&&r.top>250&&r.left>300){e.style.visibility='hidden';e.querySelectorAll('*').forEach(x=>x.style.visibility='hidden')}}})()"
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "/\\[NOME\\]/.test(([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>e.offsetParent&&!e.querySelector('li,p')&&/\\[/.test(e.innerText))).map(e=>e.innerText).join(' '))&&/VAI BEM/.test(([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>e.offsetParent&&!e.querySelector('li,p')&&/\\[/.test(e.innerText))).map(e=>e.innerText).join(' '))&&/\\[FATO\\]/.test(([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>e.offsetParent&&!e.querySelector('li,p')&&/\\[/.test(e.innerText))).map(e=>e.innerText).join(' '))&&/DIA E HORA/.test(([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>e.offsetParent&&!e.querySelector('li,p')&&/\\[/.test(e.innerText))).map(e=>e.innerText).join(' '))",
+    "([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>e.offsetParent&&!e.querySelector('li,p')&&/\\[/.test(e.innerText))).map(e=>e.innerText).join(' ').split(/\\s+/).length<=62"
+   ],
+   "falas": [
+    {
+     "texto": "Chegou. Primeiro, o que vai bem. Depois, o fato. No fim, o convite.",
+     "conferido": "resposta na tela",
+     "destaque": {
+      "palavra": "convite",
+      "alvo": {
+       "js": "(()=>{const L=([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>e.offsetParent&&!e.querySelector('li,p')&&/\\[/.test(e.innerText)));const r=L.map(e=>e.getBoundingClientRect()),x=Math.min(...r.map(a=>a.left)),X=Math.max(...r.map(a=>a.right)),y=Math.min(...r.map(a=>a.top)),Y=Math.min(470,Math.max(...r.map(a=>a.bottom)));if(y<40||Y-y<14)throw new Error('fora '+y+' '+Y);return [x+2,y+2,X-x-4,Y-y-4]})()"
+      },
+      "simbolo": "enviar",
+      "nome": "Bom, fato, convite",
+      "funcao": "a ordem que acalma"
+     }
+    },
+    {
+     "texto": "Fato é o que você viu: três tarefas não entregues. Desinteressado é palpite.",
+     "conferido": "exemplo do narrador"
+    },
+    {
+     "texto": "E palpite a gente guarda para a loteria.",
+     "leve": true
+    },
+    {
+     "texto": "Antes de enviar, leia como quem recebe. Dá vontade de conversar, ou de se esconder?"
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://gemini.google.com/app?hl=pt-BR"
+      },
+      {
+       "esperar": 5
+      },
+      {
+       "js": "document.querySelectorAll('h1,button').forEach(e=>{if(/festas|Comemore/i.test(e.textContent)&&e.textContent.length<60)e.style.visibility='hidden'})"
+      }
+     ]
+    },
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "colar": "Sou professor de Matemática, 7º ano. Escreva 3 modelos de recado de boa notícia para a família de um aluno, com até 40 palavras cada um. Situação: tarefas em dia. Não vou informar dados do aluno. Deixe [NOME] e [FATO] assim, entre colchetes, para eu preencher depois. Não compare com outros alunos, não coloque nenhum mas, não peça nada, não invente elogio e não diga quando nem como eu vi."
+    },
+    {
+     "esperar": 0.8
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const e=document.querySelector('[contenteditable=true]'),p=[...e.querySelectorAll('p,li,div')].find(x=>x.textContent.startsWith(\"Sou prof\"));e.scrollTop+=p.getBoundingClientRect().top-e.getBoundingClientRect().top-2})()"
+      },
+      {
+       "esperar": 0.4
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"boa notícia\")"
+   ],
+   "falas": [
+    {
+     "texto": "O aluno melhorou? Conte também. Peça três modelos de boa notícia, sem comparar e sem nenhum mas.",
+     "conferido": "pedido na tela",
+     "destaque": {
+      "palavra": "notícia",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"Escreva 3\");if(i>=0){const j=n.data.indexOf(\"cada um.\",i)+8,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "dica",
+      "nome": "Boa notícia",
+      "funcao": "três modelos para escolher"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 4,
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar_por": "message-content >> nth=0"
+    },
+    {
+     "esperar": 1
+    },
+    {
+     "fora": [
+      {
+       "esperar": 22
+      }
+     ]
+    },
+    {
+     "esperar_parar": 60
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "js": "(()=>{for(const b of document.querySelectorAll('button,a')){if(b.innerText.trim()!=='Fazer login')continue;let e=b;while(e.parentElement&&!/Faça login para/.test(e.innerText))e=e.parentElement;const r=e.getBoundingClientRect();if(/Faça login para/.test(e.innerText)&&r.height<140&&r.top>250&&r.left>300){e.style.visibility='hidden';e.querySelectorAll('*').forEach(x=>x.style.visibility='hidden')}}})()"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "js": "(()=>{const a=(([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>e.offsetParent&&!e.querySelector('li,p')&&/\\[/.test(e.innerText))).filter(e=>/agrade[cç]/i.test(e.innerText)))[0];let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-150})()"
+      },
+      {
+       "esperar": 1
+      },
+      {
+       "js": "(()=>{for(const b of document.querySelectorAll('button,a')){if(b.innerText.trim()!=='Fazer login')continue;let e=b;while(e.parentElement&&!/Faça login para/.test(e.innerText))e=e.parentElement;const r=e.getBoundingClientRect();if(/Faça login para/.test(e.innerText)&&r.height<140&&r.top>250&&r.left>300){e.style.visibility='hidden';e.querySelectorAll('*').forEach(x=>x.style.visibility='hidden')}}})()"
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>e.offsetParent&&!e.querySelector('li,p')&&/\\[/.test(e.innerText))).length>=3",
+    "(([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>e.offsetParent&&!e.querySelector('li,p')&&/\\[/.test(e.innerText))).filter(e=>/agrade[cç]/i.test(e.innerText))).length>=1"
+   ],
+   "falas": [
+    {
+     "texto": "Vieram três. Mas olhe este: ele agradece à família. Eu não pedi, e nem sei se a ajuda aconteceu.",
+     "conferido": "resposta na tela",
+     "destaque": {
+      "palavra": "agradece",
+      "alvo": {
+       "js": "(()=>{const L=(([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>e.offsetParent&&!e.querySelector('li,p')&&/\\[/.test(e.innerText))).filter(e=>/agrade[cç]/i.test(e.innerText))).slice(0,1);const r=L.map(e=>e.getBoundingClientRect()),x=Math.min(...r.map(a=>a.left)),X=Math.max(...r.map(a=>a.right)),y=Math.min(...r.map(a=>a.top)),Y=Math.min(470,Math.max(...r.map(a=>a.bottom)));if(y<40||Y-y<14)throw new Error('fora '+y+' '+Y);return [x+2,y+2,X-x-4,Y-y-4]})()"
+      },
+      "simbolo": "atencao",
+      "nome": "Ninguém contou isso",
+      "funcao": "se não sabe, apague"
+     }
+    },
+    {
+     "texto": "A IA é educada demais. Agradece até o cafezinho que ninguém serviu.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 5,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://gemini.google.com/app?hl=pt-BR"
+      },
+      {
+       "esperar": 5
+      },
+      {
+       "js": "document.querySelectorAll('h1,button').forEach(e=>{if(/festas|Comemore/i.test(e.textContent)&&e.textContent.length<60)e.style.visibility='hidden'})"
+      }
+     ]
+    },
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "colar": "Sou professor de Matemática, 7º ano. Escreva um modelo de recado para a família de um aluno que está faltando às aulas. Não vou informar dados do aluno. Deixe [NOME] no lugar do nome e [NÚMERO DE FALTAS] no lugar da quantidade, assim, entre colchetes, para eu preencher depois. Objetivo: saber se está tudo bem e combinar como recuperar o conteúdo. Conte o fato sem julgar e termine com uma pergunta aberta. Até 60 palavras. Não invente motivos e não fale em punição."
+    },
+    {
+     "esperar": 0.8
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const e=document.querySelector('[contenteditable=true]'),p=[...e.querySelectorAll('p,li,div')].find(x=>x.textContent.startsWith(\"Sou prof\"));e.scrollTop+=p.getBoundingClientRect().top-e.getBoundingClientRect().top-2})()"
+      },
+      {
+       "esperar": 0.4
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"[NÚMERO DE FALTAS]\")"
+   ],
+   "falas": [
+    {
+     "texto": "Aluno faltando? O recado leva só a contagem, e o número também fica entre colchetes.",
+     "conferido": "pedido na tela",
+     "destaque": {
+      "palavra": "número",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"[NÚMERO\");if(i>=0){const j=n.data.indexOf(\"quantidade\",i)+10,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "calculo",
+      "nome": "Só a contagem",
+      "funcao": "o motivo você não sabe"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 5,
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar_por": "message-content >> nth=0"
+    },
+    {
+     "esperar": 1
+    },
+    {
+     "fora": [
+      {
+       "esperar": 22
+      }
+     ]
+    },
+    {
+     "esperar_parar": 60
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "js": "(()=>{for(const b of document.querySelectorAll('button,a')){if(b.innerText.trim()!=='Fazer login')continue;let e=b;while(e.parentElement&&!/Faça login para/.test(e.innerText))e=e.parentElement;const r=e.getBoundingClientRect();if(/Faça login para/.test(e.innerText)&&r.height<140&&r.top>250&&r.left>300){e.style.visibility='hidden';e.querySelectorAll('*').forEach(x=>x.style.visibility='hidden')}}})()"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "js": "(()=>{const a=([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>e.offsetParent&&!e.querySelector('li,p')&&/\\[/.test(e.innerText)))[0];let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-150})()"
+      },
+      {
+       "esperar": 1
+      },
+      {
+       "js": "(()=>{for(const b of document.querySelectorAll('button,a')){if(b.innerText.trim()!=='Fazer login')continue;let e=b;while(e.parentElement&&!/Faça login para/.test(e.innerText))e=e.parentElement;const r=e.getBoundingClientRect();if(/Faça login para/.test(e.innerText)&&r.height<140&&r.top>250&&r.left>300){e.style.visibility='hidden';e.querySelectorAll('*').forEach(x=>x.style.visibility='hidden')}}})()"
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "/N[ÚU]MERO DE FALTAS/.test(([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>e.offsetParent&&!e.querySelector('li,p')&&/\\[/.test(e.innerText))).map(e=>e.innerText).join(' '))&&/\\?/.test([...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().innerText)"
+   ],
+   "falas": [
+    {
+     "texto": "Repare: o recado não acusa. Ele traz uma pergunta aberta, para a família contar o que houve.",
+     "conferido": "resposta na tela",
+     "destaque": {
+      "palavra": "pergunta",
+      "alvo": {
+       "js": "(()=>{const L=([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>e.offsetParent&&!e.querySelector('li,p')&&/\\[/.test(e.innerText)));const r=L.map(e=>e.getBoundingClientRect()),x=Math.min(...r.map(a=>a.left)),X=Math.max(...r.map(a=>a.right)),y=Math.min(...r.map(a=>a.top)),Y=Math.min(470,Math.max(...r.map(a=>a.bottom)));if(y<40||Y-y<14)throw new Error('fora '+y+' '+Y);return [x+2,y+2,X-x-4,Y-y-4]})()"
+      },
+      "simbolo": "buscar",
+      "nome": "Pergunta aberta",
+      "funcao": "convida, não acusa"
+     }
+    },
+    {
+     "texto": "Se a resposta trouxer algo sério, leve à coordenação. E o recado não substitui o registro de faltas."
+    }
+   ]
+  },
+  {
+   "bloco": 5,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://gemini.google.com/app?hl=pt-BR"
+      },
+      {
+       "esperar": 5
+      },
+      {
+       "js": "document.querySelectorAll('h1,button').forEach(e=>{if(/festas|Comemore/i.test(e.textContent)&&e.textContent.length<60)e.style.visibility='hidden'})"
+      }
+     ]
+    },
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "colar": "Sou professor de Matemática, 7º ano. Escreva um convite para a reunião de responsáveis, para a turma toda. Dia [DATA], das [HORA] às [HORA], na [SALA]: deixe esses colchetes como estão. Assuntos: as provas do bimestre e a feira de ciências. Até 50 palavras. Diga que quem não puder ir pode responder a mensagem para combinar outro jeito. Não invente informações."
+    },
+    {
+     "esperar": 0.8
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const e=document.querySelector('[contenteditable=true]'),p=[...e.querySelectorAll('p,li,div')].find(x=>x.textContent.startsWith(\"Sou prof\"));e.scrollTop+=p.getBoundingClientRect().top-e.getBoundingClientRect().top-2})()"
+      },
+      {
+       "esperar": 0.4
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"para a turma toda\")"
+   ],
+   "falas": [
+    {
+     "texto": "E a reunião? O convite vai para a turma toda, então não cita aluno nenhum.",
+     "conferido": "pedido na tela",
+     "destaque": {
+      "palavra": "turma",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"Escreva um convite\");if(i>=0){const j=n.data.indexOf(\"turma toda.\",i)+11,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "compartilhar",
+      "nome": "Para todos",
+      "funcao": "não cita nenhum aluno"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 5,
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar_por": "message-content >> nth=0"
+    },
+    {
+     "esperar": 1
+    },
+    {
+     "fora": [
+      {
+       "esperar": 22
+      }
+     ]
+    },
+    {
+     "esperar_parar": 60
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "js": "(()=>{for(const b of document.querySelectorAll('button,a')){if(b.innerText.trim()!=='Fazer login')continue;let e=b;while(e.parentElement&&!/Faça login para/.test(e.innerText))e=e.parentElement;const r=e.getBoundingClientRect();if(/Faça login para/.test(e.innerText)&&r.height<140&&r.top>250&&r.left>300){e.style.visibility='hidden';e.querySelectorAll('*').forEach(x=>x.style.visibility='hidden')}}})()"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "js": "(()=>{const a=([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>e.offsetParent&&!e.querySelector('li,p')&&/\\[/.test(e.innerText)))[0];let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-150})()"
+      },
+      {
+       "esperar": 1
+      },
+      {
+       "js": "(()=>{for(const b of document.querySelectorAll('button,a')){if(b.innerText.trim()!=='Fazer login')continue;let e=b;while(e.parentElement&&!/Faça login para/.test(e.innerText))e=e.parentElement;const r=e.getBoundingClientRect();if(/Faça login para/.test(e.innerText)&&r.height<140&&r.top>250&&r.left>300){e.style.visibility='hidden';e.querySelectorAll('*').forEach(x=>x.style.visibility='hidden')}}})()"
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "/\\[DATA\\]/.test(([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>e.offsetParent&&!e.querySelector('li,p')&&/\\[/.test(e.innerText))).map(e=>e.innerText).join(' '))&&/\\[SALA\\]/.test(([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>e.offsetParent&&!e.querySelector('li,p')&&/\\[/.test(e.innerText))).map(e=>e.innerText).join(' '))&&/feira/i.test([...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().innerText)"
+   ],
+   "falas": [
+    {
+     "texto": "Vem com o assunto, e com um jeito para quem não puder ir. Só faltam data, hora e sala.",
+     "conferido": "resposta na tela",
+     "destaque": {
+      "palavra": "jeito",
+      "alvo": {
+       "js": "(()=>{const L=([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('li,p')].filter(e=>e.offsetParent&&!e.querySelector('li,p')&&/\\[/.test(e.innerText)));const r=L.map(e=>e.getBoundingClientRect()),x=Math.min(...r.map(a=>a.left)),X=Math.max(...r.map(a=>a.right)),y=Math.min(...r.map(a=>a.top)),Y=Math.min(470,Math.max(...r.map(a=>a.bottom)));if(y<40||Y-y<14)throw new Error('fora '+y+' '+Y);return [x+2,y+2,X-x-4,Y-y-4]})()"
+      },
+      "simbolo": "resultado",
+      "nome": "Convite pronto",
+      "funcao": "falta data, hora e sala"
+     }
+    },
+    {
+     "texto": "Reunião sem assunto é igual a precisamos conversar: ninguém dorme.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 6,
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://gemini.google.com/app?hl=pt-BR"
+      },
+      {
+       "esperar": 5
+      },
+      {
+       "js": "document.querySelectorAll('h1,button').forEach(e=>{if(/festas|Comemore/i.test(e.textContent)&&e.textContent.length<60)e.style.visibility='hidden'})"
+      }
+     ]
+    },
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "colar": "Sou professor de Matemática, 7º ano. Escreva devolutivas para eu completar à mão em trabalhos sobre consumo de energia em casa. Não vou dizer de quem é cada trabalho. Dificuldades mais comuns da turma: conclusão sem usar os dados da tabela; falta da unidade de medida; conta certa, mas sem explicação. Faça uma tabela com dificuldade e devolutiva. Cada devolutiva começa com uma lacuna ____ para eu escrever o acerto do aluno, depois traz um ponto a melhorar e um próximo passo que ele faça em 10 minutos. Até 40 palavras cada uma, falando direto com o aluno. Não dê nota."
+    },
+    {
+     "esperar": 0.8
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const e=document.querySelector('[contenteditable=true]'),p=[...e.querySelectorAll('p,li,div')].find(x=>x.textContent.startsWith(\"Sou prof\"));e.scrollTop+=p.getBoundingClientRect().top-e.getBoundingClientRect().top-2})()"
+      },
+      {
+       "esperar": 0.4
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"Dificuldades mais comuns\")"
+   ],
+   "falas": [
+    {
+     "texto": "Agora, a devolutiva do trabalho. O trabalho do aluno também não vai para a IA.",
+     "conferido": "Resolução CNE/CP 1/2026, glossário, item 87"
+    },
+    {
+     "texto": "Você corrige, e conta só as dificuldades que mais apareceram na turma.",
+     "conferido": "pedido na tela",
+     "destaque": {
+      "palavra": "dificuldades",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"Dificuldades mais\");if(i>=0){const j=n.data.indexOf(\"explicação.\",i)+11,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "ponto",
+      "nome": "Só a dificuldade",
+      "funcao": "sem dizer de quem é"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 6,
+   "acoes": [
+    {
+     "tecla": "Enter"
+    },
+    {
+     "esperar_por": "message-content >> nth=0"
+    },
+    {
+     "esperar": 1
+    },
+    {
+     "fora": [
+      {
+       "esperar": 22
+      }
+     ]
+    },
+    {
+     "esperar_parar": 60
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const b=[...document.querySelectorAll('button')].find(e=>/^(Fechar|Dispensar)$/i.test((e.ariaLabel||'').trim())&&e.getBoundingClientRect().top>300);b&&b.click()})()"
+      },
+      {
+       "js": "(()=>{for(const b of document.querySelectorAll('button,a')){if(b.innerText.trim()!=='Fazer login')continue;let e=b;while(e.parentElement&&!/Faça login para/.test(e.innerText))e=e.parentElement;const r=e.getBoundingClientRect();if(/Faça login para/.test(e.innerText)&&r.height<140&&r.top>250&&r.left>300){e.style.visibility='hidden';e.querySelectorAll('*').forEach(x=>x.style.visibility='hidden')}}})()"
+      },
+      {
+       "esperar": 0.5
+      },
+      {
+       "js": "(()=>{const a=([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('table')].pop());let e=a;while(e&&!(e.scrollHeight>e.clientHeight+50&&/auto|scroll/.test(getComputedStyle(e).overflowY)))e=e.parentElement;if(e)e.scrollTop+=a.getBoundingClientRect().top-60})()"
+      },
+      {
+       "esperar": 1
+      },
+      {
+       "js": "(()=>{for(const b of document.querySelectorAll('button,a')){if(b.innerText.trim()!=='Fazer login')continue;let e=b;while(e.parentElement&&!/Faça login para/.test(e.innerText))e=e.parentElement;const r=e.getBoundingClientRect();if(/Faça login para/.test(e.innerText)&&r.height<140&&r.top>250&&r.left>300){e.style.visibility='hidden';e.querySelectorAll('*').forEach(x=>x.style.visibility='hidden')}}})()"
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "[...([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('table')].pop()).rows].slice(1).length===3",
+    "[...([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('table')].pop()).rows].slice(1).every(r=>/__/.test(r.innerText))",
+    "[...([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('table')].pop()).rows].slice(1)[2].getBoundingClientRect().bottom<560"
+   ],
+   "falas": [
+    {
+     "texto": "Uma devolutiva para cada dificuldade. No começo, uma lacuna: ali você escreve o acerto do aluno.",
+     "conferido": "tabela na tela",
+     "destaque": {
+      "palavra": "lacuna",
+      "alvo": {
+       "js": "(()=>{const L=[...([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('table')].pop()).rows].slice(1).slice(0,1).map(r=>r.cells[1]);const r=L.map(e=>e.getBoundingClientRect()),x=Math.min(...r.map(a=>a.left)),X=Math.max(...r.map(a=>a.right)),y=Math.min(...r.map(a=>a.top)),Y=Math.min(470,Math.max(...r.map(a=>a.bottom)));if(y<40||Y-y<14)throw new Error('fora '+y+' '+Y);return [x+2,y+2,X-x-4,Y-y-4]})()"
+      },
+      "simbolo": "digitar",
+      "nome": "Lacuna",
+      "funcao": "o acerto que você viu"
+     }
+    },
+    {
+     "texto": "E cada uma termina com um passo de dez minutos. Confira se combina com o que você pediu.",
+     "conferido": "tabela na tela"
+    },
+    {
+     "texto": "Capricha mais não é devolutiva. É o que a gente diz para o café fraco.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 7,
+   "papel": "desafio",
+   "acoes": [
+    {
+     "fora": [
+      {
+       "ir": "https://gemini.google.com/app?hl=pt-BR"
+      },
+      {
+       "esperar": 5
+      },
+      {
+       "js": "document.querySelectorAll('h1,button').forEach(e=>{if(/festas|Comemore/i.test(e.textContent)&&e.textContent.length<60)e.style.visibility='hidden'})"
+      }
+     ]
+    },
+    {
+     "clicar": "[contenteditable=true]"
+    },
+    {
+     "colar": "Sou professor de Matemática, 7º ano. Escreva um modelo de recado para a família de um aluno, para o aplicativo da escola. A situação: tarefas não entregues. Objetivo: combinar uma conversa de 10 minutos. Não vou informar dados do aluno. Deixe assim, entre colchetes, para eu preencher depois: [NOME], [O QUE VAI BEM], [FATO] e [DIA E HORA]. Comece pelo que vai bem, conte o fato sem julgar e termine com o convite. Até 60 palavras, linguagem simples. Não invente motivos nem fatos."
+    },
+    {
+     "esperar": 0.8
+    },
+    {
+     "fora": [
+      {
+       "js": "(()=>{const e=document.querySelector('[contenteditable=true]'),p=[...e.querySelectorAll('p,li,div')].find(x=>x.textContent.startsWith(\"Sou prof\"));e.scrollTop+=p.getBoundingClientRect().top-e.getBoundingClientRect().top-2})()"
+      },
+      {
+       "esperar": 0.4
+      }
+     ]
+    }
+   ],
+   "verificar": [
+    "document.querySelector('[contenteditable=true]').innerText.includes(\"[O QUE VAI BEM]\")"
+   ],
+   "falas": [
+    {
+     "texto": "Precisa pagar? Para isto, não. Tudo aqui foi feito no Gemini gratuito, sem login.",
+     "conferido": "gravado sem login em 28/12/2026"
+    },
+    {
+     "texto": "A sua escola tem uma ferramenta autorizada? Siga a regra dela.",
+     "conferido": "Resolução CNE/CP 1/2026, arts. 40 e 41"
+    },
+    {
+     "texto": "Este é o pedido cinquenta e um do Banco, no kit. Troque a disciplina, o ano e a situação.",
+     "conferido": "Banco de 100 Pedidos, n. 51",
+     "destaque": {
+      "palavra": "situação",
+      "alvo": {
+       "js": "(()=>{const w=document.createTreeWalker(document.querySelector('[contenteditable=true]'),4);for(let n;n=w.nextNode();){const i=n.data.indexOf(\"A situação\");if(i>=0){const j=n.data.indexOf(\"10 minutos.\",i)+11,r=document.createRange();r.setStart(n,i);r.setEnd(n,j);const b=r.getBoundingClientRect();if(b.top<60||b.bottom>540)throw new Error('fora da tela');return [b.x-6,b.y-4,b.width+12,b.height+8]}}throw new Error('texto')})()"
+      },
+      "simbolo": "copiar",
+      "nome": "Pedido 51 do Banco",
+      "funcao": "troque a situação"
+     }
+    },
+    {
+     "texto": "Seu desafio: mande hoje um recado de boa notícia. Só um."
+    }
+   ]
+  },
+  {
+   "bloco": 7,
+   "papel": "despedida",
+   "falas": [
+    {
+     "texto": "Na próxima aula, a sua apostila vira áudio, resumo e mapa mental. Até lá!"
+    },
+    {
+     "texto": "E vá viver o recreio. Ele estava com saudade de você.",
+     "leve": true
+    }
+   ]
+  }
+ ]
+}
