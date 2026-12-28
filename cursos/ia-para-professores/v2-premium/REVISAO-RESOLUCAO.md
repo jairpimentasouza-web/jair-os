@@ -32,9 +32,9 @@ Texto lido: cópia no site do CRUB (https://www.crub.org.br/resolucao-cnecp-001-
 
 Os originais não foram apagados.
 
-## Videoaulas: o que precisa regravar
+## Videoaulas: o que foi regravado
 
-Nada foi regravado. As aulas atuais usam alunos inventados: o problema não é a gravação, é o hábito que ela ensina.
+As quatro aulas foram regravadas em 28/12/2026. As versões antigas usavam alunos inventados: o problema não era a gravação, era o hábito que ela ensinava.
 
 | Aula | O que muda | Quanto regravar |
 |---|---|---|
@@ -46,7 +46,7 @@ Nada foi regravado. As aulas atuais usam alunos inventados: o problema não é a
 
 As aulas 10 V2 e 12 ainda não foram gravadas por inteiro e não levam dado de aluno.
 
-## Falas novas propostas
+## Falas propostas antes da gravação (as finais estão nos roteiros)
 
 **Aula 8 V2**
 - Agora, o Gemini monta o plano. Aqui vai a dificuldade, e não quem tem a dificuldade. *(tarja: Só a dificuldade — sem nome e sem código)*
