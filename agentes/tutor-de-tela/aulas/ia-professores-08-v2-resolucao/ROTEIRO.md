@@ -1,6 +1,6 @@
 # Aula 8 V2: Quem precisa de ajuda antes do fim do bimestre
 
-**Situação:** GRAVADA em 28/12/2026, aguardando o aval do Jair. A versão anterior continua guardada.
+**Situação:** GRAVADA e APROVADA pelo Jair em 28/12/2026. A versão anterior continua guardada.
 
 Regravada no Gemini, sem login, e na Planilha de Notas do kit, para seguir a Resolução CNE/CP nº 1/2026. Alunos inventados. Duração: 3min26s.
 
