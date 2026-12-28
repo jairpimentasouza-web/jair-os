@@ -506,7 +506,8 @@
     "26/12: A43 (2:51, bloco 162) e A48 (3:13, bloco 163) entregues, v1. A49, A52, A54, A55 gravadas (blocos 164 a 167), roteiros prontos. Novos auxiliares: tela/medir.py (posição das linhas de texto a partir da folha) e, no Asus, etapa.ps1 (grava com o computador livre e monta em sequência).",
     "27/12: A49 (3:02), A52 (2:41), A54 (2:43) e A55 (2:41) entregues, v1, blocos 164 a 167. As fórmulas não foram executadas em planilha, e as aulas dizem isso. No Asus, à espera de o computador ficar livre: blocos 168 (A57), 169 (A59), 170 (A60), 171 (A61) e, em seguida, 172 (A63), 173 (A64), 174 (A66), 175 (A70). Depois: folha com folha_c.py, medir.py, roteiros, etapa.ps1 com -montar.",
     "27/12 16h: blocos 168 a 171 gravados; roteiros A57, A59, A60, A61 prontos, em montagem. Blocos 172 a 175 à espera de o Asus ficar livre (a espera anterior venceu). etapa.ps1 agora fica versionado em tela/ e gera sozinho as folhas chk_N.png, seg_ID.jpg e rev_ID_dest_0.jpg; sinais: videos/lote.ok (montagem), gravou.ok (gravação), etapa.ok (tudo). tela/mk.sh cria roteiros com cabeçalho e validação.",
-    "27/12: A57 (2:45), A59 (2:46), A60 (2:40) e A61 (2:40) entregues, v1, blocos 168 a 171. Fórmula da A57 não executada em planilha (a aula avisa). Blocos 176 (A71), 177 (A72), 178 (A73), 179 (A74) escritos, na fila depois de 172 a 175."
+    "27/12: A57 (2:45), A59 (2:46), A60 (2:40) e A61 (2:40) entregues, v1, blocos 168 a 171. Fórmula da A57 não executada em planilha (a aula avisa). Blocos 176 (A71), 177 (A72), 178 (A73), 179 (A74) escritos, na fila depois de 172 a 175.",
+    "28/12 06h: blocos 172 a 179 gravados em 27/12 17h NÃO servem (limite de uso do Claude: só o aviso na tela, sem resposta). Regravação iniciada. pedir() no extra.js agora falha com LIMITE_USO se o aviso aparecer, e fila.ps1 (versionado em tela/) espera 30 min e repete o bloco."
   ],
   "v2": {
     "atualizado": "2026-12-25",
