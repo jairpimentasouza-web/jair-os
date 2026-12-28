@@ -239,6 +239,10 @@
       "nome": "Modelo com lacunas",
       "funcao": "nenhum aluno aqui"
      }
+    },
+    {
+     "texto": "Formulário em branco nunca me deu tanta alegria.",
+     "leve": true
     }
    ]
   },
