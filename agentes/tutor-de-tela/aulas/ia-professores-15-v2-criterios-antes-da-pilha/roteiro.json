@@ -343,7 +343,7 @@
      "texto": "Antes desta, testei oito conversas. Respostas parecidas com esta valeram três, dois e até um ponto.",
      "conferido": "8 conversas de 28/12/2026: 3, 3, 3, 3, 2, 2, 2 e 1",
      "destaque": {
-      "palavra": "parecida",
+      "palavra": "parecidas",
       "alvo": {
        "js": "(()=>{const a=([...([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('table')].pop()).rows].slice(1).slice(1,3).find(r=>/mais r[aá]pid|mais depressa|melhor/i.test(r.innerText))).getBoundingClientRect(),z=([...([...[...document.querySelectorAll('message-content')].filter(e=>e.offsetParent).pop().querySelectorAll('table')].pop()).rows].slice(1).slice(1,3).find(r=>/mais r[aá]pid|mais depressa|melhor/i.test(r.innerText))).getBoundingClientRect(),h=Math.min(z.bottom-a.top,110);if(a.top<40||a.top+h>500)throw new Error('fora '+a.top+' '+h);return [Math.min(a.x,z.x)-26,a.y-5,Math.max(a.width,z.width)+34,h+10]})()"
       },
