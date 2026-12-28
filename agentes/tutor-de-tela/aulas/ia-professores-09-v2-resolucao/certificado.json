@@ -195,6 +195,9 @@
   "data": "2026-12-28",
   "nota": "Quadros e 12 tarjas olhados: contornos no alvo, textos legíveis, nenhum dado de aluno na tela"
  },
- "aval_humano": null,
- "situacao": "aguardando aval do Jair"
+ "aval_humano": {
+  "data": "2026-12-28",
+  "por": "Jair"
+ },
+ "situacao": "CERTIFICADO"
 }

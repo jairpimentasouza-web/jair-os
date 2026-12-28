@@ -1,6 +1,6 @@
 # Aula 9 V2: Recado para a família e devolutiva, sem susto
 
-**Situação:** GRAVADA em 28/12/2026, aguardando o aval do Jair. A versão anterior continua guardada.
+**Situação:** GRAVADA e APROVADA pelo Jair em 28/12/2026. A versão anterior continua guardada.
 
 Regravada no Gemini, sem login, para seguir a Resolução CNE/CP nº 1/2026: nenhum dado de aluno vai para a IA. Duração: 3min26s.
 
