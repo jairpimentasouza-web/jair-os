@@ -1,0 +1,25 @@
+// A95 (187), A96 (188), A97 (189), A98 (190), A99 (191), A106 (192): Claude anonimo, negocios ficticios
+BLOCOS[187] = async () => { await esp(1); await semSkill(); await marca('inicio');
+  await pedir('Anotações fictícias da Oficina do Zé: cliente pede orçamento no WhatsApp com fotos; Zé avalia, pesquisa peças e responde; 30 por semana, 25 minutos cada. Monte aqui no chat uma ficha de 5 linhas: gatilho, passos, quem faz, frequência e problema. O que faltar, marque "a confirmar".', 'ficha'); await esp(1);
+  await pedir('Quantas horas por semana isso toma? Só a conta.', 'horas'); await esp(1);
+  await pedir('Que 3 perguntas faço ao Zé para completar a ficha? Uma linha cada.', 'faltam'); await esp(1); };
+BLOCOS[188] = async () => { await esp(1); await semSkill(); await marca('inicio');
+  await pedir('Oficina fictícia. Notas de 1 a 5, impacto e esforço: orçamentos 5 e 2; agenda 4 e 4; lembrete de revisão 2 e 1; trocar o sistema de estoque 2 e 5. Tabela curta aqui no chat: processo, impacto, esforço e decisão.', 'matriz'); await esp(1);
+  await pedir('Por qual começo e por quê? Até 2 linhas.', 'comeco'); await esp(1);
+  await pedir('Que 2 perguntas podem mostrar que uma nota está errada? Uma linha cada.', 'duvida'); await esp(1); };
+BLOCOS[189] = async () => { await esp(1); await semSkill(); await marca('inicio');
+  await pedir('Exemplo fictício: 30 orçamentos por semana, 25 minutos antes e 10 minutos depois, 4 semanas por mês, hora a R$ 25. Mostre a economia em 3 linhas: horas por semana, horas por mês e reais por mês.', 'economia'); await esp(1);
+  await pedir('Faça o cenário conservador, com metade da economia, e desconte R$ 100 por mês de ferramenta. 2 linhas.', 'cenario'); await esp(1);
+  await pedir('Como explico ao dono que isso é estimativa? Uma frase.', 'frase'); await esp(1); };
+BLOCOS[190] = async () => { await esp(1); await semSkill(); await marca('inicio');
+  await pedir('Mensagens fictícias: "[CLIENTE]: o orçamento demorou"; "[CLIENTE]: ninguém ligou no [TELEFONE]"; "[CLIENTE]: demorou 3 dias para responder". Agrupe por tema e conte. Até 3 linhas.', 'temas'); await esp(1);
+  await pedir('Tabela de 3 riscos do uso de IA na oficina e o cuidado para cada um. Bem curta, aqui no chat.', 'riscos'); await esp(1);
+  await pedir('Quando devo indicar um advogado ao dono? Até 2 linhas.', 'advogado'); await esp(1); };
+BLOCOS[191] = async () => { await esp(1); await semSkill(); await marca('inicio');
+  await pedir('Diagnóstico fictício da Oficina do Zé. Dados: 30 orçamentos por semana, 12,5 horas gastas, economia estimada de 15 a 30 horas por mês. Escreva aqui no chat um resumo de 4 linhas para o dono: problema, proposta, ganho e primeiro passo. Só use esses números.', 'resumo'); await esp(1);
+  await pedir('Faça o plano de 30, 60 e 90 dias. Uma linha para cada.', 'plano'); await esp(1);
+  await pedir('Faça um checklist de 4 itens para revisar o diagnóstico antes de entregar. Bem curto.', 'revisao'); await esp(1); };
+BLOCOS[192] = async () => { await esp(1); await semSkill(); await marca('inicio');
+  await pedir('Clínica Sorriso, fictícia. Escreva aqui no chat um e-mail automático de confirmação de pedido com {{Nome}} e {{Procedimento}}. Assunto e até 3 linhas, sem prometer resultado nem prazo.', 'modelo'); await esp(1);
+  await pedir('Se o procedimento for clareamento, envio também o preparo. Escreva essa regra em 2 linhas: se e senão.', 'regra'); await esp(1);
+  await pedir('O que testo antes de ligar o envio automático? 4 itens, uma linha cada.', 'teste'); await esp(1); };

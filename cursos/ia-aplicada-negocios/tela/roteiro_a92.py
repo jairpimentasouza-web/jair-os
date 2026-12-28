@@ -1,0 +1,13 @@
+# A92 - Testando e corrigindo codigo. Bloco 185 (Claude anonimo). Tutor de Tela v1.0.
+import json, sys
+C=[]
+def c(t,b,v,f,h=(),l=()): C.append({"t":t,"b":b,"v":[list(x) if len(x)==4 else [x[0],x[1],x[0],x[1]] for x in v],"f":f,"h":[list(x) for x in h],"l":list(l)})
+BLOCOS={1:"1. Uma função pequena",2:"2. Como ela funciona",3:"3. Dois testes",4:"4. Lendo o erro",5:"5. Seu desafio"}
+c(1,185,[("inicio",0.4,"funcao_pedido",-0.5)],["Aula noventa e dois: testar e corrigir código. Peço uma função que calcula o ticket médio.","E já aviso sobre o caso difícil: quando não houver nenhuma venda.","Dia sem venda já é triste. Não precisa o programa quebrar junto."],l=[2])
+c(2,185,[("funcao",-0.6)],["A primeira linha dá o nome da função e diz o que ela recebe: faturamento e vendas.","A segunda divide um pelo outro. Mas, se não houver vendas, devolve zero.","Isso evita a divisão por zero, um dos erros mais comuns.","Nem a matemática aceita dividir a conta com ninguém na mesa."],[(0,"nome",288,261,362,18,"ferramentas","Nome e entradas","faturamento e vendas"),(1,"divide",326,285,420,18,"calculo","A conta protegida","zero vendas devolve zero")],[3])
+c(3,185,[("testes_pedido",-8.5,"testes_pedido",-0.5)],["Agora peço dois testes: um caso normal e o caso vazio."])
+c(3,185,[("testes",-0.6)],["Novecentos divididos por seis vendas devem dar cento e cinquenta.","E zero vendas deve dar zero, sem erro nenhum.","O comando assert confere o resultado. Se estiver certo, ele fica em silêncio.","É o único fiscal que só fala quando tem razão."],[(0,"seis",288,261,328,18,"resultado","Caso normal","resultado conhecido"),(1,"zero",288,285,292,21,"atencao","Caso vazio","nenhuma venda")],[3])
+c(4,185,[("erro_pedido",-9.0,"erro_pedido",-0.5)],["Quando der erro, copie a mensagem e peça a causa e a correção."])
+c(4,185,[("erro",-0.6)],["A causa: o código procura preço com cedilha, e a coluna está sem cedilha.","A correção é trocar uma palavra só. Depois, rode os testes outra vez.","Tudo isso por um rabinho embaixo do cê. O computador é muito sensível."],[(0,"cedilha",276,209,724,43,"buscar","A causa","nomes diferentes"),(1,"correção",276,255,724,43,"resultado","A correção","troque o nome no código")],[2])
+c(5,185,[("erro_fim",-0.6)],["Roteiro: leia a última linha do erro, vá até o ponto indicado, corrija e teste de novo.","Eu rodei essa função e os dois testes fora do vídeo, e os dois passaram.","Sua vez: provoque um erro de propósito em um código seu. Desta vez, a culpa é oficialmente sua.","Na próxima aula: a entrega do script de resumo de vendas. Até lá!"],l=[2])
+json.dump({"padrao":"1.0","plataforma":"Claude","tema":"A92_testando_codigo","blocos":BLOCOS,"cenas":C},sys.stdout,ensure_ascii=False)
