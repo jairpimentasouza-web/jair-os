@@ -245,11 +245,11 @@
   "fila": [],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A94",
-    "titulo": "Como entrevistar o dono do negócio",
-    "duracao": "2:25",
+    "id": "A106",
+    "titulo": "E-mails automáticos",
+    "duracao": "2:22",
     "data": "2026-12-28",
-    "arquivo": "Aula_Claude_A94_entrevista_com_o_dono_v1.mp4"
+    "arquivo": "Aula_Claude_A106_emails_automaticos_v1.mp4"
   },
   "drive_pendente": [],
   "drive_pastas": {
@@ -340,13 +340,8 @@
     "A01",
     "A26",
     "A75",
-    "A91",
-    "A95",
-    "A96",
     "A97",
     "A98",
-    "A99",
-    "A106",
     "A108",
     "A109",
     "A118",
@@ -496,7 +491,8 @@
     "28/12 06h: blocos 172 a 179 gravados em 27/12 17h NÃO servem (limite de uso do Claude: só o aviso na tela, sem resposta). Regravação iniciada. pedir() no extra.js agora falha com LIMITE_USO se o aviso aparecer, e fila.ps1 (versionado em tela/) espera 30 min e repete o bloco.",
     "28/12 06h30: blocos 172 a 179 regravados e bons; roteiros A63, A64, A66, A70 a A74 prontos, em montagem. Blocos 180 (A77), 181 (A78), 182 (A79), 183 (A80), 184 (A91), 185 (A92), 186 (A94) na fila de gravação. A75 fica para uma ferramenta que gere imagem (não o Claude).",
     "28/12: entregues em gravação real A63, A64, A70, A71, A72, A73 e A74 (destaques e privacidade revistos; narração não ouvida). A66 em remontagem (destaque da localidade). Roteiros A77-A80, A91, A92 e A94 prontos; blocos 187-192 para A95-A99 e A106.",
-    "28/12 (tarde): entregues A66, A77, A78, A79, A80, A92 e A94. A91 em remontagem (largura de dois destaques). Roteiros A95-A99 e A106 prontos. Blocos 193-199 para A108, A109, A136, A138, A174, A182 e A193 (aulas que ainda não tinham vídeo)."
+    "28/12 (tarde): entregues A66, A77, A78, A79, A80, A92 e A94. A91 em remontagem (largura de dois destaques). Roteiros A95-A99 e A106 prontos. Blocos 193-199 para A108, A109, A136, A138, A174, A182 e A193 (aulas que ainda não tinham vídeo).",
+    "28/12 (noite): entregues A91, A95, A96, A99 e A106. A97 falhou 2x no servico de voz (temporario) e A98 remontada (largura de destaque). Em montagem: A98, A108, A109, A136, A138, A174, A182, A193, A97."
   ],
   "v2": {
     "atualizado": "2026-12-25",
