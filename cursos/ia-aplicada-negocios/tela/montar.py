@@ -34,12 +34,19 @@ def bloco(n):
 async def falar(txt):
     h = hashlib.md5((VOZ + txt).encode()).hexdigest()[:12]; mp3 = os.path.join(W, h + '.mp3'); wj = os.path.join(W, h + '.json'); wav = os.path.join(W, h + '.wav')
     if not (os.path.exists(wj) and os.path.exists(wav)):
-        palavras = []
-        c = edge_tts.Communicate(txt, VOZ, rate='-16%', boundary='WordBoundary')
-        with open(mp3, 'wb') as f:
-            async for ch in c.stream():
-                if ch['type'] == 'audio': f.write(ch['data'])
-                elif ch['type'] == 'WordBoundary': palavras.append([ch['text'], ch['offset'] / 1e7])
+        for espera in (60, 180, 420, 900, 0):  # servico de voz instavel: ir devagar e esperar cada vez mais
+            palavras = []
+            try:
+                await asyncio.sleep(1.5)
+                c = edge_tts.Communicate(txt, VOZ, rate='-16%', boundary='WordBoundary')
+                with open(mp3, 'wb') as f:
+                    async for ch in c.stream():
+                        if ch['type'] == 'audio': f.write(ch['data'])
+                        elif ch['type'] == 'WordBoundary': palavras.append([ch['text'], ch['offset'] / 1e7])
+                break
+            except Exception as e:
+                if not espera: raise
+                print('voz:', type(e).__name__, '- espero', espera, 's', flush=True); await asyncio.sleep(espera)
         ff('-i', mp3, '-ar', '48000', '-ac', '1', wav); json.dump(palavras, open(wj, 'w', encoding='utf-8'), ensure_ascii=False)
     with wave.open(wav) as w: dur = w.getnframes() / w.getframerate(); pcm = w.readframes(w.getnframes())
     return dur, pcm, json.load(open(wj, encoding='utf-8'))

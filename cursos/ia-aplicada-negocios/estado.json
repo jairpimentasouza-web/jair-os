@@ -245,11 +245,11 @@
   "fila": [],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A106",
-    "titulo": "E-mails automáticos",
-    "duracao": "2:22",
+    "id": "A98",
+    "titulo": "Riscos e LGPD no diagnóstico",
+    "duracao": "2:23",
     "data": "2026-12-28",
-    "arquivo": "Aula_Claude_A106_emails_automaticos_v1.mp4"
+    "arquivo": "Aula_Claude_A98_riscos_e_lgpd_v2.mp4"
   },
   "drive_pendente": [],
   "drive_pastas": {
@@ -341,7 +341,6 @@
     "A26",
     "A75",
     "A97",
-    "A98",
     "A108",
     "A109",
     "A118",
