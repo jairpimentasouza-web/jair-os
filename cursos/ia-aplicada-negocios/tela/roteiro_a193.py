@@ -1,0 +1,13 @@
+# A193 - Manual de uso. Bloco 199 (Claude anonimo). Tutor de Tela v1.0.
+import json, sys
+C=[]
+def c(t,b,v,f,h=(),l=()): C.append({"t":t,"b":b,"v":[list(x) if len(x)==4 else [x[0],x[1],x[0],x[1]] for x in v],"f":f,"h":[list(x) for x in h],"l":list(l)})
+BLOCOS={1:"1. O manual que se lê",2:"2. O passo a passo",3:"3. Quando der errado",4:"4. O que nunca fazer",5:"5. Seu desafio"}
+c(1,199,[("inicio",0.4,"passos_pedido",-0.5)],["Aula cento e noventa e três: o manual de uso. Ele tem até quatro páginas, para a equipe consultar de verdade.","Peço cinco passos, uma linha cada, sem termo técnico. A oficina é fictícia.","Manual grande demais tem um destino certo: nivelar a mesa."],l=[2])
+c(2,199,[("passos",-0.6)],["Cada passo começa com uma ação: leia, abra, preencha.","O segundo é esperto: faça uma cópia, para o original continuar em branco.","E o quarto manda reler e conferir as contas antes de enviar.","Todo escritório tem um modelo original com o nome de um cliente antigo."],[(0,"leia",290,243,612,24,"ver","Passo 1","começa com uma ação"),(1,"cópia",288,271,728,22,"copiar","Passo 2","proteja o original"),(2,"quarto",292,349,732,22,"calculo","Passo 4","confira antes de enviar")],[3])
+c(3,199,[("quando_pedido",-9.0,"quando_pedido",-0.5)],["Agora, a parte que as pessoas mais procuram: deu errado, e agora?"])
+c(3,199,[("quando",-0.6)],["Se faltam dados, pergunte antes de montar o orçamento.","Se o orçamento foi com erro, avise e envie a versão corrigida.","Deu errado e agora merece uma página só dela. E um cafezinho."],[(0,"dados",276,257,696,24,"buscar","Faltam dados","pergunte primeiro"),(1,"erro",276,299,744,44,"desfazer","Foi com erro","avise e corrija")],[2])
+c(4,199,[("nunca_pedido",-7.0,"nunca_pedido",-0.5)],["E os limites: o que a equipe nunca deve fazer?"])
+c(4,199,[("nunca",-0.6)],["Prometer preço ou prazo sem conferir.","Escrever por cima do modelo em branco.","E eu acrescento dois: nunca compartilhar a senha, nem colar dado pessoal na inteligência artificial.","A senha no papel colado no monitor também conta como compartilhar."],[(0,"preço",286,185,430,22,"atencao","Preço e prazo","confira antes"),(1,"modelo",286,213,494,22,"arquivo","Modelo em branco","não sobrescreva")],[3])
+c(5,199,[("nunca_fim",-0.6)],["Falta incluir para que serve a solução, os prints com dados fictícios e quem chamar.","Sua vez: escreva o manual e peça a alguém da equipe que siga os passos sem a sua ajuda.","Assista em silêncio. É o exercício mais difícil do curso inteiro.","Onde a pessoa travar, corrija o manual. Na próxima aula: medir o antes. Até lá!"],l=[2])
+json.dump({"padrao":"1.0","plataforma":"Claude","tema":"A193_manual_de_uso","blocos":BLOCOS,"cenas":C},sys.stdout,ensure_ascii=False)

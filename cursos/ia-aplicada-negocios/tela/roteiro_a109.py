@@ -1,0 +1,14 @@
+# A109 - Resumir e extrair dados. Bloco 194 (Claude anonimo). Tutor de Tela v1.0.
+import json, sys
+C=[]
+def c(t,b,v,f,h=(),l=()): C.append({"t":t,"b":b,"v":[list(x) if len(x)==4 else [x[0],x[1],x[0],x[1]] for x in v],"f":f,"h":[list(x) for x in h],"l":list(l)})
+BLOCOS={1:"1. Do texto para os campos",2:"2. O pedido completo",3:"3. Quando falta dado",4:"4. Uma pessoa confere",5:"5. Seu desafio"}
+c(1,194,[("inicio",0.4,"completo_pedido",-0.5)],["Aula cento e nove: extrair dados. O cliente escreve do jeito dele, e a planilha quer colunas.","Peço quatro campos em um formato chamado JSON. Se faltar algo, a palavra é nulo.","A frase mais importante do pedido é curta: não invente."],l=[2])
+c(2,194,[("completo",-0.6)],["Cada produto virou uma linha, com quantidade e unidade ou tamanho.","O pão de queijo ficou separado do bolo. Só na planilha, claro."],[(0,"linha",326,371,666,48,"tabela","Os itens","produto e quantidade")],[1])
+c(2,194,[("completo_fim",-0.6)],["A hora e a entrega também ganharam o seu campo.","E veja o cuidado: sábado ficou como sábado, porque o cliente não disse a data."],[(0,"entrega",308,113,290,46,"ponto","Hora e entrega","um campo para cada"),(1,"sábado",276,215,700,23,"atencao","Data incompleta","confirme com o cliente")])
+c(3,194,[("falta_pedido",-8.0,"falta_pedido",-0.5)],["Agora, um pedido bem incompleto. Será que ela inventa?"])
+c(3,194,[("falta",-0.6)],["Uns salgados. Quantos? Ninguém sabe, então a quantidade ficou nula.","Data, hora e entrega também. É o resultado certo: vazio honesto.","Uns salgados, para o cliente, são vinte. Para o filho, são duzentos."],[(0,"quantidade",326,287,592,21,"buscar","Quantidade nula","o cliente não disse"),(1,"data",308,337,156,70,"resultado","Vazio honesto","nada foi inventado")],[2])
+c(4,194,[("conferir_pedido",-8.0,"conferir_pedido",-0.5)],["Antes de produzir, o que uma pessoa confere?"])
+c(4,194,[("conferir",-0.6)],["A data e a hora: qual sábado, e se a loja abre.","Os itens: quais salgados, quantos, e o que é um bolo grande.","E a entrega e o contato, que nem apareceram na mensagem.","Bolo grande é um conceito filosófico. Pergunte o tamanho."],[(0,"data",290,185,696,46,"ver","Data e hora","confirme o dia certo"),(1,"itens",288,235,720,46,"tabela","Itens e quantidades","sem adivinhar"),(2,"contato",290,287,752,42,"compartilhar","Entrega e contato","complete com o cliente")],[3])
+c(5,194,[("conferir_fim",-0.6)],["No fluxo, grave na planilha com a situação a conferir. Só uma pessoa libera a produção.","Sua vez: teste dez mensagens fictícias, com três incompletas, e veja se algum campo foi inventado.","Se aparecer um bolo que ninguém pediu, apague o campo. E não coma a prova.","Na próxima aula: o que fazer quando o fluxo dá erro. Até lá!"],l=[2])
+json.dump({"padrao":"1.0","plataforma":"Claude","tema":"A109_extrair_dados","blocos":BLOCOS,"cenas":C},sys.stdout,ensure_ascii=False)

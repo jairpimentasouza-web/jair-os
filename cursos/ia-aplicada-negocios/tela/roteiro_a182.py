@@ -1,0 +1,13 @@
+# A182 - Escrevendo a proposta comercial. Bloco 198 (Claude anonimo). Tutor de Tela v1.0.
+import json, sys
+C=[]
+def c(t,b,v,f,h=(),l=()): C.append({"t":t,"b":b,"v":[list(x) if len(x)==4 else [x[0],x[1],x[0],x[1]] for x in v],"f":f,"h":[list(x) for x in h],"l":list(l)})
+BLOCOS={1:"1. Só com os seus dados",2:"2. O rascunho",3:"3. O que está incluído",4:"4. Sem promessa",5:"5. Seu desafio"}
+c(1,198,[("inicio",0.4,"proposta_pedido",-0.5)],["Aula cento e oitenta e dois: a proposta comercial. Ela tem até duas páginas e fala a língua do dono.","A oficina e os valores são fictícios. O pedido traz os dados e uma regra: o que faltar fica marcado.","Proposta de vinte páginas também funciona. Como peso de porta."],l=[2])
+c(2,198,[("proposta",-0.6)],["O problema vem com o número do diagnóstico: doze horas e meia por semana.","O prazo pergunta: contado a partir de quando?","No investimento, faltam os custos que se repetem todo mês.","E o próximo passo ficou em branco. A venda também ficaria."],[(0,"problema",276,255,664,22,"atencao","Problema","com o número medido"),(1,"prazo",276,299,700,24,"ponto","Prazo","defina o início"),(2,"investimento",276,323,598,22,"calculo","Investimento","complete os custos mensais")],[3])
+c(3,198,[("escopo_pedido",-8.0,"escopo_pedido",-0.5)],["Agora, a parte que evita briga: o que entra e o que não entra."])
+c(3,198,[("escopo",-0.6)],["Entram o modelo de resposta e a orientação de uso. Falta dizer a duração.","Não entram a mensalidade das ferramentas nem os ajustes depois da entrega.","É sugestão. Quem decide o escopo é você.","Sem essa lista, um dia você acorda consertando a impressora do cliente."],[(0,"entram",286,221,504,48,"resultado","Incluído","modelo e orientação"),(1,"mensalidade",286,331,318,48,"ocultar","Não incluído","mensalidade e ajustes")],[3])
+c(4,198,[("promessa_pedido",-9.0,"promessa_pedido",-0.5)],["Por fim, uma frase perigosa que aparece em muita proposta."])
+c(4,198,[("promessa",-0.6)],["Dobrar as vendas em trinta dias virou apoiar o processo e acompanhar os resultados.","Prometa o que você controla: a entrega, o prazo e o acompanhamento.","Quem promete dobrar as vendas costuma dobrar é a dor de cabeça."],[(0,"apoiar",276,209,750,44,"dica","Frase honesta","o que você controla")],[2])
+c(5,198,[("promessa_fim",-0.6)],["Confira cada conta em uma planilha antes de enviar. O número é responsabilidade sua.","Sua vez: escreva a proposta do seu cliente e mostre a alguém de fora da área.","Se a pessoa perguntar quanto custa, o preço está escondido. Se perguntar o que é, volte ao começo.","Na próxima aula: o contrato de manutenção. Até lá!"],l=[2])
+json.dump({"padrao":"1.0","plataforma":"Claude","tema":"A182_proposta_comercial","blocos":BLOCOS,"cenas":C},sys.stdout,ensure_ascii=False)
