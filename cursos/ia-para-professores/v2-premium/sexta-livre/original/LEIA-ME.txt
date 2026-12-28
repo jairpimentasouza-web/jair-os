@@ -1,0 +1,19 @@
+SEXTA LIVRE - EDICAO DO CURSO (1 TURMA)
+IA para Professores - Prof. Jair Pimenta
+
+COMO ABRIR
+1. Extraia este ZIP em uma pasta do computador.
+2. Abra o arquivo Sexta-Livre.html com o Google Chrome.
+3. Toque em "Ver uma turma de exemplo" para conhecer.
+4. Quando quiser comecar, toque em "Usar a minha turma".
+
+Esta edicao funciona com 1 turma.
+
+IMPORTANTE
+- Os dados ficam so no navegador deste computador. Ninguem mais recebe.
+- Se voce limpar os dados do navegador ou mudar de computador, perde tudo.
+  Por isso, toda sexta: Ajustes > Backup > Baixar backup.
+- O backup tem nomes e notas. Guarde em lugar seguro.
+- No celular, principalmente no iPhone, o arquivo pode nao abrir direito.
+- Confira notas, faltas e textos antes de lancar ou enviar.
+- Ajuste bimestres e feriados ao calendario da sua escola.

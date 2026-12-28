@@ -8,7 +8,7 @@ Situação em 28/12/2026. Substitui o roteiro de 26/12, que apontava para vídeo
 - **Aula 12:** faltam dois blocos. Ainda não há vídeo final.
 - **Capa, página de vendas, avaliação e certificado** não estão nesta pasta.
 - **Formulários da aula 6:** só abrem para o comprador depois que você liberar o acesso.
-- **Sexta Livre, Prova Pronta e Volta às Aulas:** nenhum teste com professores registrado. Também não foram conferidos com a Resolução CNE/CP nº 1/2026.
+- **Sexta Livre, Prova Pronta e Volta às Aulas:** conferidos com a regra do curso em 28/12/2026, e o Sexta Livre foi ajustado. Ainda falta o teste com professores.
 
 As outras 18 aulas estão gravadas, certificadas e aprovadas.
 
@@ -81,7 +81,7 @@ As outras 18 aulas estão gravadas, certificadas e aprovadas.
 | Materiais V2 das aulas 1 a 9 | [Abrir](https://docs.google.com/document/d/1hgQOik3ia80uwXzyPw67XP9g_F3_kl87auhVUOFakJ8/edit) |
 | Guia de Segurança e Privacidade | [Abrir](https://docs.google.com/document/d/1U1Ma1LsbMcmA206x9BP1V3hY12PJM5uCgKK_LtrLfDc/edit) |
 | Fichas de Segurança, para preencher | [Abrir](https://docs.google.com/document/d/1qcsxK-4ZjuyQz6VRyxjxIj_CVrh1zKtIu8v5SgKxjYQ/edit) |
-| Sexta Livre, edição de 1 turma (ZIP) | [Abrir](https://drive.google.com/file/d/1yeOo4PfHM4Pwrh9_Wcxg1R18bcuEmaSC/view) |
+| Sexta Livre, edição de 1 turma (ZIP) | [Abrir](https://drive.google.com/file/d/128CJ-kGbH9TPsGFI4_nm-nlW_e2BN9Ju/view) |
 
 A apostila ainda não cobre as aulas 12 a 20. Não use a "Apostila — Aulas 1 a 10".
 

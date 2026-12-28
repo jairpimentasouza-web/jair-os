@@ -29,6 +29,8 @@ Texto lido: cópia no site do CRUB (https://www.crub.org.br/resolucao-cnecp-001-
 | Guia de Segurança | Avisava do problema nos pedidos antigos | Explica como usar os pedidos novos |
 | Materiais das aulas 8 e 9 | Pedidos com códigos e fatos do aluno | Pedidos por dificuldade e com lacunas |
 | Apostila e pedidos das aulas 1 a 11 | "Use um código, como A01" | Regra nova e pedidos novos nas aulas 8 e 9 |
+| Sexta Livre, edições de 1 turma e completa | Pedido para a IA com a contagem de alunos abaixo da média; botão do WhatsApp; elogio pronto | Pedido sem nada dos alunos; avisos; mensagem para o aplicativo da escola; elogio com lacuna |
+| Prova Pronta e Volta às Aulas | Não levam dado de aluno para a IA | Conferidos, sem mudança |
 
 Os originais não foram apagados.
 
