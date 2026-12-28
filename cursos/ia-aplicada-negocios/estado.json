@@ -245,11 +245,11 @@
   "fila": [],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A74",
-    "titulo": "Roteiros de vídeos curtos",
-    "duracao": "2:34",
+    "id": "A94",
+    "titulo": "Como entrevistar o dono do negócio",
+    "duracao": "2:25",
     "data": "2026-12-28",
-    "arquivo": "Aula_Claude_A74_roteiro_de_video_curto_v1.mp4"
+    "arquivo": "Aula_Claude_A94_entrevista_com_o_dono_v1.mp4"
   },
   "drive_pendente": [],
   "drive_pastas": {
@@ -339,15 +339,8 @@
     "S2",
     "A01",
     "A26",
-    "A66",
     "A75",
-    "A77",
-    "A78",
-    "A79",
-    "A80",
     "A91",
-    "A92",
-    "A94",
     "A95",
     "A96",
     "A97",
@@ -502,7 +495,8 @@
     "27/12: A57 (2:45), A59 (2:46), A60 (2:40) e A61 (2:40) entregues, v1, blocos 168 a 171. Fórmula da A57 não executada em planilha (a aula avisa). Blocos 176 (A71), 177 (A72), 178 (A73), 179 (A74) escritos, na fila depois de 172 a 175.",
     "28/12 06h: blocos 172 a 179 gravados em 27/12 17h NÃO servem (limite de uso do Claude: só o aviso na tela, sem resposta). Regravação iniciada. pedir() no extra.js agora falha com LIMITE_USO se o aviso aparecer, e fila.ps1 (versionado em tela/) espera 30 min e repete o bloco.",
     "28/12 06h30: blocos 172 a 179 regravados e bons; roteiros A63, A64, A66, A70 a A74 prontos, em montagem. Blocos 180 (A77), 181 (A78), 182 (A79), 183 (A80), 184 (A91), 185 (A92), 186 (A94) na fila de gravação. A75 fica para uma ferramenta que gere imagem (não o Claude).",
-    "28/12: entregues em gravação real A63, A64, A70, A71, A72, A73 e A74 (destaques e privacidade revistos; narração não ouvida). A66 em remontagem (destaque da localidade). Roteiros A77-A80, A91, A92 e A94 prontos; blocos 187-192 para A95-A99 e A106."
+    "28/12: entregues em gravação real A63, A64, A70, A71, A72, A73 e A74 (destaques e privacidade revistos; narração não ouvida). A66 em remontagem (destaque da localidade). Roteiros A77-A80, A91, A92 e A94 prontos; blocos 187-192 para A95-A99 e A106.",
+    "28/12 (tarde): entregues A66, A77, A78, A79, A80, A92 e A94. A91 em remontagem (largura de dois destaques). Roteiros A95-A99 e A106 prontos. Blocos 193-199 para A108, A109, A136, A138, A174, A182 e A193 (aulas que ainda não tinham vídeo)."
   ],
   "v2": {
     "atualizado": "2026-12-25",
