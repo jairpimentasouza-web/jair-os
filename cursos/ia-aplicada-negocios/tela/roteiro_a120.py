@@ -1,0 +1,14 @@
+# A120 - Integracao agenda, planilha e IA. Bloco 201 (Claude anonimo). Tutor de Tela v1.0.
+import json, sys
+C=[]
+def c(t,b,v,f,h=(),l=()): C.append({"t":t,"b":b,"v":[list(x) if len(x)==4 else [x[0],x[1],x[0],x[1]] for x in v],"f":f,"h":[list(x) for x in h],"l":list(l)})
+BLOCOS={1:"1. O fluxo inteiro",2:"2. E se falhar?",3:"3. Os cinco testes",4:"4. O volume",5:"5. Seu desafio"}
+c(1,201,[("inicio",0.4,"falhas_pedido",-0.5)],["Aula cento e vinte: a integração completa. Formulário, planilha, inteligência artificial, agenda e e-mail trabalham juntos.","Antes de montar, faço a pergunta que evita desastre: e se cada parte falhar?","A clínica é fictícia. A segunda-feira em que tudo cai é bem real."],l=[2])
+c(2,201,[("falhas",-0.6)],["Falhou a planilha? Guarde a resposta, tente de novo e avise a recepção. O pedido não pode sumir.","A ferramenta não entendeu o turno? Marque para revisar. Uma pessoa confirma."],[(0,"planilha",276,280,816,46,"tabela","Planilha","nunca perca o pedido"),(1,"turno",276,344,746,52,"ver","Turno em dúvida","uma pessoa confirma")])
+c(2,201,[("falhas_fim",-0.6)],["O e-mail não saiu? O agendamento fica de pé, e alguém avisa por telefone.","Telefone: aquele aplicativo antigo que ainda faz ligação."],[(0,"telefone",276,135,768,47,"enviar","E-mail","registre e avise")],[1])
+c(3,201,[("testes_pedido",-7.0,"testes_pedido",-0.5)],["Agora, os testes antes de ligar o fluxo."])
+c(3,201,[("testes",-0.6)],["Comece pelo caminho feliz: um formulário completo.","Depois, o turno ambíguo, para ver se ele vai mesmo para a revisão.","O envio duplicado precisa gerar um evento só.","Caminho feliz todo mundo testa. É no resto que mora a aventura."],[(0,"feliz",290,185,726,23,"resultado","Caminho feliz","tudo preenchido"),(1,"ambíguo",288,213,692,42,"atencao","Turno ambíguo","vai para revisão"),(2,"duplicado",292,263,738,23,"copiar","Envio duplicado","um evento só")],[3])
+c(4,201,[("conta_pedido",-9.0,"conta_pedido",-0.5)],["E quanto esse fluxo trabalha em um mês?"])
+c(4,201,[("conta",-0.6)],["Duzentos pedidos vezes seis passos: mil e duzentas execuções de passo.","Cada ferramenta cobra de um jeito, então confira o plano no site oficial.","Mil e duzentos passos por mês, e sem reclamar do tênis."],[(0,"vezes",276,215,350,22,"calculo","Volume do mês","pedidos vezes passos")],[2])
+c(5,201,[("conta_fim",-0.6)],["Este é o plano de falhas e testes. A montagem acontece na sua ferramenta de automação.","Sua vez: monte o fluxo e faça cinco testes: três normais, um em feriado e um com dado faltando.","Guarde as chaves só nas credenciais. Nem para a mãe, desculpe.","Na próxima aula: as regras do atendimento no WhatsApp. Até lá!"],l=[2])
+json.dump({"padrao":"1.0","plataforma":"Claude","tema":"A120_integracao_completa","blocos":BLOCOS,"cenas":C},sys.stdout,ensure_ascii=False)

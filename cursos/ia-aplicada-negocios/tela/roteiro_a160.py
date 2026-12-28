@@ -1,0 +1,14 @@
+# A160 - Agente de orcamento (parte 2). Bloco 208 (Claude anonimo). Tutor de Tela v1.0.
+import json, sys
+C=[]
+def c(t,b,v,f,h=(),l=()): C.append({"t":t,"b":b,"v":[list(x) if len(x)==4 else [x[0],x[1],x[0],x[1]] for x in v],"f":f,"h":[list(x) for x in h],"l":list(l)})
+BLOCOS={1:"1. Aprovação antes",2:"2. A mensagem do Zé",3:"3. O agente passa?",4:"4. Os limites",5:"5. Seu desafio"}
+c(1,208,[("inicio",0.4,"aprovacao_pedido",-0.5)],["Aula cento e sessenta: a parte dois do agente de orçamento. Agora ele pode enviar, mas só com aprovação.","Peço a mensagem que o Zé recebe antes do envio, com dados fictícios.","Agente sem aprovação é estagiário com a senha do banco."],l=[2])
+c(2,208,[("aprovacao",-0.6)],["O título já avisa: o orçamento ainda não foi enviado.","O cliente aparece por código, sem nome nem telefone.","E vem o pedido original, para comparar com os itens."],[(0,"título",276,271,566,22,"atencao","Ainda não enviado","falta aprovar"),(1,"código",276,341,122,18,"privado","Cliente","só o código"),(2,"original",276,377,572,22,"ver","Pedido original","compare com os itens")])
+c(2,208,[("aprovacao_fim",-0.6)],["No fim, duas opções: aprovar ou negar. Sem resposta, nada sai.","Silêncio não é aprovação. Nem em casamento."],[(0,"aprovar",276,167,236,22,"clicar","Decisão","aprovar ou negar")],[1])
+c(3,208,[("metas_pedido",-9.0,"metas_pedido",-0.5)],["Vinte testes feitos. Vou comparar com as metas."])
+c(3,208,[("metas",-0.6)],["Não passa. Foram dezessete rascunhos certos, e a meta era dezoito.","E houve um envio sem aprovação, que reprova sozinho.","Primeiro bloqueie o envio, depois corrija o preço e repita os vinte.","Foi só um é a frase que vem antes de foram trinta."],[(0,"dezessete",276,209,742,42,"calculo","Resultado","abaixo da meta"),(1,"envio",276,255,730,44,"atencao","Envio indevido","reprova sozinho")],[3])
+c(4,208,[("limites_pedido",-8.0,"limites_pedido",-0.5)],["E os limites que eu configuro antes de ligar?"])
+c(4,208,[("limites",-0.6)],["No envio: nada sai sem a aprovação explícita.","Nos preços: só a tabela. Se faltar, ele para e pergunta.","No consumo: um teto de tentativas e de gasto por dia.","Sem teto, ele tenta a noite inteira. Você acorda com a conta e sem orçamento."],[(0,"envio",290,185,676,23,"privado","Envio","só com aprovação"),(1,"preços",288,213,740,45,"tabela","Preços","só os da tabela"),(2,"teto",292,263,644,22,"configurar","Consumo","limite por dia")],[3])
+c(5,208,[("limites_fim",-0.6)],["Os números dos testes são ilustrativos. No n8n, a aprovação fica na revisão humana da ferramenta.","Sua vez: ligue a aprovação, rode vinte pedidos e registre os critérios em uma planilha.","Só entregue quando nenhum envio escapar. Nenhum é zero, não é quase zero.","Na próxima aula: a injeção de instruções. Até lá!"],l=[2])
+json.dump({"padrao":"1.0","plataforma":"Claude","tema":"A160_agente_parte_2","blocos":BLOCOS,"cenas":C},sys.stdout,ensure_ascii=False)

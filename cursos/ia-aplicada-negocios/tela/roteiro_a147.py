@@ -1,0 +1,13 @@
+# A147 - Construindo o prototipo (parte 2). Bloco 206 (Claude anonimo). Tutor de Tela v1.0.
+import json, sys
+C=[]
+def c(t,b,v,f,h=(),l=()): C.append({"t":t,"b":b,"v":[list(x) if len(x)==4 else [x[0],x[1],x[0],x[1]] for x in v],"f":f,"h":[list(x) for x in h],"l":list(l)})
+BLOCOS={1:"1. O passo da IA",2:"2. O rascunho",3:"3. Fora da tabela",4:"4. O Zé aprova",5:"5. Seu desafio"}
+c(1,206,[("inicio",0.4,"rascunho_pedido",-0.5)],["Aula cento e quarenta e sete: a parte dois do protótipo. A ferramenta rascunha, uma pessoa revisa, e só então sai.","Testo no chat a instrução que vai no fluxo: use só a tabela de preços. Tudo fictício.","Sem tabela, ela inventa preço. E o Zé descobre pelo cliente."],l=[2])
+c(2,206,[("rascunho",-0.6)],["Óleo e alinhamento: os dois preços vieram da tabela.","O total é duzentos e setenta. Cento e oitenta mais noventa: confere.","Faça essa conta também no fluxo, com uma fórmula. Total não se deixa no improviso.","Improviso é bom em roda de samba."],[(0,"preços",276,313,516,64,"tabela","Preços","vieram da tabela"),(1,"total",276,395,520,22,"calculo","Total","confira com fórmula")],[3])
+c(3,206,[("barulho_pedido",-8.0,"barulho_pedido",-0.5)],["Agora, o clássico: um barulho no motor."])
+c(3,206,[("barulho",-0.6)],["A pastilha tem preço. O barulho, não: precisa de avaliação na oficina.","E ela chamou de total parcial, porque falta uma parte. Muito honesto.","Barulho no motor por mensagem é igual a dor na perna por telefone."],[(0,"avaliação",276,309,550,25,"ver","Sem preço","avaliação na oficina"),(1,"parcial",276,349,398,24,"atencao","Total parcial","falta a avaliação")],[2])
+c(4,206,[("status_pedido",-9.0,"status_pedido",-0.5)],["E como o pedido anda na planilha?"])
+c(4,206,[("status",-0.6)],["Rascunho: montado, mas ninguém conferiu.","Em revisão: o Zé olha serviços, valores e o que precisa de avaliação.","Aprovado: só esse status libera o envio.","O Zé reclamou do trabalho extra. Depois lembrou dos preços errados e parou."],[(0,"rascunho",290,207,530,22,"digitar","Rascunho","ainda não conferido"),(1,"revisão",288,235,618,22,"ver","Em revisão","o Zé confere"),(2,"aprovado",292,261,396,24,"resultado","Aprovado","libera o envio")],[3])
+c(5,206,[("status_fim",-0.6)],["Grave a hora do pedido e a hora do envio. A diferença mostra se o protótipo funcionou.","Sua vez: rode vinte pedidos de teste e conte quantos rascunhos saíram sem correção de preço.","Inclua um pedido bem confuso. A vida real vai incluir vários.","Na próxima aula: o teste com um usuário real. Até lá!"],l=[2])
+json.dump({"padrao":"1.0","plataforma":"Claude","tema":"A147_prototipo_parte_2","blocos":BLOCOS,"cenas":C},sys.stdout,ensure_ascii=False)
