@@ -23,7 +23,7 @@ def gera(ex,arq):
     cel(k,6,2,'A questão vale',CZ,'right').font=Font(name='Arial',bold=True,size=11);cel(k,6,3,'=SUM(C2:C5)',CZ);num(k,'C2:C5','Escreva só o valor do critério, de 0 a 100.','100')
     w=wb.create_sheet('Teste dos critérios');cab(w,['Resposta','A','B','C','D','Total da IA','Resposta inventada','Sua nota','Conferência'],[11,7,7,7,7,10,62,10,26])
     for r in range(2,N+2):
-        if r<7:w.row_dimensions[r].height=46
+        if r<7:w.row_dimensions[r].height=62 if r==2 else 46
         v=ex['res'][r-2] if ex and r-2<len(ex['res']) else [None]*8
         for c in range(1,9):cel(w,r,c,v[c-1],al='left' if c==7 else 'center')
         ac='OR('+','.join(f"N({c}{r})>N(Critérios!$C${i})" for i,c in enumerate('BCDE',2))+f',MIN(B{r}:F{r})<0)'

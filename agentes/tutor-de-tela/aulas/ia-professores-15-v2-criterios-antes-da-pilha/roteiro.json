@@ -2,7 +2,7 @@
  "plataforma": "Gemini e Planilhas Google",
  "tema": "criterios_antes_da_pilha",
  "titulo": "Critérios antes da pilha",
- "url": "https://docs.google.com/spreadsheets/d/1hLGXz1za-rOF-uNkcE2tFEIsG4sPuUgeKD0HFlX0haw/edit?hl=pt-BR",
+ "url": "https://docs.google.com/spreadsheets/d/1trLPgZgSamIu40L-m1kbWJLRpWMTycjD5HLL3QzHzhI/edit?hl=pt-BR",
  "rodape": "IA para Professores · aula 15 · Respostas inventadas para a aula",
  "preparo": [
   {
@@ -416,15 +416,15 @@
    ],
    "falas": [
     {
-     "texto": "Copie os critérios para a planilha do kit. Eu encurtei cada um, para caber na cabeça.",
+     "texto": "Agora, abra a planilha do kit e copie os critérios. Eu encurtei cada um, para caber na cabeça.",
      "conferido": "B2:B5",
      "destaque": {
       "palavra": "critérios",
       "alvo": [
-       122,
-       190,
-       561,
-       150
+       121,
+       210,
+       493,
+       168
       ],
       "simbolo": "tabela",
       "nome": "Critérios",
@@ -501,7 +501,7 @@
      "digitar": "4"
     },
     {
-     "tecla": "Enter"
+     "tecla": "Tab"
     },
     {
      "esperar": 0.35
@@ -532,10 +532,10 @@
      "destaque": {
       "palavra": "nota",
       "alvo": [
-       822,
-       190,
-       80,
-       200
+       823,
+       209,
+       70,
+       324
       ],
       "simbolo": "digitar",
       "nome": "Sua nota",
@@ -602,10 +602,10 @@
      "destaque": {
       "palavra": "reler",
       "alvo": [
-       902,
-       240,
-       190,
-       46
+       893,
+       289,
+       182,
+       61
       ],
       "simbolo": "atencao",
       "nome": "Releia",
@@ -623,10 +623,10 @@
      "destaque": {
       "palavra": "comparou",
       "alvo": [
-       902,
-       240,
-       190,
-       46
+       389,
+       289,
+       434,
+       61
       ],
       "simbolo": "buscar",
       "nome": "Comparou",
@@ -702,10 +702,10 @@
      "destaque": {
       "palavra": "comparar",
       "alvo": [
-       122,
-       254,
-       560,
-       32
+       121,
+       293,
+       493,
+       42
       ],
       "simbolo": "configurar",
       "nome": "Critério apertado",
@@ -753,10 +753,10 @@
      "destaque": {
       "palavra": "soma",
       "alvo": [
-       330,
-       190,
-       75,
-       100
+       318,
+       207,
+       71,
+       91
       ],
       "simbolo": "calculo",
       "nome": "Nota",
@@ -825,10 +825,10 @@
      "destaque": {
       "palavra": "completa",
       "alvo": [
-       240,
-       254,
-       70,
-       32
+       220,
+       298,
+       49,
+       45
       ],
       "simbolo": "digitar",
       "nome": "Ponto que faltava",
@@ -1147,10 +1147,10 @@
      "destaque": {
       "palavra": "conserte",
       "alvo": [
-       122,
-       190,
-       561,
-       150
+       121,
+       210,
+       493,
+       168
       ],
       "simbolo": "ponto",
       "nome": "Seu desafio",
@@ -1180,6 +1180,10 @@
  "mascaras": [
   {
    "alvo": "a[aria-label^=\"Conta do Google\"]",
+   "modo": "esconder"
+  },
+  {
+   "alvo": "#docs-presence-container,#docs-presence-container *",
    "modo": "esconder"
   }
  ]
