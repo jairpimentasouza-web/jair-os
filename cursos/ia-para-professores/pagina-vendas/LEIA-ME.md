@@ -1,5 +1,7 @@
 # Página de vendas
 
+Texto e desenho aprovados pelo Jair em 29/12/2026. Ainda não publicada.
+
 Página própria do curso. Enviar a pasta inteira (`index.html`, `img/`, `video/`) para a hospedagem.
 
 ## Antes de publicar

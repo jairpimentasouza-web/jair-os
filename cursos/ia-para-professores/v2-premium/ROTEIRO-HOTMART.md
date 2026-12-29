@@ -6,7 +6,8 @@ Situação em 29/12/2026. Substitui o roteiro de 26/12, que apontava para vídeo
 
 - **Aula 10:** a versão que existe precisa ser refeita. Não suba.
 - **Aula 12:** faltam dois blocos. Ainda não há vídeo final.
-- **Capa, página de vendas, avaliação e certificado** não estão nesta pasta.
+- **Página de vendas:** aprovada pelo Jair em 29/12/2026. O [pacote para a hospedagem](https://drive.google.com/file/d/1hSR6TLyvAcEGziHnY8eP326RlmLCCyHC/view) está nesta pasta. Só publicar com o link da Hotmart, os anos de sala de aula e as 20 aulas prontas.
+- **Capa, avaliação e certificado** não estão nesta pasta.
 - **Formulários da aula 6:** só abrem para o comprador depois que você liberar o acesso.
 - **Sexta Livre, Prova Pronta e Volta às Aulas:** conferidos com a regra do curso em 28/12/2026, e o Sexta Livre foi ajustado. Ainda falta o teste com professores.
 
@@ -76,7 +77,7 @@ As outras 18 aulas estão gravadas, certificadas e aprovadas.
 
 | Material | Onde está |
 |---|---|
-| Apostila das aulas 1 a 11 e 13 a 20 (PDF) | [Abrir](https://drive.google.com/file/d/1dwMT9n4crm6yvUyh2NLQSDhGsKJTxLsO/view) |
+| Apostila das aulas 1 a 11 e 13 a 20 (PDF) | [Abrir](https://drive.google.com/file/d/12khCcR37JZ1uYXJZOZpN3JjmcalI7Mcf/view) |
 | Pedidos prontos das aulas 1 a 11 e 13 a 20 | [Abrir](https://docs.google.com/document/d/1lbMUu2LoW6lFKp8rBzy2hNJc6dPtKGeTT0TSF1tcePU/edit) |
 | Materiais V2 das aulas 1 a 9 | [Abrir](https://docs.google.com/document/d/1hgQOik3ia80uwXzyPw67XP9g_F3_kl87auhVUOFakJ8/edit) |
 | Guia de Segurança e Privacidade | [Abrir](https://docs.google.com/document/d/1U1Ma1LsbMcmA206x9BP1V3hY12PJM5uCgKK_LtrLfDc/edit) |
@@ -99,7 +100,7 @@ Consultado em 26/12/2026 por busca na Central de Ajuda; não foi conferido de no
 
 ## Decisões suas
 
-- Preço do curso: as hipóteses do projeto são R$ 67, R$ 97, R$ 147 e R$ 197.
+- Preço do curso: **R$ 97**, escolhido pelo Jair em 29/12/2026.
 - Preço dos order bumps: hipóteses de R$ 27, R$ 19 e R$ 17, ainda sem teste.
 - Vender antes ou depois de concluir as aulas 10 e 12.
 - Liberar ou não os formulários da aula 6 para os compradores.
