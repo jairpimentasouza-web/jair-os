@@ -244,13 +244,7 @@
   ],
   "fila": [],
   "em_producao": null,
-  "ultima_entrega": {
-    "id": "A159",
-    "titulo": "Agente de orçamento (parte 1)",
-    "duracao": "2:28",
-    "data": "2026-12-28",
-    "arquivo": "Aula_Claude_A159_agente_parte_1_v2.mp4"
-  },
+  "ultima_entrega": "A140",
   "drive_pendente": [],
   "drive_pastas": {
     "A01-A50": "M*dulo 1*",
@@ -341,7 +335,6 @@
     "A26",
     "A75",
     "A139",
-    "A140",
     "A156"
   ],
   "regra_tela_real": "07/12/2026 (Jair): todo vídeo com IA é gravação de tela real navegando na plataforma (padrão C1), obrigatório. fila_tela = regravações (trilhas de IA + aulas A que tinham IA simulada em slide) e itens novos com IA; só anda com o Asus online. Ver ROTINA.md seção 1A.",
@@ -477,7 +470,8 @@
     "28/12 (noite): entregues A91, A95, A96, A99 e A106. A97 falhou 2x no servico de voz (temporario) e A98 remontada (largura de destaque). Em montagem: A98, A108, A109, A136, A138, A174, A182, A193, A97.",
     "28/12: entregues A97 (troca) e A108, A109, A136, A138, A174, A182, A193 (primeira versao em video). Testes feitos no chat, nao em fluxo ligado.",
     "28/12: entregues A118, A120, A122, A133, A143, A147, A160 (primeira versao). A127 e A159 em remontagem por destaque deslocado.",
-    "28/12: entregues A127 v2 e A159 v2 (destaques corrigidos). Restam 18. A140/A156: testar n8n do container com modelo local gratuito."
+    "28/12: entregues A127 v2 e A159 v2 (destaques corrigidos). Restam 18. A140/A156: testar n8n do container com modelo local gratuito.",
+    "A140 entregue 29/12 (192,5 s, Drive Modulo 3 via conector, 6293904 bytes). n8n real em conteiner com modelo local gratuito e dados ficticios; falta copiar para Videos\\CursoIA no Asus. Scripts em tela/n8n_local."
   ],
   "v2": {
     "atualizado": "2026-12-25",
