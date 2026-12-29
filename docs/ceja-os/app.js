@@ -172,14 +172,14 @@
       q(sb.from("periodos").select("*").order("ano").order("ordem")),
       q(sb.from("segmentos").select("*").order("ordem")),
       q(sb.from("disciplinas").select("*").order("nome")),
-      q(sb.from("calendario").select("data, tipo, descricao").order("data"))
+      todas(() => sb.from("calendario").select("data, tipo, descricao").order("data"))
     ]);
     S.base = { periodos, segmentos, disciplinas, calendario, semAula: new Set(calendario.filter((c) => c.tipo !== "evento").map((c) => c.data)) };
     return S.base;
   }
   async function tds() {
     if (S.tds) return S.tds;
-    const r = await q(sb.from("turma_disciplinas").select("id, turma_id, disciplina_id, professor_id, ativo, turmas(id, codigo, serie, segmento, ano, turno), disciplinas(id, nome, sigla), perfis(nome)"));
+    const r = await todas(() => sb.from("turma_disciplinas").select("id, turma_id, disciplina_id, professor_id, ativo, turmas(id, codigo, serie, segmento, ano, turno), disciplinas(id, nome, sigla), perfis(nome)"));
     S.tds = ordenarPor(r, (x) => `${x.turmas?.codigo} ${x.disciplinas?.nome}`);
     return S.tds;
   }
@@ -572,7 +572,7 @@ Senha provisória: ${c.senha_provisoria}`)}">Copiar</button></div>
   async function todas(montar) {
     const saida = [];
     for (let i = 0; ; i += 1e3) {
-      const parte = await q(montar().range(i, i + 999));
+      const parte = await q(montar().order("id").range(i, i + 999));
       saida.push(...parte);
       if (parte.length < 1e3) return saida;
     }
@@ -1501,10 +1501,10 @@ ${t}` : t;
     const vinculos = (await tds()).filter((x) => x.ativo && ids.has(x.turma_id));
     const [quadros, cargas, gp, profs, horarios] = await Promise.all([
       q(sb.from("grade_quadros").select("*").eq("ano", ano)),
-      todas(() => sb.from("grade_cargas").select("*").order("id")),
+      todas(() => sb.from("grade_cargas").select("*")),
       q(sb.from("grade_professores").select("*").eq("ano", ano)),
       professoresDaEscola(),
-      todas(() => sb.from("horarios").select("*").order("id"))
+      todas(() => sb.from("horarios").select("*"))
     ]);
     const quadroDe = (t) => quadros.find((x) => x.segmento === t.segmento && x.turno === t.turno);
     const carga = (td) => {
@@ -1970,7 +1970,7 @@ ${t}` : t;
     if (!p) return shell(`${cabecalho("Avaliações", "")}${aviso("alerta", "Nenhum período letivo cadastrado.")}`, "avaliacoes");
     const lista = (await tds()).filter((t) => t.ativo && t.turmas?.ano === p.ano);
     const [avals, regras] = await Promise.all([
-      q(sb.from("avaliacoes").select("*").eq("periodo_id", p.id).order("criado_em")),
+      todas(() => sb.from("avaliacoes").select("*").eq("periodo_id", p.id).order("criado_em")),
       q(sb.from("regras_avaliacao").select("*").eq("status", "aprovada"))
     ]);
     const meusTds = lista.filter((t) => tem("diretor") || (S.ctx.escopos || []).includes(t.turmas.segmento));
@@ -2087,17 +2087,23 @@ ${t}` : t;
     );
   }
   async function telaRetificacoes() {
-    const [lista, todosTds] = await Promise.all([q(sb.from("retificacoes").select("*").order("solicitado_em", { ascending: false }).limit(300)), tds()]);
+    const [lista, todosTds] = await Promise.all([rpc("retificacoes_lista"), tds()]);
     const pessoas = gestor() ? new Map((await q(sb.from("perfis").select("id, nome"))).map((p) => [p.id, p.nome])) : /* @__PURE__ */ new Map([[S.ctx.usuario_id, S.ctx.nome]]);
-    const descr = (r) => r.tipo === "nota" ? `Nota: ${r.dados.situacao === "lancada" ? fmtNota(r.dados.valor) : r.dados.situacao} (antes: ${r.anterior ? r.anterior.situacao === "lancada" ? fmtNota(r.anterior.valor) : r.anterior.situacao : "sem lançamento"})` : `Frequência: ${ROTULO_FREQ[r.dados.status] || r.dados.status} (antes: ${r.anterior ? ROTULO_FREQ[r.anterior.status] : "—"})`;
+    const nota = (x) => !x ? "sem lançamento" : x.situacao === "lancada" ? fmtNota(x.valor) : { falta: "falta", dispensado: "dispensado(a)", remover: "apagar a nota" }[x.situacao] || x.situacao;
+    const freq = (x) => !x ? "sem registro" : `${ROTULO_FREQ[x.status] || x.status}${x.justificativa ? ` (${x.justificativa})` : ""}`;
+    const valor = (r, x) => r.tipo === "nota" ? nota(x) : freq(x);
+    const mudou = (r) => r.status === "pendente" && valor(r, r.anterior) !== valor(r, r.atual);
+    const oque = (r) => r.tipo === "nota" ? `Nota de ${r.avaliacao || "avaliação não encontrada"}` : r.aula ? `Frequência de ${fmtData(r.aula.data)}, ${fmtHora(r.aula.hora)}` : "Frequência: aula não encontrada";
+    const caso = (r) => `<strong>${esc(r.estudante || "Estudante não encontrado(a)")}</strong><br>${esc(oque(r))}<br><span class="pequeno muted">${esc(r.periodo ? `${r.periodo.nome} de ${r.periodo.ano}${r.periodo.status === "aberto" ? "" : ` (${r.periodo.status})`}` : "")}</span>`;
+    const troca = (r) => `${esc(valor(r, r.anterior))} → <strong>${esc(valor(r, r.dados))}</strong>${mudou(r) ? `<br>${etq("vermelha", "mudou depois do pedido")}<br><span class="pequeno">Agora está: ${esc(valor(r, r.atual))}. Rejeite e peça um novo pedido.</span>` : ""}`;
     const podeDecidir = (r) => r.status === "pendente" && gestor() && r.solicitado_por !== S.ctx.usuario_id;
     return shell(
       `${cabecalho("Retificações", "Correções de registros de períodos encerrados — exigem justificativa e decisão da coordenação/direção")}
-    <section class="cartao"><div class="tabela-rolagem"><table class="tabela"><thead><tr><th>Solicitada em</th><th>Turma · Disciplina</th><th>Correção pedida</th><th>Motivo</th><th>Solicitante</th><th>Situação</th><th></th></tr></thead><tbody>
-    ${lista.map((r) => `<tr><td>${fmtDataHora(r.solicitado_em)}</td><td>${esc(rotuloTd(porId(todosTds, r.td_id)))}</td><td>${esc(descr(r))}</td><td class="pequeno">${esc(r.justificativa)}</td><td>${esc(pessoas.get(r.solicitado_por) || "—")}</td>
+    <section class="cartao"><div class="tabela-rolagem"><table class="tabela"><thead><tr><th>Solicitada em</th><th>Estudante e lançamento</th><th>Turma · Disciplina</th><th>De → para</th><th>Motivo</th><th>Solicitante</th><th>Situação</th><th></th></tr></thead><tbody>
+    ${lista.map((r) => `<tr><td>${fmtDataHora(r.solicitado_em)}</td><td>${caso(r)}</td><td>${esc(rotuloTd(porId(todosTds, r.td_id)))}</td><td>${troca(r)}</td><td class="pequeno">${esc(r.justificativa)}</td><td>${esc(pessoas.get(r.solicitado_por) || "—")}</td>
       <td>${r.status === "pendente" ? etq("amarela", "pendente") : r.status === "aplicada" ? etq("verde", "aplicada") : etq("vermelha", "rejeitada")}${r.parecer ? `<br><span class="pequeno muted">${esc(r.parecer)}</span>` : ""}</td>
       <td>${podeDecidir(r) ? `<form data-form="retificacao-decidir" data-id="${r.id}" class="pilha"><input name="parecer" placeholder="Parecer (obrigatório)" required minlength="5" maxlength="500" aria-label="Parecer">
-        <div class="linha"><button class="btn pequeno" type="submit" name="decisao" value="1">Aprovar e aplicar</button><button class="btn pequeno perigo" type="submit" name="decisao" value="0">Rejeitar</button></div></form>` : ""}</td></tr>`).join("") || '<tr><td colspan="7" class="muted">Nenhuma retificação.</td></tr>'}
+        <div class="linha"><button class="btn pequeno" type="submit" name="decisao" value="1" ${mudou(r) ? "disabled" : ""}>Aprovar e aplicar</button><button class="btn pequeno perigo" type="submit" name="decisao" value="0">Rejeitar</button></div></form>` : ""}</td></tr>`).join("") || '<tr><td colspan="8" class="muted">Nenhuma retificação.</td></tr>'}
     </tbody></table></div></section>`,
       "retificacoes"
     );
@@ -2119,7 +2125,7 @@ ${t}` : t;
     <section class="cartao"><h2>Propor nova versão</h2><form data-form="regra-propor"><div id="msg-regra"></div><div class="form-linha">
       <div class="campo"><label for="rg-nome">Nome</label><input id="rg-nome" name="nome" required maxlength="80" value="Regra de avaliação"></div>
       <div class="campo"><label for="rg-seg">Segmento</label><select id="rg-seg" name="segmento"><option value="">Todos</option>${opcoes(segmentosDoEscopo(b).map((s) => [s.codigo, s.nome]))}</select></div>
-      <div class="campo"><label for="rg-vig">Vigência a partir de</label><input id="rg-vig" name="vigencia_inicio" type="date" required></div></div>
+      <div class="campo"><label for="rg-vig">Vigência a partir de</label><input id="rg-vig" name="vigencia_inicio" type="date" required aria-describedby="rg-vig-ajuda"><span id="rg-vig-ajuda" class="pequeno muted">Use o primeiro dia de um período ainda aberto.</span></div></div>
       <div class="form-linha">
       <div class="campo"><label for="rg-pt">Peso do Teste</label><input id="rg-pt" name="peso_teste" type="number" step="0.5" min="0.5" max="10" value="${comp("TESTE").peso ?? 1}"></div>
       <div class="campo"><label for="rg-pa">Peso da Avaliação</label><input id="rg-pa" name="peso_avaliacao" type="number" step="0.5" min="0.5" max="10" value="${comp("AVALIACAO").peso ?? 1}"></div>
@@ -2183,8 +2189,8 @@ ${t}` : t;
     const b = await base();
     const [turmas, alunos, mats] = await Promise.all([
       q(sb.from("turmas").select("id, codigo, serie, segmento, turno").eq("ano", imp.ano).order("codigo")),
-      todas(() => sb.from("alunos").select("id, nome, matricula, nascimento").order("id")),
-      todas(() => sb.from("matriculas").select("id, aluno_id, turma_id, numero, inicio").eq("status", "ativa").order("id"))
+      todas(() => sb.from("alunos").select("id, nome, matricula, nascimento")),
+      todas(() => sb.from("matriculas").select("id, aluno_id, turma_id, numero, inicio").eq("status", "ativa"))
     ]);
     imp.segs = segmentosDoEscopo(b);
     const meus = new Set(imp.segs.map((s) => s.codigo)), doAno = new Map(turmas.map((t) => [t.id, t]));
@@ -2422,11 +2428,12 @@ ${t}` : t;
       if (e.tabela === "notas") return `${e.antes ? fmtNota(e.antes.valor) || e.antes.situacao : "∅"} → ${e.depois ? fmtNota(e.depois.valor) || e.depois.situacao : "∅"}`;
       if (e.tabela === "frequencias") return `${e.antes?.status || "∅"} → ${e.depois?.status || "∅"}`;
       if (e.tabela === "acessos") return Object.entries(x).filter(([k]) => k !== "alvo").map(([k, v]) => `${k}: ${Array.isArray(v) ? v.join(",") : v}`).join(" · ").slice(0, 160);
+      if (e.tabela === "medias" && Array.isArray(x.medias)) return `${x.medias.length} média(s) mudaram com a regra nova: ${x.medias.slice(0, 6).map((m) => `${fmtNota(m.antes) || "∅"} → ${fmtNota(m.depois) || "∅"}`).join("; ")}${x.medias.length > 6 ? "…" : ""}`;
       return x.nome || x.codigo || x.data || "";
     };
     return shell(
       `${cabecalho("Auditoria", "Últimos 200 registros (imutáveis)")}
-    <div class="linha mb-2"><label class="linha"><span class="rotulo-campo">Filtrar</span><select data-ir-param="#/auditoria" data-param="tabela">${opcoes([["", "Tudo"], ["notas", "Notas"], ["frequencias", "Frequência"], ["aulas", "Aulas"], ["avaliacoes", "Avaliações"], ["periodos", "Períodos"], ["retificacoes", "Retificações"], ["acessos", "Acessos"], ["perfis", "Perfis"], ["matriculas", "Matrículas"], ["regras_avaliacao", "Regras"]], tabela)}</select></label></div>
+    <div class="linha mb-2"><label class="linha"><span class="rotulo-campo">Filtrar</span><select data-ir-param="#/auditoria" data-param="tabela">${opcoes([["", "Tudo"], ["notas", "Notas"], ["frequencias", "Frequência"], ["aulas", "Aulas"], ["avaliacoes", "Avaliações"], ["periodos", "Períodos"], ["retificacoes", "Retificações"], ["acessos", "Acessos"], ["perfis", "Perfis"], ["matriculas", "Matrículas"], ["regras_avaliacao", "Regras"], ["medias", "Médias (troca de regra)"]], tabela)}</select></label></div>
     <section class="cartao"><div class="tabela-rolagem"><table class="tabela"><thead><tr><th>Quando</th><th>Quem</th><th>Ação</th><th>Onde</th><th>Turma · Disciplina</th><th>Detalhe</th></tr></thead><tbody>
     ${ev.map((e) => `<tr><td class="pequeno">${fmtDataHora(e.criado_em)}</td><td>${esc(nomes.get(e.usuario_id) || (e.usuario_id ? "outro usuário" : "sistema"))}</td><td>${esc(e.acao)}</td><td>${esc(e.tabela || "")}</td><td class="pequeno">${e.td_id ? esc(rotuloTd(porId(todosTds, e.td_id))) : ""}</td><td class="pequeno">${esc(resumo(e))}</td></tr>`).join("") || '<tr><td colspan="6" class="muted">Sem registros.</td></tr>'}
     </tbody></table></div></section>`,
@@ -2904,7 +2911,7 @@ ${t}` : t;
     for (const [i, t] of TABELAS_BACKUP.entries()) {
       st.className = "status-salvamento pendente";
       st.textContent = `Lendo ${t} (${i + 1}/${TABELAS_BACKUP.length})…`;
-      tabelas[t] = await todas(() => sb.from(t).select("*").order("id"));
+      tabelas[t] = await todas(() => sb.from(t).select("*"));
     }
     const conteudo = {
       formato: "ceja-os-backup",
@@ -3543,7 +3550,8 @@ ${t}` : t;
     const [lista, turmas] = await Promise.all([rpc("escola_recados"), turmasDoProfissional()]);
     const ver = rq.get("ver");
     let conversas = "";
-    if (ver) {
+    const veRespostas = (r) => r.meu || gestor();
+    if (ver && lista.some((x) => x.id === ver && veRespostas(x))) {
       const r = lista.find((x) => x.id === ver);
       const cs = (await rpc("escola_conversas", { p_tipo: "recado", p_item: ver })).map((c) => ({ ...c, item: ver }));
       conversas = painelConversas("recado", r ? r.titulo : "recado", cs, !!r && (r.meu || gestor()));
@@ -3572,7 +3580,7 @@ ${t}` : t;
       <p class="texto-item">${esc(resumir(r.texto, 260))}</p>
       <div class="linha pequeno">${etq(r.familias && r.cientes >= r.familias ? "verde" : "cinza", `Leram: ${r.cientes} de ${r.familias} família(s)`)}
         ${r.respostas ? etq("azul", `${r.respostas} mensagem(ns)`) : ""}<span class="espaco"></span>
-        <a class="btn pequeno secundario" href="#/recados?ver=${r.id}">Ver leituras e respostas</a></div></article>`).join("") : '<p class="muted">Nenhum recado enviado ainda.</p>'}</section>`,
+        ${veRespostas(r) ? `<a class="btn pequeno secundario" href="#/recados?ver=${r.id}">Ver leituras e respostas</a>` : ""}</div></article>`).join("") : '<p class="muted">Nenhum recado enviado ainda.</p>'}</section>`,
       "recados"
     );
   }
@@ -3787,11 +3795,11 @@ ${t}` : t;
     const [turmas, salas, mats, vinc, ant] = await Promise.all([
       q(sb.from("turmas").select("id, serie, segmento").in("id", turma_ids)),
       q(sb.from("prova_salas").select("id, nome, fileiras, colunas, mapa").in("id", sala_ids)),
-      todas(() => sb.from("matriculas").select("id, turma_id, inicio, fim, status").in("turma_id", turma_ids).eq("status", "ativa").order("id")),
+      todas(() => sb.from("matriculas").select("id, turma_id, inicio, fim, status").in("turma_id", turma_ids).eq("status", "ativa")),
       tds(),
       q(sb.from("sorteios").select("id, data").lt("data", d.data).eq("status", "aprovado").order("data", { ascending: false }).limit(1))
     ]);
-    const anterior = ant.length ? Object.fromEntries((await todas(() => sb.from("sorteio_lugares").select("matricula_id, sala_id").eq("sorteio_id", ant[0].id).order("id"))).map((l) => [l.matricula_id, l.sala_id])) : {};
+    const anterior = ant.length ? Object.fromEntries((await todas(() => sb.from("sorteio_lugares").select("matricula_id, sala_id").eq("sorteio_id", ant[0].id))).map((l) => [l.matricula_id, l.sala_id])) : {};
     const alunos = mats.filter((m) => vigenteNa(m, d.data)).map((m) => ({ id: m.id, serie: chaveSerie(porId(turmas, m.turma_id)) }));
     const semente = Sorteio.novaSemente();
     const r = Sorteio.sortear({ alunos, salas, versoes: Number(d.versoes), semente, anterior });
@@ -3809,7 +3817,7 @@ ${t}` : t;
     if (!s) throw new ErroUsuario("Sorteio não encontrado ou fora do seu acesso.", "NAO_ENCONTRADO");
     const [b, lugares, fiscais, profs, vinc] = await Promise.all([
       base(),
-      todas(() => sb.from("sorteio_lugares").select("matricula_id, sala_id, fileira, coluna, versao, matriculas(numero, turmas(codigo, serie, segmento), alunos(nome))").eq("sorteio_id", id).order("id")),
+      todas(() => sb.from("sorteio_lugares").select("matricula_id, sala_id, fileira, coluna, versao, matriculas(numero, turmas(codigo, serie, segmento), alunos(nome))").eq("sorteio_id", id)),
       q(sb.from("sorteio_fiscais").select("id, sala_id, inicio, fim, professor_id").eq("sorteio_id", id).order("inicio")),
       q(sb.from("perfis").select("id, nome, papeis, ativo").order("nome")),
       tds()
@@ -4190,7 +4198,7 @@ Todas as linhas devem ter o mesmo tamanho. Não conte a mesa do professor. No m�
         sucesso("Matrícula encerrada (transferência/saída). O histórico foi preservado.");
       });
     },
-    "regra-aprovar": (el) => confirmar("Aprovar esta regra? Ela passa a valer a partir da data de vigência e as médias afetadas serão recalculadas.") && executar("msg-regra", async () => {
+    "regra-aprovar": (el) => confirmar("Aprovar esta regra? Ela passa a valer a partir da data de vigência e as médias dos períodos abertos serão recalculadas. Períodos encerrados não mudam.") && executar("msg-regra", async () => {
       await rpc("regra_aprovar", { p_regra: el.dataset.id });
       sucesso("Regra aprovada.");
     }),
