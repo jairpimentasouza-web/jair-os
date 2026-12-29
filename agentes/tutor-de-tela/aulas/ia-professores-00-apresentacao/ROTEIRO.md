@@ -1,6 +1,6 @@
 # Vídeo de apresentação do curso IA para Professores
 
-**Situação:** roteiro proposto em 29/12/2026, esperando a aprovação do Jair. Nada gravado.
+**Situação:** roteiro aprovado pelo Jair em 29/12/2026. Vídeo produzido no mesmo dia, esperando o aval dele. Não publicado: só vai ao ar com as aulas 10 e 12 prontas.
 
 **Para que serve:** mostrar em menos de 2 minutos o que o curso faz e convidar para a aula 3 gratuita. Vai para a página de vendas e para a Hotmart.
 
@@ -36,7 +36,7 @@
 
 ### 6. O que vem no curso
 *Cenas: aula 20, o Painel da Semana; depois, a lista do kit em uma tela limpa.*
-- São vinte aulas de três a oito minutos, feitas com ferramentas gratuitas.
+- São vinte aulas feitas com ferramentas gratuitas. Cada uma dura entre três e oito minutos. *(ordem trocada na produção: "de três a oito" soava como "treze a oito")*
 - Junto vêm catorze ferramentas editáveis e uma apostila com exercícios e gabarito. *(tarja: Kit e apostila — vão junto com as aulas)*
 
 ### 7. Sem promessa de milagre
@@ -74,3 +74,7 @@
 - "Vinte aulas" só pode ir ao ar com as aulas 10 e 12 aprovadas.
 - "Nesta página" vale para a página de vendas. Na Hotmart, o convite só funciona se a aula 3 também estiver liberada lá.
 - Prova técnica igual à das aulas: voz, volume, tarjas, legenda e revisão visual, antes do aval do Jair.
+
+## Como o vídeo foi feito
+
+`monta.py` junta trechos limpos das aulas aprovadas (2, 3, 5, 7, 9, 13, 18 e 20) com os quadros de `quadros.html`; depois `montar.py` e `certificar.py` rodam como em qualquer aula. O convite para a aula 3 ocupa o lugar do "desafio" exigido pelo padrão. O aviso "tempos inventados" fica no rodapé durante o vídeo todo.

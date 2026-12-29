@@ -1,0 +1,241 @@
+{
+ "plataforma": "IA para Professores",
+ "tema": "apresentacao",
+ "titulo": "Apresentação do curso IA para Professores",
+ "rodape": "IA para Professores · Cenas reais das aulas, com alunos, notas e tempos inventados",
+ "blocos": {
+  "1": "A IA prepara, você confere",
+  "2": "E quando a IA erra?",
+  "3": "O que vem no curso"
+ },
+ "cartoes": false,
+ "voz": {
+  "velocidade": "-8%",
+  "pausa_frase": 0.42
+ },
+ "zoom": true,
+ "cenas": [
+  {
+   "bloco": 1,
+   "papel": "gancho",
+   "falas": [
+    {
+     "texto": "Domingo, oito da noite. A família na sala, e você montando a versão B da prova.",
+     "conferido": "20h no quadro"
+    },
+    {
+     "texto": "O sofá já nem guarda o seu lugar.",
+     "leve": true
+    }
+   ],
+   "acoes": [
+    {
+     "trecho": "gravado na aula"
+    }
+   ],
+   "zoom": false
+  },
+  {
+   "bloco": 1,
+   "falas": [
+    {
+     "texto": "Neste curso, a inteligência artificial faz o rascunho. Você confere e decide."
+    }
+   ],
+   "acoes": [
+    {
+     "trecho": "gravado na aula"
+    }
+   ],
+   "zoom": [
+    560,
+    230,
+    640,
+    200
+   ]
+  },
+  {
+   "bloco": 1,
+   "falas": [
+    {
+     "texto": "Tudo começa por um bom pedido, que vira modelo para o ano inteiro.",
+     "destaque": {
+      "palavra": "modelo",
+      "simbolo": "digitar",
+      "nome": "Pedido modelo",
+      "funcao": "troque só os colchetes"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 1,
+   "falas": [
+    {
+     "texto": "Uma lista em três níveis, sem expor ninguém.",
+     "destaque": {
+      "palavra": "níveis",
+      "simbolo": "tabela",
+      "nome": "Três níveis",
+      "funcao": "nomes neutros na folha"
+     },
+     "conferido": "aula 5 V2: Sol, Lua e Estrela"
+    }
+   ]
+  },
+  {
+   "bloco": 1,
+   "falas": [
+    {
+     "texto": "Uma planilha que calcula a média e avisa quando falta nota.",
+     "destaque": {
+      "palavra": "avisa",
+      "simbolo": "atencao",
+      "nome": "Falta nota",
+      "funcao": "a planilha avisa"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 1,
+   "falas": [
+    {
+     "texto": "E uma revisão que vira jogo, sem celular de aluno.",
+     "destaque": {
+      "palavra": "jogo",
+      "simbolo": "resultado",
+      "nome": "Placar da turma",
+      "funcao": "as equipes levantam a letra"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 2,
+   "falas": [
+    {
+     "texto": "Só que a IA erra. Aqui, ela fez a versão B e repetiu a resposta da questão três.",
+     "destaque": {
+      "palavra": "repetiu",
+      "simbolo": "atencao",
+      "nome": "Resposta repetida",
+      "funcao": "mesma letra e mesmo valor"
+     },
+     "conferido": "tela da aula 2 V2: B, 3,0 kg nas duas"
+    },
+    {
+     "texto": "Aconteceu na gravação. A turma do torcicolo agradeceu.",
+     "leve": true
+    }
+   ]
+  },
+  {
+   "bloco": 2,
+   "falas": [
+    {
+     "texto": "Por isso, cada aula mostra onde olhar antes de imprimir."
+    }
+   ],
+   "zoom": [
+    488,
+    153,
+    858,
+    236
+   ]
+  },
+  {
+   "bloco": 2,
+   "falas": [
+    {
+     "texto": "E o seu aluno fica fora da IA: nem nome, nem código, nem nota.",
+     "destaque": {
+      "palavra": "nome",
+      "simbolo": "privado",
+      "nome": "Você preenche",
+      "funcao": "fora da IA"
+     }
+    }
+   ]
+  },
+  {
+   "bloco": 3,
+   "falas": [
+    {
+     "texto": "São vinte aulas feitas com ferramentas gratuitas. Cada uma dura entre três e oito minutos.",
+     "conferido": "18 certificadas de 3min26 a 7min43; 10 e 12 pendentes"
+    }
+   ],
+   "zoom": [
+    0,
+    140,
+    1060,
+    350
+   ]
+  },
+  {
+   "bloco": 3,
+   "falas": [
+    {
+     "texto": "Junto vêm catorze ferramentas editáveis e uma apostila com exercícios e gabarito.",
+     "destaque": {
+      "palavra": "apostila",
+      "simbolo": "pasta",
+      "nome": "Kit e apostila",
+      "funcao": "vão junto com as aulas"
+     },
+     "conferido": "14 itens do kit na tela"
+    }
+   ],
+   "zoom": false
+  },
+  {
+   "bloco": 3,
+   "falas": [
+    {
+     "texto": "Quantas horas você ganha? O curso não promete."
+    },
+    {
+     "texto": "A aula treze ensina a medir no relógio.",
+     "destaque": {
+      "palavra": "treze",
+      "simbolo": "calculo",
+      "nome": "Uma perdeu",
+      "funcao": "a planilha também conta isso"
+     },
+     "conferido": "aula 13: quatro ganharam, uma perdeu"
+    }
+   ]
+  },
+  {
+   "bloco": 3,
+   "papel": "desafio",
+   "falas": [
+    {
+     "texto": "Quer ver como é? Assista à aula três inteira, de graça, nesta página.",
+     "conferido": "aula 3 na página de vendas"
+    }
+   ],
+   "acoes": [
+    {
+     "trecho": "gravado na aula"
+    }
+   ],
+   "zoom": false
+  },
+  {
+   "bloco": 3,
+   "papel": "despedida",
+   "falas": [
+    {
+     "texto": "IA para Professores, com o professor Jair Pimenta."
+    },
+    {
+     "texto": "E deixe o domingo em paz.",
+     "leve": true
+    }
+   ],
+   "zoom": false
+  }
+ ]
+}
