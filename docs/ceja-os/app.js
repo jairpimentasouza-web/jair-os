@@ -1880,7 +1880,7 @@ ${t}` : t;
     const dep = (n) => arq.depositos?.[n]?.bytes || 0;
     const alertas = [];
     if (banco.usado >= PARTE_ALERTA * banco.limite) alertas.push(`banco de dados em ${Math.round(100 * banco.usado / banco.limite)}% — ao chegar a 100%, o sistema fica somente leitura e não grava chamadas nem notas`);
-    if (arq.usado >= PARTE_ALERTA * arq.limite) alertas.push(`arquivos em ${Math.round(100 * arq.usado / arq.limite)}% — novos envios de provas podem ser recusados`);
+    if (arq.usado >= PARTE_ALERTA * arq.limite) alertas.push(`arquivos em ${Math.round(100 * arq.usado / arq.limite)}% — os próximos backups podem ser recusados`);
     if (tr.backups_mes >= PARTE_ALERTA * tr.limite) alertas.push(`tráfego dos backups em ${Math.round(100 * tr.backups_mes / tr.limite)}% do limite do mês`);
     const cabem = Math.max(0, Math.floor((PARTE_ALERTA * banco.limite - banco.usado) / 5e5));
     const ultimo = (b) => b ? `${fmtData(b.dia)} · ${TIPO_BACKUP[b.tipo] || esc(b.tipo)} · ${b.status === "concluido" ? etq("verde", "concluído") : b.status === "falhou" ? etq("vermelha", "falhou") : etq("amarela", "gravando")}` : "—";
@@ -1888,7 +1888,7 @@ ${t}` : t;
     ${alertas.length ? aviso("erro", `<strong>Atenção — limite perto do fim:</strong> ${esc(alertas.join("; "))}. Passe o projeto para o plano Pro (cerca de US$ 25/mês) antes de chegar a 100%.`) : ""}
     <div class="grade grade-3">
       ${barraUso("Banco de dados", banco.usado, banco.limite, `cabem ainda cerca de ${cabem.toLocaleString("pt-BR")} estudantes-ano`)}
-      ${barraUso("Arquivos (provas e backups)", arq.usado, arq.limite, `provas ${fmtBytes(dep("provas"))}, backups ${fmtBytes(dep("backups"))}`)}
+      ${barraUso("Arquivos (backups)", arq.usado, arq.limite, `backups ${fmtBytes(dep("backups"))}`)}
       ${barraUso("Tráfego dos backups no mês", tr.backups_mes, tr.limite, "medido pelo CEJA OS")}
     </div>
     <div class="tabela-rolagem mt-1"><table class="tabela"><thead><tr><th>Escola</th><th class="num">Estudantes ativos</th><th class="num">Professores</th><th class="num">Registros de frequência</th><th>Último backup</th></tr></thead><tbody>
@@ -2005,8 +2005,7 @@ ${t}` : t;
       ["Professor(a)", "Coordenação", "Direção"]
     );
   }
-  const TIPOS_ARQUIVO = { pdf: "application/pdf", doc: "application/msword", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" };
-  const LIMITE_ARQUIVO = 20 * 1024 * 1024;
+  const CATEGORIAS_PROVA = { teste: "Teste", prova: "Prova", simulado: "Simulado", segunda_chamada: "2ª chamada", recuperacao: "Recuperação", recuperacao_semestral: "Recuperação semestral", prova_final: "Prova final", outra: "Outra" };
   const MODALIDADES = { comum: "Prova comum", adaptada: "Prova adaptada" };
   const fmtTamanho = (n) => n >= 1048576 ? `${(n / 1048576).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} MB` : `${Math.max(1, Math.ceil(n / 1024))} KB`;
   const prazoAberto = (p) => p.status === "aberto" && new Date(p.prazo).getTime() >= Date.now();
@@ -2017,12 +2016,9 @@ ${t}` : t;
     const dias = Math.floor(ms / 864e5);
     return etq(dias < 2 ? "amarela" : "verde", dias >= 1 ? `faltam ${dias} dia(s)` : `faltam ${Math.max(1, Math.floor(ms / 36e5))} hora(s)`);
   }
-  const etqEnvio = (e) => !e ? etq("cinza", "não enviada") : e.situacao === "aprovada" ? etq("verde", "aprovada") : e.situacao === "devolvida" ? etq("vermelha", "devolvida") : etq("azul", "enviada");
-  function uuidAleatorio() {
-    if (window.crypto?.randomUUID) return crypto.randomUUID();
-    const b = crypto.getRandomValues(new Uint8Array(16));
-    return [...b].map((x) => x.toString(16).padStart(2, "0")).join("").replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, "$1-$2-$3-$4-$5");
-  }
+  const etqEnvio = (e) => !e ? etq("cinza", "não entregue") : e.situacao === "aprovada" ? etq("verde", "aprovada") : e.situacao === "devolvida" ? etq("vermelha", "devolvida") : etq("azul", "entregue");
+  // só abre endereço do Google (o banco também confere)
+  const linkDrive = (u, texto, cls = "") => /^https:\/\/(drive|docs)\.google\.com\//.test(u || "") ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" class="${cls}">${esc(texto)}</a>` : "";
   const paraDataHoraLocal = (iso) => {
     const d = new Date(iso);
     const z = (n) => String(n).padStart(2, "0");
@@ -2030,31 +2026,36 @@ ${t}` : t;
   };
   async function telaProvas() {
     const b = await base();
-    const [pedidos, envios, todosTds] = await Promise.all([
+    const [pedidos, envios, todosTds, pastas, equipe] = await Promise.all([
       q(sb.from("prova_pedidos").select("*").order("prazo", { ascending: false }).limit(200)),
       todas(() => sb.from("prova_envios").select("*").order("enviado_em", { ascending: false })),
-      tds()
+      tds(),
+      q(sb.from("drive_pastas").select("professor_id, url")),
+      gestor() ? q(sb.from("perfis").select("id, nome, papeis, ativo").order("nome")) : []
     ]);
+    const pastaDe = (id) => pastas.find((x) => x.professor_id === id)?.url || null;
     const ultimo = (ped, td, mod) => envios.find((e) => e.pedido_id === ped && e.td_id === td && e.modalidade === mod) || null;
     const historico = (ped, td, mod) => envios.filter((e) => e.pedido_id === ped && e.td_id === td && e.modalidade === mod);
     const meus = todosTds.filter(leciona);
     const partes = [];
     if (tem("professor")) {
       const meusPedidos = pedidos.filter((p) => p.td_ids.some((id) => meus.some((t) => t.id === id)));
-      partes.push(`<h2 class="mt-2">Minhas provas</h2>${meusPedidos.length ? "" : '<p class="muted">Nenhum pedido de prova da coordenação para as suas turmas.</p>'}
+      const minha = pastaDe(S.ctx.usuario_id);
+      partes.push(`<h2 class="mt-2">Minhas provas</h2>
+    <section class="cartao">${minha ? `<div class="linha"><p class="sem-margem"><strong>1.</strong> Coloque o arquivo na sua pasta do Drive. <strong>2.</strong> Volte aqui e toque em “Já está na pasta”.</p><span class="espaco"></span>${linkDrive(minha, "Abrir minha pasta no Drive", "btn")}</div>` : aviso("alerta", "A sua pasta do Drive ainda não foi cadastrada. Fale com a coordenação.")}</section>${meusPedidos.length ? "" : '<p class="muted">Nenhum pedido de prova da coordenação para as suas turmas.</p>'}
     ${meusPedidos.map((p) => {
         const aberto = prazoAberto(p);
         const mods = p.pede_adaptada ? ["comum", "adaptada"] : ["comum"];
-        return `<section class="cartao"><div class="linha"><h3 class="sem-margem">${esc(p.titulo)}</h3><span class="espaco"></span>${prazoEtiqueta(p)}</div>
+        return `<section class="cartao"><div class="linha"><h3 class="sem-margem">${esc(p.titulo)}</h3>${etq("azul", CATEGORIAS_PROVA[p.categoria] || "Prova")}<span class="espaco"></span>${prazoEtiqueta(p)}</div>
       <p class="pequeno">Entregar até <strong>${esc(fmtDataHora(p.prazo))}</strong>${p.pede_adaptada ? " · pede também a <strong>versão adaptada</strong>" : ""}</p>
       ${p.instrucoes ? `<p class="pequeno instrucoes">${esc(p.instrucoes)}</p>` : ""}
       <div class="tabela-rolagem"><table class="tabela"><thead><tr><th>Turma · Disciplina</th>${mods.map((m) => `<th>${MODALIDADES[m]}</th>`).join("")}</tr></thead><tbody>
       ${meus.filter((t) => p.td_ids.includes(t.id)).map((t) => `<tr><td><strong>${esc(rotuloTd(t))}</strong></td>${mods.map((m) => {
           const e = ultimo(p.id, t.id, m);
-          return `<td class="celula-prova">${etqEnvio(e)}${e ? ` <button type="button" class="btn-link" data-acao="prova-baixar" data-arquivo="${esc(e.arquivo)}" data-nome="${esc(e.nome_arquivo)}">${esc(e.nome_arquivo)}</button><span class="muted pequeno"> · ${esc(fmtDataHora(e.enviado_em))}</span>` : ""}
+          return `<td class="celula-prova">${etqEnvio(e)}${e ? ` ${linkDrive(e.link, "Abrir arquivo")}<span class="muted pequeno"> ${esc(fmtDataHora(e.enviado_em))}</span>` : ""}
           ${e?.situacao === "devolvida" && e.parecer ? `<div class="aviso alerta pequeno">Coordenação: ${esc(e.parecer)}</div>` : ""}
-          ${aberto && e?.situacao !== "aprovada" ? `<form data-form="prova-enviar" data-pedido="${p.id}" data-td="${t.id}" data-mod="${m}" class="envio-prova"><input type="file" name="arquivo" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required aria-label="${esc(MODALIDADES[m])} — ${esc(rotuloTd(t))}">
-            <button class="btn pequeno" type="submit">${e ? "Enviar nova versão" : "Enviar"}</button></form>` : ""}</td>`;
+          ${aberto && e?.situacao !== "aprovada" ? `<form data-form="prova-entregar" data-pedido="${p.id}" data-td="${t.id}" data-mod="${m}" class="envio-prova"><input type="url" name="link" maxlength="500" placeholder="Link do arquivo${minha ? " (opcional)" : ""}" ${minha ? "" : "required"} aria-label="Link do arquivo no Drive, ${esc(MODALIDADES[m])}, ${esc(rotuloTd(t))}">
+            <button class="btn pequeno" type="submit">${e ? "Entreguei a nova versão" : "Já está na pasta"}</button></form>` : ""}</td>`;
         }).join("")}</tr>`).join("")}</tbody></table></div>
       <div id="msg-prova-${p.id}"></div></section>`;
       }).join("")}`);
@@ -2065,10 +2066,20 @@ ${t}` : t;
       const periodo = periodoAtual(b);
       const ativos = supervisionados.filter((t) => t.ativo);
       const porTurma = agrupar(ativos, (t) => t.turmas.codigo);
-      partes.push(`<h2 class="mt-3">Pedidos da coordenação</h2>
+      const profs = equipe.filter((x) => x.papeis.includes("professor") && (x.ativo || pastaDe(x.id)));
+      const faltam = profs.filter((x) => x.ativo && !pastaDe(x.id)).length;
+      const formPasta = (id, url) => `<form data-form="drive-pasta" data-prof="${id || ""}" class="envio-prova"><input type="url" name="url" maxlength="300" value="${esc(url || "")}" placeholder="https://drive.google.com/drive/folders/…" aria-label="Endereço da pasta no Drive"><button class="btn pequeno" type="submit">Salvar</button></form>`;
+      partes.push(`<h2 class="mt-3">Pastas no Drive</h2>
+    <details class="cartao" ${faltam ? "open" : ""}><summary><strong>Pasta de cada professor</strong> ${faltam ? etq("amarela", `faltam ${faltam}`) : etq("verde", "todas cadastradas")}</summary><div class="mt-1" id="msg-pasta"></div>
+      <p class="pequeno">Aqui fica só o endereço. Quem pode abrir cada pasta é definido no próprio Drive: o professor vê a dele; a coordenação e a direção veem todas.</p>
+      <div class="tabela-rolagem"><table class="tabela"><thead><tr><th>Quem</th><th>Pasta</th><th>Endereço</th></tr></thead><tbody>
+      <tr><td><strong>Pasta geral da escola</strong></td><td>${linkDrive(pastaDe(null), "Abrir") || "—"}</td><td>${tem("diretor") ? formPasta(null, pastaDe(null)) : '<span class="muted pequeno">a direção cadastra</span>'}</td></tr>
+      ${profs.map((x) => `<tr><td>${esc(x.nome)}${x.ativo ? "" : ` ${etq("vermelha", "saiu: tire o acesso no Drive")}`}</td><td>${linkDrive(pastaDe(x.id), "Abrir") || etq("amarela", "falta")}</td><td>${formPasta(x.id, pastaDe(x.id))}</td></tr>`).join("")}</tbody></table></div></details>
+    <h2 class="mt-3">Pedidos da coordenação</h2>
     <details class="cartao" ${meusPedidos.length ? "" : "open"}><summary><strong>+ Novo pedido de provas</strong></summary>
       <form data-form="prova-pedido" class="mt-1"><div id="msg-pedido"></div><div class="form-linha">
         <div class="campo"><label for="pp-titulo">Título</label><input id="pp-titulo" name="titulo" type="text" required maxlength="120" placeholder="ex.: Avaliação do 2º trimestre"></div>
+        <div class="campo"><label for="pp-cat">Tipo</label><select id="pp-cat" name="categoria">${opcoes(Object.entries(CATEGORIAS_PROVA), "prova")}</select></div>
         <div class="campo"><label for="pp-periodo">Período</label><select id="pp-periodo" name="periodo_id">${opcoes(b.periodos.map((x) => [x.id, `${x.nome} ${x.ano}`]), periodo?.id)}</select></div>
         <div class="campo"><label for="pp-prazo">Prazo de entrega</label><input id="pp-prazo" name="prazo" type="datetime-local" required></div></div>
         <div class="campo"><label for="pp-inst">Instruções aos professores (opcional)</label><textarea id="pp-inst" name="instrucoes" maxlength="2000" rows="2" placeholder="ex.: cabeçalho padrão, 10 questões, enviar gabarito na última página"></textarea></div>
@@ -2080,7 +2091,7 @@ ${t}` : t;
         const mods = p.pede_adaptada ? ["comum", "adaptada"] : ["comum"];
         const tdsPed = supervisionados.filter((t) => p.td_ids.includes(t.id));
         const conta = (m) => tdsPed.filter((t) => ultimo(p.id, t.id, m)).length;
-        return `<section class="cartao"><div class="linha"><h3 class="sem-margem">${esc(p.titulo)}</h3>${prazoEtiqueta(p)}<span class="espaco"></span>
+        return `<section class="cartao"><div class="linha"><h3 class="sem-margem">${esc(p.titulo)}</h3>${etq("azul", CATEGORIAS_PROVA[p.categoria] || "Prova")}${prazoEtiqueta(p)}<span class="espaco"></span>
         ${mods.map((m) => etq(conta(m) === tdsPed.length ? "verde" : "amarela", `${MODALIDADES[m]}: ${conta(m)}/${tdsPed.length}`)).join(" ")}</div>
       <p class="pequeno">Prazo: <strong>${esc(fmtDataHora(p.prazo))}</strong>${p.instrucoes ? ` · ${esc(p.instrucoes)}` : ""}</p>
       <div class="linha mb-1"><details><summary class="btn pequeno secundario">Prorrogar prazo</summary>
@@ -2091,43 +2102,20 @@ ${t}` : t;
           const e = ultimo(p.id, t.id, m);
           const n = historico(p.id, t.id, m).length;
           if (!e) return `<td>${etqEnvio(null)}</td>`;
-          return `<td class="celula-prova">${etqEnvio(e)} <button type="button" class="btn-link" data-acao="prova-baixar" data-arquivo="${esc(e.arquivo)}" data-nome="${esc(e.nome_arquivo)}">${esc(e.nome_arquivo)}</button>
-          <span class="muted pequeno">${esc(fmtTamanho(e.tamanho))} · ${esc(fmtDataHora(e.enviado_em))}${new Date(e.enviado_em) > new Date(p.prazo) ? " · após o prazo" : ""}${n > 1 ? ` · versão ${n}` : ""}</span>
+          return `<td class="celula-prova">${etqEnvio(e)} ${linkDrive(e.link, "Abrir arquivo") || linkDrive(pastaDe(e.enviado_por), "Abrir a pasta do professor")}
+          <span class="muted pequeno">${esc(fmtDataHora(e.enviado_em))}${new Date(e.enviado_em) > new Date(p.prazo) ? " · após o prazo" : ""}${n > 1 ? ` · versão ${n}` : ""}</span>
           ${e.parecer ? `<div class="pequeno muted">Parecer: ${esc(e.parecer)}</div>` : ""}
           ${e.situacao !== "aprovada" ? `<div class="linha mt-1"><button type="button" class="btn pequeno" data-acao="prova-aprovar" data-id="${e.id}">Aprovar</button>
             <details><summary class="btn pequeno perigo">Devolver</summary><form data-form="prova-devolver" data-id="${e.id}" class="linha mt-1"><input type="text" name="parecer" required minlength="5" maxlength="1000" placeholder="O que precisa ser ajustado?" aria-label="Motivo da devolução"><button class="btn pequeno perigo" type="submit">Devolver ao professor</button></form></details></div>` : ""}</td>`;
         }).join("")}</tr>`).join("")}</tbody></table></div></section>`;
       }).join("") || '<p class="muted">Nenhum pedido criado ainda.</p>'}`);
     }
-    return shell(`${cabecalho("Provas", "Envio das provas pelos professores e recebimento pela coordenação — arquivos guardados em depósito privado e seguro")}${partes.join("")}`, "provas");
+    return shell(`${cabecalho("Provas", "Os arquivos ficam no Google Drive. Aqui a escola acompanha pedidos, prazos, entregas e aprovações.")}${partes.join("")}`, "provas");
   }
   function erroArmazenamento(e) {
     const m = String(e?.message || e || "");
-    if (/row-level security|unauthorized|403|not allowed/i.test(m)) return new ErroUsuario("Envio não permitido: prazo encerrado, pedido fechado ou turma que não é sua.");
-    if (/too large|size|413/i.test(m)) return new ErroUsuario("Arquivo grande demais (máximo 20 MB).");
-    if (/mime|content type|invalid_mime/i.test(m)) return new ErroUsuario("Tipo de arquivo não aceito. Envie PDF ou Word (.pdf, .doc, .docx).");
+    if (/row-level security|unauthorized|403|not allowed/i.test(m)) return new ErroUsuario("Você não tem permissão para abrir este arquivo.");
     return traduzirErro(e);
-  }
-  async function enviarProva(f) {
-    const arq = f.querySelector("input[type=file]").files[0];
-    const alvo = document.getElementById(`msg-prova-${f.dataset.pedido}`);
-    const bt = f.querySelector("button[type=submit]");
-    try {
-      if (!arq) throw new ErroUsuario("Escolha o arquivo da prova.");
-      const ext = (arq.name.match(/\.([a-z0-9]+)$/i) || [])[1]?.toLowerCase();
-      if (!TIPOS_ARQUIVO[ext]) throw new ErroUsuario("Envie a prova em PDF ou Word (.pdf, .doc, .docx).");
-      if (arq.size === 0) throw new ErroUsuario("O arquivo está vazio.");
-      if (arq.size > LIMITE_ARQUIVO) throw new ErroUsuario("Arquivo grande demais (máximo 20 MB).");
-      const caminho = `${S.ctx.escola.id}/${f.dataset.pedido}/${f.dataset.td}/${f.dataset.mod}/${uuidAleatorio()}.${ext}`;
-      bt.textContent = "Enviando…";
-      const up = await sb.storage.from("provas").upload(caminho, arq, { contentType: TIPOS_ARQUIVO[ext], upsert: false, cacheControl: "0" });
-      if (up.error) throw erroArmazenamento(up.error);
-      await rpc("prova_registrar_envio", { p_arquivo: caminho, p_nome_arquivo: arq.name });
-      sucesso(`${MODALIDADES[f.dataset.mod]} enviada à coordenação: ${arq.name}`);
-    } catch (e) {
-      bt.textContent = "Enviar";
-      if (alvo) alvo.innerHTML = aviso("erro", esc(traduzirErro(e).message));
-    }
   }
   async function baixarArquivo(deposito, caminho, nome) {
     const { data, error } = await sb.storage.from(deposito).createSignedUrl(caminho, 120, { download: nome || true });
@@ -2159,6 +2147,7 @@ ${t}` : t;
     "sorteios",
     "sorteio_lugares",
     "sorteio_fiscais",
+    "drive_pastas",
     "auditoria"
   ];
   const TIPO_BACKUP = { completa: "Completa", alteracoes: "Só o que mudou" };
@@ -2166,7 +2155,7 @@ ${t}` : t;
   async function telaSeguranca() {
     const escola = S.ctx.escola;
     const [execs, raiz, eq] = await Promise.all([
-      sb.from("backup_execucoes").select("id, dia, tipo, base_id, status, total_partes, partes_ok, linhas, bytes, criado_em, concluido_em, erro").order("criado_em", { ascending: false }).limit(60),
+      sb.from("backup_execucoes").select("id, dia, tipo, base_id, status, total_partes, partes_ok, linhas, bytes, criado_em, concluido_em, erro").order("criado_em", { ascending: false }).limit(90),
       sb.storage.from("backups").list(escola.id, { limit: 100, sortBy: { column: "name", order: "desc" } }),
       acessos("equipe_listar")
     ]);
@@ -2205,7 +2194,7 @@ ${t}` : t;
       ${indicador("Sem acesso há 60+ dias", parados.length, "avalie desativar", parados.length ? "atencao" : "ok")}
     </div>
     <section class="cartao"><h2>Backups automáticos</h2>
-      <p class="pequeno">Todo dia, de madrugada, o sistema grava uma cópia dos dados da escola (turmas, estudantes, diários, frequência, notas, médias, provas enviadas e auditoria) num depósito privado: <strong>completa aos domingos</strong> e, nos outros dias, <strong>só o que mudou</strong> desde a completa. O botão “Baixar” de qualquer dia entrega um arquivo único com a completa + as alterações daquele dia, isto é, os dados como estavam naquele dia. Ficam guardados os últimos 7 dias. Só a direção consegue baixar.</p>
+      <p class="pequeno">Todo dia, de madrugada, o sistema grava uma cópia dos dados da escola (turmas, estudantes, diários, frequência, notas, médias, entregas de provas e auditoria) num depósito privado: <strong>completa aos domingos</strong> e, nos outros dias, <strong>só o que mudou</strong> desde a completa. O botão “Baixar” de qualquer dia entrega um arquivo único com a completa + as alterações daquele dia, isto é, os dados como estavam naquele dia. Ficam guardados os <strong>últimos 7 dias</strong>, uma cópia completa <strong>por semana durante 8 semanas</strong> e uma <strong>por mês durante 13 meses</strong>. Só a direção consegue baixar.</p>
       ${falhas.length ? aviso("alerta", "O backup desta madrugada não terminou. O sistema tenta de novo na próxima madrugada; enquanto isso, use “Baixar cópia completa” abaixo.") : ""}
       ${temCopias ? `<div class="tabela-rolagem"><table class="tabela"><thead><tr><th>Data</th><th>Tipo</th><th>Situação</th><th class="num">Tamanho</th><th></th></tr></thead><tbody>
         ${copias.map(linhaCopia).join("")}${antigas.map(linhaAntiga).join("")}
@@ -2223,8 +2212,8 @@ ${t}` : t;
       <li>Cada pessoa só vê o que lhe cabe (professor: as próprias turmas; coordenação: o seu segmento; direção: a escola). A regra está no banco de dados, não só na tela.</li>
       <li>Senhas pessoais, segundo fator para a gestão, encerramento da sessão por inatividade e revogação imediata ao desativar alguém.</li>
       <li>Toda alteração e exclusão de nota, frequência, aula, avaliação, prova e acesso fica registrada na auditoria, que não pode ser apagada. O primeiro lançamento de chamada e de nota já guarda, no próprio registro, quem lançou e quando.</li>
-      <li>Provas enviadas ficam em depósito privado; ninguém altera nem apaga pelo sistema — cada reenvio vira uma nova versão.</li>
-      <li>Backup automático diário (7 dias; completa aos domingos e alterações nos outros dias) + cópia completa sob demanda. No plano Pro do Supabase, há também o backup diário do banco inteiro.</li></ul></section>`,
+      <li>Os arquivos das provas ficam no Google Drive, com acesso por pasta. O sistema guarda só o registro da entrega, da devolução e da aprovação.</li>
+      <li>Backup automático diário, com cópias semanais por 8 semanas e mensais por 13 meses + cópia completa sob demanda. No plano Pro do Supabase, há também o backup diário do banco inteiro.</li></ul></section>`,
       "seguranca"
     );
   }
@@ -2559,7 +2548,7 @@ ${t}` : t;
       "Faça a chamada durante a aula, no celular. Todos começam presentes: só toque em quem faltou.",
       "Registre o conteúdo no mesmo dia. Poucas linhas bastam.",
       "Lance as notas logo depois de corrigir: a média e o painel se atualizam sozinhos.",
-      "Envie as provas pelo sistema até o prazo, com a versão adaptada quando for pedida.",
+      "Coloque as provas na sua pasta do Drive e marque a entrega no sistema até o prazo, com a versão adaptada quando for pedida.",
       "Ocorrências: descreva fatos, sem adjetivos nem diagnósticos. A coordenação revisa antes de chegar à família.",
       "Errou depois do prazo? Peça a correção pelo sistema: nada é apagado, tudo fica registrado."
     ] },
@@ -3507,7 +3496,6 @@ Todas as linhas devem ter o mesmo tamanho. Não conte a mesa do professor. No m�
       sucesso("Segundo fator removido.");
     },
     "aval-rapida": (el) => aplicarCategoriaAval(el.dataset.cat),
-    "prova-baixar": (el) => baixarArquivo("provas", el.dataset.arquivo, el.dataset.nome),
     "backup-baixar": (el) => baixarArquivo("backups", el.dataset.arquivo, el.dataset.nome),
     "backup-agora": (el) => executar(null, () => baixarCopiaCompleta(), el),
     "backup-copia-baixar": (el) => executar(null, () => baixarCopiaAutomatica(el.dataset.id), el),
@@ -3861,13 +3849,21 @@ Todas as linhas devem ter o mesmo tamanho. Não conte a mesa do professor. No m�
       await rpc("avaliacao_editar", { p_id: f.dataset.id, p: { nome: d.nome, nota_maxima: d.nota_maxima, data: d.data || "", prazo: d.prazo || "" } });
       sucesso("Avaliação atualizada. As médias foram recalculadas pelo servidor.");
     }),
-    "prova-enviar": (f) => enviarProva(f),
+    "prova-entregar": (f) => executar(`msg-prova-${f.dataset.pedido}`, async () => {
+      await rpc("prova_entregar", { p_pedido: f.dataset.pedido, p_td: f.dataset.td, p_modalidade: f.dataset.mod, p_link: dados(f).link || null });
+      await recarregarNoLugar(`${MODALIDADES[f.dataset.mod]} entregue. A coordenação já consegue ver.`);
+    }),
+    "drive-pasta": (f) => executar("msg-pasta", async () => {
+      const url = dados(f).url.trim();
+      await rpc("drive_pasta_salvar", { p_professor: f.dataset.prof || null, p_url: url });
+      await recarregarNoLugar(url ? "Pasta salva." : "Endereço da pasta removido.");
+    }),
     "prova-pedido": (f) => executar("msg-pedido", async () => {
       const d = dados(f);
       const td_ids = valores(f, "td");
       if (!td_ids.length) throw new ErroUsuario("Marque ao menos uma turma.");
       if (!d.prazo) throw new ErroUsuario("Informe o prazo de entrega.");
-      await rpc("prova_pedido_salvar", { p: { titulo: d.titulo, periodo_id: d.periodo_id, prazo: new Date(d.prazo).toISOString(), instrucoes: d.instrucoes, pede_adaptada: !!d.pede_adaptada, td_ids } });
+      await rpc("prova_pedido_salvar", { p: { titulo: d.titulo, categoria: d.categoria, periodo_id: d.periodo_id, prazo: new Date(d.prazo).toISOString(), instrucoes: d.instrucoes, pede_adaptada: !!d.pede_adaptada, td_ids } });
       sucesso(`Pedido “${d.titulo}” enviado a ${td_ids.length} turma(s)/disciplina(s).`);
     }),
     "prova-prazo": (f) => executar(null, async () => {

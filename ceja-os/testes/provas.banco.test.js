@@ -1,0 +1,30 @@
+// Testa banco/provas_no_drive.sql num Postgres local com dados inventados. Uso: PGURI=... node provas.banco.test.js
+const { execFileSync } = require("child_process"), assert = require("assert"), id = (x) => `00000000-0000-0000-0000-0000000000${x}`;
+const sql = (q, u, papel = "authenticated") => execFileSync("psql", [process.env.PGURI, "-qAtX", "-v", "ON_ERROR_STOP=1"], { input: (u ? `set t.uid='${u}'; set role ${papel};` : "") + q, stdio: ["pipe", "pipe", "pipe"] }).toString().trim();
+const falha = (re, q, u, p) => { let m = ""; try { sql(q, u, p); } catch (e) { m = e.stderr.toString(); } assert(re.test(m), `esperava ${re}: ${m || "sucesso"} em ${q}`); };
+const DIR = id("0d"), COORD = id("0c"), PF = id("a1"), PH = id("a2"), OUTRA = id("d2"), ALUNO = id("f1");
+const pasta = (n) => `https://drive.google.com/drive/folders/${n.repeat(20)}`, salva = (p, u) => `select drive_pasta_salvar(${p ? `'${p}'` : "null"},'${u}')`;
+sql("insert into periodos(escola_id,ano,nome) select id,2027,'1º Trimestre' from escolas where id='" + id("e1") + "'");
+const per = sql("select id from periodos limit 1"), tdF = sql(`select id from turma_disciplinas where professor_id='${PF}' and turma_id=(select id from turmas where codigo='2101')`), tdH = sql(`select id from turma_disciplinas where professor_id='${PH}' limit 1`);
+sql(salva(PF, pasta("a")), COORD); sql(salva(null, pasta("g")), DIR); sql(salva(PH, pasta("h") + "?usp=sharing"), DIR);
+falha(/SEM_PERMISSAO/, salva(PF, pasta("b")), PF); falha(/SEM_PERMISSAO/, salva(null, pasta("b")), COORD); falha(/NAO_ENCONTRADO/, salva(PF, pasta("b")), OUTRA); falha(/SEM_PERMISSAO/, salva(PF, pasta("b")), ALUNO);
+falha(/DUPLICADO/, salva(PH, pasta("a")), DIR); for (const u of ["javascript:alert(1)", "https://drive.google.com.mal.com/drive/folders/aaaaaaaaaaaaaaaaa", "https://exemplo.com/x", 'https://drive.google.com/drive/folders/aaaaaaaaaaaa"onclick']) falha(/DADOS_INVALIDOS/, salva(PF, u), DIR);
+const n = (u) => sql("select count(*) from drive_pastas", u); assert.deepStrictEqual([n(DIR), n(COORD), n(PF), n(PH), n(OUTRA), n(ALUNO)], ["3", "3", "1", "1", "0", "0"]);
+falha(/permission denied/, "insert into drive_pastas(escola_id,url) values(gen_random_uuid(),'x')", DIR); falha(/permission denied/, "select * from drive_pastas", DIR, "anon");
+const ped = sql(`select prova_pedido_salvar('${JSON.stringify({ titulo: "Recuperação 1", categoria: "recuperacao", periodo_id: per, prazo: "2099-01-01", pede_adaptada: true, td_ids: [tdF] })}')`, COORD);
+assert.strictEqual(sql(`select categoria from prova_pedidos where id='${ped}'`), "recuperacao");
+const ent = (td, m, l) => `select prova_entregar('${ped}','${td}','${m}',${l ? `'${l}'` : "null"})`, link = "https://docs.google.com/document/d/abc_DEF-1/edit?usp=sharing";
+falha(/não é sua/, ent(tdF, "comum"), PH); falha(/não é sua/, ent(tdF, "comum"), COORD); falha(/NAO_ENCONTRADO|não é sua/, ent(tdH, "comum"), PH); falha(/tipo de prova/, ent(tdF, "outra"), PF); falha(/Google Drive/, ent(tdF, "comum", "https://mal.com/x"), PF);
+const e1 = sql(ent(tdF, "comum"), PF); sql(ent(tdF, "adaptada", link), PF); assert.strictEqual(sql("select count(*) from prova_envios", COORD), "2"); assert.strictEqual(sql("select count(*) from prova_envios", PH), "0");
+sql(`select prova_avaliar('${e1}','devolvida','Falta o gabarito')`, COORD); const e2 = sql(ent(tdF, "comum"), PF); falha(/NAO_ENCONTRADO/, `select prova_avaliar('${e2}','aprovada','')`, PF); sql(`select prova_avaliar('${e2}','aprovada','')`, COORD); falha(/APROVADA/, ent(tdF, "comum"), PF);
+sql(salva(PF, ""), DIR); falha(/SEM_PASTA/, ent(tdF, "adaptada"), PF); sql(ent(tdF, "adaptada", link), PF);
+sql(`update prova_pedidos set prazo=now()-interval '1 minute'`); falha(/PRAZO/, ent(tdF, "adaptada", link), PF);
+falha(/permission denied|row-level/, "insert into storage.objects(name,bucket_id) values('x','provas')", PF);
+// backup: simula dois anos, com completa aos domingos, e aplica a retenção como a função do servidor faz
+const E = id("e1"); sql(`insert into backup_execucoes(escola_id,dia,tipo,status,pasta) select '${E}',d::date,'completa','concluido',d::date::text from generate_series(current_date-730,current_date,'1 day') d where extract(isodow from d)=7;
+ insert into backup_execucoes(escola_id,dia,tipo,status,pasta,base_id) select '${E}',d::date,'alteracoes','concluido',d::date::text,(select id from backup_execucoes b where b.dia<d and tipo='completa' order by dia desc limit 1) from generate_series(current_date-720,current_date,'1 day') d where extract(isodow from d)<>7`);
+sql(`delete from backup_execucoes where id in (select (x->>'id')::uuid from jsonb_array_elements(backup_retencao('${E}')) x)`);
+const c = JSON.parse(sql("select json_agg(json_build_object('t',tipo,'d',current_date-dia,'orf',base_id is not null and not exists(select 1 from backup_execucoes z where z.id=b.base_id))) from backup_execucoes b"));
+const cheias = c.filter((x) => x.t === "completa").map((x) => x.d).sort((a, b) => a - b); assert(!c.some((x) => x.orf)); assert(cheias.filter((x) => x <= 56).length >= 8 && cheias.length <= 24 && cheias.at(-1) > 330 && cheias.at(-1) <= 400, String(cheias));
+for (let d = 1; d <= 7; d++) assert(c.some((x) => x.d === d), "falta o dia " + d); assert.strictEqual(sql(`select jsonb_array_length(backup_retencao('${E}'))`), "0");
+console.log("ok provas no Drive e guarda dos backups; completas guardadas:", cheias.length, "| total de cópias:", c.length);
