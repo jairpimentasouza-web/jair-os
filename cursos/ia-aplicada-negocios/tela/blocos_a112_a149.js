@@ -1,0 +1,21 @@
+// A112 (209), A119 (210), A121 (211), A123 (212), A149 (213): Claude anonimo, dados ficticios. Regravacao de aulas desatualizadas.
+BLOCOS[209] = async () => { await esp(1); await semSkill(); await marca('inicio');
+  await pedir('Confira esta conta, sem inventar preços. Clínica Sorriso, fictícia: 160 pedidos por mês, 1 gatilho e 3 ações. Zapier conta só ações; Make conta gatilho e ações; n8n Cloud conta 1 execução por pedido. Tabela curta: ferramenta, conta e consumo.', 'consumo'); await esp(1);
+  await pedir('Some 30 lembretes diários ao n8n Cloud. Quantas execuções por mês? Só a conta.', 'lembrete'); await esp(1);
+  await pedir('Que 3 custos, além da assinatura, costumam ser esquecidos? Uma linha cada, sem valores.', 'extras'); await esp(1); };
+BLOCOS[210] = async () => { await esp(1); await semSkill(); await marca('inicio');
+  await pedir('Preços fictícios, só para treinar: US$ 3 por milhão de tokens de entrada e US$ 15 por milhão de saída. São 1.000 mensagens por mês, com 500 tokens de entrada e 100 de saída cada. Tabela curta: item, conta e custo, com o total.', 'custo'); await esp(1);
+  await pedir('A API respondeu erro 429. O que significa e o que o fluxo deve fazer? 2 linhas.', 'limite'); await esp(1);
+  await pedir('Dê 4 formas de gastar menos tokens. Uma linha curta cada.', 'economia'); await esp(1); };
+BLOCOS[211] = async () => { await esp(1); await semSkill(); await marca('inicio');
+  await pedir('Tabela curta, 3 linhas, sem preços: aplicativo WhatsApp Business, API oficial da Meta e ferramenta não oficial. Colunas: para quem serve e cuidado principal.', 'caminhos'); await esp(1);
+  await pedir('Clínica Sorriso, fictícia. Escreva a primeira mensagem do assistente automático: avisa que é automático, oferece agendar ou endereço e mostra como falar com uma pessoa. 2 linhas.', 'aviso'); await esp(1);
+  await pedir('Quais dados essa clínica não deve pedir pelo assistente? 3 itens curtos.', 'dados'); await esp(1); };
+BLOCOS[212] = async () => { await esp(1); await semSkill(); await marca('inicio');
+  await pedir('Classifique estes modelos do WhatsApp em utilidade, marketing ou autenticação. Uma linha cada. 1) Lembrete da sua consulta amanhã às 9h. 2) Clareamento com desconto nesta semana. 3) Seu código é 123456. 4) Lembrete da consulta e aproveite 20% no clareamento.', 'categorias'); await esp(1);
+  await pedir('Escreva um modelo de utilidade para lembrete de consulta, com as variáveis {{1}} nome, {{2}} data e {{3}} hora. Uma linha, sem promoção.', 'modelo'); await esp(1);
+  await pedir('Regra: a janela de resposta livre dura 24 horas desde a última mensagem do cliente. Ele escreveu segunda às 9h. Posso responder livremente na quarta às 9h? 2 linhas.', 'janela'); await esp(1); };
+BLOCOS[213] = async () => { await esp(1); await semSkill(); await marca('inicio');
+  await pedir('Oficina do Zé, fictícia, valores de treino: plataforma R$ 120, IA R$ 8,91 e manutenção de 2 horas a R$ 50. Tabela curta com o custo mensal total.', 'custo'); await esp(1);
+  await pedir('Ganho estimado: 30 horas por mês a R$ 25. Calcule o ganho líquido nesse cenário e no conservador, com metade das horas. Só as contas.', 'ganho'); await esp(1);
+  await pedir('Tabela curta, 4 linhas: risco e plano para preço errado, fluxo parado, chave vazada e dados de clientes.', 'riscos'); await esp(1); };
