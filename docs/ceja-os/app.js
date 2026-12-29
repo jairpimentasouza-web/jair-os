@@ -1467,7 +1467,16 @@ ${t}` : t;
   async function professoresDaEscola() {
     return ordenarPor((await q(sb.from("perfis").select("id, nome, papeis, ativo"))).filter((p) => p.ativo && p.papeis.includes("professor")), (p) => p.nome);
   }
-  async function telaTurmas() {
+  let gradePendente = null;
+  function relatorioGrade(r) {
+    const bom = !r.erros.length && r.turmas + r.disciplinas.length + r.vinculos + r.trocas + r.horarios > 0;
+    return `<div class="mt-2" id="relatorio-grade"><h3>${r.gravado ? "Grade gravada" : "Simulação (nada foi gravado)"}</h3>
+  <p>${r.linhas} linha(s): <strong>${r.turmas}</strong> turma(s) nova(s), <strong>${r.vinculos}</strong> disciplina(s) ligada(s) às turmas, <strong>${r.horarios}</strong> horário(s), ${r.trocas} troca(s) de professor, ${r.sem_alteracao} sem alteração, <strong>${r.erros.length}</strong> com erro.</p>
+  ${r.disciplinas.length ? aviso("alerta", `Disciplinas que ainda não existem na escola e serão criadas: <strong>${esc(r.disciplinas.join(", "))}</strong>. Confira se não é erro de digitação.`) : ""}
+  ${r.erros.length ? `${aviso("alerta", "Corrija a planilha e envie de novo: a grade só é gravada quando não há erros.")}<ul class="pequeno">${r.erros.slice(0, 100).map((e) => `<li>Linha ${esc(e.linha)}: ${esc(e.erro)}</li>`).join("")}</ul>` : ""}
+  ${!r.gravado && bom ? '<button type="button" class="btn" data-acao="grade-confirmar">Confirmar e gravar</button>' : ""}</div>`;
+  }
+  async function telaTurmas(resultado) {
     const b = await base();
     const ano = Number((periodoAtual(b) || {}).ano || hoje().slice(0, 4));
     const [turmas, lista, mats] = await Promise.all([
@@ -1486,6 +1495,12 @@ ${t}` : t;
         <td><div class="linha"><a class="btn pequeno fantasma" href="#/td/${v.id}/diario">Diário</a><a class="btn pequeno fantasma" href="#/td/${v.id}/notas">Notas</a><a class="btn pequeno fantasma" href="#/vinculo/${v.id}">Editar</a></div></td></tr>`).join("") || '<tr><td class="muted">Nenhuma disciplina vinculada.</td></tr>'}</tbody></table>
       <a class="btn pequeno mt-1" href="#/vinculo/novo?turma=${t.id}">+ Vincular disciplina</a></section>`;
       }).join("") || '<p class="muted">Nenhuma turma cadastrada no seu escopo.</p>'}</div>
+    <section class="cartao mt-2"><h2>Importar a grade do ano (CSV)</h2>
+      <p class="pequeno">Uma linha por aula da semana: <code>turma;serie;segmento;turno;disciplina;professor;dia;inicio;fim;tempos</code>. Cria as turmas que faltam, liga cada disciplina ao professor e monta os horários. Os professores precisam já estar em “Equipe e acessos”. Primeiro é feita uma <strong>simulação</strong>, que também aponta choques de horário.</p>
+      <form data-form="grade-importar"><div id="msg-grade"></div><div class="form-linha">
+        <div class="campo"><label for="gr-arq">Arquivo CSV</label><input id="gr-arq" name="arquivo" type="file" accept=".csv,text/csv" required></div>
+        <div class="campo"><label for="gr-ano">Ano letivo</label><input id="gr-ano" name="ano" type="number" min="2024" max="2100" value="${gradePendente?.ano || ano}" required></div></div>
+        <button class="btn" type="submit">Simular importação</button> ${botaoModelo("grade")}</form>${resultado || ""}</section>
     <section class="cartao mt-2"><h2>Nova turma</h2><form data-form="turma-criar"><div id="msg-turma"></div><div class="form-linha">
       <div class="campo"><label for="tu-cod">Código</label><input id="tu-cod" name="codigo" required maxlength="12" pattern="[A-Za-z0-9\\-]{1,12}" placeholder="ex.: 2101"></div>
       <div class="campo"><label for="tu-serie">Série/ano</label><input id="tu-serie" name="serie" required maxlength="40" placeholder="ex.: 1ª série"></div>
@@ -1739,13 +1754,31 @@ ${t}` : t;
       <form data-form="importar"><div id="msg-importar"></div><div class="form-linha">
         <div class="campo"><label for="im-arq">Arquivo CSV</label><input id="im-arq" name="arquivo" type="file" accept=".csv,text/csv" required></div>
         <div class="campo"><label for="im-ano">Ano letivo</label><input id="im-ano" name="ano" type="number" min="2024" max="2100" value="${ano}" required></div></div>
-        <button class="btn" type="submit">Simular importação</button></form>
+        <button class="btn" type="submit">Simular importação</button> ${botaoModelo("estudantes")}</form>
       ${resultado || ""}</section>
     <p class="pequeno muted">Para consultar estudantes, abra a turma em “Turmas e diários”. Dados pessoais: use apenas o necessário (LGPD).</p>`,
       "estudantes"
     );
   }
-  function lerCsv(texto) {
+  // planilha salva pelo Excel antigo vem em Windows-1252; as outras, em UTF-8
+  async function textoDaPlanilha(f) {
+    const arq = f.querySelector("input[type=file]").files[0];
+    if (!arq) throw new ErroUsuario("Escolha o arquivo CSV.");
+    if (arq.size > 2e6) throw new ErroUsuario("Arquivo grande demais (máx. 2 MB).");
+    const b = await arq.arrayBuffer();
+    try {
+      return new TextDecoder("utf-8", { fatal: true }).decode(b);
+    } catch {
+      return new TextDecoder("windows-1252").decode(b);
+    }
+  }
+  const MODELOS_CSV = {
+    equipe: ["nome;funcao;segmentos;email;usuario", "Maria Exemplo da Silva;professor;;;", "João Exemplo Souza;coordenador;EM;;", "Ana Exemplo Lima;professor, coordenador;EF2;;"],
+    grade: ["turma;serie;segmento;turno;disciplina;professor;dia;inicio;fim;tempos", "2101;1ª série;EM;manhã;Física;Maria Exemplo da Silva;segunda;07:00;08:40;2", "2101;1ª série;EM;manhã;Matemática;Ana Exemplo Lima;terça;07:00;07:50;1"],
+    estudantes: ["matricula;nome;turma;numero;nascimento;inicio", "20270001;Estudante Exemplo;2101;1;15/03/2011;"]
+  };
+  const botaoModelo = (qual) => `<button type="button" class="btn fantasma" data-acao="modelo-csv" data-modelo="${qual}">Baixar planilha-modelo</button>`;
+  function lerCsv(texto, campos) {
     const linhas = texto.replace(/^﻿/, "").split(/\r?\n/).filter((l) => l.trim());
     if (!linhas.length) return [];
     const sep = (linhas[0].match(/;/g) || []).length >= (linhas[0].match(/,/g) || []).length ? ";" : ",";
@@ -1769,10 +1802,12 @@ ${t}` : t;
     };
     const cab = partir(linhas[0]).map((c) => c.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z]/g, ""));
     const idx = (n) => cab.indexOf(n);
+    if (campos && idx(campos[0]) < 0) throw new ErroUsuario(`A primeira linha precisa ter os nomes das colunas: ${campos.join("; ")}.`);
     const data = (v) => /^\d{2}\/\d{2}\/\d{4}$/.test(v || "") ? v.split("/").reverse().join("-") : v || "";
     return linhas.slice(1).map((l, i) => {
       const c = partir(l);
       const g = (n) => idx(n) >= 0 ? c[idx(n)] || "" : "";
+      if (campos) return { linha: i + 2, ...Object.fromEntries(campos.map((n) => [n, g(n)])) };
       return { linha: i + 2, matricula: g("matricula"), nome: g("nome"), turma: g("turma"), numero: g("numero"), nascimento: data(g("nascimento")), inicio: data(g("inicio")) };
     });
   }
@@ -1824,7 +1859,33 @@ ${t}` : t;
     <button type="button" class="btn pequeno ${p.ativo ? "perigo" : ""}" data-acao="conta-ativar" data-id="${p.id}" data-ativo="${p.ativo ? "0" : "1"}" data-nome="${esc(p.nome)}">${p.ativo ? "Desativar" : "Reativar"}</button>
     ${plataforma ? "" : `<a class="btn pequeno fantasma" href="#/equipe/${p.id}">Editar</a>`}</div>`;
   }
-  async function telaEquipe() {
+  let equipePendente = null;
+  const semAcento = (t2) => String(t2 || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+  function conferirEquipe(linhas, atuais, segs) {
+    const nomes = new Set(atuais.map((p) => semAcento(p.nome)));
+    return linhas.map((l) => {
+      const papeis = [], funcao = semAcento(l.funcao);
+      if (/profess/.test(funcao)) papeis.push("professor");
+      if (/coorden/.test(funcao)) papeis.push("coordenador");
+      const ditos = l.segmentos.split(/[,/ ]+/).filter(Boolean).map((x) => x.toUpperCase()), escopos = papeis.includes("coordenador") ? ditos : [];
+      const nome = l.nome.replace(/\s+/g, " ").trim(), r = { linha: l.linha, nome, papeis, escopos, email: l.email, usuario: l.usuario.toLowerCase() };
+      if (nome.length < 3) r.erro = "nome ausente";
+      else if (nomes.has(semAcento(nome))) r.pular = "já está na equipe ou repetido na planilha";
+      else if (/diret|direc/.test(funcao)) r.erro = "contas da direção são criadas pela administração da plataforma";
+      else if (!papeis.length) r.erro = "função: use professor, coordenador ou os dois";
+      else if (papeis.includes("coordenador") && (!escopos.length || escopos.some((x) => !segs.includes(x)))) r.erro = `coordenação precisa de segmento: ${segs.join(", ")}`;
+      else if (l.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(l.email)) r.erro = "e-mail inválido";
+      nomes.add(semAcento(nome));
+      return r;
+    });
+  }
+  function relatorioEquipe(rs) {
+    const novos = rs.filter((r) => !r.erro && !r.pular);
+    return `<div class="mt-2" id="relatorio-equipe"><h3>Conferência (nada foi criado)</h3><div class="tabela-rolagem"><table class="tabela"><thead><tr><th>Linha</th><th>Nome</th><th>Função</th><th>Situação</th></tr></thead><tbody>
+  ${rs.map((r) => `<tr><td>${r.linha}</td><td>${esc(r.nome)}</td><td>${esc(r.papeis.join(", "))}${r.escopos.length ? ` (${esc(r.escopos.join(", "))})` : ""}</td><td>${r.erro ? `${etq("vermelha", "erro")} ${esc(r.erro)}` : r.pular ? `${etq("cinza", "pular")} ${esc(r.pular)}` : etq("verde", "novo acesso")}</td></tr>`).join("")}</tbody></table></div>
+  ${novos.length ? `<p class="pequeno mt-1">Os cartões com a senha provisória aparecem <strong>uma única vez</strong>. Tenha a impressora pronta.</p><button type="button" class="btn" data-acao="equipe-confirmar">Criar ${novos.length} acesso(s)</button> <span id="status-equipe" class="status-salvamento" role="status"></span>` : ""}</div>`;
+  }
+  async function telaEquipe(resultado) {
     const r = await acessos("equipe_listar");
     const b = await base();
     const segs = b.segmentos.filter((s) => s.habilitado);
@@ -1833,6 +1894,10 @@ ${t}` : t;
     return shell(
       `${cabecalho("Equipe e acessos", `${esc(r.escola.nome)} · código da escola <code>${esc(r.escola.codigo)}</code>`)}
     ${cred ? cred.html || cartaoCredencial(cred.dados, cred.titulo) : ""}
+    <section class="cartao"><h2>Cadastrar a equipe por planilha (CSV)</h2>
+      <p class="pequeno">Colunas: <code>nome;funcao;segmentos;email;usuario</code>. Função: professor, coordenador ou os dois. Segmentos só para a coordenação (${esc(segs.map((s) => s.codigo).join(", "))}). E-mail e usuário são opcionais.</p>
+      <form data-form="equipe-importar"><div id="msg-equipe"></div><div class="campo"><label for="eq-arq">Arquivo CSV</label><input id="eq-arq" name="arquivo" type="file" accept=".csv,text/csv" required></div>
+      <button class="btn" type="submit">Conferir planilha</button> ${botaoModelo("equipe")}</form>${resultado || ""}</section>
     <section class="cartao"><h2>Cadastrar pessoa da equipe</h2>
     <form data-form="membro-criar"><div id="msg-membro"></div><div class="form-linha">
       <div class="campo"><label for="mb-nome">Nome completo</label><input id="mb-nome" name="nome" required minlength="3" maxlength="120" data-sugerir-usuario></div>
@@ -2148,6 +2213,12 @@ ${t}` : t;
     "sorteio_lugares",
     "sorteio_fiscais",
     "drive_pastas",
+    "familia_contas",
+    "familia_vinculos",
+    "recados",
+    "ocorrencias",
+    "familia_interacoes",
+    "implantacao_marcas",
     "auditoria"
   ];
   const TIPO_BACKUP = { completa: "Completa", alteracoes: "Só o que mudou" };
@@ -2354,7 +2425,7 @@ ${t}` : t;
           quem: "Coordenação",
           rota: "#/turmas",
           titulo: "Turmas do ano criadas",
-          como: "Em Turmas e diários: código, série, segmento e turno de cada turma.",
+          como: "Em Turmas e diários: importe a planilha da grade (cria turmas, disciplinas, professores e horários de uma vez) ou cadastre uma a uma.",
           auto: (s) => ({ estado: s.turmas ? "ok" : "pendente", detalhe: plural(s.turmas, "turma", "turmas") })
         },
         {
@@ -2382,7 +2453,7 @@ ${t}` : t;
           rota: "#/equipe",
           soDiretor: true,
           titulo: "Professores e coordenação com acesso",
-          como: "Em Equipe e acessos: cada pessoa recebe usuário e senha provisória, no cartão impresso.",
+          como: "Em Equipe e acessos: cadastre por planilha ou uma a uma. Cada pessoa recebe usuário e senha provisória, no cartão impresso.",
           auto: (s) => ({
             estado: s.professores && s.coordenadores ? "ok" : s.professores || s.coordenadores ? "parcial" : "pendente",
             detalhe: `${plural(s.professores, "professor(a)", "professores")} · ${plural(s.coordenadores, "coordenador(a)", "coordenadores")}`
@@ -3299,7 +3370,7 @@ Todas as linhas devem ter o mesmo tamanho. Não conte a mesa do professor. No m�
       case "painel":
         return exige(gestor(), () => telaPainel(rq));
       case "turmas":
-        return exige(gestor(), telaTurmas);
+        return exige(gestor(), () => telaTurmas());
       case "turma":
         return exige(gestor(), () => telaTurmaAlunos(r1));
       case "vinculo":
@@ -3554,6 +3625,32 @@ Todas as linhas devem ter o mesmo tamanho. Não conte a mesa do professor. No m�
       await rpc("regra_aprovar", { p_regra: el.dataset.id });
       sucesso("Regra aprovada.");
     }),
+    "modelo-csv": (el) => salvarArquivoLocal(new Blob(["\ufeff" + MODELOS_CSV[el.dataset.modelo].join("\r\n") + "\r\n"], { type: "text/csv" }), `modelo-${el.dataset.modelo}.csv`),
+    "grade-confirmar": (el) => executar("msg-grade", async () => {
+      const r = await rpc("importar_grade", { p_linhas: gradePendente.linhas, p_ano: gradePendente.ano, p_simular: false });
+      invalidar("tds");
+      invalidar("base");
+      app.innerHTML = await telaTurmas(relatorioGrade(r));
+      if (r.gravado) gradePendente = null;
+      document.getElementById("relatorio-grade").scrollIntoView();
+    }, el),
+    "equipe-confirmar": (el) => executar("msg-equipe", async () => {
+      const novos = (equipePendente || []).filter((r) => !r.erro && !r.pular), st = document.getElementById("status-equipe"), feitos = [], falhas = [];
+      equipePendente = null;
+      for (const [i, m] of novos.entries()) {
+        st.className = "status-salvamento pendente";
+        st.textContent = `Criando ${i + 1} de ${novos.length}… não feche a página.`;
+        try {
+          const r = await acessos("membro_criar", { nome: m.nome, usuario: m.usuario || void 0, email: m.email || void 0, papeis: m.papeis, escopos: m.escopos });
+          feitos.push(cartaoCredencial({ ...r.conta, precisaMfa: m.papeis.includes("coordenador") && S.ctx.escola?.exige_mfa_gestao }, `Acesso de ${m.nome}`));
+        } catch (e) {
+          falhas.push(`<li>${esc(m.nome)}: ${esc(traduzirErro(e).message)}</li>`);
+        }
+      }
+      credencialRecente = { html: `${feitos.length ? aviso("sucesso", `${feitos.length} acesso(s) criado(s). Imprima os cartões antes de sair desta página: as senhas não aparecem de novo.`) : ""}${falhas.length ? aviso("erro", `Não foi possível criar:<ul>${falhas.join("")}</ul>`) : ""}${feitos.join("")}` };
+      await render();
+      window.scrollTo(0, 0);
+    }, el),
     "importar-confirmar": () => executar("msg-importar", async () => {
       const r = await rpc("importar_alunos", { p_linhas: importacaoPendente.linhas, p_ano: importacaoPendente.ano, p_simular: false });
       importacaoPendente = null;
@@ -3919,14 +4016,28 @@ Todas as linhas devem ter o mesmo tamanho. Não conte a mesa do professor. No m�
     }),
     importar: (f) => executar("msg-importar", async () => {
       const d = dados(f);
-      const arq = f.querySelector("input[type=file]").files[0];
-      if (!arq) throw new ErroUsuario("Escolha o arquivo CSV.");
-      if (arq.size > 2e6) throw new ErroUsuario("Arquivo grande demais (máx. 2 MB).");
-      const linhas = lerCsv(await arq.text());
+      const linhas = lerCsv(await textoDaPlanilha(f));
       if (!linhas.length) throw new ErroUsuario("O arquivo não tem linhas de dados.");
       const r = await rpc("importar_alunos", { p_linhas: linhas, p_ano: Number(d.ano), p_simular: true });
       importacaoPendente = { linhas, ano: Number(d.ano) };
       app.innerHTML = await telaEstudantes(relatorioImportacao(r));
+    }),
+    "grade-importar": (f) => executar("msg-grade", async () => {
+      const linhas = lerCsv(await textoDaPlanilha(f), ["turma", "serie", "segmento", "turno", "disciplina", "professor", "dia", "inicio", "fim", "tempos"]);
+      if (!linhas.length) throw new ErroUsuario("O arquivo não tem linhas de dados.");
+      gradePendente = { linhas, ano: Number(dados(f).ano) };
+      const r = await rpc("importar_grade", { p_linhas: linhas, p_ano: gradePendente.ano, p_simular: true });
+      app.innerHTML = await telaTurmas(relatorioGrade(r));
+      document.getElementById("relatorio-grade").scrollIntoView();
+    }),
+    "equipe-importar": (f) => executar("msg-equipe", async () => {
+      const linhas = lerCsv(await textoDaPlanilha(f), ["nome", "funcao", "segmentos", "email", "usuario"]);
+      if (!linhas.length) throw new ErroUsuario("O arquivo não tem linhas de dados.");
+      if (linhas.length > 200) throw new ErroUsuario("Envie no máximo 200 pessoas por vez.");
+      const r = await acessos("equipe_listar"), b = await base();
+      equipePendente = conferirEquipe(linhas, r.equipe, b.segmentos.filter((s) => s.habilitado).map((s) => s.codigo));
+      app.innerHTML = await telaEquipe(relatorioEquipe(equipePendente));
+      document.getElementById("relatorio-equipe").scrollIntoView();
     }),
     "membro-criar": (f) => executar("msg-membro", async () => {
       const d = dados(f);

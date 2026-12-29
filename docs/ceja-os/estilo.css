@@ -400,6 +400,7 @@ main[aria-busy='true'], #app[aria-busy='true'] { cursor: progress; }
 @media print {
   body.imprimir-credencial main.conteudo > *:not(.credencial) { display: none !important; }
   body.imprimir-credencial .credencial { border: 0; }
+  body.imprimir-credencial .credencial + .credencial { break-before: page; }
   .documento .cab-doc { display: flex; gap: 14px; align-items: center; }
 }
 
