@@ -62,6 +62,9 @@ header .btn{min-height:44px;padding:8px 18px;font-size:16px;font-weight:800}
 .sheet p{font-size:13.5px;color:var(--mute);margin-top:12px}
 
 video{width:100%;aspect-ratio:16/9;background:#000;border-radius:8px}
+.pres{padding-top:0}
+.pres .in{max-width:960px}
+.pres video{margin-top:22px;box-shadow:0 26px 50px -18px #4d0703}
 .demo{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
 .demo ol{padding-left:1.2em;margin-top:18px;display:grid;gap:8px}
 
@@ -133,6 +136,11 @@ footer p+p{margin-top:8px}
 <svg viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true"><path d="M30 60C22 18 130 4 220 5 330 6 396 24 393 58 390 96 280 106 180 105 80 104 8 92 9 54 10 26 70 10 140 6" fill="none" stroke="#c81e16" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><em>livre!</em></div>
 <p>Exemplo da aula 12, com tarefas inventadas. O limite por dia é você quem define.</p>
 </div>
+</div></section>
+
+<section class="band red pres" id="apresentacao"><div class="in">
+<h2>O curso em um minuto e meio</h2>
+<video controls preload="none" poster="img/capa-apresentacao.jpg" playsinline aria-label="Vídeo de apresentação do curso"><source src="video/apresentacao.mp4" type="video/mp4"><track kind="captions" srclang="pt-BR" label="Português" src="video/apresentacao.vtt" default></video>
 </div></section>
 
 <section class="band" id="amostra"><div class="in two demo">
@@ -277,6 +285,8 @@ $('faq').innerHTML = [
 
 if (/^https:\/\//.test(LINK_HOTMART)) document.querySelectorAll('.comprar').forEach(a => a.href = LINK_HOTMART);
 if (ANOS_DE_SALA > 0) $('anos').textContent = ` Há ${ANOS_DE_SALA} anos em sala de aula.`;
+const videos = [...document.querySelectorAll('video')];
+videos.forEach(v => v.addEventListener('play', () => videos.forEach(o => o !== v && o.pause())));
 const falta = [!LINK_HOTMART && 'link da Hotmart', !ANOS_DE_SALA && 'anos de sala de aula', !AULAS_10_E_12 && 'aulas 10 e 12'].filter(Boolean);
 if (falta.length) { $('previa').textContent = 'Prévia, ainda não publicar. Falta: ' + falta.join(', ') + '.'; $('previa').hidden = false; }
 }

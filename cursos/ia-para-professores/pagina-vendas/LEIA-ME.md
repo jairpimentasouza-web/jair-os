@@ -1,6 +1,6 @@
 # Página de vendas
 
-Texto e desenho aprovados pelo Jair em 29/12/2026. Ainda não publicada.
+Texto e desenho aprovados pelo Jair em 29/12/2026. Vídeo de apresentação acrescentado no mesmo dia, a pedido dele. Ainda não publicada.
 
 Página própria do curso. Enviar a pasta inteira (`index.html`, `img/`, `video/`) para a hospedagem.
 
@@ -22,4 +22,4 @@ No fim do `index.html`, preencher três linhas. A faixa preta do topo some quand
 
 Sem depoimentos, sem desconto, sem contagem regressiva e sem promessa de horas economizadas.
 
-O vídeo `video/aula-3.mp4` não fica no Git (6,5 MB): é a cópia leve da aula 3 V2, que está no Drive.
+Os vídeos não ficam no Git. `video/aula-3.mp4` (6,5 MB) é a cópia leve da aula 3 V2 e `video/apresentacao.mp4` (4,2 MB) é o vídeo de apresentação; os dois estão no Drive. O vídeo de apresentação fala em vinte aulas: não publicar antes de a 10 e a 12 ficarem prontas.
