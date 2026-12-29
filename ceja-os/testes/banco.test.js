@@ -31,7 +31,7 @@ falha(/FISCAL/, `select sorteio_salvar(${lit({ ...p, fiscais: [{ ...p.fiscais[0]
 falha(/duas salas/, `select sorteio_salvar(${lit({ ...p, fiscais: p.fiscais.map((x) => ({ ...x, professor_id: PH })) })})`, DIR);
 const ser = Object.fromEntries(alunos.map((a) => [a.id, a.serie]));
 { // dois colegas da mesma série lado a lado
-  const l = p.lugares.map((x) => ({ ...x })), a = l[0], v = l.find((x) => x.sala_id === a.sala_id && x.fileira === a.fileira && Math.abs(x.coluna - a.coluna) === 1), c = l.find((x) => x !== a && x !== v && ser[x.matricula_id] === ser[a.matricula_id]);
+  const l = p.lugares.map((x) => ({ ...x })), lado = (y) => l.find((x) => x.sala_id === y.sala_id && x.fileira === y.fileira && Math.abs(x.coluna - y.coluna) === 1 && ser[x.matricula_id] !== ser[y.matricula_id]), a = l.find(lado), v = lado(a), c = l.find((x) => x !== a && x !== v && ser[x.matricula_id] === ser[a.matricula_id]);
   [v.matricula_id, c.matricula_id] = [c.matricula_id, v.matricula_id];
   falha(/VIZINHOS/, `select sorteio_salvar(${lit({ ...p, lugares: l })})`, DIR);
 }
