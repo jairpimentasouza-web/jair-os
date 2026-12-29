@@ -86,7 +86,7 @@ function texto(v: unknown, min: number, max: number): string | null {
   if (s.length < min || s.length > max) throw falha(400, 'DADOS_INVALIDOS', `Use de ${min} a ${max} caracteres.`);
   return s;
 }
-const semAcento = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const semAcento = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 function baseUsuario(tipo: string, matricula: string | null, nome: string): string {
   const m = semAcento(matricula ?? '').replace(/[^a-z0-9]/g, '');
   const n = semAcento(nome).replace(/[^a-z ]/g, ' ').trim().split(/\s+/).filter(Boolean);

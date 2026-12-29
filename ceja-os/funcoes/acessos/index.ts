@@ -112,7 +112,7 @@ function emailContato(v: unknown): string | null {
   return s;
 }
 function slug(nome: string): string {
-  const partes = nome.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ')
+  const partes = nome.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ')
     .split(' ').filter((p) => p && !['da', 'de', 'do', 'das', 'dos', 'e'].includes(p));
   const base = partes.length > 1 ? `${partes[0]}.${partes[partes.length - 1]}` : (partes[0] ?? 'usuario');
   return base.slice(0, 26).replace(/[._-]+$/, '') || 'usuario';
