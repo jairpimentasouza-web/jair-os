@@ -870,3 +870,18 @@ button.aula-gr { cursor: pointer; }
 .tabela-cargas th, .tabela-cargas td { padding-left: 6px; padding-right: 6px; }
 .tabela-cargas th:nth-child(n+3) { width: 80px; }
 .tabela-cargas input, .tabela-cargas select { width: 100%; min-width: 0; }
+
+/* estudantes por planilha */
+.solta-planilha { border: 2px dashed var(--verde-700); border-radius: var(--raio); background: var(--verde-50); padding: 34px 16px; text-align: center; }
+.solta-planilha .titulo-solta { font-size: 1.25rem; font-weight: 700; margin: 0 0 12px; }
+.solta-planilha p.pequeno { margin: 12px 0 0; }
+.solta-planilha input:focus-visible { outline: none; }
+.solta-planilha:focus-within .btn { box-shadow: var(--foco); }
+.resumo-imp .grande-imp { font-size: 1.35rem; margin-bottom: 4px; }
+.turma-planilha { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: flex-end; padding: 12px 0; border-top: 1px solid var(--cinza-200); }
+.turma-planilha > div { min-width: 170px; }
+.turma-planilha label { display: grid; gap: 3px; }
+.turma-planilha.falta select { border-color: var(--erro); }
+#importador details { padding: 6px 0; }
+#importador summary { cursor: pointer; }
+.cartoes-familia + #importador { margin-top: 22px; }

@@ -41,7 +41,7 @@ const bruto = (q) => { const r = spawnSync("psql", [process.env.PGURI, "-qAtX", 
   assert(/SEM_PERMISSAO/.test(JSON.stringify(chama(prof, { linha: 2, turma: "9", disciplina: "Física" }).error)));
   assert(/não existe no seu segmento/i.test(chama(coord, { linha: 2, turma: "2101", disciplina: "História" }).data)); assert(/Fora do seu segmento/i.test(chama(coord, { linha: 2, turma: "2109", serie: "1ª série", segmento: "EM", disciplina: "História" }).data)); assert(/"gravado": ?true/.test(chama(coord, { linha: 2, turma: "1901", disciplina: "História" }).data));
   // ---- estudantes: a planilha de alunos continua funcionando
-  p = await abre(dir, "estudantes"); await p.setInputFiles("#im-arq", arquivo("alunos.csv", ["matricula;nome;turma;numero;nascimento;inicio", "1;João da Conceição;2101;1;15/03/2011;"], "latin1")); await p.click('form[data-form="importar"] button[type=submit]'); await p.click('[data-acao="importar-confirmar"]'); await p.waitForSelector("text=Importação concluída"); assert.strictEqual(bruto(`select nome from alunos where escola_id='${E}'`), "João da Conceição");
+  p = await abre(dir, "estudantes"); await p.setInputFiles("#im-arq", arquivo("alunos.csv", ["matricula;nome;turma;numero;nascimento;inicio", "1;João da Conceição;2101;1;15/03/2011;"], "latin1")); await p.click('[data-acao="imp-gravar"]'); await p.waitForSelector("text=Estudantes gravados"); assert.strictEqual(bruto(`select nome from alunos where escola_id='${E}'`), "João da Conceição");
   assert.strictEqual(erros.length, 1); assert(erros.pop().includes("409")); // a recusa simulada de propósito
   await fim(); console.log("ok carga inicial");
 })().catch((e) => { console.error(String(e.stack || e).slice(0, 1500)); process.exit(1); });

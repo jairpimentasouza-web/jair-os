@@ -113,6 +113,7 @@
   function traduzirErro(e) {
     if (!e) return new ErroUsuario("Erro desconhecido.");
     if (e instanceof ErroUsuario) return e;
+    if (e instanceof Planilha.ErroPlanilha) return new ErroUsuario(e.message);
     const msg = String(e.message || e.error_description || e.msg || e);
     const m = msg.match(/^([A-Z_]{4,}):\s*(.*)$/s);
     if (m) return new ErroUsuario(m[2] || m[1], m[1], e.details);
@@ -304,6 +305,7 @@ Senha provisória: ${c.senha_provisoria}`)}">Copiar</button></div>
   let senhaRecente = null;
   let mfaPendente = null;
   function telaLogin(msg) {
+    imp = null; // nada da planilha fica na memória depois de sair
     return caixaAcesso(
       "Entrar",
       "",
@@ -1881,10 +1883,10 @@ ${t}` : t;
         <td><div class="linha"><a class="btn pequeno fantasma" href="#/td/${v.id}/diario">Diário</a><a class="btn pequeno fantasma" href="#/td/${v.id}/notas">Notas</a><a class="btn pequeno fantasma" href="#/vinculo/${v.id}">Editar</a></div></td></tr>`).join("") || '<tr><td class="muted">Nenhuma disciplina vinculada.</td></tr>'}</tbody></table>
       <a class="btn pequeno mt-1" href="#/vinculo/novo?turma=${t.id}">+ Vincular disciplina</a></section>`;
       }).join("") || '<p class="muted">Nenhuma turma cadastrada no seu escopo.</p>'}</div>
-    <section class="cartao mt-2"><h2>Importar a grade do ano (CSV)</h2>
+    <section class="cartao mt-2"><h2>Importar a grade do ano</h2>
       <p class="pequeno">Uma linha por aula da semana: <code>turma;serie;segmento;turno;disciplina;professor;dia;inicio;fim;tempos</code>. Cria as turmas que faltam, liga cada disciplina ao professor e monta os horários. Os professores precisam já estar em “Equipe e acessos”. Primeiro é feita uma <strong>simulação</strong>, que também aponta choques de horário.</p>
       <form data-form="grade-importar"><div id="msg-grade"></div><div class="form-linha">
-        <div class="campo"><label for="gr-arq">Arquivo CSV</label><input id="gr-arq" name="arquivo" type="file" accept=".csv,text/csv" required></div>
+        <div class="campo"><label for="gr-arq">Planilha (.xlsx ou CSV)</label><input id="gr-arq" name="arquivo" type="file" accept=".xlsx,.csv,text/csv" required></div>
         <div class="campo"><label for="gr-ano">Ano letivo</label><input id="gr-ano" name="ano" type="number" min="2024" max="2100" value="${gradePendente?.ano || ano}" required></div></div>
         <button class="btn" type="submit">Simular importação</button> ${botaoModelo("grade")}</form>${resultado || ""}</section>
     <section class="cartao mt-2"><h2>Nova turma</h2><form data-form="turma-criar"><div id="msg-turma"></div><div class="form-linha">
@@ -2130,38 +2132,250 @@ ${t}` : t;
       "regras"
     );
   }
-  async function telaEstudantes(resultado) {
-    const b = await base();
-    const ano = Number((periodoAtual(b) || {}).ano || hoje().slice(0, 4));
+  // ---- Estudantes por planilha: qualquer formato entra, a tela mostra o que entendeu e grava com um clique
+  let imp = null; // { ano, abas, arquivo, mapa, escolhas, alunos, turmas, segs, rs, colunas, ... , resultado, cartoes }
+  async function telaEstudantes() {
+    if (!imp) {
+      const b = await base();
+      imp = { ano: Number((periodoAtual(b) || {}).ano || hoje().slice(0, 4)) };
+    }
     return shell(
-      `${cabecalho("Estudantes", "Importação da planilha oficial da secretaria (fonte oficial dos dados)")}
-    <section class="cartao"><h2>Importar planilha (CSV)</h2>
-      <p class="pequeno">Colunas (com cabeçalho): <code>matricula;nome;turma;numero;nascimento;inicio</code>. Separador ponto e vírgula ou vírgula; datas no formato AAAA-MM-DD ou DD/MM/AAAA. A importação é feita primeiro em <strong>simulação</strong>: nada é gravado até você confirmar.</p>
-      <form data-form="importar"><div id="msg-importar"></div><div class="form-linha">
-        <div class="campo"><label for="im-arq">Arquivo CSV</label><input id="im-arq" name="arquivo" type="file" accept=".csv,text/csv" required></div>
-        <div class="campo"><label for="im-ano">Ano letivo</label><input id="im-ano" name="ano" type="number" min="2024" max="2100" value="${ano}" required></div></div>
-        <button class="btn" type="submit">Simular importação</button> ${botaoModelo("estudantes")}</form>
-      ${resultado || ""}</section>
-    <p class="pequeno muted">Para consultar estudantes, abra a turma em “Turmas e diários”. Dados pessoais: use apenas o necessário (LGPD).</p>`,
+      `${imp.cartoes ? cartoesFamilia(imp.cartoes) : ""}<div id="importador">${htmlImportador()}</div>`,
       "estudantes"
     );
   }
-  // planilha salva pelo Excel antigo vem em Windows-1252; as outras, em UTF-8
+  const redesenharImp = async (foco) => {
+    if (!document.getElementById("importador")) return;
+    const abertos = new Set([...document.querySelectorAll("#importador details[open][data-d]")].map((d) => d.dataset.d));
+    app.innerHTML = await telaEstudantes();
+    document.querySelectorAll("#importador details[data-d]").forEach((d) => { if (abertos.has(d.dataset.d)) d.open = true; });
+    if (foco) document.querySelector(foco)?.scrollIntoView({ block: "start" });
+  };
+  function htmlImportador() {
+    if (imp.resultado) return htmlImpResultado();
+    if (imp.abas) return htmlImpConferencia();
+    return `${cabecalho("Estudantes", "Traga a planilha da secretaria do jeito que ela está")}
+    <section class="cartao"><div id="msg-importar"></div>
+      <div class="solta-planilha" data-solta-planilha><p class="titulo-solta">Arraste a planilha para cá</p>
+        <label class="btn grande" for="im-arq">Escolher planilha</label><input id="im-arq" class="sr-only" type="file" data-planilha-alunos accept=".xlsx,.xlsm,.csv,.txt,.tsv,.xls,.htm,.html">
+        <p class="pequeno muted">Excel (.xlsx), Google Planilhas (baixe como .xlsx) ou CSV</p></div>
+      <div class="campo mt-2"><label for="im-cola">Ou copie a tabela e cole aqui</label><textarea id="im-cola" rows="2" data-cola-alunos placeholder="Clique aqui e aperte Ctrl+V"></textarea></div>
+      <div class="linha"><label class="linha"><span class="rotulo-campo">Ano letivo</span><input type="number" data-imp-ano min="2024" max="2100" value="${imp.ano}"></label></div>
+    </section>
+    <section class="cartao mt-2"><h2>O que precisa ter na planilha</h2>
+      <p>Só o <strong>nome</strong> e a <strong>turma</strong>. A turma pode estar em uma coluna, no título ou no nome da aba.</p>
+      <p>Se também houver, o sistema aproveita: matrícula, número da chamada, data de nascimento, nome e telefone do responsável.</p>
+      <p class="pequeno muted">O arquivo é lido no seu computador. CPF, endereço e outras colunas não são enviados. Nada é gravado antes de você conferir.</p></section>
+    <p class="pequeno muted">Para consultar estudantes já cadastrados, abra a turma em “Turmas e diários”.</p>`;
+  }
+  async function abrirPlanilhaAlunos(abas, arquivo) {
+    if (!abas.some((a) => a.linhas.some((l) => l.some(Boolean)))) throw new ErroUsuario("A planilha está vazia.");
+    imp = { ano: imp.ano, abas, arquivo, mapa: {}, escolhas: {}, trocar: false };
+    await carregarImp();
+    if (!imp.rs.length && !imp.usadas.nome && imp.colunas.length < 1) {
+      imp = { ano: imp.ano };
+      throw new ErroUsuario("Não encontrei nomes de estudantes nesta planilha. Confira se é o arquivo certo.");
+    }
+    await redesenharImp();
+    window.scrollTo(0, 0);
+  }
+  async function carregarImp() {
+    const b = await base();
+    const [turmas, alunos, mats] = await Promise.all([
+      q(sb.from("turmas").select("id, codigo, serie, segmento, turno").eq("ano", imp.ano).order("codigo")),
+      todas(() => sb.from("alunos").select("id, nome, matricula, nascimento").order("id")),
+      todas(() => sb.from("matriculas").select("id, aluno_id, turma_id, numero, inicio").eq("status", "ativa").order("id"))
+    ]);
+    imp.segs = segmentosDoEscopo(b);
+    const meus = new Set(imp.segs.map((s) => s.codigo)), doAno = new Map(turmas.map((t) => [t.id, t]));
+    imp.turmas = turmas.filter((t) => meus.has(t.segmento));
+    const ativa = new Map(mats.filter((m) => doAno.has(m.turma_id)).map((m) => [m.aluno_id, m]));
+    imp.alunos = alunos.map((a) => ({ ...a, turma_id: ativa.get(a.id)?.turma_id || null, numero: ativa.get(a.id)?.numero ?? null, mat: ativa.get(a.id) || null }));
+    imp.nomesTurmas = new Map(turmas.map((t) => [t.id, t.codigo]));
+    calcularImp();
+  }
+  function calcularImp() {
+    const r = Planilha.interpretar(imp.abas, { turmas: imp.turmas, mapa: imp.mapa, turmaPadrao: "" }), escolha = new Map();
+    imp.grupos = r.turmas.map((t) => {
+      let e = imp.escolhas[t.chave];
+      if (!e) {
+        const a = t.texto ? Planilha.acharTurma(t.texto, imp.turmas) : null, nova = Planilha.sugerirTurma(t.texto, t.serie, t.turno);
+        // turma que ainda não existe, com código da escola reconhecido (ex.: 2101): já deixa pronta para criar
+        const pronta = !a && /^[A-Za-z0-9-]{1,12}$/.test(nova.codigo) && nova.serie && imp.segs.some((s) => s.codigo === nova.segmento);
+        e = a ? { id: a.id, certa: a.certa } : { id: pronta ? "nova" : "", nova: { ...nova, segmento: nova.segmento || imp.segs[0]?.codigo || "" } };
+        e.nova ||= { ...nova, segmento: nova.segmento || imp.segs[0]?.codigo || "" };
+        imp.escolhas[t.chave] = e;
+      }
+      if (e.id === "nova") { if (/^[A-Za-z0-9-]{1,12}$/.test(e.nova.codigo) && e.nova.serie) escolha.set(t.chave, imp.turmas.find((x) => x.codigo === e.nova.codigo) || { id: "", codigo: e.nova.codigo }); }
+      else if (e.id && porId(imp.turmas, e.id)) escolha.set(t.chave, porId(imp.turmas, e.id));
+      return { ...t, e };
+    });
+    imp.usadas = r.usadas;
+    imp.colunas = r.colunas;
+    imp.ignoradas = r.ignoradas;
+    imp.rs = Planilha.cruzar(r.registros, { escolha, alunos: imp.alunos, ano: imp.ano, hoje: hoje() });
+  }
+  const contaImp = (e) => imp.rs.filter((r) => r.estado === e);
+  const aGravar = () => imp.rs.filter((r) => r.estado === "novo" || r.estado === "muda" || r.estado === "troca" && imp.trocar);
+  function htmlImpConferencia() {
+    const { rs, grupos, usadas, colunas } = imp, validos = rs.filter((r) => r.estado !== "fora"), gravar = aGravar(), fora = contaImp("fora"), troca = contaImp("troca"), iguais = contaImp("igual");
+    const novasTurmas = grupos.filter((g) => g.e.id === "nova"), abrir = grupos.filter((g) => !g.e.id || g.e.id === "nova" || g.e.certa === false);
+    const geradas = validos.filter((r) => r.gerada).length, semNasc = validos.filter((r) => r.semNascimento).length, avisos = validos.filter((r) => r.avisos.length);
+    const pre = (g, campo) => esc(g.e.nova[campo] || "");
+    const escolhaTurma = (g) => `<div class="turma-planilha ${g.e.id ? "" : "falta"}"><div><strong>${g.texto ? `“${esc(g.texto)}”` : "Sem turma na planilha"}</strong><br><span class="pequeno muted">${plural(g.n, "estudante", "estudantes")}</span></div>
+      <label><span class="rotulo-campo">Turma no sistema</span><select data-imp-turma="${esc(g.chave)}">${opcoes([["", "Escolha…"], ...imp.turmas.map((t) => [t.id, `${t.codigo} · ${t.serie}`]), ["nova", "Criar turma nova"]], g.e.id)}</select></label>
+      ${g.e.id === "nova" ? `<label><span class="rotulo-campo">Código</span><input data-imp-nova="${esc(g.chave)}" data-c="codigo" value="${pre(g, "codigo")}" maxlength="12" size="7"></label>
+        <label><span class="rotulo-campo">Série/ano</span><input data-imp-nova="${esc(g.chave)}" data-c="serie" value="${pre(g, "serie")}" maxlength="40" size="9"></label>
+        <label><span class="rotulo-campo">Segmento</span><select data-imp-nova="${esc(g.chave)}" data-c="segmento">${opcoes(imp.segs.map((s) => [s.codigo, s.nome]), g.e.nova.segmento)}</select></label>
+        <label><span class="rotulo-campo">Turno</span><select data-imp-nova="${esc(g.chave)}" data-c="turno">${opcoes(Object.entries(TURNOS), g.e.nova.turno)}</select></label>` : ""}</div>`;
+    const porTurma = agrupar(validos, (r) => r.turma.codigo), rotEstado = { novo: etq("verde", "novo"), muda: etq("azul", "atualiza"), igual: etq("cinza", "já está igual"), troca: etq("amarela", "outra turma") };
+    const faltaNome = !usadas.nome, camposMapa = ["nome", "turma", "matricula", "numero", "nascimento", "responsavel", "contato"];
+    return `${cabecalho("Confira os estudantes", esc(imp.arquivo || "tabela colada"), '<button type="button" class="btn fantasma" data-acao="imp-recomecar">Trocar planilha</button>')}
+    <section class="cartao resumo-imp"><p class="grande-imp"><strong>${plural(validos.length, "estudante", "estudantes")}</strong> em <strong>${plural(porTurma.size, "turma", "turmas")}</strong></p>
+      <p>${[contaImp("novo").length && plural(contaImp("novo").length, "novo", "novos"), contaImp("muda").length && `${contaImp("muda").length} com dados a atualizar`, iguais.length && `${iguais.length} já ${iguais.length === 1 ? "está igual" : "estão iguais"} no sistema`, troca.length && `${troca.length} em outra turma`, fora.length && `<strong>${fora.length} ${fora.length === 1 ? "fica" : "ficam"} de fora</strong>`].filter(Boolean).join(" · ") || "Nenhum estudante pronto para gravar."}</p>
+      <div id="msg-importar"></div>
+      <div class="linha"><button type="button" class="btn grande" data-acao="imp-gravar" ${gravar.length ? "" : "disabled"}>${gravar.length ? `Gravar ${plural(gravar.length, "estudante", "estudantes")}${novasTurmas.length ? ` e criar ${plural(novasTurmas.length, "turma", "turmas")}` : ""}` : "Nada para gravar"}</button> <span id="status-imp" class="status-salvamento" role="status"></span></div></section>
+    ${abrir.length ? `<section class="cartao mt-2"><h2>Turmas para conferir</h2><p class="pequeno">Estas turmas não têm o mesmo nome no sistema ou ainda não existem.</p>${abrir.map(escolhaTurma).join("")}</section>` : ""}
+    ${troca.length ? `<section class="cartao mt-2"><h2>${plural(troca.length, "estudante mudou", "estudantes mudaram")} de turma</h2><ul class="pequeno">${troca.slice(0, 60).map((r) => `<li>${esc(r.nome)}: ${esc(imp.nomesTurmas.get(r.turmaAntiga) || "")} → <strong>${esc(r.turma.codigo)}</strong></li>`).join("")}</ul>
+      <label class="checks"><input type="checkbox" data-imp-trocar ${imp.trocar ? "checked" : ""}> Fazer ${troca.length === 1 ? "esta troca" : "estas trocas"} de turma hoje. O histórico da turma antiga fica guardado.</label></section>` : ""}
+    ${fora.length ? `<section class="cartao mt-2"><h2>Ficam de fora</h2><p class="pequeno">Os outros podem ser gravados agora. Corrija estes na planilha e envie de novo: ninguém é duplicado.</p><ul class="pequeno">${fora.slice(0, 200).map((r) => `<li><strong>${esc(r.nome)}</strong> (${esc(r.onde)}): ${esc(r.motivo)}</li>`).join("")}</ul></section>` : ""}
+    ${geradas || semNasc || avisos.length || imp.ignoradas.length ? `<section class="cartao mt-2"><h2>Bom saber</h2><ul>${geradas ? `<li>${geradas === validos.length ? "A planilha não tem matrícula" : `${geradas} sem matrícula`}: o sistema cria um número para cada estudante.</li>` : ""}
+      ${semNasc ? `<li>${semNasc === validos.length ? "A planilha não tem" : `${semNasc} sem`} data de nascimento. Dá para gravar, mas o acesso do responsável só é criado depois que a data for informada (LGPD).</li>` : ""}</ul>
+      ${imp.ignoradas.length ? `<details data-d="ignoradas"><summary>${plural(imp.ignoradas.length, "linha sem nome de estudante foi ignorada", "linhas sem nome de estudante foram ignoradas")}</summary><ul class="pequeno">${imp.ignoradas.slice(0, 100).map((x) => `<li>${esc(x.onde)}: ${esc(x.texto)}</li>`).join("")}</ul></details>` : ""}
+      ${avisos.length ? `<details data-d="avisos"><summary>${plural(avisos.length, "linha para olhar", "linhas para olhar")}</summary><ul class="pequeno">${avisos.slice(0, 200).map((r) => `<li><strong>${esc(r.nome)}</strong> (${esc(r.onde)}): ${esc(r.avisos.join("; "))}</li>`).join("")}</ul></details>` : ""}</section>` : ""}
+    <section class="cartao mt-2"><h2>Como a planilha foi entendida</h2>
+      <details data-d="colunas" ${faltaNome ? "open" : ""}><summary>Colunas: ${camposMapa.filter((c) => usadas[c]).map((c) => esc(Planilha.CAMPOS[c].toLowerCase())).join(", ") || "nenhuma reconhecida"}</summary>
+      <p class="pequeno mt-1">Alguma coluna está trocada? Escolha a certa.</p><div class="form-linha">${camposMapa.map((c) => `<div class="campo"><label for="ic-${c}">${esc(Planilha.CAMPOS[c])}</label><select id="ic-${c}" data-imp-coluna="${c}"><option value="">não tem</option>${colunas.map((k) => `<option value="${esc(k.rotulo)}" ${usadas[c] === k.rotulo ? "selected" : ""}>${esc(k.rotulo)}${k.exemplos[0] && !/cpf|\brg\b|ender/i.test(k.rotulo) ? ` (ex.: ${esc(k.exemplos[0].slice(0, 24))})` : ""}</option>`).join("")}</select></div>`).join("")}</div></details>
+      ${[...porTurma].sort((a, b) => a[0].localeCompare(b[0])).map(([cod, l]) => `<details data-d="t-${esc(cod)}"><summary><strong>Turma ${esc(cod)}</strong>: ${plural(l.length, "estudante", "estudantes")}</summary><div class="tabela-rolagem"><table class="tabela"><thead><tr><th>Nº</th><th>Estudante</th><th>Matrícula</th><th>Nascimento</th><th>Responsável</th><th></th></tr></thead><tbody>
+        ${l.map((r) => `<tr><td class="num">${esc(r.linha.numero)}</td><td class="nome">${esc(r.nome)}</td><td>${esc(r.matricula)}${r.gerada ? ' <span class="muted pequeno">(criada)</span>' : ""}</td><td>${r.nascimento ? fmtData(r.nascimento) : ""}</td><td>${esc(r.responsavel)}</td><td>${rotEstado[r.estado]}</td></tr>`).join("")}</tbody></table></div></details>`).join("")}</section>`;
+  }
+  async function gravarImp() {
+    const st = document.getElementById("status-imp"), diz = (t) => { st.className = "status-salvamento pendente"; st.textContent = t; };
+    const lista = aGravar(), trocas = lista.filter((r) => r.estado === "troca");
+    if (trocas.length && !confirmar(`Mudar ${plural(trocas.length, "estudante", "estudantes")} de turma a partir de hoje?`)) return;
+    const usadasAgora = new Set(lista.map((r) => r.turma.codigo)), novas = new Map(imp.grupos.filter((g) => g.e.id === "nova" && usadasAgora.has(g.e.nova.codigo) && !imp.turmas.some((t) => t.codigo === g.e.nova.codigo)).map((g) => [g.e.nova.codigo, g.e.nova]));
+    if (novas.size) {
+      diz("Criando as turmas…");
+      await q(sb.from("turmas").insert([...novas.values()].map((n) => ({ codigo: n.codigo, serie: n.serie, segmento: n.segmento, turno: n.turno, ano: imp.ano }))));
+      invalidar("tds");
+    }
+    // em blocos pequenos: o servidor corta operações longas. O banco confere linha a linha e recusa só as que têm problema.
+    const envia = (l) => rpc("importar_alunos", { p_linhas: l.map((r) => r.linha), p_ano: imp.ano, p_simular: false });
+    const comuns = lista.filter((r) => r.estado !== "troca"), erros = [], soma = { criados: 0, atualizados: 0, trocados: 0 };
+    for (let i = 0; i < comuns.length; i += 50) {
+      diz(`Gravando ${Math.min(i + 50, comuns.length)} de ${comuns.length}… não feche a página.`);
+      const r = await envia(comuns.slice(i, i + 50));
+      soma.criados += r.criados;
+      soma.atualizados += r.atualizados;
+      erros.push(...r.erros);
+    }
+    if (trocas.length) diz("Fazendo as trocas de turma…");
+    for (const r of trocas) {
+      const m = r.aluno.mat, h = hoje();
+      try {
+        const fim = somarDias(h, -1) > m.inicio ? somarDias(h, -1) : m.inicio;
+        await q(sb.from("matriculas").update({ status: "transferida", fim }).eq("id", m.id));
+        const volta = () => q(sb.from("matriculas").update({ status: "ativa", fim: null }).eq("id", m.id)); // não deu: fica na turma de antes
+        const x = await envia([{ ...r, linha: { ...r.linha, inicio: h > m.inicio ? h : m.inicio } }]).catch(async (e) => {
+          await volta();
+          throw e;
+        });
+        if (x.erros.length) {
+          await volta();
+          erros.push(...x.erros);
+        } else soma.trocados++;
+      } catch (e) {
+        erros.push({ linha: r.i, erro: traduzirErro(e).message });
+      }
+    }
+    const falhou = new Set(erros.map((e) => Number(e.linha))), nomes = new Map(imp.rs.map((r) => [r.i, r]));
+    const presentes = imp.rs.filter((r) => (r.estado === "igual" || lista.includes(r)) && !falhou.has(r.i));
+    imp.resultado = { ...soma, turmas: novas.size, erros: erros.map((e) => ({ nome: nomes.get(Number(e.linha))?.nome || "", onde: nomes.get(Number(e.linha))?.onde || "", erro: e.erro })), presentes };
+    invalidar("tds");
+    await prepararFamilias();
+    await redesenharImp();
+    window.scrollTo(0, 0);
+  }
+  // acessos dos responsáveis a partir da mesma planilha
+  async function prepararFamilias() {
+    const turmas = await q(sb.from("turmas").select("id, codigo").eq("ano", imp.ano)), idDe = new Map(turmas.map((t) => [t.codigo, t.id])), porTurma = agrupar(imp.resultado.presentes, (r) => r.turma.codigo), pendentes = [], fora = [];
+    await Promise.all([...porTurma].map(async ([cod, l]) => {
+      const situacao = new Map((await rpc("familia_acessos_turma", { p_turma: idDe.get(cod) })).map((x) => [x.aluno.matricula, x]));
+      for (const r of l) {
+        const x = situacao.get(r.matricula);
+        if (!x || x.responsaveis.length) continue;
+        if (x.aluno.maior !== false) fora.push({ aluno: r.nome, motivo: x.aluno.maior === null ? "sem data de nascimento" : "18 anos ou mais: precisa da autorização do estudante, em “Acessos das famílias”" });
+        else pendentes.push({ i: r.i, id: x.aluno.id, nome: r.nome, turma: cod, responsavel: r.responsavel, parentesco: r.parentesco, contato: r.contato });
+      }
+    }));
+    imp.familias = { pendentes: ordenarPor(pendentes, (p) => `${p.turma} ${p.nome}`), fora, mesmas: imp.familias?.mesmas || {}, falhas: [] };
+  }
+  function gruposFamilia() {
+    const { grupos, duvidas } = Planilha.agruparResponsaveis(imp.familias.pendentes);
+    for (const d of duvidas) if (imp.familias.mesmas[d[0].nomeNorm]) {
+      for (const x of d.slice(1)) { d[0].itens.push(...x.itens); grupos.splice(grupos.indexOf(x), 1); }
+    }
+    return { grupos, duvidas };
+  }
+  function htmlImpResultado() {
+    const r = imp.resultado, f = imp.familias, { grupos, duvidas } = gruposFamilia(), turmas = [...new Set(f.pendentes.map((p) => p.turma))];
+    const feito = [r.turmas && plural(r.turmas, "turma criada", "turmas criadas"), r.criados && plural(r.criados, "estudante novo", "estudantes novos"), r.atualizados && plural(r.atualizados, "atualizado", "atualizados"), r.trocados && plural(r.trocados, "mudou de turma", "mudaram de turma")].filter(Boolean).join(", ");
+    return `${cabecalho("Estudantes gravados", "", '<button type="button" class="btn secundario" data-acao="imp-recomecar">Enviar outra planilha</button>')}
+    ${aviso(feito ? "sucesso" : "alerta", feito ? `Pronto: ${feito}.` : "Nenhum estudante novo foi gravado.")}<div id="msg-importar"></div>
+    ${r.erros.length ? `<section class="cartao"><h2>${plural(r.erros.length, "não foi gravado", "não foram gravados")}</h2><ul class="pequeno">${r.erros.map((e) => `<li><strong>${esc(e.nome)}</strong> (${esc(e.onde)}): ${esc(e.erro)}</li>`).join("")}</ul></section>` : ""}
+    <section class="cartao mt-2" id="acessos-imp"><h2>Próximo passo: acesso das famílias</h2>
+      ${f.falhas.length ? aviso("erro", `Não foi possível criar: ${f.falhas.map((x) => `${esc(x.nome)} (${esc(x.erro)})`).join("; ")}`) : ""}
+      ${f.pendentes.length ? `<p>O sistema cria o usuário e a senha de cada responsável e monta os cartões para imprimir. Faça uma turma por vez, com a impressora pronta: <strong>as senhas aparecem uma única vez</strong>.</p>
+      ${duvidas.length ? `<div class="mt-1"><strong>São irmãos?</strong><p class="pequeno">O nome do responsável é o mesmo. Marque só se tiver certeza de que é a mesma pessoa: ela verá os dados de todos com um só acesso.</p>${duvidas.map((d) => `<label class="checks"><input type="checkbox" data-imp-irmaos="${esc(d[0].nomeNorm)}" ${f.mesmas[d[0].nomeNorm] ? "checked" : ""}> <strong>${esc(d[0].nome)}</strong>: ${esc([...new Set(f.pendentes.filter((p) => Planilha.norm(p.responsavel) === d[0].nomeNorm).map((p) => `${p.nome} (${p.turma})`))].join(", "))}</label>`).join("")}</div>` : ""}
+      <div class="linha mt-1">${turmas.map((t) => `<button type="button" class="btn secundario" data-acao="imp-acessos" data-turma="${esc(t)}">Turma ${esc(t)}: criar ${plural(grupos.filter((g) => g.itens[0].turma === t).length, "acesso", "acessos")}</button>`).join("")}</div><p id="status-imp" class="status-salvamento" role="status"></p>` : `<p>${imp.cartoes ? "Todos os acessos desta planilha foram criados. Imprima os cartões acima antes de sair desta página." : "Não há acesso de responsável para criar agora."}</p>`}
+      ${f.fora.length ? `<details data-d="fora"><summary>${plural(f.fora.length, "estudante ainda sem acesso do responsável", "estudantes ainda sem acesso do responsável")}</summary><ul class="pequeno">${f.fora.map((x) => `<li>${esc(x.aluno)}: ${esc(x.motivo)}</li>`).join("")}</ul></details>` : ""}
+      <p class="pequeno mt-1"><a href="#/familias">Acessos das famílias</a> · <a href="#/turmas">Turmas e diários</a></p></section>`;
+  }
+  async function criarAcessosImp(turma) {
+    const f = imp.familias, fila = gruposFamilia().grupos.filter((g) => g.itens[0].turma === turma), total = fila.length, contas = [], ok = new Set(), st = document.getElementById("status-imp");
+    f.falhas = [];
+    let feitos = 0;
+    document.querySelectorAll("#acessos-imp button, #acessos-imp input").forEach((b) => b.disabled = true);
+    imp.ocupado = true;
+    const um = async (g) => {
+      const [p, ...irmaos] = g.itens;
+      try {
+        const { conta } = await familias("criar", { aluno_id: p.id, tipo: "responsavel", nome: g.nome || null, parentesco: p.parentesco || null });
+        ok.add(p.i);
+        for (const x of irmaos) {
+          try {
+            await rpc("familia_vincular_usuario", { p_usuario: conta.usuario, p_aluno: x.id, p_parentesco: x.parentesco || null });
+            ok.add(x.i);
+          } catch (e) {
+            f.falhas.push({ nome: x.nome, erro: traduzirErro(e).message });
+          }
+        }
+        contas.push({ ...conta, ordem: p.nome, responsavel: g.nome, turma: p.turma, aluno: g.itens.filter((x) => ok.has(x.i)).map((x) => x.nome).join(" e ") });
+      } catch (e) {
+        f.falhas.push({ nome: p.nome, erro: traduzirErro(e).message });
+      }
+      st.className = "status-salvamento pendente";
+      st.textContent = `Criando ${++feitos} de ${total}… não feche a página.`;
+    };
+    try {
+      await Promise.all([0, 1, 2].map(async () => { while (fila.length) await um(fila.shift()); }));
+    } finally {
+      imp.ocupado = false;
+    }
+    f.pendentes = f.pendentes.filter((p) => !ok.has(p.i));
+    if (contas.length) imp.cartoes = { titulo: `Acessos dos responsáveis: turma ${turma}`, contas: ordenarPor(contas, (c) => c.ordem) };
+    await redesenharImp();
+    window.scrollTo(0, 0);
+  }
+  // equipe e grade: aceita .xlsx e CSV (também o do Excel antigo, em Windows-1252)
   async function textoDaPlanilha(f) {
     const arq = f.querySelector("input[type=file]").files[0];
-    if (!arq) throw new ErroUsuario("Escolha o arquivo CSV.");
-    if (arq.size > 2e6) throw new ErroUsuario("Arquivo grande demais (máx. 2 MB).");
-    const b = await arq.arrayBuffer();
-    try {
-      return new TextDecoder("utf-8", { fatal: true }).decode(b);
-    } catch {
-      return new TextDecoder("windows-1252").decode(b);
-    }
+    if (!arq) throw new ErroUsuario("Escolha o arquivo da planilha.");
+    return Planilha.paraCsv(await Planilha.ler(arq));
   }
   const MODELOS_CSV = {
     equipe: ["nome;funcao;segmentos;email;usuario", "Maria Exemplo da Silva;professor;;;", "João Exemplo Souza;coordenador;EM;;", "Ana Exemplo Lima;professor, coordenador;EF2;;"],
-    grade: ["turma;serie;segmento;turno;disciplina;professor;dia;inicio;fim;tempos", "2101;1ª série;EM;manhã;Física;Maria Exemplo da Silva;segunda;07:00;08:40;2", "2101;1ª série;EM;manhã;Matemática;Ana Exemplo Lima;terça;07:00;07:50;1"],
-    estudantes: ["matricula;nome;turma;numero;nascimento;inicio", "20270001;Estudante Exemplo;2101;1;15/03/2011;"]
+    grade: ["turma;serie;segmento;turno;disciplina;professor;dia;inicio;fim;tempos", "2101;1ª série;EM;manhã;Física;Maria Exemplo da Silva;segunda;07:00;08:40;2", "2101;1ª série;EM;manhã;Matemática;Ana Exemplo Lima;terça;07:00;07:50;1"]
   };
   const botaoModelo = (qual) => `<button type="button" class="btn fantasma" data-acao="modelo-csv" data-modelo="${qual}">Baixar planilha-modelo</button>`;
   function lerCsv(texto, campos) {
@@ -2196,13 +2410,6 @@ ${t}` : t;
       if (campos) return { linha: i + 2, ...Object.fromEntries(campos.map((n) => [n, g(n)])) };
       return { linha: i + 2, matricula: g("matricula"), nome: g("nome"), turma: g("turma"), numero: g("numero"), nascimento: data(g("nascimento")), inicio: data(g("inicio")) };
     });
-  }
-  let importacaoPendente = null;
-  function relatorioImportacao(r) {
-    return `<div class="cartao mt-2"><h3>${r.simulacao ? "Simulação (nada foi gravado)" : "Importação concluída"}</h3>
-  <p>${r.linhas} linha(s): <strong>${r.criados}</strong> estudante(s) novo(s), <strong>${r.atualizados}</strong> atualizado(s), <strong>${r.matriculas}</strong> matrícula(s) nova(s), ${r.sem_alteracao} sem alteração, <strong>${r.erros.length}</strong> com erro.</p>
-  ${r.erros.length ? `<details open><summary>Erros</summary><ul class="pequeno">${r.erros.map((e) => `<li>Linha ${esc(e.linha)}: ${esc(e.erro)}</li>`).join("")}</ul></details>` : ""}
-  ${r.simulacao && r.criados + r.atualizados + r.matriculas > 0 ? '<button type="button" class="btn" data-acao="importar-confirmar">Confirmar e gravar</button>' : ""}</div>`;
   }
   async function telaAuditoria(rq) {
     const tabela = rq.get("tabela") || "";
@@ -2279,9 +2486,9 @@ ${t}` : t;
     return shell(
       `${cabecalho("Equipe e acessos", esc(nomeEscola()))}
     ${cred ? cred.html || cartaoCredencial(cred.dados, cred.titulo) : ""}
-    <section class="cartao"><h2>Cadastrar a equipe por planilha (CSV)</h2>
+    <section class="cartao"><h2>Cadastrar a equipe por planilha</h2>
       <p class="pequeno">Colunas: <code>nome;funcao;segmentos;email;usuario</code>. Função: professor, coordenador ou os dois. Segmentos só para a coordenação (${esc(segs.map((s) => s.codigo).join(", "))}). E-mail e usuário são opcionais.</p>
-      <form data-form="equipe-importar"><div id="msg-equipe"></div><div class="campo"><label for="eq-arq">Arquivo CSV</label><input id="eq-arq" name="arquivo" type="file" accept=".csv,text/csv" required></div>
+      <form data-form="equipe-importar"><div id="msg-equipe"></div><div class="campo"><label for="eq-arq">Planilha (.xlsx ou CSV)</label><input id="eq-arq" name="arquivo" type="file" accept=".xlsx,.csv,text/csv" required></div>
       <button class="btn" type="submit">Conferir planilha</button> ${botaoModelo("equipe")}</form>${resultado || ""}</section>
     <section class="cartao"><h2>Cadastrar pessoa da equipe</h2>
     <form data-form="membro-criar"><div id="msg-membro"></div><div class="form-linha">
@@ -2799,7 +3006,7 @@ ${t}` : t;
           quem: "Secretaria e coordenação",
           rota: "#/estudantes",
           titulo: "Estudantes importados e matriculados",
-          como: "Em Estudantes: importe a planilha da secretaria (nome, matrícula, data de nascimento e turma).",
+          como: "Em Estudantes: traga a planilha da secretaria do jeito que ela está. O sistema reconhece as colunas e cria as turmas que faltarem.",
           auto: (s) => ({ estado: s.estudantes ? "ok" : "pendente", detalhe: plural(s.estudantes, "estudante matriculado", "estudantes matriculados") })
         },
         {
@@ -3431,7 +3638,7 @@ ${t}` : t;
     ${c.contas.length ? '<p class="pequeno nao-imprimir">Entregue cada cartão só à própria família. As senhas provisórias não ficam guardadas e não serão mostradas de novo; no primeiro acesso a pessoa cria a senha dela.</p>' : ""}
     <div class="grade-cartoes">${c.contas.map((x) => `<div class="cartao-acesso"><div class="ca-cab">${marca(30)}<strong>${esc(nomeEscola())}</strong></div>
       <div class="ca-titulo">${x.tipo === "estudante" ? "Acesso do(a) estudante" : "Acesso do(a) responsável"}</div>
-      ${x.aluno ? `<div class="ca-aluno">${esc(x.aluno)}</div>` : `<div class="ca-aluno">${esc(x.nome || "")}</div>`}
+      ${x.aluno ? `${x.responsavel ? `<div>${esc(x.responsavel)}</div>` : ""}<div class="ca-aluno">${esc(x.aluno)}${x.turma ? ` · ${esc(x.turma)}` : ""}</div>` : `<div class="ca-aluno">${esc(x.nome || "")}</div>`}
       <dl><dt>Endereço</dt><dd>${esc(enderecoSite())}</dd>
       <dt>Usuário</dt><dd><code>${esc(x.usuario)}</code></dd><dt>Senha provisória</dt><dd><code>${esc(x.senha_provisoria)}</code></dd></dl>
       <div class="ca-rodape">Notas, frequência, recados e ocorrências. No primeiro acesso, crie a sua senha.</div>
@@ -4076,11 +4283,27 @@ Todas as linhas devem ter o mesmo tamanho. Não conte a mesa do professor. No m�
       await render();
       window.scrollTo(0, 0);
     }, el),
-    "importar-confirmar": () => executar("msg-importar", async () => {
-      const r = await rpc("importar_alunos", { p_linhas: importacaoPendente.linhas, p_ano: importacaoPendente.ano, p_simular: false });
-      importacaoPendente = null;
-      app.innerHTML = await telaEstudantes(relatorioImportacao(r));
-    }),
+    "imp-recomecar": () => {
+      if (imp.cartoes && !confirmar("Já imprimiu os cartões? As senhas não aparecem de novo.")) return;
+      imp = { ano: imp.ano };
+      redesenharImp().then(() => window.scrollTo(0, 0));
+    },
+    "imp-gravar": (el) => executar("msg-importar", async () => {
+      try {
+        await gravarImp();
+      } catch (e) {
+        // parou no meio: relê o que já entrou, para poder continuar sem duplicar
+        const texto = `${traduzirErro(e).message} Confira abaixo o que ainda falta gravar.`;
+        await carregarImp();
+        S.aviso = { tipo: "erro", texto };
+        await redesenharImp();
+        window.scrollTo(0, 0);
+      }
+    }, el),
+    "imp-acessos": (el) => {
+      if (imp.cartoes && !confirmar("Já imprimiu os cartões da turma anterior? As senhas não aparecem de novo.")) return;
+      return executar("msg-importar", () => criarAcessosImp(el.dataset.turma));
+    },
     "conta-senha": (el) => confirmar(`Gerar nova senha provisória para ${el.dataset.nome}? As sessões abertas dessa pessoa serão encerradas.`) && executar(null, async () => {
       const r = await acessos("conta_redefinir_senha", { usuario_id: el.dataset.id });
       credencialRecente = { dados: { ...r, nome: el.dataset.nome }, titulo: "Nova senha provisória" };
@@ -4172,10 +4395,35 @@ Todas as linhas devem ter o mesmo tamanho. Não conte a mesa do professor. No m�
     ev.dataTransfer.effectAllowed = "move";
     escolherBloco(E.grade.e.blocos[el.dataset.bloco]);
   });
+  const lerAlunos = (ler, nome) => executar("msg-importar", async () => {
+    document.getElementById("msg-importar").innerHTML = aviso("info", "Lendo a planilha…");
+    try {
+      await abrirPlanilhaAlunos(await ler(), nome);
+    } finally {
+      const a = document.getElementById("im-arq");
+      if (a) a.value = "";
+    }
+  });
+  const esperaPlanilha = () => !!document.querySelector("[data-solta-planilha]");
+  document.addEventListener("paste", (ev) => {
+    if (!esperaPlanilha() || ev.target.matches?.("input")) return;
+    const arq = ev.clipboardData.files[0], t = ev.clipboardData.getData("text/plain");
+    if (!t.trim() && !arq) return;
+    ev.preventDefault();
+    if (t.trim()) lerAlunos(async () => Planilha.deTexto(t), "tabela colada");
+    else lerAlunos(() => Planilha.ler(arq), arq.name);
+  });
   document.addEventListener("dragover", (ev) => {
+    if (esperaPlanilha()) ev.preventDefault();
     if (E.grade?.sel && ev.target.closest?.('[data-acao="grade-cel"]')) ev.preventDefault();
   });
   document.addEventListener("drop", (ev) => {
+    if (esperaPlanilha()) {
+      ev.preventDefault();
+      const arq = ev.dataTransfer.files[0];
+      if (arq) lerAlunos(() => Planilha.ler(arq), arq.name);
+      return;
+    }
     const el = ev.target.closest?.('[data-acao="grade-cel"]');
     if (!el || !E.grade?.sel) return;
     ev.preventDefault();
@@ -4188,6 +4436,23 @@ Todas as linhas devem ter o mesmo tamanho. Não conte a mesa do professor. No m�
       E.grade.sel = E.grade.ops = null;
       E.grade.recado = "";
       return redesenharGrade();
+    }
+    if (el.matches("input[data-planilha-alunos]") && el.files[0]) return lerAlunos(() => Planilha.ler(el.files[0]), el.files[0].name);
+    if (el.matches("[data-cola-alunos]") && el.value.trim()) return lerAlunos(async () => Planilha.deTexto(el.value), "tabela colada");
+    if (el.matches("input[data-imp-ano]") && el.validity.valid && el.value) return void (imp.ano = Number(el.value));
+    if (el.matches("select[data-imp-turma], [data-imp-nova], select[data-imp-coluna], input[data-imp-trocar]")) {
+      if (el.dataset.impTurma !== undefined) Object.assign(imp.escolhas[el.dataset.impTurma], { id: el.value, certa: true });
+      else if (el.dataset.impNova !== undefined) imp.escolhas[el.dataset.impNova].nova[el.dataset.c] = el.value.trim();
+      else if (el.dataset.impColuna) {
+        imp.mapa[el.dataset.impColuna] = el.value;
+        imp.escolhas = {};
+      } else imp.trocar = el.checked;
+      calcularImp();
+      return redesenharImp();
+    }
+    if (el.matches("input[data-imp-irmaos]")) {
+      imp.familias.mesmas[el.dataset.impIrmaos] = el.checked;
+      return redesenharImp();
     }
     if (el.matches("select[data-ir-param]")) {
       const base2 = el.dataset.irParam;
@@ -4453,14 +4718,6 @@ Todas as linhas devem ter o mesmo tamanho. Não conte a mesa do professor. No m�
       await rpc("regra_propor", { p: { nome: d.nome, segmento: d.segmento, vigencia_inicio: d.vigencia_inicio, justificativa: d.justificativa, definicao } });
       sucesso("Nova versão enviada como rascunho. A direção precisa aprovar.");
     }),
-    importar: (f) => executar("msg-importar", async () => {
-      const d = dados(f);
-      const linhas = lerCsv(await textoDaPlanilha(f));
-      if (!linhas.length) throw new ErroUsuario("O arquivo não tem linhas de dados.");
-      const r = await rpc("importar_alunos", { p_linhas: linhas, p_ano: Number(d.ano), p_simular: true });
-      importacaoPendente = { linhas, ano: Number(d.ano) };
-      app.innerHTML = await telaEstudantes(relatorioImportacao(r));
-    }),
     "grade-quadro": (f) => executar("msg-quadro", async () => {
       const d = dados(f), tempos = lerTempos(d.tempos);
       await rpc("grade_quadro_salvar", { p_ano: Number(f.dataset.ano), p_segmento: f.dataset.segmento, p_turno: f.dataset.turno, p_tempos: tempos, p_dias: [0, 1, 2, 3, 4, 5].map((i) => Number(d[`d${i}`])) });
@@ -4591,6 +4848,7 @@ Todas as linhas devem ter o mesmo tamanho. Não conte a mesa do professor. No m�
     });
   });
   window.addEventListener("beforeunload", (ev) => {
+    if (imp?.ocupado) ev.preventDefault();
     const pendente = E.notas && E.notas.alterados.size && document.querySelector('[data-acao="salvar-notas"]') || document.querySelector(".status-salvamento.pendente");
     if (pendente) {
       ev.preventDefault();
