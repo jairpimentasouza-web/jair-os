@@ -10,6 +10,7 @@
   }
   const CFG = window.CEJA_CONFIG || {};
   const Motor = window.CejaMotor;
+  const Sorteio = window.CejaSorteio;
   const app = document.getElementById("app");
   const LOGO = CFG.logo || "marca/ceja-logo.png";
   const CHAVE_LEMBRAR = "ceja-os:lembrar";
@@ -243,6 +244,7 @@
       add("regras", "Regras de avaliação");
     }
     add("provas", "Provas");
+    add("sorteio", gestor() ? "Sorteio de salas" : "Fiscalização");
     add("retificacoes", gestor() ? "Retificações" : "Pedidos de correção");
     add("recados", "Recados às famílias");
     add("ocorrencias", "Ocorrências");
@@ -635,8 +637,9 @@ Senha provisória: ${c.senha_provisoria}`)}">Copiar</button></div>
     const p = periodoDaData(b, ref);
     const ola = `${saudacao()}, ${primeiroNome(S.ctx.nome)}!`;
     const sub = `${esc(fmtLonga(ref))}${p ? ` · ${esc(p.nome)}` : ""}`;
+    const fiscal = cartaoFiscal(await rpc("sorteio_fiscal_agenda").catch(() => []));
     if (!meus.length) {
-      return shell(`${cabecalho(ola, sub)}${aviso("info", "Você ainda não tem turmas. A coordenação cadastra as suas turmas e horários; depois disso, elas aparecem aqui.")}`, "professor");
+      return shell(`${cabecalho(ola, sub)}${fiscal}${aviso("info", "Você ainda não tem turmas. A coordenação cadastra as suas turmas e horários; depois disso, elas aparecem aqui.")}`, "professor");
     }
     const ids = meus.map((t) => t.id);
     const [hor, aulas, mats] = await Promise.all([
@@ -667,6 +670,7 @@ Senha provisória: ${c.senha_provisoria}`)}">Copiar</button></div>
     };
     return shell(
       `${cabecalho(ola, sub)}
+    ${fiscal}
     ${destaque ? `<a class="cartao-agora" href="${linkAula(destaque.td.id, ref, destaque.hora)}">
         <span class="rotulo-agora">${destaque.fim <= agora ? "Chamada atrasada — aula já terminou" : destaque.hora <= agora ? "Aula de agora" : "Próxima aula"}</span>
         <span class="turma-grande">Turma ${esc(destaque.td.turmas.codigo)}</span>
@@ -2151,6 +2155,10 @@ ${t}` : t;
     "retificacoes",
     "prova_pedidos",
     "prova_envios",
+    "prova_salas",
+    "sorteios",
+    "sorteio_lugares",
+    "sorteio_fiscais",
     "auditoria"
   ];
   const TIPO_BACKUP = { completa: "Completa", alteracoes: "Só o que mudou" };
@@ -2757,7 +2765,7 @@ ${t}` : t;
     const ola = `${saudacao()}, ${primeiroNome(S.ctx.nome)}!`;
     if (!ini.alunos.length) return shell(`${cabecalho(ola, esc(fmtLonga(ini.hoje)))}${semAlunos(ini)}`, "familia");
     const a = alunoSelecionado(ini, rq);
-    const d = await rpc("familia_aluno", { p_aluno: a.id });
+    const [d, provas] = await Promise.all([rpc("familia_aluno", { p_aluno: a.id }), rpc("familia_sorteio", { p_aluno: a.id }).catch(() => [])]);
     const tempos = d.disciplinas.reduce((s, x) => s + Number(x.frequencia?.tempos || 0), 0);
     const faltas = d.disciplinas.reduce((s, x) => s + Number(x.frequencia?.faltas || 0), 0);
     const pct2 = tempos ? 100 * (tempos - faltas) / tempos : null;
@@ -2768,6 +2776,7 @@ ${t}` : t;
       `${cabecalho(ola, esc(fmtLonga(ini.hoje)))}
     ${seletorAluno(ini, a, "familia")}
     ${ini.aguardando_autorizacao.length ? aviso("alerta", `Aguardando autorização do estudante: ${esc(ini.aguardando_autorizacao.join(", "))}.`) : ""}
+    ${provas.map((x) => cartaoSalaProva(x, ini.hoje)).join("")}
     <section class="cartao cartao-estudante"><strong class="nome-estudante">${esc(a.nome)}</strong>
       <div class="muted">${a.turma ? `Turma ${esc(a.turma.codigo)} · ${esc(a.turma.serie)}` : ""}${d.periodo ? ` · ${esc(d.periodo.nome)}` : ""}</div></section>
     <div class="grade indicadores-familia mb-2">
@@ -3045,6 +3054,225 @@ ${t}` : t;
   }
   const semAcesso = () => shell(`<div class="cartao"><h1>Acesso não permitido</h1><p>Esta área não está disponível para o seu perfil.</p><a class="btn" href="#/">Voltar ao início</a></div>`);
   const naoEncontrado = () => shell(`<div class="cartao"><h1>Não encontrado</h1><p>O endereço não existe ou o registro não está disponível para o seu acesso.</p><a class="btn" href="#/">Ir para o início</a></div>`);
+  // ---- Sorteio de salas ------------------------------------------------------------------
+  const HORARIOS_PROVA = { teste: ["Teste (7h40 às 9h40)", "07:40", "09:40"], prova: ["Prova (7h40 às 9h20)", "07:40", "09:20"], simulado: ["Simulado (7h40 às 10h40)", "07:40", "10:40"] };
+  const STATUS_SORTEIO = { rascunho: ["amarela", "Falta aprovar"], aprovado: ["verde", "Aprovado"], cancelado: ["cinza", "Cancelado"] };
+  const LETRA_VERSAO = ["", "A", "B", "C"];
+  const chaveSerie = (t) => `${t.segmento}|${t.serie || ""}`;
+  const faixaHora = (i, f) => `${fmtHora(i)}–${fmtHora(f)}`;
+  const nLugares = (sala) => [...sala.mapa].filter((x) => x === "1").length;
+  function proximoDiaUtil(d, semAula) {
+    let x = somarDias(d, 1);
+    for (let i = 0; i < 30 && (diaSemana(x) > 5 || semAula.has(x)); i++) x = somarDias(x, 1);
+    return x;
+  }
+  function cartaoSalaProva(x, hj) {
+    const quando = x.data === hj ? "Hoje tem prova" : "Amanhã tem prova";
+    return `<section class="cartao cartao-sala-prova"><span class="rotulo-agora">${quando} · ${esc(fmtLonga(x.data))}</span>
+      <span class="sala-grande">${esc(x.sala)}</span>
+      <span class="detalhe-agora">${esc(x.titulo)} · das ${esc(fmtHora(x.inicio))} às ${esc(fmtHora(x.fim))}</span>
+      <span>Chegue até <strong>${esc(fmtHora(x.chegada))}</strong>. O seu lugar na sala estará na lista da porta, na hora da prova.</span></section>`;
+  }
+  function cartaoFiscal(lista) {
+    if (!lista.length) return "";
+    const hj = hoje();
+    return `<section class="cartao cartao-fiscal"><h2>Você fiscaliza prova</h2><ul class="lista-simples">${lista.map((x) => `<li><span><strong>${x.data === hj ? "Hoje" : "Amanhã"}, ${esc(faixaHora(x.inicio, x.fim))}</strong> · ${esc(x.sala.nome)}</span><span>${esc(x.titulo)}</span></li>`).join("")}</ul>
+      <a class="btn secundario mt-1" href="#/sorteio">Ver a sala</a></section>`;
+  }
+  // mapa: desenha a sala vista de quem está de frente para o quadro (fileira 1 é a da frente)
+  function mapaSala(sala, ocupados) {
+    let h = "";
+    for (let f = 1; f <= sala.fileiras; f++) for (let c = 1; c <= sala.colunas; c++) {
+      if (sala.mapa[(f - 1) * sala.colunas + c - 1] !== "1") h += '<span class="carteira vazio" aria-hidden="true"></span>';
+      else {
+        const o = ocupados.get(`${f}-${c}`);
+        h += `<span class="carteira ${o ? `ocupada serie-${o.cor}` : ""}"><b>${Sorteio.lugarTexto(f, c)}</b>${o ? `<span class="quem">${esc(nomeCurto(o.nome))}</span><small>${esc(o.turma)}${o.versao ? ` · ${LETRA_VERSAO[o.versao]}` : ""}</small>` : "<small>livre</small>"}</span>`;
+      }
+    }
+    return `<div class="quadro-sala">Quadro</div><div class="mapa-sala colunas-${sala.colunas}">${h}</div>`;
+  }
+  const coresSeries = (series) => new Map([...new Set(series)].sort().map((x, i) => [x, i % 6 + 1]));
+  function legendaSeries(cores) {
+    return `<p class="legenda-series pequeno">${[...cores].map(([k, i]) => `<span><i class="serie-${i}"></i>${esc(k.split("|").pop() || k)}</span>`).join("")}</p>`;
+  }
+  async function telaSorteio(rq) {
+    const agenda = tem("professor") ? await rpc("sorteio_fiscal_agenda") : [];
+    const blocoFiscal = agenda.map((x) => {
+      const cores = coresSeries((x.lugares || []).map((l) => l.serie || ""));
+      const oc = new Map((x.lugares || []).map((l) => [`${l.fileira}-${l.coluna}`, { nome: l.nome, turma: l.turma, versao: x.versoes > 1 ? l.versao : 0, cor: cores.get(l.serie || "") }]));
+      return `<section class="cartao"><h2>${x.data === hoje() ? "Hoje" : "Amanhã"} você fiscaliza: ${esc(x.sala.nome)}</h2>
+      <p>${esc(x.titulo)} · ${esc(fmtLonga(x.data))} · seu horário: <strong>${esc(faixaHora(x.inicio, x.fim))}</strong></p>
+      ${x.lugares ? `${legendaSeries(cores)}<div class="mapa-rolagem">${mapaSala(x.sala, oc)}</div>` : aviso("info", "O mapa com os lugares aparece aqui no dia da prova.")}</section>`;
+    }).join("");
+    if (!gestor()) return shell(`${cabecalho("Fiscalização de provas", "As salas em que você fiscaliza aparecem aqui um dia antes")}${blocoFiscal || '<section class="cartao"><p class="muted">Você não tem fiscalização marcada para hoje nem para amanhã.</p></section>'}`, "sorteio");
+    const [b, salas, turmas, lista] = await Promise.all([
+      base(),
+      q(sb.from("prova_salas").select("*").eq("ativa", true)),
+      q(sb.from("turmas").select("id, codigo, serie, segmento, ano")),
+      q(sb.from("sorteios").select("id, data, titulo, chegada, inicio, fim, versoes, disciplina_ids, turma_ids, salas, status").order("data", { ascending: false }).order("criado_em", { ascending: false }).limit(60))
+    ]);
+    const ss = ordenarPor(salas, (x) => x.nome);
+    const ano = Math.max(...turmas.map((t) => t.ano), 0);
+    const ts = ordenarPor(turmas.filter((t) => t.ano === ano), (t) => t.codigo);
+    const m = porId(lista, rq.get("modelo")) || lista.find((x) => x.status !== "cancelado") || null;
+    const refazer = rq.get("refazer") === "1" && m;
+    let data = refazer ? m.data : proximoDiaUtil(m && m.data >= hoje() ? m.data : hoje(), b.semAula);
+    const discs = [...b.disciplinas];
+    const marcadas = (x, id) => m ? x.includes(id) : false;
+    const futuros = lista.filter((x) => x.data >= hoje()).reverse(), antigos = lista.filter((x) => x.data < hoje());
+    const linha = (x) => `<tr><td>${esc(DIAS_CURTOS[diaSemana(x.data)])}, ${esc(fmtData(x.data))}</td><td>${esc(x.titulo)}</td><td>${esc(faixaHora(x.inicio, x.fim))}</td><td>${x.salas.length}</td><td>${etq(...STATUS_SORTEIO[x.status])}</td><td><a class="btn pequeno ${x.status === "rascunho" ? "" : "secundario"}" href="#/sorteio/ver/${x.id}">${x.status === "rascunho" ? "Conferir e aprovar" : "Abrir"}</a></td></tr>`;
+    const tabela = (l) => `<div class="tabela-rolagem"><table class="tabela"><thead><tr><th>Dia</th><th>Prova</th><th>Horário</th><th>Salas</th><th>Situação</th><th></th></tr></thead><tbody>${l.map(linha).join("")}</tbody></table></div>`;
+    const tipo = m ? Object.keys(HORARIOS_PROVA).find((k) => HORARIOS_PROVA[k][2] === fmtHora(m.fim)) || "teste" : "teste";
+    return shell(
+      `${cabecalho("Sorteio de salas", "Um sorteio novo para cada dia de prova. O estudante vê a sala um dia antes, no aplicativo; o lugar, só na porta.", `<a class="btn secundario" href="#/sorteio/salas">Salas e carteiras (${ss.length})</a>`)}
+    ${blocoFiscal}
+    ${futuros.length ? `<section class="cartao"><h2>Próximas provas</h2>${tabela(futuros)}</section>` : ""}
+    ${!ss.length ? `<section class="cartao"><h2>Comece pelas salas</h2><p>Cadastre as salas de prova e as carteiras de cada uma. Só é preciso fazer uma vez.</p><a class="btn" href="#/sorteio/salas">Cadastrar salas</a></section>` : `<section class="cartao" id="novo-sorteio"><h2>${refazer ? "Refazer o sorteio" : "Novo sorteio"}</h2>
+      <form data-form="sorteio-fazer"><div id="msg-sorteio"></div>
+        <div class="form-linha">
+          <div class="campo"><label for="so-data">Dia da prova</label><input id="so-data" name="data" type="date" required min="${esc(hoje())}" value="${esc(data)}"></div>
+          <div class="campo"><label for="so-titulo">Nome da prova</label><input id="so-titulo" name="titulo" type="text" required minlength="3" maxlength="80" value="${esc(refazer ? m.titulo : "")}" placeholder="ex.: Teste de Física"></div>
+          <div class="campo"><label for="so-tipo">Tipo</label><select id="so-tipo" data-tipo-prova>${opcoes(Object.entries(HORARIOS_PROVA).map(([k, v]) => [k, v[0]]), tipo)}</select></div>
+          <div class="campo"><label for="so-versoes">Versões da prova</label><select id="so-versoes" name="versoes">${opcoes([["1", "1 (uma só por série)"], ["2", "2 (A e B)"], ["3", "3 (A, B e C)"]], m ? m.versoes : 1)}</select></div></div>
+        <div class="form-linha">
+          <div class="campo"><label for="so-chegada">Chegada</label><input id="so-chegada" name="chegada" type="time" required value="${esc(m ? fmtHora(m.chegada) : "07:20")}"></div>
+          <div class="campo"><label for="so-inicio">Início</label><input id="so-inicio" name="inicio" type="time" required value="${esc(m ? fmtHora(m.inicio) : "07:40")}"></div>
+          <div class="campo"><label for="so-fim">Fim</label><input id="so-fim" name="fim" type="time" required value="${esc(m ? fmtHora(m.fim) : "09:40")}"></div></div>
+        <fieldset><legend>Turmas que fazem a prova</legend><div class="grade grade-4">${ts.map((t) => `<label class="checks"><input type="checkbox" name="turma_ids" value="${t.id}" ${marcadas(m?.turma_ids, t.id) ? "checked" : ""}> ${esc(t.codigo)} <span class="muted pequeno">${esc(t.serie || "")}</span></label>`).join("")}</div></fieldset>
+        <fieldset><legend>Disciplinas da prova</legend><p class="pequeno muted">Quem ensina estas disciplinas não entra como fiscal.</p><div class="grade grade-4">${discs.map((d) => `<label class="checks"><input type="checkbox" name="disciplina_ids" value="${d.id}" ${refazer && m.disciplina_ids.includes(d.id) ? "checked" : ""}> ${esc(d.nome)}</label>`).join("")}</div></fieldset>
+        <fieldset><legend>Salas</legend><div class="grade grade-4">${ss.map((x) => `<label class="checks"><input type="checkbox" name="sala_ids" value="${x.id}" ${!m || m.salas.some((y) => y.id === x.id) ? "checked" : ""}> ${esc(x.nome)} <span class="muted pequeno">${nLugares(x)} carteiras</span></label>`).join("")}</div></fieldset>
+        <button class="btn grande" type="submit">Sortear salas e lugares</button></form></section>`}
+    ${antigos.length ? `<details class="cartao"><summary><strong>Sorteios anteriores (${antigos.length})</strong></summary><div class="mt-1">${tabela(antigos)}</div></details>` : ""}`,
+      "sorteio"
+    );
+  }
+  async function fazerSorteio(f) {
+    const d = dados(f), turma_ids = valores(f, "turma_ids"), sala_ids = valores(f, "sala_ids"), disciplina_ids = valores(f, "disciplina_ids");
+    if (!turma_ids.length) throw new ErroUsuario("Marque as turmas que fazem a prova.");
+    if (!sala_ids.length) throw new ErroUsuario("Marque as salas.");
+    if (!disciplina_ids.length) throw new ErroUsuario("Marque a disciplina da prova. É ela que define quem não pode fiscalizar.");
+    const [turmas, salas, mats, vinc, ant] = await Promise.all([
+      q(sb.from("turmas").select("id, serie, segmento").in("id", turma_ids)),
+      q(sb.from("prova_salas").select("id, nome, fileiras, colunas, mapa").in("id", sala_ids)),
+      todas(() => sb.from("matriculas").select("id, turma_id, inicio, fim, status").in("turma_id", turma_ids).eq("status", "ativa").order("id")),
+      tds(),
+      q(sb.from("sorteios").select("id, data").lt("data", d.data).eq("status", "aprovado").order("data", { ascending: false }).limit(1))
+    ]);
+    const anterior = ant.length ? Object.fromEntries((await todas(() => sb.from("sorteio_lugares").select("matricula_id, sala_id").eq("sorteio_id", ant[0].id).order("id"))).map((l) => [l.matricula_id, l.sala_id])) : {};
+    const alunos = mats.filter((m) => vigenteNa(m, d.data)).map((m) => ({ id: m.id, serie: chaveSerie(porId(turmas, m.turma_id)) }));
+    const semente = Sorteio.novaSemente();
+    const r = Sorteio.sortear({ alunos, salas, versoes: Number(d.versoes), semente, anterior });
+    if (r.erro) throw new ErroUsuario(r.erro);
+    const ativos = vinc.filter((t) => t.ativo && t.professor_id);
+    const impedidos = ativos.filter((t) => disciplina_ids.includes(t.disciplina_id)).map((t) => t.professor_id);
+    const daProva = ativos.filter((t) => turma_ids.includes(t.turma_id));
+    const hor = daProva.length ? await q(sb.from("horarios").select("td_id, inicio, fim").in("td_id", daProva.map((t) => t.id)).eq("dia", diaSemana(d.data))) : [];
+    const fiscais = Sorteio.sortearFiscais({ horarios: hor.map((h) => ({ ...h, professor_id: porId(daProva, h.td_id).professor_id })), impedidos, salas, inicio: d.inicio, fim: d.fim, semente });
+    const id = await rpc("sorteio_salvar", { p: { data: d.data, titulo: d.titulo, chegada: d.chegada, inicio: d.inicio, fim: d.fim, versoes: Number(d.versoes), semente, turma_ids, sala_ids, disciplina_ids, lugares: r.lugares, fiscais } });
+    sucesso("Sorteio feito. Confira as salas e aprove.", `#/sorteio/ver/${id}`);
+  }
+  async function telaSorteioVer(id) {
+    const s = (await q(sb.from("sorteios").select("*").eq("id", id)))[0];
+    if (!s) throw new ErroUsuario("Sorteio não encontrado ou fora do seu acesso.", "NAO_ENCONTRADO");
+    const [b, lugares, fiscais, profs, vinc] = await Promise.all([
+      base(),
+      todas(() => sb.from("sorteio_lugares").select("matricula_id, sala_id, fileira, coluna, versao, matriculas(numero, turmas(codigo, serie, segmento), alunos(nome))").eq("sorteio_id", id).order("id")),
+      q(sb.from("sorteio_fiscais").select("id, sala_id, inicio, fim, professor_id").eq("sorteio_id", id).order("inicio")),
+      q(sb.from("perfis").select("id, nome, papeis, ativo").order("nome")),
+      tds()
+    ]);
+    const impedidos = new Set(vinc.filter((t) => t.ativo && s.disciplina_ids.includes(t.disciplina_id)).map((t) => t.professor_id));
+    const podem = profs.filter((p) => p.ativo && p.papeis.includes("professor") && !impedidos.has(p.id));
+    const cores = coresSeries(lugares.map((l) => chaveSerie(l.matriculas.turmas)));
+    const conf = Sorteio.conferir(lugares, lugares.map((l) => ({ id: l.matricula_id, serie: chaveSerie(l.matriculas.turmas) })));
+    const semFiscal = fiscais.filter((x) => !x.professor_id).length;
+    const editavel = s.status !== "cancelado" && s.data >= hoje();
+    const nomesDisc = b.disciplinas.filter((d) => s.disciplina_ids.includes(d.id)).map((d) => d.nome).join(", ");
+    const nomeProf = (p) => p ? porId(profs, p)?.nome || "Professor(a)" : "Coordenação";
+    const meta = `${fmtLonga(s.data)} · ${s.titulo} · ${faixaHora(s.inicio, s.fim)}`;
+    const blocos = s.salas.map((sala) => {
+      const ls = ordenarPor(lugares.filter((l) => l.sala_id === sala.id), (l) => l.matriculas.alunos?.nome);
+      const oc = new Map(ls.map((l) => [`${l.fileira}-${l.coluna}`, { nome: l.matriculas.alunos?.nome, turma: l.matriculas.turmas.codigo, versao: s.versoes > 1 ? l.versao : 0, cor: cores.get(chaveSerie(l.matriculas.turmas)) }]));
+      const fs = fiscais.filter((x) => x.sala_id === sala.id);
+      return { sala, ls, oc, fs };
+    });
+    const tela = blocos.map(({ sala, ls, oc, fs }) => `<section class="cartao nao-imprimir"><h2 class="titulo-contador">${esc(sala.nome)} <span class="contador">${ls.length} de ${nLugares(sala)} lugares</span></h2>
+      <div class="mapa-rolagem">${mapaSala(sala, oc)}</div>
+      <h3>Fiscais</h3><div class="form-linha">${fs.map((x) => `<div class="campo"><label for="fi-${x.id}">${esc(faixaHora(x.inicio, x.fim))}</label>${editavel ? `<select id="fi-${x.id}" data-fiscal="${x.id}">${opcoes([["", "Coordenação"], ...podem.map((p) => [p.id, p.nome])], x.professor_id)}</select>` : `<span>${esc(nomeProf(x.professor_id))}</span>`}</div>`).join("")}</div></section>`).join("");
+    const cab = (sala, t) => `<header class="cab-doc">${marca(56)}<div><div class="inst">${esc(nomeEscola())}</div><div class="titulo-doc">${esc(t)}</div><div>${esc(meta)}</div></div><div class="sala-impressa">${esc(sala.nome)}</div></header>`;
+    const papel = blocos.filter((x) => x.ls.length).map(({ sala, ls, oc, fs }) => `<article class="documento folha-sala">${cab(sala, "Lista da porta")}
+      <ol class="lista-porta">${ls.map((l) => `<li><span>${esc(l.matriculas.alunos?.nome)}</span><span>${esc(l.matriculas.turmas.codigo)}</span><b>${Sorteio.lugarTexto(l.fileira, l.coluna)}</b></li>`).join("")}</ol>
+      <p class="pequeno">A letra é a coluna, contada da esquerda para a direita de quem olha o quadro. O número é a fileira: 1 é a da frente.</p></article>
+      <article class="documento folha-sala">${cab(sala, "Mapa do fiscal")}<p class="fiscais-impressos">${fs.map((x) => `<span><b>${esc(faixaHora(x.inicio, x.fim))}</b> ${esc(nomeProf(x.professor_id))}</span>`).join("")}</p>
+      ${legendaSeries(cores)}${mapaSala(sala, oc)}<p class="linha-ausentes">Ausentes: </p></article>`).join("");
+    const botoes = `${s.status === "rascunho" && s.data >= hoje() ? `<button type="button" class="btn" data-acao="sorteio-aprovar" data-id="${s.id}">Aprovar</button> <a class="btn secundario" href="#/sorteio?modelo=${s.id}&refazer=1">Sortear de novo</a>` : ""}
+      ${s.status === "aprovado" ? `<button type="button" class="btn" data-acao="imprimir">Imprimir listas e mapas</button> <a class="btn secundario" href="#/sorteio?modelo=${s.id}">Sortear o próximo dia</a>` : ""}
+      ${editavel ? `<button type="button" class="btn perigo" data-acao="sorteio-cancelar" data-id="${s.id}" data-status="${s.status}">${s.status === "rascunho" ? "Apagar" : "Cancelar sorteio"}</button>` : ""}`;
+    const sit = s.status === "rascunho" ? aviso("alerta", "<strong>Falta aprovar.</strong> Enquanto isso, estudantes e professores não veem nada.") : s.status === "aprovado" ? aviso("sucesso", s.data > hoje() ? `Aprovado. O estudante vê a sala no aplicativo a partir de ${esc(fmtLonga(somarDias(s.data, -1)))}.` : "Aprovado. A sala já aparece no aplicativo.") : aviso("info", "Este sorteio foi cancelado e não aparece no aplicativo.");
+    return shell(
+      `<div class="nao-imprimir mb-2"><p><a href="#/sorteio">← Sorteio de salas</a></p>${cabecalho(s.titulo, `${esc(fmtLonga(s.data))} · ${esc(faixaHora(s.inicio, s.fim))} · chegada ${esc(fmtHora(s.chegada))}`, botoes)}${sit}
+      <section class="cartao"><h2>Conferência</h2><ul class="lista-simples">
+        <li><span>Estudantes sorteados</span><strong>${lugares.length} em ${s.salas.length} sala(s)</strong></li>
+        <li><span>Vizinhos com a mesma prova</span><strong>${conf.mesmaProva ? conf.mesmaProva : "nenhum"}</strong></li>
+        ${s.versoes > 1 ? `<li><span>Vizinhos da mesma série, com versões diferentes</span><strong>${conf.mesmaSerie || "nenhum"}</strong></li>` : ""}
+        <li><span>Disciplinas</span><strong>${esc(nomesDisc || "—")}</strong></li>
+        <li><span>Horários sem professor livre</span><strong>${semFiscal ? `${semFiscal} (ficam com a coordenação)` : "nenhum"}</strong></li></ul>${legendaSeries(cores)}</section></div>
+      ${tela}<div class="so-impressao">${papel}</div>`,
+      "sorteio"
+    );
+  }
+  const PEDIDO_IA_SALA = `Esta é a foto de uma sala de aula vazia. Monte o mapa das carteiras.
+Responda só com o mapa, sem explicação: uma linha por fileira, começando pela fileira mais perto do quadro.
+Em cada linha, use X para carteira e ponto (.) para espaço sem carteira, da esquerda para a direita de quem olha para o quadro.
+Se a foto foi tirada da frente para o fundo, inverta a esquerda e a direita.
+Todas as linhas devem ter o mesmo tamanho. Não conte a mesa do professor. No máximo 15 fileiras e 12 colunas.`;
+  function gradeSala() {
+    const s = E.sala;
+    let h = "";
+    for (let i = 0; i < s.fileiras * s.colunas; i++) {
+      const on = s.mapa[i] === "1", nome = Sorteio.lugarTexto(Math.floor(i / s.colunas) + 1, i % s.colunas + 1);
+      h += `<button type="button" class="carteira ${on ? "ocupada" : "vazio-editavel"}" data-acao="sala-carteira" data-i="${i}" aria-pressed="${on}" aria-label="${on ? "Carteira" : "Espaço vazio"} ${nome}">${on ? nome : "·"}</button>`;
+    }
+    return `<div class="quadro-sala">Quadro</div><div class="mapa-sala editavel colunas-${s.colunas}">${h}</div><p class="pequeno"><strong>${nLugares(s)} carteiras.</strong> Toque numa carteira para tirar ou pôr de volta.</p>`;
+  }
+  function redesenharSala() {
+    const g = document.getElementById("grade-sala");
+    if (!g) return;
+    g.innerHTML = gradeSala();
+    document.getElementById("sa-fileiras").value = E.sala.fileiras;
+    document.getElementById("sa-colunas").value = E.sala.colunas;
+  }
+  function redimensionarSala(fileiras, colunas) {
+    const v = E.sala;
+    if (!(fileiras >= 1 && fileiras <= 15 && colunas >= 1 && colunas <= 12)) return;
+    let mapa = "";
+    for (let f = 0; f < fileiras; f++) for (let c = 0; c < colunas; c++) mapa += f < v.fileiras && c < v.colunas ? v.mapa[f * v.colunas + c] : "1";
+    E.sala = { ...v, fileiras, colunas, mapa };
+    redesenharSala();
+  }
+  async function telaSalas(rq) {
+    const salas = ordenarPor(await q(sb.from("prova_salas").select("*").eq("ativa", true)), (x) => x.nome);
+    const ed = porId(salas, rq.get("editar"));
+    E.sala = ed ? { id: ed.id, fileiras: ed.fileiras, colunas: ed.colunas, mapa: ed.mapa } : { id: "", fileiras: 6, colunas: 5, mapa: "1".repeat(30) };
+    return shell(
+      `<p><a href="#/sorteio">← Sorteio de salas</a></p>${cabecalho("Salas e carteiras", "Cadastre uma vez. Se mudarem as carteiras de lugar, corrija aqui antes do sorteio.")}
+    ${salas.length ? `<section class="cartao"><h2>Salas cadastradas</h2><ul class="lista-simples">${salas.map((x) => `<li><span><strong>${esc(x.nome)}</strong> · ${nLugares(x)} carteiras</span><span><a class="btn pequeno secundario" href="#/sorteio/salas?editar=${x.id}">Editar</a> <button type="button" class="btn pequeno fantasma" data-acao="sala-remover" data-id="${x.id}" data-nome="${esc(x.nome)}">Remover</button></span></li>`).join("")}</ul></section>` : ""}
+    <section class="cartao"><h2>${ed ? `Editar ${esc(ed.nome)}` : "Nova sala"}</h2><form data-form="sala-salvar"><div id="msg-sala"></div>
+      <div class="form-linha"><div class="campo"><label for="sa-nome">Nome da sala</label><input id="sa-nome" name="nome" type="text" required maxlength="40" value="${esc(ed ? ed.nome : "")}" placeholder="ex.: Sala 3"></div>
+        <div class="campo"><label for="sa-fileiras">Fileiras (da frente para o fundo)</label><input id="sa-fileiras" type="number" min="1" max="15" value="${E.sala.fileiras}" data-sala-tam></div>
+        <div class="campo"><label for="sa-colunas">Colunas (lado a lado)</label><input id="sa-colunas" type="number" min="1" max="12" value="${E.sala.colunas}" data-sala-tam></div></div>
+      <details class="mb-2"><summary><strong>Usar foto da sala com a IA</strong></summary><div class="mt-1">
+        <ol class="passos-foto"><li>Fotografe a sala <strong>vazia, sem nenhum estudante</strong>, do fundo para o quadro, com o quadro aparecendo.</li>
+          <li>Copie o pedido e mande com a foto para o Claude. <button type="button" class="btn pequeno secundario" data-acao="copiar-credencial" data-texto="${esc(PEDIDO_IA_SALA)}">Copiar pedido</button></li>
+          <li>Cole aqui a resposta e compare com a foto.</li></ol>
+        <div class="grade grade-2"><div class="campo"><label for="sa-mapa">Mapa que a IA respondeu</label><textarea id="sa-mapa" rows="7" class="texto-mapa" placeholder="XX.XX&#10;XX.XX&#10;XX.XX"></textarea>
+            <button type="button" class="btn secundario" data-acao="sala-ler-mapa">Usar este mapa</button></div>
+          <div class="campo"><label for="sa-foto">Foto, só para comparar</label><input id="sa-foto" type="file" accept="image/*" data-foto-sala><p class="ajuda">A foto fica neste aparelho. O sistema não envia nem guarda.</p><div id="previa-foto"></div></div></div></div></details>
+      <div id="grade-sala" class="mapa-rolagem">${gradeSala()}</div>
+      <div class="linha mt-1"><button class="btn" type="submit">${ed ? "Salvar alterações" : "Salvar sala"}</button>${ed ? '<a class="btn fantasma" href="#/sorteio/salas">Cancelar</a>' : ""}</div></form></section>`,
+      "sorteio"
+    );
+  }
   function rotaInicial() {
     if (S.ctx.plataforma) return "#/plataforma";
     if (familia()) return "#/familia";
@@ -3101,6 +3329,10 @@ ${t}` : t;
         return telaRetificacoes();
       case "provas":
         return exige(tem("professor") || gestor(), telaProvas);
+      case "sorteio":
+        if (r1 === "salas") return exige(gestor(), () => telaSalas(rq));
+        if (r1 === "ver") return exige(gestor(), () => telaSorteioVer(r2));
+        return exige(tem("professor") || gestor(), () => telaSorteio(rq));
       case "recados":
         return exige(tem("professor") || gestor(), () => telaRecados(rq));
       case "ocorrencias":
@@ -3207,6 +3439,36 @@ ${t}` : t;
     "sair-todos": () => confirmar("Encerrar a sua sessão em todos os dispositivos?") && sair(true),
     voltar: () => history.back(),
     imprimir: () => window.print(),
+    "sorteio-aprovar": async (el) => {
+      if (!confirmar("Aprovar este sorteio? Os estudantes verão a sala no aplicativo um dia antes da prova.")) return;
+      await rpc("sorteio_aprovar", { p_id: el.dataset.id });
+      sucesso("Sorteio aprovado. Já pode imprimir as listas da porta e os mapas.");
+    },
+    "sorteio-cancelar": async (el) => {
+      const rasc = el.dataset.status === "rascunho";
+      if (!confirmar(rasc ? "Apagar este sorteio?" : "Cancelar este sorteio? Ele some do aplicativo dos estudantes na hora.")) return;
+      await rpc("sorteio_cancelar", { p_id: el.dataset.id });
+      sucesso(rasc ? "Sorteio apagado." : "Sorteio cancelado.", "#/sorteio");
+    },
+    "sala-carteira": (el) => {
+      const i = Number(el.dataset.i), m = [...E.sala.mapa];
+      m[i] = m[i] === "1" ? "0" : "1";
+      E.sala.mapa = m.join("");
+      redesenharSala();
+      document.querySelector(`[data-acao="sala-carteira"][data-i="${i}"]`)?.focus();
+    },
+    "sala-ler-mapa": () => executar("msg-sala", async () => {
+      const m = Sorteio.lerMapa(document.getElementById("sa-mapa").value);
+      if (!m) throw new ErroUsuario("Não entendi o mapa. Use uma linha por fileira, com X para carteira e ponto para espaço vazio.");
+      E.sala = { ...E.sala, ...m };
+      document.getElementById("msg-sala").innerHTML = aviso("sucesso", "Mapa aplicado. Compare com a foto e corrija o que for preciso.");
+      redesenharSala();
+    }),
+    "sala-remover": async (el) => {
+      if (!confirmar(`Remover ${el.dataset.nome}? Os sorteios já feitos continuam guardados.`)) return;
+      await rpc("prova_sala_remover", { p_id: el.dataset.id });
+      sucesso("Sala removida.", "#/sorteio/salas");
+    },
     "imprimir-credencial": () => {
       document.body.classList.add("imprimir-credencial");
       window.print();
@@ -3423,6 +3685,32 @@ ${t}` : t;
       alterouAula();
     }
     if (el.matches('select[data-campo-aval="categoria"]')) aplicarCategoriaAval(el.value);
+    if (el.matches("select[data-tipo-prova]")) {
+      document.getElementById("so-inicio").value = HORARIOS_PROVA[el.value][1];
+      document.getElementById("so-fim").value = HORARIOS_PROVA[el.value][2];
+    }
+    if (el.matches("input[data-sala-tam]")) redimensionarSala(Number(document.getElementById("sa-fileiras").value), Number(document.getElementById("sa-colunas").value));
+    if (el.matches("select[data-fiscal]")) {
+      try {
+        await rpc("sorteio_fiscal_trocar", { p_id: el.dataset.fiscal, p_professor: el.value || null });
+        await recarregarNoLugar("Fiscal alterado.");
+      } catch (e) {
+        S.aviso = { tipo: "erro", texto: traduzirErro(e).message };
+        render();
+      }
+      return;
+    }
+    if (el.matches("input[data-foto-sala]") && el.files[0]) {
+      const leitor = new FileReader();
+      leitor.onload = () => {
+        const img = new Image();
+        img.alt = "Foto da sala";
+        img.className = "foto-sala";
+        img.src = leitor.result;
+        document.getElementById("previa-foto")?.replaceChildren(img);
+      };
+      leitor.readAsDataURL(el.files[0]);
+    }
     if (el.matches("input[data-sugerir-usuario]")) {
       const u = document.getElementById("mb-usuario");
       if (u && !u.value && el.value.trim().length >= 3) {
@@ -3503,6 +3791,11 @@ ${t}` : t;
     }
   });
   const formularios = {
+    "sorteio-fazer": (f) => executar("msg-sorteio", () => fazerSorteio(f)),
+    "sala-salvar": (f) => executar("msg-sala", async () => {
+      await rpc("prova_sala_salvar", { p: { ...E.sala, nome: dados(f).nome } });
+      sucesso("Sala salva.", "#/sorteio/salas");
+    }),
     login: (f) => enviarLogin(f),
     "trocar-senha": (f) => enviarTrocaSenha(f),
     "minha-senha": (f) => enviarTrocaSenha(f, "msg-conta", () => sucesso("Senha alterada.")),
