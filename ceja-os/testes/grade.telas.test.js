@@ -3,7 +3,7 @@ const { spawnSync } = require("child_process"), crypto = require("crypto"), asse
 const bruto = (q) => { const r = spawnSync("psql", [process.env.PGURI, "-qAtX", "-v", "ON_ERROR_STOP=1"], { input: q, encoding: "utf8" }); if (r.status) throw new Error(r.stderr); return r.stdout.trim(); };
 let ultima;
 (async () => {
-  const E = bruto(`select plataforma_escola_criar('{"codigo":"grade","nome":"Escola Grade","ano":2027}')`), ids = {};
+  const E = bruto(`drop trigger if exists ceja_conta_autorizada on auth.users; select id from escolas`), ids = {};
   const pessoa = (nome, papeis, escopos = "") => { const i = ids[nome] = crypto.randomUUID(), u = nome.toLowerCase().normalize("NFD").replace(/[^a-z]/g, ""); bruto(`insert into auth.users(id) values('${i}'); insert into auth.sessions(id,user_id) values('${i}','${i}'); insert into perfis(id,escola_id,nome,usuario,papeis,escopos,deve_trocar_senha) values('${i}','${E}','${nome}','${u}','{${papeis}}','{${escopos}}',false)`); return i; };
   const dir = pessoa("Direção Teste", "diretor"), cEM = pessoa("Coord Médio", "coordenador", "EM"), cEF = pessoa("Coord Fund", "coordenador", "EF2");
   const discs = JSON.parse(bruto(`select json_agg(nome order by nome) from disciplinas where escola_id='${E}'`)), aulas = [4, 4, 3, 3, 3, 5, 5, 3];

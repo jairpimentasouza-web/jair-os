@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Transforma um arquivo de backup do CEJA OS num SQL que recria a escola num banco com a mesma estrutura.
 
+Depois de restaurar: a direção entra pela chave de recuperação e usa "Nova senha" para cada pessoa (as senhas não ficam no backup).
 Uso: python3 recuperar.py backup.json[.gz] saida.sql [--ensaio]
 Aceita o arquivo dos backups automáticos e o de "Baixar cópia completa".
 O SQL roda numa transação só e desiste se a escola já existir, se algum vínculo ficar quebrado ou se faltar linha.
@@ -56,6 +57,21 @@ def ler(caminho):
     return {t: list(v.values()) for t, v in tabelas.items()}
 
 
+# A estrutura nova já nasce com o cadastro do CEJA vazio: ele dá lugar ao do backup. Se já houver uso, nada é tocado.
+LIVRE = """
+do $c$
+declare t text;
+begin
+  if exists (select 1 from public.perfis) or exists (select 1 from public.turmas) or exists (select 1 from public.alunos) then
+    raise exception 'esta escola já existe neste banco';
+  end if;
+  for t in select c.table_name from information_schema.columns c join information_schema.tables b using (table_schema, table_name)
+            where c.table_schema = 'public' and c.column_name = 'escola_id' and b.table_type = 'BASE TABLE' loop
+    execute format('delete from public.%I', t);
+  end loop;
+  delete from public.escolas;
+end $c$;
+"""
 CONFERE = """
 do $c$
 declare f record; n bigint;
@@ -82,7 +98,7 @@ def main():
     escola = tabelas['escolas'][0]['id']
     with os.fdopen(os.open(args[1], os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), 'w', encoding='utf-8') as s:
         s.write("begin;\nset local standard_conforming_strings = on;\nset local session_replication_role = replica;\n")
-        s.write(f"do $c$ begin if exists (select 1 from public.escolas where id = {lit(escola)}) then raise exception 'esta escola já existe neste banco'; end if; end $c$;\n")
+        s.write(LIVRE)
         for t, linhas in tabelas.items():
             if not linhas:
                 continue

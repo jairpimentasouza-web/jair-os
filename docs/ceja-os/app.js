@@ -15,7 +15,6 @@
   const app = document.getElementById("app");
   const LOGO = CFG.logo || "marca/ceja-logo.png";
   const CHAVE_LEMBRAR = "ceja-os:lembrar";
-  const CHAVE_ULTIMA_ESCOLA = "ceja-os:ultima-escola";
   function lerLocal(k) {
     try {
       return localStorage.getItem(k);
@@ -95,7 +94,6 @@
   const fmtPct = (v) => v === null || v === void 0 ? "—" : `${Number(v).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%`;
   const NOMES_PAPEL = { professor: "Professor(a)", coordenador: "Coordenação", diretor: "Direção" };
   function rotuloPerfil(sep) {
-    if (S.ctx.plataforma) return "Plataforma";
     if (S.ctx.familia) return S.ctx.tipo_familia === "estudante" ? "Estudante" : "Responsável";
     return papeis().map((p) => NOMES_PAPEL[p]).join(sep);
   }
@@ -218,11 +216,6 @@
   function itensMenu() {
     const it = [];
     const add = (h, r) => !it.some((x) => x[0] === h) && it.push([h, r]);
-    if (S.ctx.plataforma) {
-      add("plataforma", "Escolas");
-      add("conta", "Minha conta");
-      return it;
-    }
     if (familia()) {
       add("familia", "Início");
       add("familia/notas", "Notas");
@@ -259,16 +252,10 @@
     add("conta", "Minha conta");
     return it;
   }
-  function nomeEscola() {
-    return S.ctx?.escola?.nome || (S.ctx?.plataforma ? "Administração da plataforma" : "");
-  }
-  function faixa() {
-    if (!S.ctx?.escola?.demonstracao) return "";
-    return `<div class="faixa-ambiente" role="note">Escola de demonstração — dados 100% fictícios — data de referência ${esc(fmtData(S.ctx.hoje))}</div>`;
-  }
+  const nomeEscola = () => S.ctx?.escola?.nome || "Centro de Ensino de Jacarepaguá";
   function shell(conteudo, ativo) {
     const pap = rotuloPerfil(" · ");
-    return `${faixa()}<a href="#conteudo" class="pular-conteudo">Pular para o conteúdo</a>
+    return `<a href="#conteudo" class="pular-conteudo">Pular para o conteúdo</a>
 <header class="topo"><div class="topo-interno">
   <a href="#/" class="marca-link" aria-label="CEJA OS — início">${marca(46, "marca-img")}
     <span class="titulo-app"><strong>CEJA OS — Gestão Acadêmica</strong><span>${esc(nomeEscola())}</span></span></a>
@@ -281,7 +268,7 @@
   }
   function caixaAcesso(titulo, sub, corpo, largo) {
     return `<main class="pagina-acesso"><div class="caixa-acesso ${largo ? "largo" : ""}">
-  <div class="marca">${marca(96)}<div><h1>CEJA OS — Gestão Acadêmica</h1><p class="sub">Diário eletrônico, frequência e notas</p></div></div>
+  <div class="marca">${marca(96)}<div><h1>CEJA OS — Gestão Acadêmica</h1><p class="sub">Centro de Ensino de Jacarepaguá</p></div></div>
   <h2 class="titulo-acesso">${esc(titulo)}</h2>${sub ? `<p class="muted pequeno">${sub}</p>` : ""}${corpo}</div></main>`;
   }
   function cabecalho(titulo, sub, acoes2 = "") {
@@ -297,57 +284,52 @@
     const site = CFG.endereco || (location.protocol === "file:" || !location.origin || location.origin === "null" ? "arquivo CEJA-OS.html (abrir no navegador)" : location.origin + location.pathname);
     return `<section class="cartao credencial" aria-live="polite"><h2>${esc(titulo)}</h2>
   <p class="pequeno">Entregue estes dados <strong>somente à própria pessoa</strong>. A senha é provisória: no primeiro acesso o sistema exige uma senha pessoal${c.precisaMfa ? " e a configuração do aplicativo autenticador" : ""}.</p>
-  <dl class="dados-credencial"><dt>Endereço</dt><dd>${esc(site)}</dd><dt>Código da escola</dt><dd><code>${esc(c.codigo_escola)}</code></dd>
+  <dl class="dados-credencial"><dt>Endereço</dt><dd>${esc(site)}</dd>
   <dt>Usuário</dt><dd><code>${esc(c.usuario)}</code></dd><dt>Senha provisória</dt><dd><code class="codigo-segredo">${esc(c.senha_provisoria)}</code></dd>${c.nome ? `<dt>Nome</dt><dd>${esc(c.nome)}</dd>` : ""}</dl>
   <div class="linha nao-imprimir"><button type="button" class="btn secundario" data-acao="imprimir-credencial">Imprimir</button>
   <button type="button" class="btn fantasma" data-acao="copiar-credencial" data-texto="${esc(`Endereço: ${site}
-Código da escola: ${c.codigo_escola}
 Usuário: ${c.usuario}
 Senha provisória: ${c.senha_provisoria}`)}">Copiar</button></div>
   <p class="pequeno muted">Esta senha não fica gravada em lugar nenhum e não será mostrada de novo. Se perder, gere uma nova.</p></section>`;
   }
-  const emailLogin = (codigo, usuario) => `${codigo}.${usuario}@${CFG.dominioLogin}`;
+  const emailLogin = (usuario) => `ceja.${usuario}@${CFG.dominioLogin}`;
   let senhaRecente = null;
   let mfaPendente = null;
   function telaLogin(msg) {
-    const ultima = lerLocal(CHAVE_ULTIMA_ESCOLA) || "";
     return caixaAcesso(
       "Entrar",
       "",
       `<form data-form="login" novalidate>
       ${msg ? aviso(msg.tipo, esc(msg.texto)) : ""}<div id="msg-login"></div>
-      <div class="campo"><label for="f-codigo">Código da escola</label><input id="f-codigo" name="codigo" type="text" autocomplete="organization" autocapitalize="none" spellcheck="false" required value="${esc(ultima)}" placeholder="ex.: ceja-jpa"></div>
       <div class="campo"><label for="f-usuario">Usuário</label><input id="f-usuario" name="usuario" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required placeholder="nome.sobrenome"></div>
       <div class="campo"><label for="f-senha">Senha</label><input id="f-senha" name="senha" type="password" autocomplete="current-password" required></div>
       <label class="checks"><input type="checkbox" name="lembrar" value="1" ${lerLocal(CHAVE_LEMBRAR) === "1" ? "checked" : ""}> Manter conectado neste dispositivo <span class="muted">(não use em computadores compartilhados)</span></label>
       <button class="btn grande largura-total" type="submit">Entrar</button></form>
     <p class="pequeno muted centro-texto mt-2">Acesso individual e intransferível; todas as operações são registradas. Esqueceu a senha? A <strong>direção da escola</strong> gera uma nova senha provisória para você.</p>
-    <p class="pequeno centro-texto"><a href="#/recuperar">Administração da plataforma: configuração inicial ou recuperação</a></p>`
+    <p class="pequeno centro-texto"><a href="#/recuperar">A direção perdeu o acesso? Usar a chave de recuperação</a></p>`
     );
   }
   async function enviarLogin(f) {
     const d = Object.fromEntries(new FormData(f).entries());
-    const codigo = String(d.codigo || "").trim().toLowerCase();
     const usuario = String(d.usuario || "").trim().toLowerCase();
     const alvo = f.querySelector("#msg-login");
-    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(codigo) || !/^[a-z0-9]+([._-][a-z0-9]+)*$/.test(usuario) || !d.senha) {
-      alvo.innerHTML = aviso("erro", "Preencha o código da escola, o usuário e a senha (sem espaços nem acentos).");
+    if (!/^[a-z0-9]+([._-][a-z0-9]+)*$/.test(usuario) || !d.senha) {
+      alvo.innerHTML = aviso("erro", "Preencha o usuário e a senha (usuário sem espaços nem acentos).");
       return;
     }
     gravarLocal(CHAVE_LEMBRAR, d.lembrar ? "1" : null);
     const botao = f.querySelector("button[type=submit]");
     botao.disabled = true;
     botao.textContent = "Entrando…";
-    const { error } = await sb.auth.signInWithPassword({ email: emailLogin(codigo, usuario), password: d.senha });
+    const { error } = await sb.auth.signInWithPassword({ email: emailLogin(usuario), password: d.senha });
     botao.disabled = false;
     botao.textContent = "Entrar";
     if (error) {
       const m = String(error.message || "");
-      alvo.innerHTML = aviso("erro", /banned/i.test(m) ? "Conta desativada. Procure a direção da escola." : /rate|too many/i.test(m) ? "Muitas tentativas. Aguarde alguns minutos e tente novamente." : /fetch|network/i.test(m) ? "Sem conexão com o servidor." : "Código da escola, usuário ou senha incorretos.");
+      alvo.innerHTML = aviso("erro", /banned/i.test(m) ? "Conta desativada. Procure a direção da escola." : /rate|too many/i.test(m) ? "Muitas tentativas. Aguarde alguns minutos e tente novamente." : /fetch|network/i.test(m) ? "Sem conexão com o servidor." : "Usuário ou senha incorretos.");
       f.querySelector("#f-senha").value = "";
       return;
     }
-    gravarLocal(CHAVE_ULTIMA_ESCOLA, codigo);
     senhaRecente = d.senha;
     S.aviso = null;
     invalidar();
@@ -370,12 +352,12 @@ Senha provisória: ${c.senha_provisoria}`)}">Copiar</button></div>
     }
     if (!ctx || ctx.sessao_valida === false) {
       await sb.auth.signOut({ scope: "local" });
-      app.innerHTML = telaLogin({ tipo: "alerta", texto: "Sua sessão foi encerrada (senha redefinida, conta alterada ou saída em outro local). Entre novamente." });
+      app.innerHTML = telaLogin({ tipo: "alerta", texto: "Sua sessão terminou (prazo de segurança, senha redefinida ou conta alterada). Entre novamente." });
       return false;
     }
     if (ctx.sem_perfil) {
       await sb.auth.signOut({ scope: "local" });
-      app.innerHTML = telaLogin({ tipo: "erro", texto: "Esta conta não possui perfil de acesso em nenhuma escola." });
+      app.innerHTML = telaLogin({ tipo: "erro", texto: "Esta conta não tem perfil de acesso no CEJA OS." });
       return false;
     }
     if (ctx.ativo === false) {
@@ -385,7 +367,7 @@ Senha provisória: ${c.senha_provisoria}`)}">Copiar</button></div>
     }
     if (ctx.escola && ctx.escola.status !== "ativa") {
       await sb.auth.signOut({ scope: "local" });
-      app.innerHTML = telaLogin({ tipo: "erro", texto: "O acesso desta escola está suspenso. Procure a administração da plataforma." });
+      app.innerHTML = telaLogin({ tipo: "erro", texto: "O sistema está bloqueado no momento. Procure a direção da escola." });
       return false;
     }
     S.ctx = ctx;
@@ -470,7 +452,7 @@ Senha provisória: ${c.senha_provisoria}`)}">Copiar</button></div>
         `<form data-form="mfa-verificar" data-fator="${esc(verificado.id)}"><div id="msg-mfa"></div>
         <div class="campo"><label for="m-codigo">Código de 6 dígitos</label><input id="m-codigo" name="codigo" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required class="codigo-otp"></div>
         <button class="btn grande largura-total" type="submit">Confirmar</button></form>
-        <p class="pequeno muted centro-texto mt-2">Perdeu o celular? Peça à ${S.ctx.plataforma ? "pessoa responsável pela plataforma (chave mestra)" : "direção ou à plataforma"} para redefinir o seu segundo fator.</p>
+        <p class="pequeno muted centro-texto mt-2">Perdeu o celular? Peça à direção para redefinir o seu segundo fator.</p>
         <p class="pequeno centro-texto"><button type="button" class="btn fantasma pequeno" data-acao="sair">Sair</button></p>`
       );
     }
@@ -508,13 +490,12 @@ Senha provisória: ${c.senha_provisoria}`)}">Copiar</button></div>
   async function telaConta() {
     const { data } = familia() ? { data: null } : await sb.auth.mfa.listFactors();
     const fator = (data?.totp || []).find((x) => x.status === "verified");
-    const esc_ = S.ctx.escola;
     return shell(
       `${cabecalho("Minha conta", esc(S.ctx.nome))}
     <div class="grade grade-2">
     <section class="cartao"><h2>Dados de acesso</h2><dl class="dados-credencial">
-      <dt>Código da escola</dt><dd><code>${esc(esc_ ? esc_.codigo : "plataforma")}</code></dd><dt>Usuário</dt><dd><code>${esc(S.ctx.usuario)}</code></dd>
-      <dt>Perfil</dt><dd>${esc(S.ctx.plataforma ? "Administração da plataforma" : rotuloPerfil(", "))}${S.ctx.escopos?.length ? ` (${esc(S.ctx.escopos.map((s) => SEGMENTOS[s] || s).join(", "))})` : ""}</dd>
+      <dt>Usuário</dt><dd><code>${esc(S.ctx.usuario)}</code></dd>
+      <dt>Perfil</dt><dd>${esc(rotuloPerfil(", "))}${S.ctx.escopos?.length ? ` (${esc(S.ctx.escopos.map((s) => SEGMENTOS[s] || s).join(", "))})` : ""}</dd>
       <dt>Escola</dt><dd>${esc(nomeEscola())}</dd></dl></section>
     ${familia() ? "" : `<section class="cartao"><h2>Segundo fator</h2>
       ${fator ? `<p>${etq("verde", "Ativo")} aplicativo autenticador configurado.</p>` : `<p>${etq("cinza", "Não configurado")}</p>`}
@@ -536,26 +517,23 @@ Senha provisória: ${c.senha_provisoria}`)}">Copiar</button></div>
   }
   function telaRecuperar(resultado) {
     return caixaAcesso(
-      "Administração da plataforma",
-      "Uso exclusivo da pessoa responsável pelo CEJA OS. Exige a <strong>chave mestra</strong> entregue na implantação (guardada fora do sistema).",
+      "Recuperar o acesso da direção",
+      "Só para quando ninguém da direção consegue entrar. Exige a <strong>chave de recuperação</strong>, guardada fora do sistema. Professor, coordenação e família pedem nova senha à escola.",
       `${resultado || ""}<form data-form="recuperar"><div id="msg-recuperar"></div>
-      <div class="campo"><label for="r-chave">Chave mestra</label><input id="r-chave" name="chave" type="password" autocomplete="off" required></div>
-      <div class="campo"><label for="r-usuario">Usuário do administrador</label><input id="r-usuario" name="usuario" type="text" value="admin" autocapitalize="none" required></div>
-      <div class="linha"><button class="btn" type="submit" name="modo" value="recuperar_admin">Recuperar acesso (nova senha e novo segundo fator)</button>
-      <button class="btn secundario" type="submit" name="modo" value="inicializar">Configuração inicial (primeiro administrador)</button></div></form>
+      <div class="campo"><label for="r-chave">Chave de recuperação</label><input id="r-chave" name="chave" type="password" autocomplete="off" required></div>
+      <div class="campo"><label for="r-usuario">Usuário da direção</label><input id="r-usuario" name="usuario" type="text" autocapitalize="none" required></div>
+      <button class="btn" type="submit">Gerar nova senha e novo segundo fator</button></form>
       <p class="pequeno mt-2"><a href="#/">← Voltar ao login</a></p>`,
       true
     );
   }
-  async function enviarRecuperar(f, ev) {
+  async function enviarRecuperar(f) {
     const d = Object.fromEntries(new FormData(f).entries());
-    const modo = ev.submitter && ev.submitter.value === "inicializar" ? "inicializar" : "recuperar_admin";
-    const alvo = f.querySelector("#msg-recuperar");
     try {
-      const r = await acessos(modo, { chave: d.chave, usuario: String(d.usuario || "").trim().toLowerCase() });
-      app.innerHTML = telaRecuperar(cartaoCredencial({ ...r, precisaMfa: true }, modo === "inicializar" ? "Administrador criado" : "Acesso recuperado"));
+      const r = await acessos("recuperar", { chave: String(d.chave || "").trim(), usuario: String(d.usuario || "").trim().toLowerCase() });
+      app.innerHTML = telaRecuperar(cartaoCredencial({ ...r, precisaMfa: true }, "Acesso recuperado"));
     } catch (e) {
-      alvo.innerHTML = aviso("erro", esc(e.message));
+      f.querySelector("#msg-recuperar").innerHTML = aviso("erro", esc(e.message));
     }
   }
   async function sair(todos) {
@@ -1424,6 +1402,11 @@ ${t}` : t;
     ${oc ? `<a class="btn secundario" href="#/ocorrencias?status=aguardando">${oc} ocorrência(s) aguardando sua revisão</a>` : ""}
     ${msg ? `<span class="pequeno">${etq("azul", `${msg} mensagem(ns) de famílias sem resposta`)} — abra em <a href="#/recados">Recados</a> ou <a href="#/ocorrencias?status=liberada">Ocorrências</a></span>` : ""}</div></section>`;
   }
+  async function alertaProtecao() {
+    if (!tem("diretor")) return "";
+    const s = await rpc("protecao_status"), itens = problemasProtecao(s).filter((x) => x.grave);
+    return itens.length ? aviso("erro", `<strong>Proteção dos dados:</strong> ${itens.map((x) => esc(x.texto)).join(" ")} <a href="#/seguranca">Abrir “Backup e segurança”</a>.`) : "";
+  }
   async function telaPainel(rq) {
     const b = await base();
     const p = porId(b.periodos, rq.get("periodo")) || periodoAtual(b);
@@ -1442,6 +1425,7 @@ ${t}` : t;
       `${cabecalho(tem("diretor") ? "Painel da direção" : "Painel da coordenação", `${esc(p.nome)} ${p.ano} · ${esc(p.status)} · situação até ${fmtData(r.limite)}${!tem("diretor") ? ` · ${esc((S.ctx.escopos || []).map((s) => SEGMENTOS[s] || s).join(", "))}` : ""}`, seletorPeriodo(b, p, "#/painel"))}
     ${(r.periodos_proximos || []).map((x) => aviso("alerta", `<strong>${esc(x.nome)}</strong>: termina em ${fmtData(x.fim)}${x.prazo ? `; prazo de lançamento ${fmtData(x.prazo)}` : ""}.`)).join("")}
     ${p.id === periodoAtual(b)?.id ? await cartaoHojeNaEscola(b).catch(() => "") : ""}
+    ${await alertaProtecao().catch(() => "")}
     ${await cartaoPortalFamilias().catch(() => "")}
     ${await cartaoImplantacao().catch(() => "")}
     <div class="grade grade-4">
@@ -2244,13 +2228,12 @@ ${t}` : t;
   function papeisTexto(p) {
     return `${p.papeis.map((x) => NOMES_PAPEL[x]).join(", ")}${p.escopos?.length ? ` <span class="muted pequeno">(${esc(p.escopos.join(", "))})</span>` : ""}`;
   }
-  function acoesConta(p, plataforma) {
-    const pode = plataforma || !p.papeis.includes("diretor");
-    if (!pode || p.id === S.ctx.usuario_id) return "";
+  function acoesConta(p) {
+    if (p.id === S.ctx.usuario_id) return `<a class="btn pequeno fantasma" href="#/equipe/${p.id}">Editar</a>`;
     return `<div class="linha"><button type="button" class="btn pequeno secundario" data-acao="conta-senha" data-id="${p.id}" data-nome="${esc(p.nome)}">Nova senha</button>
     ${p.mfa ? `<button type="button" class="btn pequeno fantasma" data-acao="conta-mfa" data-id="${p.id}" data-nome="${esc(p.nome)}">Redefinir 2º fator</button>` : ""}
     <button type="button" class="btn pequeno ${p.ativo ? "perigo" : ""}" data-acao="conta-ativar" data-id="${p.id}" data-ativo="${p.ativo ? "0" : "1"}" data-nome="${esc(p.nome)}">${p.ativo ? "Desativar" : "Reativar"}</button>
-    ${plataforma ? "" : `<a class="btn pequeno fantasma" href="#/equipe/${p.id}">Editar</a>`}</div>`;
+    <a class="btn pequeno fantasma" href="#/equipe/${p.id}">Editar</a></div>`;
   }
   let equipePendente = null;
   const semAcento = (t2) => String(t2 || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
@@ -2264,7 +2247,7 @@ ${t}` : t;
       const nome = l.nome.replace(/\s+/g, " ").trim(), r = { linha: l.linha, nome, papeis, escopos, email: l.email, usuario: l.usuario.toLowerCase() };
       if (nome.length < 3) r.erro = "nome ausente";
       else if (nomes.has(semAcento(nome))) r.pular = "já está na equipe ou repetido na planilha";
-      else if (/diret|direc/.test(funcao)) r.erro = "contas da direção são criadas pela administração da plataforma";
+      else if (/diret|direc/.test(funcao)) r.erro = "contas da direção são criadas uma a uma, no formulário abaixo";
       else if (!papeis.length) r.erro = "função: use professor, coordenador ou os dois";
       else if (papeis.includes("coordenador") && (!escopos.length || escopos.some((x) => !segs.includes(x)))) r.erro = `coordenação precisa de segmento: ${segs.join(", ")}`;
       else if (l.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(l.email)) r.erro = "e-mail inválido";
@@ -2285,7 +2268,7 @@ ${t}` : t;
     const cred = credencialRecente;
     credencialRecente = null;
     return shell(
-      `${cabecalho("Equipe e acessos", `${esc(r.escola.nome)} · código da escola <code>${esc(r.escola.codigo)}</code>`)}
+      `${cabecalho("Equipe e acessos", esc(nomeEscola()))}
     ${cred ? cred.html || cartaoCredencial(cred.dados, cred.titulo) : ""}
     <section class="cartao"><h2>Cadastrar a equipe por planilha (CSV)</h2>
       <p class="pequeno">Colunas: <code>nome;funcao;segmentos;email;usuario</code>. Função: professor, coordenador ou os dois. Segmentos só para a coordenação (${esc(segs.map((s) => s.codigo).join(", "))}). E-mail e usuário são opcionais.</p>
@@ -2296,29 +2279,30 @@ ${t}` : t;
       <div class="campo"><label for="mb-nome">Nome completo</label><input id="mb-nome" name="nome" required minlength="3" maxlength="120" data-sugerir-usuario></div>
       <div class="campo"><label for="mb-usuario">Usuário (gerado; pode ajustar)</label><input id="mb-usuario" name="usuario" maxlength="30" pattern="[a-z0-9]+([._\\-][a-z0-9]+)*" autocapitalize="none" placeholder="nome.sobrenome"></div>
       <div class="campo"><label for="mb-email">E-mail de contato (opcional)</label><input id="mb-email" name="email" type="email" maxlength="120"></div></div>
-      <fieldset class="checks"><legend>Perfil de acesso</legend><label><input type="checkbox" name="papel" value="professor" checked> Professor(a)</label> <label><input type="checkbox" name="papel" value="coordenador"> Coordenação</label></fieldset>
+      <fieldset class="checks"><legend>Perfil de acesso</legend><label><input type="checkbox" name="papel" value="professor" checked> Professor(a)</label> <label><input type="checkbox" name="papel" value="coordenador"> Coordenação</label> <label><input type="checkbox" name="papel" value="diretor"> Direção <span class="muted">(vê e altera tudo)</span></label></fieldset>
       <fieldset class="checks"><legend>Segmentos acompanhados pela coordenação</legend>${segs.map((s) => `<label><input type="checkbox" name="escopo" value="${esc(s.codigo)}"> ${esc(s.nome)}</label>`).join(" ")}</fieldset>
       <button class="btn" type="submit">Criar acesso</button></form>
-      <p class="pequeno muted">O sistema gera o usuário e uma senha provisória. No primeiro acesso a pessoa define a própria senha${S.ctx.escola?.exige_mfa_gestao ? "; contas de coordenação também configuram o aplicativo autenticador" : ""}. O e-mail de contato é apenas cadastral: o login é <strong>código da escola + usuário</strong>.</p></section>
+      <p class="pequeno muted">O sistema gera o usuário e uma senha provisória. No primeiro acesso a pessoa define a própria senha; direção e coordenação também configuram o aplicativo autenticador. O e-mail de contato é apenas cadastral: a pessoa entra com o <strong>usuário</strong>.</p></section>
     <section class="cartao"><h2>Equipe (${r.equipe.length})</h2><div class="tabela-rolagem"><table class="tabela"><thead><tr><th>Nome</th><th>Usuário</th><th>Perfil</th><th>Situação</th><th>Último acesso</th><th class="num">Vínculos</th><th>Ações</th></tr></thead><tbody>
-    ${r.equipe.map((p) => `<tr><td>${esc(p.nome)}</td><td><code>${esc(p.usuario)}</code></td><td>${papeisTexto(p)}</td><td>${situacaoConta(p)}</td><td class="pequeno">${fmtDataHora(p.ultimo_acesso)}</td><td class="num">${p.vinculos}</td><td>${acoesConta(p, false)}</td></tr>`).join("")}
-    </tbody></table></div><p class="pequeno muted">Contas da direção são administradas pela plataforma. Desativar bloqueia o login e encerra as sessões abertas na hora; o histórico de registros é preservado.</p></section>`,
+    ${r.equipe.map((p) => `<tr><td>${esc(p.nome)}</td><td><code>${esc(p.usuario)}</code></td><td>${papeisTexto(p)}</td><td>${situacaoConta(p)}</td><td class="pequeno">${fmtDataHora(p.ultimo_acesso)}</td><td class="num">${p.vinculos}</td><td>${acoesConta(p)}</td></tr>`).join("")}
+    </tbody></table></div><p class="pequeno muted">A escola precisa ter sempre ao menos uma conta da direção ativa; o ideal são duas. Desativar bloqueia o login e encerra as sessões abertas na hora; o histórico de registros é preservado.</p></section>`,
       "equipe"
     );
   }
   async function telaMembroEditar(id) {
     const r = await acessos("equipe_listar");
     const p = r.equipe.find((x) => x.id === id);
-    if (!p || p.papeis.includes("diretor")) throw new ErroUsuario("Pessoa não encontrada (ou conta da direção, administrada pela plataforma).", "NAO_ENCONTRADO");
+    if (!p) throw new ErroUsuario("Pessoa não encontrada.", "NAO_ENCONTRADO");
+    const eu = p.id === S.ctx.usuario_id;
     const b = await base();
     return shell(
       `<div class="trilha"><a href="#/equipe">← Equipe</a></div>${cabecalho(`Editar acesso — ${p.nome}`, `usuário <code>${esc(p.usuario)}</code>`)}
     <section class="cartao"><form data-form="membro-editar" data-id="${p.id}"><div id="msg-membro"></div>
       <div class="campo"><label for="me-nome">Nome</label><input id="me-nome" name="nome" value="${esc(p.nome)}" required maxlength="120"></div>
       <div class="campo"><label for="me-email">E-mail de contato</label><input id="me-email" name="email" type="email" value="${esc(p.email_contato || "")}" maxlength="120"></div>
-      <fieldset class="checks"><legend>Perfil</legend><label><input type="checkbox" name="papel" value="professor" ${p.papeis.includes("professor") ? "checked" : ""}> Professor(a)</label> <label><input type="checkbox" name="papel" value="coordenador" ${p.papeis.includes("coordenador") ? "checked" : ""}> Coordenação</label></fieldset>
-      <fieldset class="checks"><legend>Segmentos (coordenação)</legend>${b.segmentos.filter((s) => s.habilitado).map((s) => `<label><input type="checkbox" name="escopo" value="${esc(s.codigo)}" ${p.escopos.includes(s.codigo) ? "checked" : ""}> ${esc(s.nome)}</label>`).join(" ")}</fieldset>
-      <button class="btn" type="submit">Salvar</button></form><p class="pequeno muted">As novas permissões valem no próximo login (as sessões abertas da pessoa são encerradas).</p></section>`,
+      ${eu ? "" : `<fieldset class="checks"><legend>Perfil</legend>${Object.entries(NOMES_PAPEL).map(([v, r2]) => `<label><input type="checkbox" name="papel" value="${v}" ${p.papeis.includes(v) ? "checked" : ""}> ${r2}</label>`).join(" ")}</fieldset>
+      <fieldset class="checks"><legend>Segmentos (coordenação)</legend>${b.segmentos.filter((s) => s.habilitado).map((s) => `<label><input type="checkbox" name="escopo" value="${esc(s.codigo)}" ${p.escopos.includes(s.codigo) ? "checked" : ""}> ${esc(s.nome)}</label>`).join(" ")}</fieldset>`}
+      <button class="btn" type="submit">Salvar</button></form><p class="pequeno muted">${eu ? "O seu próprio perfil só outra pessoa da direção altera." : "As novas permissões valem no próximo login (as sessões abertas da pessoa são encerradas)."}</p></section>`,
       "equipe"
     );
   }
@@ -2341,7 +2325,6 @@ ${t}` : t;
     if (arq.usado >= PARTE_ALERTA * arq.limite) alertas.push(`arquivos em ${Math.round(100 * arq.usado / arq.limite)}% — os próximos backups podem ser recusados`);
     if (tr.backups_mes >= PARTE_ALERTA * tr.limite) alertas.push(`tráfego dos backups em ${Math.round(100 * tr.backups_mes / tr.limite)}% do limite do mês`);
     const cabem = Math.max(0, Math.floor((PARTE_ALERTA * banco.limite - banco.usado) / 5e5));
-    const ultimo = (b) => b ? `${fmtData(b.dia)} · ${TIPO_BACKUP[b.tipo] || esc(b.tipo)} · ${b.status === "concluido" ? etq("verde", "concluído") : b.status === "falhou" ? etq("vermelha", "falhou") : etq("amarela", "gravando")}` : "—";
     return `<section class="cartao" id="uso-plano"><h2>Uso do plano ${u.plano === "gratuito" ? "gratuito " : ""}do Supabase</h2>
     ${alertas.length ? aviso("erro", `<strong>Atenção — limite perto do fim:</strong> ${esc(alertas.join("; "))}. Passe o projeto para o plano Pro (cerca de US$ 25/mês) antes de chegar a 100%.`) : ""}
     <div class="grade grade-3">
@@ -2349,65 +2332,7 @@ ${t}` : t;
       ${barraUso("Arquivos (backups)", arq.usado, arq.limite, `backups ${fmtBytes(dep("backups"))}`)}
       ${barraUso("Tráfego dos backups no mês", tr.backups_mes, tr.limite, "medido pelo CEJA OS")}
     </div>
-    <div class="tabela-rolagem mt-1"><table class="tabela"><thead><tr><th>Escola</th><th class="num">Estudantes ativos</th><th class="num">Professores</th><th class="num">Registros de frequência</th><th>Último backup</th></tr></thead><tbody>
-      ${(u.escolas || []).map((e) => `<tr><td>${esc(e.nome)}${e.demonstracao ? ` ${etq("azul", "demonstração")}` : ""}</td><td class="num">${e.estudantes}</td><td class="num">${e.professores}</td>
-        <td class="num">${Number(e.frequencias).toLocaleString("pt-BR")}</td><td class="pequeno">${ultimo(e.ultimo_backup)}</td></tr>`).join("")}
-    </tbody></table></div>
     <p class="pequeno muted">Medido em ${esc(fmtDataHora(u.medido_em))}. Esta tela avisa ao chegar a 80% de qualquer limite. A estimativa de capacidade usa ≈ 0,5 MB por estudante por ano letivo e mantém 20% de folga. O tráfego total (inclui o uso diário do sistema) aparece no painel do Supabase, em Organização → Usage.</p></section>`;
-  }
-  async function telaPlataforma(rq) {
-    const [r, uso] = await Promise.all([acessos("escolas_listar"), rpc("plataforma_uso_painel").catch(() => null)]);
-    const cred = credencialRecente;
-    credencialRecente = null;
-    const ver = rq.get("escola");
-    let equipe = "";
-    if (ver) {
-      const e = r.escolas.find((x) => x.id === ver);
-      const eq = await acessos("escola_equipe", { escola_id: ver });
-      equipe = `<section class="cartao" id="equipe-escola"><h2>Equipe — ${esc(e?.nome || "")}</h2><div class="tabela-rolagem"><table class="tabela"><thead><tr><th>Nome</th><th>Usuário</th><th>Perfil</th><th>Situação</th><th>Último acesso</th><th>Ações</th></tr></thead><tbody>
-      ${eq.equipe.map((p) => `<tr><td>${esc(p.nome)}</td><td><code>${esc(p.usuario)}</code></td><td>${papeisTexto(p)}</td><td>${situacaoConta(p)}</td><td class="pequeno">${fmtDataHora(p.ultimo_acesso)}</td><td>${acoesConta(p, true)}</td></tr>`).join("")}
-      </tbody></table></div>
-      <form data-form="diretor-criar" data-escola="${esc(ver)}" class="mt-1"><div id="msg-diretor"></div><div class="form-linha">
-        <div class="campo"><label for="nd-nome">Nova conta da direção — nome</label><input id="nd-nome" name="nome" required maxlength="120"></div>
-        <div class="campo"><label for="nd-usuario">Usuário (opcional)</label><input id="nd-usuario" name="usuario" maxlength="30" autocapitalize="none"></div></div>
-        <button class="btn secundario" type="submit">Criar conta da direção</button></form>
-      <p class="pequeno muted">A plataforma não acessa notas, frequência ou dados de estudantes — apenas as contas.</p></section>`;
-    }
-    return shell(
-      `${cabecalho("Escolas", "Cadastro de escolas e de suas contas da direção")}
-    ${cred ? cred.html || cartaoCredencial(cred.dados, cred.titulo) : ""}${equipe}
-    ${ver ? "" : cartaoUso(uso)}
-    <section class="cartao"><div class="tabela-rolagem"><table class="tabela"><thead><tr><th>Escola</th><th>Código</th><th>Situação</th><th>2º fator na gestão</th><th class="num">Usuários</th><th class="num">Turmas</th><th class="num">Estudantes</th><th>Direção</th><th>Ações</th></tr></thead><tbody>
-    ${r.escolas.map((e) => `<tr><td><strong>${esc(e.nome)}</strong>${e.demonstracao ? ` ${etq("azul", "demonstração")}` : ""}<br><span class="pequeno muted">${esc([e.cidade, e.uf].filter(Boolean).join(" / "))}</span></td><td><code>${esc(e.codigo)}</code></td>
-      <td>${e.status === "ativa" ? etq("verde", "ativa") : etq("vermelha", "suspensa")}</td><td>${e.exige_mfa_gestao ? "obrigatório" : "opcional"}</td><td class="num">${e.usuarios}</td><td class="num">${e.turmas}</td><td class="num">${e.alunos}</td>
-      <td class="pequeno">${e.diretores.map((d) => esc(`${d.nome} (${d.usuario})`)).join("<br>") || "—"}</td>
-      <td><div class="linha"><a class="btn pequeno secundario" href="#/plataforma?escola=${e.id}">Equipe</a>
-        <button type="button" class="btn pequeno fantasma" data-acao="escola-status" data-id="${e.id}" data-status="${e.status === "ativa" ? "suspensa" : "ativa"}" data-nome="${esc(e.nome)}">${e.status === "ativa" ? "Suspender" : "Reativar"}</button>
-        <button type="button" class="btn pequeno fantasma" data-acao="escola-mfa" data-id="${e.id}" data-mfa="${e.exige_mfa_gestao ? "0" : "1"}">${e.exige_mfa_gestao ? "Tornar 2º fator opcional" : "Exigir 2º fator"}</button></div></td></tr>`).join("") || '<tr><td colspan="9" class="muted">Nenhuma escola cadastrada.</td></tr>'}
-    </tbody></table></div></section>
-    <section class="cartao"><h2>Cadastrar escola</h2><form data-form="escola-criar"><div id="msg-escola"></div>
-      <div class="form-linha"><div class="campo"><label for="es-nome">Nome da escola</label><input id="es-nome" name="nome" required maxlength="160"></div>
-      <div class="campo"><label for="es-cod">Código de acesso (login)</label><input id="es-cod" name="codigo" required maxlength="30" pattern="[a-z0-9]+(-[a-z0-9]+)*" autocapitalize="none" placeholder="ex.: ceja-jpa"></div>
-      <div class="campo"><label for="es-sigla">Sigla</label><input id="es-sigla" name="sigla" maxlength="20"></div></div>
-      <div class="form-linha"><div class="campo"><label for="es-cid">Cidade</label><input id="es-cid" name="cidade" maxlength="80"></div>
-      <div class="campo"><label for="es-uf">UF</label><input id="es-uf" name="uf" maxlength="2" pattern="[A-Za-z]{2}"></div>
-      <div class="campo"><label for="es-ano">Ano letivo inicial</label><input id="es-ano" name="ano" type="number" min="2024" max="2100" value="${Math.max(2027, Number(hoje().slice(0, 4)))}"></div></div>
-      <label class="checks"><input type="checkbox" name="exige_mfa_gestao" value="1" checked> Exigir segundo fator (aplicativo autenticador) para direção e coordenação <span class="muted">(recomendado)</span></label>
-      <h3>Direção (conta principal da escola)</h3><div class="form-linha">
-      <div class="campo"><label for="es-dnome">Nome do(a) diretor(a)</label><input id="es-dnome" name="diretor_nome" required maxlength="120"></div>
-      <div class="campo"><label for="es-dusu">Usuário (opcional)</label><input id="es-dusu" name="diretor_usuario" maxlength="30" autocapitalize="none" placeholder="gerado a partir do nome"></div>
-      <div class="campo"><label for="es-demail">E-mail de contato (opcional)</label><input id="es-demail" name="diretor_email" type="email" maxlength="120"></div></div>
-      <button class="btn" type="submit">Cadastrar escola e direção</button></form>
-      <p class="pequeno muted">A escola nasce com segmentos, 3 trimestres provisórios, 8 disciplinas e a regra de avaliação inicial (MÉDIA = (TESTE + AVALIAÇÃO) / 2). A direção ajusta o restante.</p></section>
-    <section class="cartao"><h2>Escola de demonstração</h2><p class="pequeno">Cria uma escola com dados <strong>100% fictícios</strong> (6 turmas, estudantes, diário e notas do 1º trimestre de 2027) e 7 contas de teste.</p>
-      <button type="button" class="btn secundario" data-acao="criar-demo">Criar escola de demonstração</button></section>`,
-      "plataforma"
-    );
-  }
-  function cartaoDemo(r) {
-    return `<section class="cartao credencial"><h2>Escola de demonstração criada</h2><p class="pequeno">Código da escola: <code>${esc(r.escola.codigo)}</code>. Senhas provisórias (cada pessoa define a sua no primeiro acesso):</p>
-  <table class="tabela"><thead><tr><th>Nome</th><th>Perfil</th><th>Usuário</th><th>Senha provisória</th></tr></thead><tbody>${r.contas.map((c) => `<tr><td>${esc(c.nome)}</td><td>${esc(c.papeis.map((p) => NOMES_PAPEL[p]).join(", "))}${c.escopos.length ? ` (${esc(c.escopos.join(", "))})` : ""}</td><td><code>${esc(c.usuario)}</code></td><td><code class="codigo-segredo">${esc(c.senha_provisoria)}</code></td></tr>`).join("")}</tbody></table>
-  <div class="linha nao-imprimir mt-1"><button type="button" class="btn secundario" data-acao="imprimir-credencial">Imprimir</button></div><p class="pequeno muted">Estas senhas não serão mostradas de novo.</p></section>`;
   }
   function documento(titulo, meta, corpo, assinaturas) {
     return `<div class="nao-imprimir linha mb-2"><button type="button" class="btn secundario" data-acao="voltar">← Voltar</button><button type="button" class="btn" data-acao="imprimir">Imprimir</button></div>
@@ -2616,17 +2541,42 @@ ${t}` : t;
     "ocorrencias",
     "familia_interacoes",
     "implantacao_marcas",
-    "auditoria"
+    "auditoria",
+    "auditoria_selos"
   ];
   const TIPO_BACKUP = { completa: "Completa", alteracoes: "Só o que mudou" };
   const doisDig = (n) => String(n).padStart(2, "0");
+  function problemasProtecao(s) {
+    const horas = (d) => d ? (Date.now() - new Date(d).getTime()) / 36e5 : Infinity, itens = [];
+    if (horas(s.ultimo_backup) > 36) itens.push({ grave: true, texto: s.ultimo_backup ? "O backup automático está atrasado há mais de um dia e meio. Baixe uma cópia completa agora." : "Ainda não existe nenhum backup automático. Se continuar assim amanhã, avise quem cuida do sistema." });
+    for (const [n, x] of [["banco de dados", s.banco], ["depósito de arquivos", s.arquivos]]) if (x.limite && x.usado >= PARTE_ALERTA * x.limite) itens.push({ grave: true, texto: `O ${n} está em ${Math.round(100 * x.usado / x.limite)}% do limite do plano.` });
+    if (s.direcoes < 2) itens.push({ texto: "Só uma conta da direção está ativa: se ela perder o acesso, ninguém administra o sistema. Crie uma segunda em “Equipe e acessos”." });
+    if (horas(s.ultima_copia_manual) > 24 * 31) itens.push({ texto: "Não há cópia guardada fora do sistema neste mês. Baixe a cópia completa e guarde num local da escola." });
+    if (s.selo && horas(s.selo.ate) > 24 * 3) itens.push({ texto: "O selo diário da auditoria está atrasado." });
+    return itens;
+  }
+  async function conferirAuditoria() {
+    const st = document.getElementById("status-selos");
+    let pular = 0, linhas = 0, r;
+    do {
+      st.className = "status-salvamento pendente";
+      st.textContent = `Conferindo… ${pular} dia(s)`;
+      r = await rpc("auditoria_conferir", { p_pular: pular, p_quantos: 30 });
+      pular += r.conferidos;
+      linhas += r.linhas;
+    } while (!r.violado && r.conferidos && pular < r.total);
+    st.className = `status-salvamento ${r.violado ? "erro" : "ok"}`;
+    st.textContent = r.violado ? `ATENÇÃO: os registros de ${fmtData(r.violado)} não batem com o selo daquele dia. Guarde as cópias de backup e peça uma apuração.` : `Íntegra: ${pular} selo(s) e ${linhas.toLocaleString("pt-BR")} registros conferidos.`;
+  }
   async function telaSeguranca() {
     const escola = S.ctx.escola;
-    const [execs, raiz, eq] = await Promise.all([
+    const [execs, raiz, eq, prot] = await Promise.all([
       sb.from("backup_execucoes").select("id, dia, tipo, base_id, status, total_partes, partes_ok, linhas, bytes, criado_em, concluido_em, erro").order("criado_em", { ascending: false }).limit(90),
       sb.storage.from("backups").list(escola.id, { limit: 100, sortBy: { column: "name", order: "desc" } }),
-      acessos("equipe_listar")
+      acessos("equipe_listar"),
+      rpc("protecao_status")
     ]);
+    const problemas = problemasProtecao(prot);
     const copias = execs.data || [];
     const porId2 = new Map(copias.map((x) => [x.id, x]));
     const antigas = (raiz.data || []).filter((f) => /^\d{4}-\d{2}-\d{2}\.json\.gz$/.test(f.name));
@@ -2657,31 +2607,41 @@ ${t}` : t;
       `${cabecalho("Backup e segurança", esc(escola.nome))}
     <div class="grade grade-4 mb-2">
       ${indicador("Último backup automático", ultimoDia ? fmtData(ultimoDia) : "nenhum", "todo dia às 03h17 · completa aos domingos", atrasado || falhas.length ? "atencao" : "ok")}
-      ${indicador("Gestão sem 2º fator", semMfa.length, escola.exige_mfa_gestao ? "o 2º fator é obrigatório na escola" : "2º fator opcional nesta escola", semMfa.length ? "critico" : "ok")}
+      ${indicador("Gestão sem 2º fator", semMfa.length, "direção e coordenação só entram com ele", semMfa.length ? "critico" : "ok")}
       ${indicador("Senhas provisórias", provisorias.length, "ainda não fizeram o 1º acesso", provisorias.length ? "atencao" : "ok")}
       ${indicador("Sem acesso há 60+ dias", parados.length, "avalie desativar", parados.length ? "atencao" : "ok")}
     </div>
+    ${problemas.length ? aviso(problemas.some((x) => x.grave) ? "erro" : "alerta", `<strong>A resolver:</strong><ul>${problemas.map((x) => `<li>${esc(x.texto)}</li>`).join("")}</ul>`) : aviso("sucesso", "Nenhuma pendência de proteção.")}
     <section class="cartao"><h2>Backups automáticos</h2>
       <p class="pequeno">Todo dia, de madrugada, o sistema grava uma cópia dos dados da escola (turmas, estudantes, diários, frequência, notas, médias, entregas de provas e auditoria) num depósito privado: <strong>completa aos domingos</strong> e, nos outros dias, <strong>só o que mudou</strong> desde a completa. O botão “Baixar” de qualquer dia entrega um arquivo único com a completa + as alterações daquele dia, isto é, os dados como estavam naquele dia. Ficam guardados os <strong>últimos 7 dias</strong>, uma cópia completa <strong>por semana durante 8 semanas</strong> e uma <strong>por mês durante 13 meses</strong>. Só a direção consegue baixar.</p>
       ${falhas.length ? aviso("alerta", "O backup desta madrugada não terminou. O sistema tenta de novo na próxima madrugada; enquanto isso, use “Baixar cópia completa” abaixo.") : ""}
       ${temCopias ? `<div class="tabela-rolagem"><table class="tabela"><thead><tr><th>Data</th><th>Tipo</th><th>Situação</th><th class="num">Tamanho</th><th></th></tr></thead><tbody>
         ${copias.map(linhaCopia).join("")}${antigas.map(linhaAntiga).join("")}
-      </tbody></table></div>` : aviso("alerta", "Ainda não há backup automático desta escola. O primeiro é gerado na próxima madrugada.")}
+      </tbody></table></div>` : aviso("alerta", "Ainda não há backup automático. O primeiro é gerado na próxima madrugada.")}
       <span id="status-backup-auto" class="status-salvamento" role="status"></span>
       ${execs.error || raiz.error ? aviso("erro", "Não foi possível listar os backups.") : ""}</section>
     <section class="cartao"><h2>Cópia completa agora</h2>
       <p class="pequeno">Gera agora, no seu computador, um arquivo com todos os dados da escola. Guarde em local seguro — por exemplo, numa pasta do Google Drive institucional com acesso restrito à direção. <strong>O arquivo contém dados pessoais de estudantes (LGPD)</strong>: não envie por WhatsApp nem deixe em computadores compartilhados.</p>
       <button type="button" class="btn" data-acao="backup-agora">Baixar cópia completa</button> <span id="status-backup" class="status-salvamento" role="status"></span></section>
+    <section class="cartao"><h2>Auditoria íntegra</h2>
+      <p class="pequeno">Toda madrugada, os registros do dia anterior recebem um selo calculado sobre o selo da véspera. Se alguém alterar ou apagar um registro antigo, a conferência aponta o dia.${prot.selo ? ` Último selo: <code>${esc(prot.selo.selo.slice(0, 16))}</code> (até ${esc(fmtDataHora(prot.selo.ate))}).` : " O primeiro selo sai na próxima madrugada."}</p>
+      <button type="button" class="btn secundario" data-acao="conferir-auditoria">Conferir agora</button> <span id="status-selos" class="status-salvamento" role="status"></span></section>
+    <section class="cartao"><h2>Chave de recuperação</h2>
+      <p class="pequeno">Devolve o acesso à direção se todos perderem a senha ou o celular. Fica guardada <strong>fora</strong> do sistema. ${prot.chave_em ? `A atual foi criada em ${esc(fmtDataHora(prot.chave_em))}.` : "Ainda não há chave criada."} Se você não sabe onde ela está, gere outra.</p>
+      <form data-form="chave-nova"><div id="msg-chave"></div><div class="campo"><label for="ch-senha">Sua senha atual</label><input id="ch-senha" name="senha" type="password" autocomplete="current-password" required></div>
+      <button class="btn secundario" type="submit">Gerar nova chave</button></form></section>
+    ${cartaoUso(prot)}
     <section class="cartao"><h2>Equipe</h2>
       ${semMfa.length ? `<p><strong>Gestão sem segundo fator (${semMfa.length})</strong> — peça para configurarem o aplicativo autenticador em “Minha conta”:</p>${nomes(semMfa)}` : "<p>Toda a gestão usa segundo fator.</p>"}
       ${provisorias.length ? `<p><strong>Ainda com senha provisória (${provisorias.length})</strong>:</p>${nomes(provisorias)}` : ""}
       ${parados.length ? `<p><strong>Sem acesso há mais de 60 dias (${parados.length})</strong> — se a pessoa saiu da escola, desative em <a href="#/equipe">Equipe e acessos</a>:</p>${nomes(parados)}` : ""}</section>
     <section class="cartao"><h2>Como os dados estão protegidos</h2><ul class="pequeno">
       <li>Cada pessoa só vê o que lhe cabe (professor: as próprias turmas; coordenação: o seu segmento; direção: a escola). A regra está no banco de dados, não só na tela.</li>
-      <li>Senhas pessoais, segundo fator para a gestão, encerramento da sessão por inatividade e revogação imediata ao desativar alguém.</li>
+      <li>Senhas pessoais, segundo fator obrigatório para direção e coordenação, encerramento da sessão por inatividade e revogação imediata ao desativar alguém. O servidor também encerra a sessão: 12 horas para a gestão, 7 dias para professores e 30 dias para as famílias.</li>
       <li>Toda alteração e exclusão de nota, frequência, aula, avaliação, prova e acesso fica registrada na auditoria, que não pode ser apagada. O primeiro lançamento de chamada e de nota já guarda, no próprio registro, quem lançou e quando.</li>
       <li>Os arquivos das provas ficam no Google Drive, com acesso por pasta. O sistema guarda só o registro da entrega, da devolução e da aprovação.</li>
-      <li>Backup automático diário, com cópias semanais por 8 semanas e mensais por 13 meses + cópia completa sob demanda. No plano Pro do Supabase, há também o backup diário do banco inteiro.</li></ul></section>`,
+      <li>Só a escola cria contas; senhas que já vazaram na internet são recusadas.</li>
+      <li>Backup automático diário, refeito no mesmo dia se falhar, com cópias semanais por 8 semanas e mensais por 13 meses + cópia completa sob demanda. No plano Pro do Supabase, há também o backup diário do banco inteiro.</li></ul></section>`,
       "seguranca"
     );
   }
@@ -3463,7 +3423,7 @@ ${t}` : t;
     <div class="grade-cartoes">${c.contas.map((x) => `<div class="cartao-acesso"><div class="ca-cab">${marca(30)}<strong>${esc(nomeEscola())}</strong></div>
       <div class="ca-titulo">${x.tipo === "estudante" ? "Acesso do(a) estudante" : "Acesso do(a) responsável"}</div>
       ${x.aluno ? `<div class="ca-aluno">${esc(x.aluno)}</div>` : `<div class="ca-aluno">${esc(x.nome || "")}</div>`}
-      <dl><dt>Endereço</dt><dd>${esc(enderecoSite())}</dd><dt>Código da escola</dt><dd><code>${esc(x.codigo_escola)}</code></dd>
+      <dl><dt>Endereço</dt><dd>${esc(enderecoSite())}</dd>
       <dt>Usuário</dt><dd><code>${esc(x.usuario)}</code></dd><dt>Senha provisória</dt><dd><code>${esc(x.senha_provisoria)}</code></dd></dl>
       <div class="ca-rodape">Notas, frequência, recados e ocorrências. No primeiro acesso, crie a sua senha.</div>
       ${x.aviso ? `<div class="ca-aviso nao-imprimir">${esc(x.aviso)}</div>` : ""}</div>`).join("")}</div>
@@ -3504,7 +3464,7 @@ ${t}` : t;
     <div class="linha mb-2"><label class="linha"><span class="rotulo-campo">Turma</span><select data-ir-param="#/familias" data-param="turma">${opcoes(turmas.map((t) => [t.id, `Turma ${t.codigo}${t.serie ? ` · ${t.serie}` : ""}`]), tid)}</select></label>
       <span class="espaco"></span>${tid ? `<button type="button" class="btn secundario" data-acao="familia-lote" data-turma="${tid}" data-tipo="responsavel">Criar acessos dos responsáveis</button>
       <button type="button" class="btn secundario" data-acao="familia-lote" data-turma="${tid}" data-tipo="estudante">Criar acessos dos estudantes</button>` : ""}</div>
-    ${aviso("info", `A família entra no mesmo endereço do sistema com o código da escola <code>${esc(S.ctx.escola?.codigo || "")}</code>, o usuário e a senha do cartão. Estudantes com 18 anos ou mais (ou sem data de nascimento cadastrada): o responsável só vê os dados com a autorização do estudante (LGPD).`)}
+    ${aviso("info", `A família entra no mesmo endereço do sistema com o usuário e a senha do cartão. Estudantes com 18 anos ou mais (ou sem data de nascimento cadastrada): o responsável só vê os dados com a autorização do estudante (LGPD).`)}
     ${lista.length ? `<div class="tabela-rolagem"><table class="tabela"><thead><tr><th>Nº</th><th>Estudante</th><th>Acesso do estudante</th><th>Responsáveis</th></tr></thead><tbody>${lista.map(linha).join("")}</tbody></table></div>` : '<p class="muted">Nenhum estudante ativo nesta turma.</p>'}`,
       "familias"
     );
@@ -3731,7 +3691,6 @@ Todas as linhas devem ter o mesmo tamanho. Não conte a mesa do professor. No m�
     );
   }
   function rotaInicial() {
-    if (S.ctx.plataforma) return "#/plataforma";
     if (familia()) return "#/familia";
     if (gestor()) return "#/painel";
     if (tem("professor")) return "#/professor";
@@ -3740,10 +3699,6 @@ Todas as linhas devem ter o mesmo tamanho. Não conte a mesa do professor. No m�
   async function resolver(p, rq) {
     const [r0, r1, r2] = p;
     const exige = (ok, f) => ok ? f() : semAcesso();
-    if (S.ctx.plataforma && !["plataforma", "conta"].includes(r0 || "")) {
-      location.replace("#/plataforma");
-      return null;
-    }
     if (familia()) {
       const telasFamilia = { "": telaFamiliaInicio, notas: telaFamiliaNotas, frequencia: telaFamiliaFrequencia, recados: telaFamiliaRecados, ocorrencias: telaFamiliaOcorrencias, escola: telaFamiliaEscola };
       if (r0 === "conta") return telaConta();
@@ -3806,8 +3761,6 @@ Todas as linhas devem ter o mesmo tamanho. Não conte a mesa do professor. No m�
         return exige(tem("diretor"), () => r1 ? telaMembroEditar(r1) : telaEquipe());
       case "auditoria":
         return exige(tem("diretor"), () => telaAuditoria(rq));
-      case "plataforma":
-        return exige(S.ctx.plataforma, () => telaPlataforma(rq));
       case "conta":
         return telaConta();
       case "relatorio":
@@ -3966,6 +3919,7 @@ Todas as linhas devem ter o mesmo tamanho. Não conte a mesa do professor. No m�
       sucesso("Segundo fator removido.");
     },
     "aval-rapida": (el) => aplicarCategoriaAval(el.dataset.cat),
+    "conferir-auditoria": (el) => executar(null, conferirAuditoria, el),
     "backup-baixar": (el) => baixarArquivo("backups", el.dataset.arquivo, el.dataset.nome),
     "backup-agora": (el) => executar(null, () => baixarCopiaCompleta(), el),
     "backup-copia-baixar": (el) => executar(null, () => baixarCopiaAutomatica(el.dataset.id), el),
@@ -4104,7 +4058,7 @@ Todas as linhas devem ter o mesmo tamanho. Não conte a mesa do professor. No m�
         st.textContent = `Criando ${i + 1} de ${novos.length}… não feche a página.`;
         try {
           const r = await acessos("membro_criar", { nome: m.nome, usuario: m.usuario || void 0, email: m.email || void 0, papeis: m.papeis, escopos: m.escopos });
-          feitos.push(cartaoCredencial({ ...r.conta, precisaMfa: m.papeis.includes("coordenador") && S.ctx.escola?.exige_mfa_gestao }, `Acesso de ${m.nome}`));
+          feitos.push(cartaoCredencial({ ...r.conta, precisaMfa: m.papeis.includes("coordenador") }, `Acesso de ${m.nome}`));
         } catch (e) {
           falhas.push(`<li>${esc(m.nome)}: ${esc(traduzirErro(e).message)}</li>`);
         }
@@ -4130,14 +4084,6 @@ Todas as linhas devem ter o mesmo tamanho. Não conte a mesa do professor. No m�
     "conta-ativar": (el) => confirmar(`${el.dataset.ativo === "1" ? "Reativar" : "Desativar"} o acesso de ${el.dataset.nome}?`) && executar(null, async () => {
       await acessos("conta_ativar", { usuario_id: el.dataset.id, ativo: el.dataset.ativo === "1" });
       sucesso(el.dataset.ativo === "1" ? "Acesso reativado." : "Acesso desativado e sessões encerradas.");
-    }),
-    "escola-status": (el) => confirmar(`${el.dataset.status === "suspensa" ? "Suspender" : "Reativar"} o acesso de toda a escola "${el.dataset.nome}"?`) && executar(null, async () => {
-      await acessos("escola_status", { escola_id: el.dataset.id, status: el.dataset.status });
-      sucesso("Situação da escola alterada.");
-    }),
-    "escola-mfa": (el) => executar(null, async () => {
-      await acessos("escola_status", { escola_id: el.dataset.id, exige_mfa_gestao: el.dataset.mfa === "1" });
-      sucesso("Exigência de segundo fator alterada.");
     }),
     // portal da família — família
     "familia-ciente": (el) => executar(null, async () => {
@@ -4189,13 +4135,7 @@ Todas as linhas devem ter o mesmo tamanho. Não conte a mesa do professor. No m�
       document.body.classList.add("imprimir-cartoes");
       window.print();
       setTimeout(() => document.body.classList.remove("imprimir-cartoes"), 500);
-    },
-    "criar-demo": (el) => confirmar("Criar a escola de demonstração (dados fictícios) com 7 contas de teste?") && executar(null, async () => {
-      el.textContent = "Criando… (pode levar até 30 segundos)";
-      const r = await acessos("escola_demo_criar", { codigo: "demo" });
-      credencialRecente = { html: cartaoDemo(r) };
-      render();
-    }, el)
+    }
   };
   document.addEventListener("click", (ev) => {
     const link = ev.target.closest('a[href^="#/"]');
@@ -4558,15 +4498,17 @@ Todas as linhas devem ter o mesmo tamanho. Não conte a mesa do professor. No m�
       const d = dados(f);
       const papeis2 = valores(f, "papel");
       if (!papeis2.length) throw new ErroUsuario("Escolha ao menos um perfil.");
+      if (papeis2.includes("diretor") && !confirmar(`Dar a ${d.nome} acesso total da direção (notas, equipe, backups e segurança)?`)) return;
       const r = await acessos("membro_criar", { nome: d.nome, usuario: d.usuario || void 0, email: d.email || void 0, papeis: papeis2, escopos: valores(f, "escopo") });
-      credencialRecente = { dados: { ...r.conta, precisaMfa: papeis2.includes("coordenador") && S.ctx.escola?.exige_mfa_gestao }, titulo: "Acesso criado" };
+      credencialRecente = { dados: { ...r.conta, precisaMfa: papeis2.some((x) => x !== "professor") }, titulo: "Acesso criado" };
       render();
     }),
     "membro-editar": (f) => executar("msg-membro", async () => {
       const d = dados(f);
-      const papeis2 = valores(f, "papel");
-      if (!papeis2.length) throw new ErroUsuario("Escolha ao menos um perfil.");
-      await acessos("membro_atualizar", { usuario_id: f.dataset.id, nome: d.nome, email: d.email, papeis: papeis2, escopos: valores(f, "escopo") });
+      const papeis2 = valores(f, "papel"), eu = f.dataset.id === S.ctx.usuario_id;
+      if (!eu && !papeis2.length) throw new ErroUsuario("Escolha ao menos um perfil.");
+      await acessos("membro_atualizar", { usuario_id: f.dataset.id, nome: d.nome, email: d.email, ...eu ? {} : { papeis: papeis2, escopos: valores(f, "escopo") } });
+      if (eu) S.ctx.nome = d.nome;
       sucesso("Acesso atualizado.", "#/equipe");
     }),
     // portal da família
@@ -4618,20 +4560,10 @@ Todas as linhas devem ter o mesmo tamanho. Não conte a mesa do professor. No m�
       await rpc("familia_vincular_usuario", { p_usuario: dados(f).usuario.trim().toLowerCase(), p_aluno: f.dataset.aluno, p_parentesco: null });
       await recarregarNoLugar("Responsável vinculado a este(a) estudante. Ele(a) usa o mesmo usuário e senha de antes.");
     }),
-    "escola-criar": (f) => executar("msg-escola", async () => {
-      const d = dados(f);
-      const r = await acessos("escola_criar", {
-        escola: { codigo: d.codigo, nome: d.nome, sigla: d.sigla, cidade: d.cidade, uf: d.uf, ano: Number(d.ano), exige_mfa_gestao: !!d.exige_mfa_gestao },
-        diretor: { nome: d.diretor_nome, usuario: d.diretor_usuario || void 0, email: d.diretor_email || void 0 }
-      });
-      credencialRecente = { dados: { ...r.diretor, precisaMfa: !!d.exige_mfa_gestao }, titulo: `Escola “${r.escola.nome}” cadastrada — acesso da direção` };
-      render();
-    }),
-    "diretor-criar": (f) => executar("msg-diretor", async () => {
-      const d = dados(f);
-      const r = await acessos("diretor_criar", { escola_id: f.dataset.escola, nome: d.nome, usuario: d.usuario || void 0 });
-      credencialRecente = { dados: r.conta, titulo: "Conta da direção criada" };
-      render();
+    "chave-nova": (f) => executar("msg-chave", async () => {
+      const r = await acessos("chave_nova", { senha: dados(f).senha });
+      f.outerHTML = `<div class="aviso sucesso"><p><strong>Nova chave de recuperação</strong> (aparece só agora; a anterior deixou de valer):</p><p><code class="codigo-segredo" id="chave-gerada">${esc(r.chave)}</code></p>
+        <button type="button" class="btn pequeno secundario" data-acao="copiar-credencial" data-texto="${esc(r.chave)}">Copiar</button><p class="pequeno">Guarde impressa num cofre ou num gerenciador de senhas da escola. Quem tiver esta chave consegue entrar como direção.</p></div>`;
     })
   };
   document.addEventListener("submit", (ev) => {

@@ -2,7 +2,7 @@
 const { spawnSync } = require("child_process"), crypto = require("crypto"), fs = require("fs"), path = require("path"), assert = require("assert");
 const bruto = (q) => { const r = spawnSync("psql", [process.env.PGURI, "-qAtX", "-v", "ON_ERROR_STOP=1"], { input: q, encoding: "utf8" }); if (r.status) throw new Error(r.stderr); return r.stdout.trim(); };
 (async () => {
-  const E = bruto(`select plataforma_escola_criar('{"codigo":"carga","nome":"Escola Carga","ano":2027}')`);
+  const E = bruto(`drop trigger if exists ceja_conta_autorizada on auth.users; select id from escolas`);
   const pessoa = (nome, usuario, papeis, escopos = "") => { const i = crypto.randomUUID(); bruto(`insert into auth.users(id) values('${i}'); insert into auth.sessions(id,user_id) values('${i}','${i}'); insert into perfis(id,escola_id,nome,usuario,papeis,escopos,deve_trocar_senha) values('${i}','${E}','${nome}','${usuario}','{${papeis}}','{${escopos}}',false)`); return i; };
   const dir = pessoa("Direção Teste", "direcao", "diretor"), coord = pessoa("Coord Dois", "coord.dois", "coordenador", "EF2");
   let criados = 0;
@@ -10,10 +10,10 @@ const bruto = (q) => { const r = spawnSync("psql", [process.env.PGURI, "-qAtX", 
   const { abre, foto, psql, OUT, erros, fim } = await require("./apoio.js")((p) => p.route("**/functions/v1/acessos", (r) => {
     if (r.request().method() === "OPTIONS") return r.fulfill({ status: 204, headers: h });
     const c = r.request().postDataJSON();
-    if (c.acao === "equipe_listar") return r.fulfill({ status: 200, headers: h, body: JSON.stringify({ ok: true, equipe: JSON.parse(bruto(`select plataforma_equipe('${E}')`)), escola: { nome: "Escola Carga", codigo: "carga" } }) });
+    if (c.acao === "equipe_listar") return r.fulfill({ status: 200, headers: h, body: JSON.stringify({ ok: true, equipe: JSON.parse(bruto(`select acesso_equipe('${E}')`)) }) });
     if (c.nome.startsWith("Falha")) return r.fulfill({ status: 409, headers: h, body: JSON.stringify({ ok: false, codigo: "USUARIO_EM_USO", mensagem: "Este usuário já existe." }) });
     const usuario = c.usuario || `pessoa${++criados}`; pessoa(c.nome, usuario, c.papeis.join(","), c.escopos.join(","));
-    return r.fulfill({ status: 200, headers: h, body: JSON.stringify({ ok: true, conta: { nome: c.nome, usuario, codigo_escola: "carga", senha_provisoria: "Abcd-Efgh-1234" } }) });
+    return r.fulfill({ status: 200, headers: h, body: JSON.stringify({ ok: true, conta: { nome: c.nome, usuario, senha_provisoria: "Abcd-Efgh-1234" } }) });
   }));
   const arquivo = (n, linhas, cod = "utf8") => { const f = path.join(OUT, n); fs.writeFileSync(f, Buffer.from(linhas.join("\r\n"), cod)); return f; };
   // ---- equipe (arquivo salvo pelo Excel antigo, com acentos em Windows-1252)

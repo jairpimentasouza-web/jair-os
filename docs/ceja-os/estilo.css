@@ -115,15 +115,6 @@ p { margin: 0 0 0.75rem; }
 .navegacao a:hover { color: var(--verde-800); background: var(--verde-50); }
 .navegacao a[aria-current='page'] { color: var(--verde-800); border-bottom-color: var(--verde-800); }
 
-.faixa-ambiente {
-  background: var(--alerta-fundo);
-  color: var(--alerta);
-  border-bottom: 1px solid #f0d9a8;
-  font-size: 0.85rem;
-  text-align: center;
-  padding: 4px 16px;
-}
-
 main.conteudo { max-width: var(--largura); margin: 0 auto; padding: 22px 16px 60px; }
 .cabecalho-pagina { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin-bottom: 18px; }
 .cabecalho-pagina .sub { color: var(--cinza-600); margin: 0; }
@@ -342,7 +333,7 @@ table.tabela { border-collapse: collapse; width: 100%; font-size: 0.94rem; }
 @media print {
   @page { size: A4 landscape; margin: 10mm; }
   body { background: var(--branco); font-size: 11pt; }
-  .topo, .navegacao, .faixa-ambiente, .nao-imprimir, .rodape { display: none !important; }
+  .topo, .navegacao, .nao-imprimir, .rodape { display: none !important; }
   main.conteudo { padding: 0; max-width: none; }
   .documento { border: 0; padding: 0; max-width: none; }
   .tabela-rolagem { overflow: visible; border: 0; }
@@ -444,7 +435,7 @@ details > summary.btn::-webkit-details-marker { display: none; }
 /* elementos marcados como ocultos nunca aparecem (o estilo de .campo não pode anular) */
 [hidden] { display: none !important; }
 
-/* medidor de uso do plano (tela da plataforma) */
+/* medidor de uso do plano (Backup e segurança) */
 .uso-item .linha-uso { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .uso-item .valor-uso { font-size: 1.6rem; font-weight: 800; color: var(--cinza-950); }
 .uso-item meter { display: block; width: 100%; height: 16px; margin: 6px 0 4px; }

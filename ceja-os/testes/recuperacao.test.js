@@ -1,13 +1,13 @@
 // Ensaio de desastre: backup completo + alterações do dia → banco vazio → comparação linha a linha.
-// Uso: ORIGEM=... DESTINO=... SAIDA=pasta node recuperacao.test.js  (dois bancos locais com a mesma estrutura e sem escolas)
+// Uso: ORIGEM=... DESTINO=... SAIDA=pasta node recuperacao.test.js  (dois bancos locais com a mesma estrutura e sem uso)
 const { execFileSync } = require("child_process"), assert = require("assert"), fs = require("fs"), path = require("path"), zlib = require("zlib"), crypto = require("crypto");
 const { ORIGEM, DESTINO, SAIDA } = process.env, py = path.resolve(__dirname, "../recuperar.py");
 const sql = (db, q) => execFileSync("psql", [db, "-qAtX", "-v", "ON_ERROR_STOP=1"], { input: q, stdio: ["pipe", "pipe", "pipe"], maxBuffer: 5e8 }).toString().trim();
 const o = (q) => sql(ORIGEM, q), u = () => crypto.randomUUID();
-const E = o(`select plataforma_escola_criar('{"codigo":"ensaio","nome":"Escola Ensaio","ano":2027,"demonstracao":true,"data_referencia":"2027-05-12"}')`);
+const E = (o(fs.readFileSync(path.join(__dirname, "dados_ficticios.sql"), "utf8")), o(`drop trigger if exists ceja_conta_autorizada on auth.users; select id from escolas`));
 const ids = Object.fromEntries(["diretor", "coord_em", "coord_ef2", "ana", "bruno", "carla", "diego"].map((k) => [k, u()]));
 o(Object.entries(ids).map(([k, v]) => `insert into auth.users(id,email) values('${v}','${k}@x.invalid'); insert into perfis(id,escola_id,nome,usuario,papeis,escopos) values('${v}','${E}','Pessoa ${k}','${k.replace("_", ".")}','{${k === "diretor" ? k : k.startsWith("coord") ? "coordenador" : "professor"}}','{${k === "coord_em" ? "EM" : k === "coord_ef2" ? "EF2" : ""}}');`).join("\n"));
-o(`select plataforma_demo_popular('${E}','${JSON.stringify(ids)}')`);
+o(`select teste_popular('${E}','${JSON.stringify(ids)}')`);
 const fam = u();
 o(`insert into auth.users(id) values('${fam}');
 insert into familia_contas(user_id,escola_id,tipo,nome,usuario) values('${fam}','${E}','responsavel','Mãe d''Ávila "Teste" \\ ç','mae.teste');
@@ -26,6 +26,7 @@ const copia = (tipo) => {
   }
   return gz;
 };
+o("select sec.auditoria_selar(clock_timestamp()-interval '1 microsecond')");
 const inicio = o("select clock_timestamp()"), cheia = copia("completa"); assert(cheia.length > 2, "deveria ter várias partes");
 // o plano volta 10 minutos antes da completa; aqui a margem é descontada para a segunda cópia trazer só o que mudou de fato
 o(`update backup_execucoes set criado_em='${inicio}'::timestamptz+interval '10 minutes'`);
@@ -41,7 +42,7 @@ const roda = () => execFileSync("psql", [DESTINO, "-qAtX", "-v", "ON_ERROR_STOP=
 const falha = (re, f) => { let m = ""; try { f(); } catch (e) { m = String(e.stderr || e); } assert(re.test(m), `esperava ${re}: ${m.slice(0, 300) || "sucesso"}`); };
 fs.writeFileSync(arq, Buffer.concat(cheia.slice(1).concat(dia))); falha(/incompleto/, () => py3(arq));
 fs.writeFileSync(arq, Buffer.concat(dia)); falha(/cópia completa/, () => py3(arq));
-fs.writeFileSync(arq, Buffer.concat(cheia.concat(dia))); py3(arq, "--ensaio"); roda(); assert.strictEqual(sql(DESTINO, "select count(*) from escolas"), "0", "ensaio não pode gravar");
+fs.writeFileSync(arq, Buffer.concat(cheia.concat(dia))); py3(arq, "--ensaio"); roda(); assert.strictEqual(sql(DESTINO, "select count(*) from turmas"), "0", "ensaio não pode gravar");
 const t0 = Date.now(); console.log(py3(arq).trim()); roda(); const seg = ((Date.now() - t0) / 1000).toFixed(1);
 let total = 0;
 for (const t of ["escolas", ...o("select unnest(sec.backup_tabelas())").split("\n")]) {
@@ -56,8 +57,12 @@ assert.deepStrictEqual(["escolas", ...o("select unnest(sec.backup_tabelas())").s
 o(`insert into auth.sessions(id,user_id) values('${ids.diretor}','${ids.diretor}'); update perfis set deve_trocar_senha=false where id='${ids.diretor}'`);
 const tabelas = Object.fromEntries(lista.map((t) => [t, JSON.parse(o(`select set_config('request.jwt.claims','{"sub":"${ids.diretor}","session_id":"${ids.diretor}","aal":"aal2"}',false) \\g /dev/null\nset role authenticated; select coalesce(json_agg(x order by id),'[]') from ${t} x`))]));
 fs.writeFileSync(arq, JSON.stringify({ formato: "ceja-os-backup", versao: 1, contagens: Object.fromEntries(Object.entries(tabelas).map(([k, v]) => [k, v.length])), tabelas }));
-sql(DESTINO, "truncate escolas cascade"); py3(arq); roda();
+// a auditoria restaurada continua batendo com o selo
+const confere = (q) => JSON.parse(sql(DESTINO, `drop trigger if exists ceja_conta_autorizada on auth.users; insert into auth.users(id) values('${ids.diretor}') on conflict do nothing; insert into auth.sessions(id,user_id) values('${ids.diretor}','${ids.diretor}') on conflict do nothing; update perfis set deve_trocar_senha=false where id='${ids.diretor}'; ${q || ""} select set_config('request.jwt.claims','{"sub":"${ids.diretor}","session_id":"${ids.diretor}","aal":"aal2"}',false) \\g /dev/null\nset role authenticated; select auditoria_conferir(0,30)`));
+let sel = confere(); assert(sel.violado === null && sel.conferidos === 1 && sel.linhas > 500, JSON.stringify(sel));
+sel = confere("set session_replication_role=replica; update auditoria set depois=jsonb_set(depois,'{nome}','1') where id=(select min(id) from auditoria where tabela='alunos'); set session_replication_role=origin;"); assert(sel.violado, "a adulteração deveria aparecer");
+sql(DESTINO, "set session_replication_role=replica; truncate escolas cascade"); py3(arq); roda();
 for (const t of lista) { const n = `select count(*) from ${t}`; assert.strictEqual(sql(DESTINO, n), o(n), `cópia manual sem tudo de ${t}`); }
 // depois de recuperado o sistema continua gravando: a numeração da auditoria segue de onde parou
-sql(DESTINO, `insert into auth.users(id) select id from perfis; update alunos set nome='Depois da volta' where id=(select id from alunos limit 1)`);
+sql(DESTINO, `insert into auth.users(id) select id from perfis on conflict do nothing; update alunos set nome='Depois da volta' where id=(select id from alunos limit 1)`);
 console.log(`ok recuperação: ${total} linhas idênticas, em ${seg} s`);

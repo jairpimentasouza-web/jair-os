@@ -1,22 +1,23 @@
-CEJA OS — site (versão 0.1.0)
-=================================
+CEJA OS — sistema do Centro de Ensino de Jacarepaguá
+====================================================
 
-Publique TODO o conteúdo desta pasta na raiz de uma hospedagem estática com HTTPS.
-Não há servidor próprio: o site conversa diretamente com o Supabase (https://kxeqdgfucebmqkyiuktw.supabase.co).
+Site estático (esta pasta) + banco e logins no Supabase. Uso exclusivo do CEJA.
+Endereço: https://jairpimentasouza-web.github.io/jair-os/ceja-os/
 
-Hospedagens testadas/recomendadas:
-- Netlify ou Cloudflare Pages: arraste a pasta (o arquivo _headers aplica os cabeçalhos de segurança).
-- Vercel: o arquivo vercel.json aplica os cabeçalhos.
-- Apache (Hostinger, Locaweb etc.): o arquivo .htaccess aplica os cabeçalhos e força HTTPS.
-- GitHub Pages: crie um repositório público, envie todos os arquivos desta pasta (inclusive .nojekyll) e ative
-  Settings > Pages > Deploy from a branch (main, /root). Não permite cabeçalhos próprios; a CSP do index.html e a
-  proteção contra o site ser embutido em outra página continuam valendo.
-- Cloudflare Pages: Workers & Pages > Create > Pages > Upload assets > envie esta pasta (o _headers é aplicado).
+Quem entra: direção, coordenação, professores, estudantes e responsáveis, cada um com o próprio usuário e senha.
+Direção e coordenação usam também o aplicativo autenticador. Só a escola cria contas.
 
-Depois de publicar:
-1. No painel do Supabase > Authentication > URL Configuration, informe o endereço do site em "Site URL".
-2. (Opcional) Restrinja a Edge Function ao seu domínio: Edge Functions > Secrets > CEJA_ORIGENS_PERMITIDAS = https://seu-dominio
-3. Para mudar de projeto Supabase, edite config.js (url e chavePublica — NUNCA a chave secreta).
+Se algo der errado
+- Pessoa sem senha ou sem o celular: a direção gera nova senha ou redefine o segundo fator em "Equipe e acessos".
+- Ninguém da direção entra: tela de login > "Usar a chave de recuperação".
+- Dados perdidos: baixe a cópia em "Backup e segurança" e siga ceja-os/recuperar.py (no repositório).
+- Suspeita de invasão: desative a conta em "Equipe e acessos" e confira a "Auditoria". Para fechar o sistema inteiro,
+  no SQL do Supabase: update public.escolas set status = 'suspensa';  (para reabrir: 'ativa')
 
-Arquivos: index.html, app.js (aplicativo), motor.js (prévia das médias), sorteio.js (sorteio de salas de prova), grade.js (montagem da grade), vendor/supabase.js (supabase-js 2.118.0),
-estilo.css, config.js, marca/ceja-logo.png (logomarca oficial, sem alterações).
+Manutenção
+- Depois de mudar qualquer arquivo: python3 ceja-os/selar.py (refaz as assinaturas; sem isso a página não abre).
+- NUNCA coloque aqui a chave secreta do Supabase nem dados de pessoas: este repositório é público.
+- Se o site mudar de endereço, informe o novo em config.js (endereco) e no segredo CEJA_ORIGENS_PERMITIDAS das funções.
+
+Arquivos: index.html, app.js (aplicativo), motor.js (prévia das médias), sorteio.js (sorteio de salas de prova),
+grade.js (montagem da grade), vendor/supabase.js (supabase-js 2.118.0), estilo.css, config.js, marca/ceja-logo.png.
