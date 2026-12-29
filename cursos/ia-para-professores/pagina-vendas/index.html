@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IA para Professores</title>
+<meta name="claude:search" content="Página de vendas do curso IA para Professores, do Prof. Jair Pimenta. Apresenta as 20 aulas, uma aula completa em vídeo, as ferramentas do kit, o preço e as perguntas frequentes. Visual de caderno de professor: vermelho de caneta, papel branco e amarelo de recado. Também chamada de landing page do curso.">
+<meta name="description" content="Curso prático de inteligência artificial para professores da educação básica: provas, notas, recados e planejamento com ferramentas gratuitas, e conferência em cada passo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--red:#c81e16;--deep:#9c130d;--ink:#17191d;--paper:#fff;--line:#d9d5cf;--yellow:#ffdc4a;--mute:#53565c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+img,video{max-width:100%;height:auto;display:block}
+h1,h2,h3,p,ul,ol,dl,figure{margin:0}
+h1,h2{font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(36px,5.2vw,58px)}
+h2{font-size:clamp(30px,3.8vw,44px);max-width:18em}
+h3{font-size:20px;line-height:1.25}
+a{color:inherit}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.in{max-width:1160px;margin:auto}
+.lead{font-size:clamp(18px,1.7vw,21px);max-width:36em;margin-top:16px}
+.red{background:var(--red);color:#fff}
+.ink{background:var(--ink);color:#fff}
+.yel{background:var(--yellow)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px);align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 26px;border-radius:8px;background:var(--yellow);color:var(--ink);font-weight:800;font-size:18px;text-decoration:none;text-align:center}
+.btn:hover{background:#ffe679}
+.ghost{color:inherit;font-weight:700;padding:14px 4px;text-underline-offset:5px}
+:focus-visible{outline:3px solid #1b62d6;outline-offset:3px}
+.red :focus-visible,.ink :focus-visible{outline-color:#fff}
+.acts{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin-top:28px}
+
+#previa{background:var(--ink);color:#fff;font-size:15px;padding:10px max(5vw,16px)}
+#previa[hidden]{display:none}
+header{position:sticky;top:0;z-index:5;background:var(--red);color:#fff;padding:10px max(5vw,16px)}
+header .in{display:flex;align-items:center;gap:26px}
+header b{font-size:19px;margin-right:auto}
+header a{text-decoration:none;font-weight:500;font-size:16px;padding:10px 0}
+header .btn{min-height:44px;padding:8px 18px;font-size:16px;font-weight:800}
+@media(max-width:820px){header a:not(.btn){display:none}}
+
+.hero{padding-top:clamp(28px,4vw,56px);overflow:clip}
+.hero .in{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;padding:0;margin-top:30px;list-style:none;font-weight:500}
+/* a folha da semana */
+.sheet{position:relative;background:#fff;color:var(--ink);padding:18px 18px 14px;border-radius:4px;box-shadow:0 26px 50px -18px #4d0703;transform:rotate(1.4deg)}
+.sheet::before{content:"";position:absolute;left:0;right:0;top:-9px;height:18px;background:radial-gradient(circle at 12px 9px,var(--deep) 5px,transparent 5.5px) 0 0/28px 18px}
+.sheet h2{font-size:18px;letter-spacing:0;margin:8px 0 10px}
+.wk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.wk div{border-top:3px solid var(--ink);padding-top:6px;font-size:13.5px;line-height:1.3;min-height:148px;display:flex;flex-direction:column;gap:5px}
+.wk b{font-size:15px}
+.wk span{background:#eceae6;border-radius:3px;padding:5px 7px}
+.wk i{margin-top:auto;font-style:normal;color:var(--mute)}
+.free{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.free div{background:#fff3bd;height:122px;padding:8px;font-weight:700;font-size:15px}
+.free svg{position:absolute;left:8%;top:34px;width:84%;height:80px;overflow:visible;pointer-events:none}
+.free em{position:absolute;inset:52px 0 auto;text-align:center;font:700 clamp(30px,4.2vw,46px)/1 Caveat,cursive;color:var(--red);transform:rotate(-3deg)}
+.sheet p{font-size:13.5px;color:var(--mute);margin-top:12px}
+
+video{width:100%;aspect-ratio:16/9;background:#000;border-radius:8px}
+.demo{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.demo ol{padding-left:1.2em;margin-top:18px;display:grid;gap:8px}
+
+.shot{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#f8f8f8}
+.shot img{width:100%}
+figcaption{padding:14px 16px;background:#fff;border-top:1px solid var(--line);font-size:16px}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:40px;align-items:start}
+.ways h3{margin:16px 0 4px}
+.ways .shot{aspect-ratio:3/2;display:grid;align-items:center;padding:10px}.ways .shot img{width:100%;height:100%;object-fit:contain}
+
+.mods{margin-top:40px;display:grid;gap:36px}
+.mod{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:12px 48px;border-top:3px solid var(--ink);padding-top:16px}
+.mod>div p{color:var(--mute)}
+.mod ol{list-style:none;padding:0}
+.mod li{display:grid;grid-template-columns:44px minmax(0,1fr);padding:11px 0;border-bottom:1px solid var(--line)}
+.mod li:first-child{padding-top:0}
+.mod li>b{font-size:20px;color:var(--red);font-variant-numeric:tabular-nums;line-height:1.35}
+.mod li strong{display:block}
+.mod li span{color:var(--mute)}
+
+.kit{columns:2;column-gap:56px;padding:0;margin-top:36px;list-style:none}
+.kit li{break-inside:avoid;padding:12px 0;border-bottom:1px solid #ffffff33}
+.kit strong{display:block}
+.kit span{color:#c9cbd0}
+.extra{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:44px}
+.extra div{background:#fff;color:var(--ink);padding:22px;border-radius:8px}
+.extra p{margin-top:6px}
+
+.yes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 56px;margin-top:32px}
+.yes ul{padding-left:1.15em;display:grid;gap:9px;margin-top:10px}
+
+.offer{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.offer ul{padding-left:1.15em;display:grid;gap:8px;margin-top:22px}
+.card{background:#fff;color:var(--ink);border-radius:8px;padding:clamp(24px,3vw,38px)}
+.price{font-size:clamp(60px,8vw,92px);font-weight:800;line-height:1;letter-spacing:-.04em}
+.card .btn{width:100%;margin-top:20px}
+.card p+p{margin-top:10px}
+.small{font-size:15px;color:var(--mute)}
+
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;font-size:19px;padding:18px 34px 18px 0;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:28px;font-weight:500;color:var(--red)}
+details[open] summary::after{content:"–"}
+details p{padding:0 0 20px;max-width:44em}
+footer{background:var(--ink);color:#c9cbd0;font-size:15px;padding:36px max(5vw,16px)}
+footer p+p{margin-top:8px}
+@media(max-width:900px){.two,.hero .in,.demo,.offer{grid-template-columns:minmax(0,1fr)}.ways,.extra{grid-template-columns:minmax(0,1fr)}.mod{grid-template-columns:minmax(0,1fr)}.sheet{max-width:640px}}
+@media(max-width:600px){body{font-size:16.5px}.free div{font-size:13px;line-height:1.15;padding:8px 6px}.free svg{top:42px}.free em{top:58px}.kit{columns:1}.yes{grid-template-columns:minmax(0,1fr)}.wk{grid-template-columns:repeat(2,minmax(0,1fr))}.wk div{min-height:126px}.sheet{padding:16px 12px 12px;transform:none}.acts .btn{width:100%}header .btn{font-size:15px;padding:8px 14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<p id="previa" hidden></p>
+<header><div class="in"><b>IA para Professores</b><a href="#aulas">Aulas</a><a href="#kit">Kit</a><a href="#professor">Quem ensina</a><a href="#perguntas">Perguntas</a><a class="btn" href="#oferta">Ver a oferta</a></div></header>
+
+<main>
+<section class="band red hero"><div class="in two">
+<div>
+<h1>Uma semana de professor com hora para acabar</h1>
+<p class="lead">Aprenda a usar inteligência artificial para montar provas, planilhas de notas, recados e aulas. Com ferramentas gratuitas, na tela real, e conferindo tudo antes de usar.</p>
+<div class="acts"><a class="btn comprar" href="#oferta">Quero o curso por R$ 97</a><a class="ghost" href="#amostra">Assistir a uma aula inteira</a></div>
+<ul class="facts"><li>20 aulas de 3 a 8 minutos</li><li>Para quem está começando</li><li>Educação básica</li></ul>
+</div>
+<div class="sheet" role="img" aria-label="Exemplo de semana organizada: tarefas de segunda a quinta, e sexta à tarde, sábado e domingo livres.">
+<h2>Trabalho em casa, das 14h às 16h</h2>
+<div class="wk" id="semana"></div>
+<div class="free"><div>Sexta à tarde</div><div>Sábado</div><div>Domingo</div>
+<svg viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true"><path d="M30 60C22 18 130 4 220 5 330 6 396 24 393 58 390 96 280 106 180 105 80 104 8 92 9 54 10 26 70 10 140 6" fill="none" stroke="#c81e16" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><em>livre!</em></div>
+<p>Exemplo da aula 12, com tarefas inventadas. O limite por dia é você quem define.</p>
+</div>
+</div></section>
+
+<section class="band" id="amostra"><div class="in two demo">
+<video controls preload="none" poster="img/capa-aula.jpg" playsinline><source src="video/aula-3.mp4" type="video/mp4"><track kind="captions" srclang="pt-BR" label="Português" src="video/aula-3.vtt" default></video>
+<div><h2>Veja a aula 3 inteira antes de decidir</h2>
+<p class="lead">Em menos de cinco minutos, você sai com um pedido que serve para o ano todo.</p>
+<ol><li>Por que o pedido apressado dá resposta genérica.</li><li>As cinco peças de um bom pedido.</li><li>Como transformar esse pedido em modelo e trocar só o que muda.</li></ol></div>
+</div></section>
+
+<section class="band yel"><div class="in two">
+<div><h2>A IA erra. O curso mostra onde</h2>
+<p class="lead">Nesta prova, o Gemini criou a versão B com a mesma resposta da versão A na questão 3. Mesma letra, mesmo valor. Quem não confere entrega a cola pronta.</p>
+<p class="lead">As aulas ensinam a pedir, a conferir e a corrigir. A palavra final é sempre sua.</p></div>
+<figure class="shot"><img src="img/erro-repetido.jpg" alt="Gabarito das versões A e B da prova, com a questão 3 repetida: letra B, 3,0 kg, nas duas." width="1500" height="610" loading="lazy"><figcaption>Tela da aula 2, gravada no Gemini gratuito.</figcaption></figure>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>O que você vai conseguir fazer</h2>
+<div class="ways">
+<div><div class="shot"><img src="img/niveis.jpg" alt="Lista de equações em três níveis: Sol, Lua e Estrela." loading="lazy"></div><h3>Uma lista, três níveis</h3><p>O mesmo assunto para quem está começando e para quem já corre na frente, sem expor ninguém. Aula 5.</p></div>
+<div><div class="shot"><img src="img/semana.jpg" alt="Painel da Semana: base da semana, prova curta, acertos da turma, retomada e fechamento, com os minutos de cada etapa." loading="lazy"></div><h3>Uma semana a partir de um tema</h3><p>A aula vira prova curta, a prova mostra os acertos da turma, e os acertos dizem o que retomar. Aula 20.</p></div>
+<div><div class="shot"><img src="img/jogo.jpg" alt="Quiz de História no projetor, com a alternativa certa marcada em verde." loading="lazy"></div><h3>Uma revisão que vira jogo</h3><p>Doze perguntas, um placar no projetor e um bingo no papel. O aluno não precisa de celular. Aula 18.</p></div>
+</div></div></section>
+
+<section class="band" id="aulas" style="padding-top:0"><div class="in">
+<h2>As 20 aulas</h2>
+<p class="lead">Cada aula resolve uma tarefa da escola e termina com um desafio curto para a sua turma.</p>
+<div class="mods" id="mods"></div>
+</div></section>
+
+<section class="band ink" id="kit"><div class="in">
+<h2>O Kit Professor Inteligente vai junto</h2>
+<p class="lead">São 14 ferramentas editáveis. Cada uma vem com um exemplo preenchido e uma versão limpa, para você usar.</p>
+<ul class="kit" id="itens"></ul>
+<div class="extra">
+<div><h3>Apostila em PDF</h3><p>Mais de 50 páginas com passo a passo, pedidos para copiar, exercícios e gabarito comentado.</p></div>
+<div><h3>Guia de Segurança e Privacidade</h3><p>O que pode e o que não pode ir para a IA, com fichas para preencher na escola.</p></div>
+<div><h3>Sexta Livre, para uma turma</h3><p>Um arquivo que abre no Chrome do computador e reúne notas e faltas. Os dados ficam só na sua máquina.</p></div>
+</div></div></section>
+
+<section class="band"><div class="in">
+<h2>O seu aluno fica fora da IA</h2>
+<p class="lead">A IA recebe o seu assunto e o seu pedido. Ela não recebe nome, código, nota, laudo nem redação de aluno. As aulas mostram como fazer tudo sem isso, e foram revistas com a Resolução CNE/CP nº 1/2026.</p>
+<div class="yes">
+<div><h3>Este curso é para você se</h3><ul><li>dá aula na educação básica;</li><li>nunca usou IA ou usa sem método;</li><li>tem computador, internet e uma conta Google gratuita;</li><li>topa conferir o que a máquina escreve.</li></ul></div>
+<div><h3>Este curso não é para você se</h3><ul><li>espera que a IA dê nota ou corrija redação sozinha;</li><li>procura um curso de programação;</li><li>quer uma promessa de horas economizadas. O tempo muda para cada professor, e a aula 13 ensina a medir o seu.</li></ul></div>
+</div></div></section>
+
+<section class="band yel" id="professor"><div class="in">
+<h2>Quem ensina: Prof. Jair Pimenta</h2>
+<p class="lead">Professor de Física e Matemática e consultor educacional.<span id="anos"></span> O curso parte da rotina da escola: prova para montar, nota para lançar, recado para escrever e um domingo que merece ser domingo.</p>
+<p class="lead">Os exemplos passam por Português, História, Geografia, Ciências, Inglês, Matemática e Física.</p>
+</div></section>
+
+<section class="band red" id="oferta"><div class="in offer">
+<div><h2>Tudo o que você recebe</h2>
+<ul><li>20 aulas em vídeo, com legenda</li><li>Kit Professor Inteligente, com 14 ferramentas</li><li>Apostila em PDF e pedidos prontos para copiar</li><li>Guia de Segurança e Privacidade</li><li>Sexta Livre, edição para uma turma</li></ul></div>
+<div class="card"><p>Curso completo, pagamento único</p><p class="price">R$ 97</p>
+<a class="btn comprar" href="#oferta">Comprar na Hotmart</a>
+<p class="small" style="margin-top:16px">Você tem 7 dias para pedir o dinheiro de volta, pela própria Hotmart. O pagamento é processado por ela.</p></div>
+</div></section>
+
+<section class="band" id="perguntas"><div class="in">
+<h2>Perguntas frequentes</h2>
+<div id="faq" style="margin-top:24px"></div>
+</div></section>
+</main>
+
+<footer><div class="in"><p>IA para Professores. Prof. Jair Pimenta.</p><p>Curso independente, sem vínculo com Google, Canva, OpenAI ou Hotmart. Os nomes e marcas pertencem aos seus donos.</p><p>Alunos, turmas e notas dos exemplos são inventados.</p></div></footer>
+
+<script>
+{
+/* ===== PREENCHER ANTES DE PUBLICAR ===== */
+const LINK_HOTMART = '';      // link de pagamento, começando com https://
+const ANOS_DE_SALA = 0;       // anos em sala de aula, só o número
+const AULAS_10_E_12 = false;  // mude para true quando as duas estiverem aprovadas
+/* ======================================= */
+
+const $ = id => document.getElementById(id);
+$('semana').innerHTML = [
+ ['Segunda', ['Preparar 2 aulas', 'Lançar notas'], 80],
+ ['Terça', ['Corrigir a turma 1', 'Responder famílias'], 80],
+ ['Quarta', ['Corrigir a turma 2', 'Montar 1 lista'], 80],
+ ['Quinta', ['Preparar 2 aulas'], 60]
+].map(([d, t, m]) => `<div><b>${d}</b>${t.map(x => `<span>${x}</span>`).join('')}<i>${m} min</i></div>`).join('');
+
+$('mods').innerHTML = [
+ ['Boas-vindas', 'Comece com zero reais.', [[1, 'Grátis e pagas que cabem no bolso', 'O que cada ferramenta faz de graça e quando vale assinar.']]],
+ ['Provas e trabalhos', 'Do pedido à folha pronta para imprimir.', [
+  [2, 'Prova com gabarito comentado, e versão B', 'Três truques para pegar o erro antes do aluno.'],
+  [3, 'O pedido perfeito', 'Um modelo para o ano inteiro.'],
+  [4, 'Trabalho completo', 'Etapas, prazos e critérios de correção.'],
+  [5, 'Lista em três níveis', 'E o mesmo texto em duas escritas.']]],
+ ['Correção, notas e acompanhamento', 'Menos conta de cabeça.', [
+  [6, 'A prova que se corrige sozinha', 'No Formulários Google, sem vazar o gabarito.'],
+  [7, 'A planilha que calcula média e recuperação', 'As fórmulas prontas, e os testes para confiar nelas.'],
+  [8, 'Quem precisa de ajuda antes do fim do bimestre', 'Notas e faltas em um painel só seu.'],
+  [9, 'Recado para a família e devolutiva', 'Textos com lacunas, que você completa.']]],
+ ['Aulas prontas', 'Material bonito sem virar a noite.', [
+  [10, 'A apostila vira áudio, resumo e mapa mental', 'A partir do material que você já tem.'],
+  [11, 'Slides e cartaz em poucos minutos', 'A IA escreve, o Canva monta.']]],
+ ['Tempo de volta', 'A conta de verdade.', [
+  [12, 'A semana organizada, com hora para acabar', 'A lista de tarefas vira agenda.'],
+  [13, 'O teste de sete dias', 'Meça no relógio se a IA compensa para você.']]],
+ ['Bônus: Professor Inteligente', 'Para quem quer ir além.', [
+  [14, 'O ano inteiro no papel', 'Planejamento com o texto oficial da BNCC ao lado.'],
+  [15, 'Critérios antes da pilha', 'Teste a sua régua antes de corrigir as redações.'],
+  [16, 'Folha para todos', 'Atividade acessível, sem rótulo.'],
+  [17, 'Conselho sem chute', 'Relatório com fatos, preenchido por você.'],
+  [18, 'A revisão vira jogo', 'Placar no projetor e bingo no papel.'],
+  [19, 'O assistente que conhece a sua sala', 'Um texto que cola em qualquer IA.'],
+  [20, 'Projeto final', 'Uma semana inteira a partir de um tema.']]]
+].map(([n, s, a]) => `<div class="mod"><div><h3>${n}</h3><p>${s}</p></div><ol>${a.map(([i, t, d]) => `<li><b>${i}</b><div><strong>${t}</strong><span>${d}</span></div></li>`).join('')}</ol></div>`).join('');
+
+$('itens').innerHTML = [
+ ['Banco de 100 Pedidos', 'para copiar e trocar os colchetes'],
+ ['Gerador de Provas A e B', 'com conferência do gabarito'],
+ ['Formulários que se Corrigem', 'prova, exercício e saída de aula'],
+ ['Planilha de Notas e Recuperação', 'avisa quando falta nota'],
+ ['Painel de Desempenho', 'notas e faltas da turma'],
+ ['Mensagens para Responsáveis', 'textos com lacunas'],
+ ['Planejador BNCC', 'habilidades do Ensino Fundamental'],
+ ['Calculadora de Tempo e Custo', 'mostra se a assinatura compensa'],
+ ['Conferência de Correção', 'testa os seus critérios'],
+ ['Folha para Todos', 'modelo de atividade acessível'],
+ ['Ficha de Registros', 'fatos para o conselho de classe'],
+ ['Planilha de Jogos', 'quiz com placar e bingo'],
+ ['Ficha do Assistente', 'a sua sala em um texto'],
+ ['Painel da Semana', 'uma etapa puxa a outra']
+].map(([t, d]) => `<li><strong>${t}</strong><span>${d}</span></li>`).join('');
+
+$('faq').innerHTML = [
+ ['Preciso pagar alguma ferramenta?', 'Não para fazer as tarefas das aulas. Quando existe um plano pago, a aula diz quanto custa e se compensa. Os preços foram lidos em dezembro de 2026 e podem mudar.'],
+ ['Nunca usei inteligência artificial. Consigo acompanhar?', 'Sim. As aulas mostram a tela, clique por clique, com setas e etiquetas nos botões.'],
+ ['Serve para a minha matéria?', 'Os pedidos são modelos: você troca matéria, série e assunto. Os exemplos cobrem Humanas, Exatas, Linguagens e Ciências.'],
+ ['Quanto tempo dura o curso?', 'As 20 aulas somam cerca de uma hora e meia de vídeo. São curtas de propósito: o resto do tempo é para praticar com a sua turma.'],
+ ['A voz das aulas é do professor?', 'A narração usa voz sintética. O roteiro foi aprovado pelo Prof. Jair Pimenta, e as telas são gravações reais das ferramentas.'],
+ ['Posso assistir pelo celular?', 'Os vídeos, sim. Para as planilhas e o Sexta Livre, use um computador.'],
+ ['E se a ferramenta mudar?', 'Botões mudam de lugar e de nome. Por isso, o curso ensina o pedido e a conferência, que continuam valendo em outras ferramentas.'],
+ ['Posso desistir da compra?', 'Sim. Você tem 7 dias para pedir o reembolso na própria Hotmart.']
+].map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+if (/^https:\/\//.test(LINK_HOTMART)) document.querySelectorAll('.comprar').forEach(a => a.href = LINK_HOTMART);
+if (ANOS_DE_SALA > 0) $('anos').textContent = ` Há ${ANOS_DE_SALA} anos em sala de aula.`;
+const falta = [!LINK_HOTMART && 'link da Hotmart', !ANOS_DE_SALA && 'anos de sala de aula', !AULAS_10_E_12 && 'aulas 10 e 12'].filter(Boolean);
+if (falta.length) { $('previa').textContent = 'Prévia, ainda não publicar. Falta: ' + falta.join(', ') + '.'; $('previa').hidden = false; }
+}
+</script>
+</body>
+</html>
