@@ -18,5 +18,5 @@ Depois de publicar:
 2. (Opcional) Restrinja a Edge Function ao seu domínio: Edge Functions > Secrets > CEJA_ORIGENS_PERMITIDAS = https://seu-dominio
 3. Para mudar de projeto Supabase, edite config.js (url e chavePublica — NUNCA a chave secreta).
 
-Arquivos: index.html, app.js (aplicativo), motor.js (prévia das médias), sorteio.js (sorteio de salas de prova), vendor/supabase.js (supabase-js 2.118.0),
+Arquivos: index.html, app.js (aplicativo), motor.js (prévia das médias), sorteio.js (sorteio de salas de prova), grade.js (montagem da grade), vendor/supabase.js (supabase-js 2.118.0),
 estilo.css, config.js, marca/ceja-logo.png (logomarca oficial, sem alterações).

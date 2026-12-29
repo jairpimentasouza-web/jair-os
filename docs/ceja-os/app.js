@@ -11,6 +11,7 @@
   const CFG = window.CEJA_CONFIG || {};
   const Motor = window.CejaMotor;
   const Sorteio = window.CejaSorteio;
+  const Grade = window.CejaGrade;
   const app = document.getElementById("app");
   const LOGO = CFG.logo || "marca/ceja-logo.png";
   const CHAVE_LEMBRAR = "ceja-os:lembrar";
@@ -238,6 +239,7 @@
     if (gestor()) {
       add("implantacao", "Implantação");
       add("turmas", "Turmas e diários");
+      add("grade", "Montar a grade");
       add("avaliacoes", "Avaliações");
       add("estudantes", "Estudantes");
       add("periodos", "Períodos");
@@ -1467,6 +1469,397 @@ ${t}` : t;
   async function professoresDaEscola() {
     return ordenarPor((await q(sb.from("perfis").select("id, nome, papeis, ativo"))).filter((p) => p.ativo && p.papeis.includes("professor")), (p) => p.nome);
   }
+  // ---------------------------------------------------------------- montagem da grade
+  const ABAS_GRADE = [["tempos", "1. Tempos do dia"], ["aulas", "2. Aulas e professores"], ["professores", "3. Bloqueios"], ["montar", "4. Montar a grade"]];
+  const PADRAO_TURNO = { manha: "07:00", tarde: "13:00", noite: "18:30", integral: "07:00" };
+  const hhmm = (m) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+  const chaveQuadro = (t) => `${t.segmento}|${t.turno}`;
+  const curto = (n) => {
+    const p = String(n || "").split(/\s+/);
+    return p.length > 1 ? `${p[0]} ${p[p.length - 1]}` : p[0];
+  };
+  let gradeEspera = null;
+  function calcularTempos(inicio, duracao, qtd, apos, recreio) {
+    let m = Grade.minutos(inicio);
+    return Array.from({ length: qtd }, (_, i) => {
+      if (i === apos && i) m += recreio;
+      const r = [hhmm(m), hhmm(m + duracao)];
+      m += duracao;
+      return r;
+    });
+  }
+  function lerTempos(texto) {
+    const r = texto.split(/\n/).map((l) => l.trim()).filter(Boolean).map((l, i) => {
+      const m = l.match(/^(\d{1,2})[:h](\d{2})\s*(?:-|–|às|a)\s*(\d{1,2})[:h](\d{2})$/i);
+      if (!m) throw new ErroUsuario(`Tempo ${i + 1}: escreva assim, 07:00 - 07:50.`);
+      return [`${m[1].padStart(2, "0")}:${m[2]}`, `${m[3].padStart(2, "0")}:${m[4]}`];
+    });
+    if (!r.length) throw new ErroUsuario("Informe os tempos do dia.");
+    return r;
+  }
+  async function dadosGrade(rq) {
+    await salvarGrade();
+    const b = await base(), segs = new Set(segmentosDoEscopo(b).map((s) => s.codigo));
+    const todasTurmas = (await q(sb.from("turmas").select("*"))).filter((t) => segs.has(t.segmento));
+    const anos = [...new Set(todasTurmas.map((t) => t.ano))].sort((x, y) => y - x), ano = Number(rq.get("ano")) || anos[0];
+    const turmas = ordenarPor(todasTurmas.filter((t) => t.ano === ano), (t) => t.codigo), ids = new Set(turmas.map((t) => t.id));
+    const vinculos = (await tds()).filter((x) => x.ativo && ids.has(x.turma_id));
+    const [quadros, cargas, gp, profs, horarios] = await Promise.all([
+      q(sb.from("grade_quadros").select("*").eq("ano", ano)),
+      todas(() => sb.from("grade_cargas").select("*").order("id")),
+      q(sb.from("grade_professores").select("*").eq("ano", ano)),
+      professoresDaEscola(),
+      todas(() => sb.from("horarios").select("*").order("id"))
+    ]);
+    const quadroDe = (t) => quadros.find((x) => x.segmento === t.segmento && x.turno === t.turno);
+    const carga = (td) => {
+      const c = cargas.find((x) => x.td_id === td.id);
+      return c || { aulas: horarios.filter((h) => h.td_id === td.id).reduce((s, h) => s + h.tempos, 0), geminadas: 0, estimada: true };
+    };
+    return { ano, anos, turmas, vinculos, quadros, gp, profs, horarios, quadroDe, carga };
+  }
+  function molduraGrade(d, aba, corpo, botoes = "") {
+    const sel = d.anos.length > 1 ? `<label class="linha seletor-periodo"><span class="rotulo-campo">Ano</span><select data-ir-param="#/grade/${aba}" data-param="ano">${opcoes(d.anos.map((a) => [a, a]), d.ano)}</select></label>` : "";
+    return shell(`${cabecalho("Montar a grade", "O sistema encaixa as aulas sem choque, respeita os bloqueios e sugere trocas. Nada muda para os professores até você publicar.", sel + botoes)}
+    <nav aria-label="Etapas da grade" class="abas-turma nao-imprimir">${ABAS_GRADE.map(([k, r]) => `<a href="#/grade/${k}?ano=${d.ano}" class="${k === aba ? "ativa" : ""}" ${k === aba ? 'aria-current="page"' : ""}>${r}</a>`).join("")}</nav>${corpo}`, "grade");
+  }
+  async function telaGrade(aba, rq) {
+    const d = await dadosGrade(rq);
+    if (!d.turmas.length) return shell(`${cabecalho("Montar a grade", "")}<section class="cartao"><p>Cadastre primeiro as turmas e as disciplinas de cada uma.</p><a class="btn" href="#/turmas">Turmas e diários</a></section>`, "grade");
+    const telas = { tempos: gradeTempos, aulas: gradeAulas, professores: gradeProfessores, montar: gradeMontar };
+    if (!telas[aba]) {
+      aba = d.turmas.some((t) => !d.quadroDe(t)) ? "tempos" : d.vinculos.some((v) => d.carga(v).aulas) ? "montar" : "aulas";
+      history.replaceState(null, "", `#/grade/${aba}`);
+    }
+    return telas[aba](d, rq);
+  }
+  function gradeTempos(d) {
+    const grupos = [...agrupar(d.turmas, chaveQuadro)];
+    return molduraGrade(d, "tempos", `<div id="msg-quadro"></div>${grupos.map(([k, ts], n) => {
+      const [segmento, turno] = k.split("|"), x = d.quadroDe(ts[0]), ini = PADRAO_TURNO[turno], qtd = turno === "noite" ? 4 : 6;
+      const tempos = x ? x.tempos : calcularTempos(ini, 50, qtd, 3, 20), dias = x ? x.dias : [qtd, qtd, qtd, qtd, qtd, 0];
+      return `<section class="cartao"><div class="linha"><h2 class="sem-margem">${esc(SEGMENTOS[segmento] || segmento)} · ${esc(TURNOS[turno] || turno)}</h2><span class="muted pequeno">turmas ${esc(ts.map((t) => t.codigo).join(", "))}</span><span class="espaco"></span>${x ? etq("verde", "salvo") : etq("amarela", "confira e salve")}</div>
+      <form data-form="grade-quadro" data-ano="${d.ano}" data-segmento="${esc(segmento)}" data-turno="${esc(turno)}" class="mt-1"><div class="grade grade-2">
+        <div class="campo"><label for="gq-t${n}">Tempos (um por linha)</label><textarea id="gq-t${n}" name="tempos" rows="7" spellcheck="false">${esc(tempos.map((t) => t.join(" - ")).join("\n"))}</textarea></div>
+        <fieldset><legend>Preencher automaticamente</legend><div class="form-linha">
+          <div class="campo"><label for="gq-i${n}">Início</label><input id="gq-i${n}" name="ini" type="time" value="${esc(tempos[0][0])}"></div>
+          <div class="campo"><label for="gq-d${n}">Minutos por aula</label><input id="gq-d${n}" name="dur" type="number" min="20" max="120" value="50"></div>
+          <div class="campo"><label for="gq-q${n}">Quantos tempos</label><input id="gq-q${n}" name="qtd" type="number" min="1" max="12" value="${tempos.length}"></div>
+          <div class="campo"><label for="gq-a${n}">Recreio depois do tempo</label><input id="gq-a${n}" name="apos" type="number" min="0" max="11" value="3"></div>
+          <div class="campo"><label for="gq-r${n}">Minutos de recreio</label><input id="gq-r${n}" name="rec" type="number" min="0" max="120" value="20"></div></div>
+          <button type="button" class="btn pequeno secundario" data-acao="grade-calcular">Calcular os tempos</button></fieldset></div>
+        <fieldset><legend>Quantos tempos em cada dia (0 = sem aula)</legend><div class="form-linha dias-grade">${dias.map((v, i) => `<div class="campo"><label for="gq-${n}-${i}">${DIAS_CURTOS[i + 1]}</label><input id="gq-${n}-${i}" name="d${i}" type="number" min="0" max="12" value="${v}" required></div>`).join("")}</div></fieldset>
+        <button class="btn" type="submit">Salvar tempos</button></form></section>`;
+    }).join("")}`);
+  }
+  function gradeAulas(d) {
+    return molduraGrade(d, "aulas", `<p class="pequeno">Diga quem dá cada disciplina e quantas aulas por semana. <strong>Duplas</strong> é quantas vezes na semana a turma tem duas aulas seguidas: 5 aulas com 1 dupla vira 2 + 1 + 1 + 1.</p>
+    <form data-form="grade-cargas" data-ano="${d.ano}"><div class="cargas-gr">${d.turmas.map((t) => {
+      const vs = d.vinculos.filter((x) => x.turma_id === t.id), x = d.quadroDe(t), cabe = x ? x.dias.reduce((a, b) => a + b, 0) : 0, irmas = d.turmas.filter((o) => o.id !== t.id && o.serie === t.serie && o.segmento === t.segmento).length;
+      return `<section class="cartao" data-turma-carga="${t.id}" data-serie="${esc(`${t.segmento}|${t.serie}`)}"><div class="linha"><h2 class="sem-margem">Turma ${esc(t.codigo)}</h2><span class="muted pequeno">${esc(t.serie)}</span><span class="espaco"></span><span class="pequeno"><strong data-total>${vs.reduce((a, v) => a + d.carga(v).aulas, 0)}</strong>${cabe ? ` de ${cabe} tempos` : " aulas"}</span></div>
+      <div class="tabela-rolagem"><table class="tabela mt-1 tabela-cargas"><thead><tr><th>Disciplina</th><th>Professor(a)</th><th>Aulas</th><th>Duplas</th></tr></thead><tbody>${vs.map((v) => {
+        const c = d.carga(v), nome = esc(`${v.disciplinas.nome}, turma ${t.codigo}`);
+        return `<tr data-td="${v.id}" data-disc="${v.disciplina_id}" data-prof="${v.professor_id || ""}"><td>${esc(v.disciplinas.nome)}</td><td><select aria-label="Professor de ${nome}">${opcoes([["", "— sem professor —"], ...d.profs.map((p) => [p.id, p.nome])], v.professor_id)}</select></td><td><input type="number" min="0" max="20" value="${c.aulas}" data-carga="aulas" aria-label="Aulas por semana de ${nome}"></td><td><input type="number" min="0" max="5" value="${c.geminadas}" data-carga="geminadas" aria-label="Duplas de ${nome}"></td></tr>`;
+      }).join("") || '<tr><td colspan="4" class="muted">Nenhuma disciplina nesta turma.</td></tr>'}</tbody></table></div>
+      <div class="linha mt-1"><a class="btn pequeno fantasma" href="#/vinculo/novo?turma=${t.id}">+ Disciplina</a>${irmas ? `<button type="button" class="btn pequeno fantasma" data-acao="grade-copiar">Copiar aulas e duplas para as outras da série</button>` : ""}</div></section>`;
+    }).join("")}</div><div id="msg-cargas"></div><button class="btn grande" type="submit">Salvar aulas e professores</button></form>`);
+  }
+  const dataBloqueio = (b) => ({ dia: Number(b.dia), ini: Grade.minutos(b.inicio), fim: Grade.minutos(b.fim), tipo: b.tipo });
+  const faixasDosQuadros = (quadros) => [...new Set(quadros.flatMap((x) => x.tempos.map((t) => t.join("|"))))].sort().map((x) => x.split("|"));
+  function gradeProfessores(d, rq) {
+    const comAula = d.profs.map((p) => ({ ...p, aulas: d.vinculos.filter((v) => v.professor_id === p.id).reduce((a, v) => a + d.carga(v).aulas, 0), g: d.gp.find((x) => x.professor_id === p.id) }));
+    const p = comAula.find((x) => x.id === rq.get("prof")) || comAula[0];
+    const usados = d.quadros.filter((x) => d.turmas.some((t) => d.quadroDe(t) === x)), faixas = faixasDosQuadros(usados.length ? usados : d.quadros);
+    if (!p) return molduraGrade(d, "professores", '<section class="cartao"><p>Nenhum professor cadastrado ainda. A direção cadastra em “Equipe e acessos”.</p></section>');
+    if (!faixas.length) return molduraGrade(d, "professores", `<section class="cartao"><p>Salve primeiro os tempos do dia.</p><a class="btn" href="#/grade/tempos?ano=${d.ano}">Tempos do dia</a></section>`);
+    const bl = (p.g?.bloqueios || []).map(dataBloqueio), comSabado = usados.some((x) => x.dias[5] > 0) || bl.some((x) => x.dia === 6);
+    const dias = comSabado ? [1, 2, 3, 4, 5, 6] : [1, 2, 3, 4, 5];
+    const estado = (dia, [i, f]) => {
+      const l = bl.filter((x) => x.dia === dia && x.ini < Grade.minutos(f) && x.fim > Grade.minutos(i));
+      return l.some((x) => x.tipo === "bloqueado") ? "bloqueado" : l.length ? "evitar" : "livre";
+    };
+    return molduraGrade(d, "professores", `<div class="bloqueios-grade"><section class="cartao"><h2>Professores</h2><ul class="lista-profs">${comAula.map((x) => {
+      const n = (x.g?.bloqueios || []).filter((b) => b.tipo === "bloqueado").length;
+      return `<li><a href="#/grade/professores?ano=${d.ano}&prof=${x.id}" ${x.id === p.id ? 'aria-current="true"' : ""}><strong>${esc(x.nome)}</strong><span class="pequeno muted">${x.aulas} aula(s)${n ? ` · ${n} bloqueio(s)` : ""}</span></a></li>`;
+    }).join("")}</ul></section>
+    <section class="cartao"><h2>${esc(p.nome)}</h2><p class="pequeno">Toque no horário para mudar: <span class="chave-bl livre">pode</span> <span class="chave-bl evitar">evitar</span> <span class="chave-bl bloqueado">não pode</span>. Toque no dia ou no tempo para mudar a linha inteira. “Não pode” nunca é desrespeitado; “evitar” só é usado se não houver saída.</p>
+    <form data-form="grade-professor" data-ano="${d.ano}" data-prof="${p.id}"><div id="msg-bloqueio"></div><div class="tabela-rolagem"><table class="grade-sem bloqueios"><thead><tr><th></th>${dias.map((x) => `<th><button type="button" data-acao="grade-bl-linha" data-dia="${x}">${DIAS_CURTOS[x]}</button></th>`).join("")}</tr></thead><tbody>
+    ${faixas.map((f, i) => `<tr><th><button type="button" data-acao="grade-bl-linha" data-faixa="${i}">${f.join("–")}</button></th>${dias.map((x) => {
+      const s = estado(x, f);
+      return `<td><button type="button" class="cel-bl ${s}" data-acao="grade-bl" data-estado="${s}" data-dia="${x}" data-faixa="${i}" data-inicio="${f[0]}" data-fim="${f[1]}" aria-label="${DIAS[x]}, ${f[0]}: ${ROTULO_BL[s]}">${ROTULO_BL[s]}</button></td>`;
+    }).join("")}</tr>`).join("")}</tbody></table></div>
+    <div class="form-linha mt-1"><div class="campo"><label for="gp-max">Máximo de aulas por dia (opcional)</label><input id="gp-max" name="max" type="number" min="1" max="12" value="${p.g?.max_dia || ""}"></div></div>
+    <button class="btn" type="submit">Salvar bloqueios</button></form></section></div>`);
+  }
+  const ROTULO_BL = { livre: "pode", evitar: "evitar", bloqueado: "não pode" };
+  function mudarBloqueio(els) {
+    const prox = { livre: "bloqueado", bloqueado: "evitar", evitar: "livre" }[els[0].dataset.estado];
+    for (const el of els) {
+      el.dataset.estado = prox;
+      el.className = `cel-bl ${prox}`;
+      el.textContent = ROTULO_BL[prox];
+      el.setAttribute("aria-label", `${DIAS[el.dataset.dia]}, ${el.dataset.inicio}: ${ROTULO_BL[prox]}`);
+    }
+  }
+  // ---------- montagem
+  const jsonTurma = (aulas) => JSON.stringify([...aulas].map((a) => [a.td, a.dia, a.t, !!a.fixa]).sort((a, b) => a[1] - b[1] || a[2] - b[2]));
+  async function gradeMontar(d, rq) {
+    const prontas = d.turmas.filter((t) => d.quadroDe(t)), semQuadro = d.turmas.filter((t) => !d.quadroDe(t));
+    if (!prontas.length) return gradeTempos(d);
+    const [rascunhos, externa] = await Promise.all([q(sb.from("grade_rascunhos").select("*")), rpc("grade_ocupacao", { p_ano: d.ano })]);
+    const ids = new Set(prontas.map((t) => t.id)), vs = d.vinculos.filter((v) => ids.has(v.turma_id));
+    const turmas = prontas.map((t) => ({ id: t.id, codigo: t.codigo, serie: t.serie, chave: chaveQuadro(t), tempos: d.quadroDe(t).tempos.map((x) => x.map(Grade.minutos)), dias: d.quadroDe(t).dias }));
+    const usados = new Set(vs.map((v) => v.professor_id).filter(Boolean)), nomeDe = (id) => porId(d.profs, id)?.nome || vs.find((v) => v.professor_id === id)?.perfis?.nome || "Professor(a)";
+    const profs = [...usados].map((id) => {
+      const g = d.gp.find((x) => x.professor_id === id);
+      return { id, nome: nomeDe(id), maxDia: g?.max_dia || 0, bloqueios: (g?.bloqueios || []).map(dataBloqueio), externas: externa.filter((x) => x.professor === id).map((x) => ({ dia: x.dia, ini: Grade.minutos(x.inicio), fim: Grade.minutos(x.fim), turma: x.turma })) };
+    });
+    const discs = [...new Set(vs.map((v) => v.disciplinas.nome))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+    const lista = vs.map((v) => ({ id: v.id, turma: v.turma_id, prof: v.professor_id, nome: v.disciplinas.nome, sigla: v.disciplinas.sigla, cor: discs.indexOf(v.disciplinas.nome) % 6 + 1, ...((c) => ({ aulas: c.aulas, geminadas: c.geminadas }))(d.carga(v)) }));
+    let foraDoQuadro = 0;
+    const aulas = [];
+    for (const t of turmas) {
+      const r = rascunhos.find((x) => x.turma_id === t.id);
+      if (r) {
+        aulas.push(...r.aulas);
+        continue;
+      }
+      for (const h of d.horarios) {
+        if (porId(lista, h.td_id)?.turma !== t.id) continue;
+        const ini = Grade.minutos(fmtHora(h.inicio)), fim = Grade.minutos(fmtHora(h.fim)), dentro = t.tempos.map((x, i) => [x, i]).filter(([x, i]) => x[0] >= ini && x[1] <= fim && i < t.dias[h.dia - 1]);
+        if (dentro.length !== h.tempos) foraDoQuadro++;
+        aulas.push(...dentro.map(([, i]) => ({ td: h.td_id, dia: h.dia, t: i, fixa: false })));
+      }
+    }
+    const e = Grade.criar({ turmas, tds: lista, profs }, aulas), atuais = Grade.aulas(e), tdTurma = new Map(lista.map((x) => [x.id, x.turma]));
+    const salvo = {}, versao = {};
+    for (const t of turmas) {
+      const r = rascunhos.find((x) => x.turma_id === t.id);
+      versao[t.id] = r?.versao || 0;
+      salvo[t.id] = jsonTurma(r ? r.aulas : atuais.filter((a) => tdTurma.get(a.td) === t.id));
+    }
+    const vista = rq.get("ver") || (E.grade?.ano === d.ano && E.grade.vista) || `t:${turmas[0].id}`;
+    E.grade = { ano: d.ano, e, salvo, versao, tdTurma, vista, sel: null, ops: null, desfazer: [], ocupado: false, recado: "" };
+    const valida = vista === "geral" || vista === "profs" || vista.startsWith("t:") && e.turmas.has(vista.slice(2)) || vista.startsWith("p:") && e.profs.has(vista.slice(2));
+    if (!valida) E.grade.vista = `t:${turmas[0].id}`;
+    S.apos = redesenharGrade;
+    const op = (v, r) => `<option value="${esc(v)}" ${v === E.grade.vista ? "selected" : ""}>${esc(r)}</option>`;
+    return molduraGrade(d, "montar", `<div id="msg-grade-montar">${semQuadro.length ? aviso("alerta", `Sem tempos do dia: turmas ${esc(semQuadro.map((t) => t.codigo).join(", "))}. <a href="#/grade/tempos?ano=${d.ano}">Definir agora</a>`) : ""}${foraDoQuadro ? aviso("alerta", `${foraDoQuadro} horário(s) já publicados não batem com os tempos do dia. Confira os tempos: ao publicar por aqui, eles são substituídos.`) : ""}</div>
+    <section class="cartao nao-imprimir"><div class="linha barra-grade">
+      <button type="button" class="btn" data-acao="grade-gerar" data-modo="completar">Completar o que falta</button>
+      <button type="button" class="btn secundario" data-acao="grade-gerar" data-modo="refazer">Refazer do zero</button>
+      <button type="button" class="btn fantasma" data-acao="grade-desfazer">Desfazer</button>
+      <button type="button" class="btn fantasma" data-acao="grade-descartar">Descartar rascunho</button>
+      <span class="espaco"></span><span id="status-grade" class="status-salvamento" role="status"></span>
+      <button type="button" class="btn" data-acao="grade-publicar">Publicar</button></div>
+      <div id="grade-progresso" hidden><progress max="100" value="0" aria-label="Montagem da grade"></progress> <span class="pequeno" id="grade-progresso-texto" role="status"></span> <button type="button" class="btn pequeno secundario" data-acao="grade-parar">Parar e usar a melhor até agora</button></div>
+      <div id="grade-resumo"></div></section>
+    <div class="linha nao-imprimir mb-1"><label class="linha"><span class="rotulo-campo">Ver</span><select data-grade-vista><optgroup label="Turmas">${turmas.map((t) => op(`t:${t.id}`, `Turma ${t.codigo}`)).join("")}</optgroup><optgroup label="Professores">${ordenarPor(profs, (p) => p.nome).map((p) => op(`p:${p.id}`, p.nome)).join("")}</optgroup><optgroup label="Para imprimir">${op("geral", "Todas as turmas")}${op("profs", "Todos os professores")}</optgroup></select></label><span class="espaco"></span><button type="button" class="btn pequeno secundario" data-acao="grade-imprimir">Imprimir</button></div>
+    <div id="grade-area">${areaGrade()}</div>`);
+  }
+  const semanaDe = (l) => l.some((t) => t.dias[5]) ? [1, 2, 3, 4, 5, 6] : [1, 2, 3, 4, 5];
+  const rotuloBloco = (b) => `${b.td.nome}${b.tam > 1 ? " (dupla)" : ""}`;
+  const quando = (dia, t, turma) => `${DIAS_CURTOS[dia]} ${hhmm(turma.tempos[t][0])}`;
+  function gradeDaTurma(t, editar) {
+    const g = E.grade, ruins = new Map(Grade.conflitos(g.e).map((x) => [x.bloco, x.motivo])), dias = semanaDe([t]);
+    return `<div class="tabela-rolagem"><table class="grade-sem"><caption>Turma ${esc(t.codigo)} <span class="muted">${esc(t.serie || "")}</span></caption><thead><tr><th></th>${dias.map((d) => `<th scope="col">${DIAS_CURTOS[d]}</th>`).join("")}</tr></thead><tbody>${t.tempos.map((x, h) => `<tr><th scope="row">${hhmm(x[0])}<span>${hhmm(x[1])}</span></th>${dias.map((d) => {
+      if (h >= t.dias[d - 1]) return '<td class="fora"></td>';
+      const b = t.cel[d][h], prof = b ? curto(b.td.prof?.nome || "sem professor") : "";
+      const dentro = b ? `<strong>${esc(b.td.nome)}</strong><span>${esc(prof)}</span>${b.fixa ? '<i class="trava" title="Aula travada">travada</i>' : ""}` : "";
+      if (!editar) return `<td>${b ? `<div class="aula-gr serie-${b.td.cor}">${dentro}</div>` : ""}</td>`;
+      const rot = `${DIAS[d]}, ${hhmm(x[0])}: ${b ? `${b.td.nome}, ${prof}${b.fixa ? ", travada" : ""}${ruins.has(b) ? `, conflito: ${ruins.get(b)}` : ""}` : "vago"}`;
+      return `<td><button type="button" class="aula-gr ${b ? `serie-${b.td.cor}` : "vaga"} ${ruins.has(b) ? "conflito" : ""}" data-acao="grade-cel" data-dia="${d}" data-t="${h}" ${b ? `data-bloco="${b.id}" draggable="true"` : ""} aria-label="${esc(rot)}" title="${esc(ruins.get(b) || "")}">${dentro}</button></td>`;
+    }).join("")}</tr>`).join("")}</tbody></table></div>`;
+  }
+  function gradeDoProfessor(p) {
+    const l = [], faixas = new Map(), dias = semanaDe([...E.grade.e.turmas.values()]);
+    const poe = (dia, ini, fim, html) => {
+      faixas.set(ini, Math.min(fim, faixas.get(ini) || Infinity));
+      l.push([dia, ini, html]);
+    };
+    for (let d = 1; d < 7; d++) for (const b of p.dia[d]) for (let i = 0; i < b.tam; i++) poe(d, ...b.td.turma.tempos[b.t + i], `<div class="aula-gr serie-${b.td.cor}"><strong>${esc(b.td.turma.codigo)}</strong><span>${esc(b.td.nome)}</span></div>`);
+    for (const x of p.externas) poe(x.dia, x.ini, x.fim, `<div class="aula-gr outra"><strong>${esc(x.turma)}</strong><span>outro segmento</span></div>`);
+    for (const t of new Set(p.dia.flat().map((b) => b.td.turma))) for (const x of t.tempos) faixas.set(x[0], Math.min(x[1], faixas.get(x[0]) || Infinity));
+    const jan = dias.reduce((a, d) => a + Grade.janelas(p, d), 0), n = p.dia.flat().reduce((a, b) => a + b.tam, 0);
+    return `<div class="tabela-rolagem"><table class="grade-sem"><caption>${esc(p.nome)} <span class="muted">${n} aula(s) · ${jan} janela(s)</span></caption><thead><tr><th></th>${dias.map((d) => `<th scope="col">${DIAS_CURTOS[d]}</th>`).join("")}</tr></thead><tbody>${[...faixas].sort((a, b) => a[0] - b[0]).map(([ini, fim]) => `<tr><th scope="row">${hhmm(ini)}<span>${hhmm(fim)}</span></th>${dias.map((d) => {
+      const c = l.filter((x) => x[0] === d && x[1] === ini).map((x) => x[2]).join(""), bl = p.bloqueios.find((x) => x.dia === d && x.ini < fim && x.fim > ini);
+      return `<td class="${!c && bl ? `bl-${bl.tipo}` : ""}">${c || (bl ? `<span class="pequeno muted">${ROTULO_BL[bl.tipo]}</span>` : "")}</td>`;
+    }).join("")}</tr>`).join("")}</tbody></table></div>`;
+  }
+  function areaGrade() {
+    const g = E.grade, v = g.vista;
+    if (v === "geral") return `<div class="folhas-grade">${[...g.e.turmas.values()].map((t) => gradeDaTurma(t, false)).join("")}</div>`;
+    if (v === "profs") return `<div class="folhas-grade">${ordenarPor([...g.e.profs.values()], (p) => p.nome).map(gradeDoProfessor).join("")}</div>`;
+    if (v.startsWith("p:")) return `<section class="cartao">${gradeDoProfessor(g.e.profs.get(v.slice(2)))}</section>`;
+    const t = g.e.turmas.get(v.slice(2)), pend = g.e.blocos.filter((b) => !b.dia && b.td.turma === t);
+    return `<div class="montagem"><section class="cartao">${gradeDaTurma(t, true)}</section><aside class="nao-imprimir"><section class="cartao" id="grade-painel">${painelGrade()}</section>
+    <section class="cartao"><h2>Falta colocar</h2>${pend.length ? `<div class="pendentes-gr">${pend.map((b) => `<button type="button" class="aula-gr serie-${b.td.cor}" data-acao="grade-pend" data-bloco="${b.id}" draggable="true"><strong>${esc(rotuloBloco(b))}</strong><span>${esc(curto(b.td.prof?.nome || "sem professor"))}</span></button>`).join("")}</div>` : '<p class="muted">Todas as aulas desta turma estão na grade.</p>'}</section></aside></div>`;
+  }
+  function textoMovs(movs) {
+    const e = E.grade.e;
+    return movs.map((m) => {
+      const b = e.blocos[m.bloco], t = b.td.turma;
+      return `${rotuloBloco(b)} (${t.codigo}) ${m.de ? `de ${quando(m.de[0], m.de[1], t)} ` : ""}para ${quando(m.para[0], m.para[1], t)}`;
+    });
+  }
+  function painelGrade() {
+    const g = E.grade, b = g.sel;
+    if (!b) return `<h2>Ajustar à mão</h2><p class="pequeno">Toque numa aula (ou arraste) e veja onde ela cabe: <span class="chave-bl livre">livre</span> <span class="chave-bl troca">cabe com troca</span> <span class="chave-bl bloqueado">não pode</span></p>${g.recado ? `<div role="status">${g.recado}</div>` : ""}`;
+    const boas = g.ops.filter((o) => o.tipo !== "nao").sort((a, c) => a.nota - c.nota).slice(0, 4);
+    return `<h2>${esc(rotuloBloco(b))}</h2><p class="pequeno">${esc(b.td.prof?.nome || "sem professor")}${b.dia ? ` · hoje em ${quando(b.dia, b.t, b.td.turma)}` : " · ainda fora da grade"}</p>${g.recado ? `<div role="status">${g.recado}</div>` : ""}
+    <div class="linha">${b.dia ? `<button type="button" class="btn pequeno secundario" data-acao="grade-travar">${b.fixa ? "Destravar" : "Travar aqui"}</button><button type="button" class="btn pequeno fantasma" data-acao="grade-tirar">Tirar da grade</button>` : ""}<button type="button" class="btn pequeno fantasma" data-acao="grade-soltar">Cancelar</button></div>
+    ${b.fixa ? '<p class="pequeno mt-1">Aula travada: o sistema não tira daqui.</p>' : `<h3 class="mt-1">Sugestões</h3>${boas.length ? `<ol class="sugestoes-gr">${boas.map((o) => `<li><button type="button" class="btn pequeno secundario" data-acao="grade-aplicar" data-dia="${o.dia}" data-t="${o.t}">${quando(o.dia, o.t, b.td.turma)}</button> <span class="pequeno">${b.dia ? o.delta < -0.5 ? "melhora a grade" : o.delta > 0.5 ? "piora um pouco" : "fica igual" : o.movs.length > 1 ? "" : "lugar livre"}${o.movs.length > 1 ? `${b.dia ? "; " : ""}muda também: ${esc(textoMovs(o.movs.filter((m) => m.bloco !== b.id)).join("; "))}` : ""}</span></li>`).join("")}</ol>` : '<p class="pequeno">Não há lugar possível, nem com trocas. Toque num horário vermelho para ver o motivo. Libere um bloqueio ou destrave uma aula.</p>'}`}`;
+  }
+  function resumoGrade() {
+    const g = E.grade, r = Grade.resumo(g.e), total = r.colocadas + r.pendentes, problemas = Grade.conferir(g.e), graves = problemas.filter((x) => x.grave);
+    const caixa = (n, rot, ruim) => `<div class="num-gr ${ruim ? "ruim" : ""}"><strong>${n}</strong><span>${rot}</span></div>`;
+    return `<div class="numeros-gr">${caixa(`${r.colocadas}/${total}`, "aulas na grade", r.pendentes)}${caixa(r.conflitos.length, "conflitos", r.conflitos.length)}${caixa(r.janelas, "janelas de professor")}${caixa(r.buracos, "tempos vagos no meio do dia", r.buracos)}${caixa(r.evitar, "em horário “evitar”")}</div>
+    ${r.conflitos.length ? aviso("erro", `<strong>Conflitos na grade atual:</strong> ${esc([...new Set(r.conflitos.map((x) => `${x.bloco.td.nome} na ${x.bloco.td.turma.codigo} (${quando(x.bloco.dia, x.bloco.t, x.bloco.td.turma)}): ${x.motivo}`))].slice(0, 6).join("; "))}. “Completar o que falta” resolve.`) : ""}
+    ${graves.length ? aviso("erro", `<strong>Do jeito que está, não cabe tudo:</strong><ul>${graves.slice(0, 12).map((x) => `<li>${esc(x.texto)}</li>`).join("")}</ul>`) : ""}
+    ${problemas.length > graves.length ? `<details class="pequeno"><summary>${problemas.length - graves.length} observação(ões)</summary><ul>${problemas.filter((x) => !x.grave).map((x) => `<li>${esc(x.texto)}</li>`).join("")}</ul></details>` : ""}`;
+  }
+  function redesenharGrade() {
+    const area = document.getElementById("grade-area");
+    if (!area || !E.grade) return;
+    area.innerHTML = areaGrade();
+    document.getElementById("grade-resumo").innerHTML = resumoGrade();
+    pintarGrade();
+  }
+  // cores de onde cabe: muda só as classes, para não interromper quem está arrastando
+  function pintarGrade() {
+    const g = E.grade;
+    document.querySelectorAll("#grade-area [data-acao='grade-cel']").forEach((el) => {
+      const o = g.sel && g.ops.find((x) => x.dia === Number(el.dataset.dia) && x.t === Number(el.dataset.t));
+      el.classList.remove("op-livre", "op-troca", "op-nao", "escolhida");
+      if (o) el.classList.add(`op-${o.tipo}`);
+      if (g.sel && el.dataset.bloco === String(g.sel.id)) el.classList.add("escolhida");
+    });
+    document.querySelectorAll("#grade-area [data-acao='grade-pend']").forEach((el) => el.classList.toggle("escolhida", !!g.sel && el.dataset.bloco === String(g.sel.id)));
+    const painel = document.getElementById("grade-painel");
+    if (painel) painel.innerHTML = painelGrade();
+  }
+  function escolherBloco(b) {
+    const g = E.grade;
+    g.sel = b;
+    g.recado = "";
+    g.ops = b ? b.fixa ? [] : Grade.opcoesDe(g.e, b) : null;
+    pintarGrade();
+  }
+  function mudarGrade(f, recado = "") {
+    const g = E.grade;
+    g.desfazer.push(Grade.foto(g.e));
+    if (g.desfazer.length > 60) g.desfazer.shift();
+    f();
+    g.sel = g.ops = null;
+    g.recado = recado;
+    redesenharGrade();
+    agendarGrade();
+  }
+  function usarOpcao(dia, t) {
+    const g = E.grade, o = g.ops.find((x) => x.dia === dia && x.t === t);
+    if (!o) return escolherBloco(null);
+    if (o.tipo === "nao") {
+      g.recado = aviso("alerta", `${esc(quando(dia, t, g.sel.td.turma))}: ${esc(o.motivo)}.`);
+      return pintarGrade();
+    }
+    const texto = textoMovs(o.movs);
+    mudarGrade(() => Grade.aplicar(g.e, o.movs), aviso("sucesso", `Feito: ${esc(texto.join("; "))}.`));
+  }
+  const statusGrade = (cls, t) => {
+    const s = document.getElementById("status-grade");
+    if (s) {
+      s.className = `status-salvamento ${cls}`;
+      s.textContent = t;
+    }
+  };
+  function agendarGrade() {
+    clearTimeout(gradeEspera);
+    statusGrade("pendente", "Salvando rascunho…");
+    gradeEspera = setTimeout(() => salvarGrade().catch(() => {
+    }), 900);
+  }
+  let gradeSalvando = Promise.resolve();
+  function salvarGrade() {
+    clearTimeout(gradeEspera);
+    return gradeSalvando = gradeSalvando.catch(() => {
+    }).then(async () => {
+      const g = E.grade;
+      if (!g || g.parada) return;
+      const porTurma = agrupar(Grade.aulas(g.e), (a) => g.tdTurma.get(a.td));
+      const itens = Object.keys(g.salvo).map((turma) => ({ turma, aulas: porTurma.get(turma) || [], versao: g.versao[turma] })).filter((x) => jsonTurma(x.aulas) !== g.salvo[x.turma]);
+      if (itens.length) {
+        try {
+          Object.assign(g.versao, await rpc("grade_rascunho_salvar", { p_itens: itens }));
+        } catch (e) {
+          const m = traduzirErro(e);
+          g.parada = m.codigo === "GRADE_ALTERADA";
+          statusGrade(g.parada ? "erro" : "pendente", g.parada ? "Não salvo" : "Não salvo; tente de novo");
+          const alvo = document.getElementById("msg-grade-montar");
+          if (alvo) alvo.innerHTML = aviso("erro", esc(m.message));
+          throw e;
+        }
+        for (const x of itens) g.salvo[x.turma] = jsonTurma(x.aulas);
+      }
+      statusGrade("ok", Object.values(g.versao).some(Boolean) ? "Rascunho salvo" : "");
+    });
+  }
+  async function gerarGrade(modo) {
+    const g = E.grade;
+    if (g.ocupado) return;
+    if (modo === "refazer" && !confirmar("Refazer a grade do zero? As aulas travadas ficam onde estão. Dá para desfazer.")) return;
+    const antes = Grade.foto(g.e), barra = document.getElementById("grade-progresso"), botoes = [...document.querySelectorAll(".barra-grade button")], texto = document.getElementById("grade-progresso-texto");
+    g.ocupado = true;
+    g.parar = false;
+    g.sel = g.ops = null;
+    barra.hidden = false;
+    botoes.forEach((x) => x.disabled = true);
+    document.getElementById("grade-area").inert = true;
+    try {
+      const r = await Grade.gerar(g.e, {
+        refazer: modo === "refazer",
+        ms: g.duracao || 12e3,
+        parar: () => g.parar || E.grade !== g || !document.contains(barra),
+        progresso: (p) => {
+          barra.querySelector("progress").value = Math.round(p.parte * 100);
+          texto.textContent = p.fase === "encaixar" ? `Encaixando as aulas: faltam ${p.falta}` : `Melhorando: ${p.resumo.janelas} janela(s) de professor`;
+        }
+      });
+      g.recado = r.pendentes ? aviso("alerta", `${r.pendentes} aula(s) não couberam. Escolha uma em “Falta colocar” para ver o que impede.`) : aviso("sucesso", "Todas as aulas estão na grade, sem choques.");
+    } finally {
+      g.ocupado = false;
+      g.desfazer.push(antes);
+      if (E.grade === g && document.contains(barra)) {
+        barra.hidden = true;
+        botoes.forEach((x) => x.disabled = false);
+        document.getElementById("grade-area").inert = false;
+        redesenharGrade();
+        agendarGrade();
+      }
+    }
+  }
+  async function publicarGrade() {
+    const g = E.grade;
+    await salvarGrade();
+    const ids = Object.keys(g.versao).filter((t) => g.versao[t] > 0);
+    if (!ids.length) throw new ErroUsuario("Não há mudança para publicar: a grade já é a que está valendo.");
+    const falta = g.e.blocos.filter((b) => !b.dia && ids.includes(b.td.turma.id)).reduce((a, b) => a + b.tam, 0), lista = g.e.blocos.filter((b) => ids.includes(b.td.turma.id)).map((b) => b.td.id);
+    const dadas = await q(sb.from("aulas").select("id").in("td_id", [...new Set(lista)]).limit(1));
+    const cods = ids.map((t) => g.e.turmas.get(t)?.codigo).filter(Boolean).join(", ");
+    if (!confirmar(`Publicar a grade das turmas ${cods}? Os professores e as famílias passam a ver estes horários.${falta ? `\n\nATENÇÃO: ${falta} aula(s) ainda estão fora da grade.` : ""}${dadas.length ? "\n\nATENÇÃO: já há aulas registradas neste ano. O sistema passa a cobrar as chamadas pelo horário novo também nas semanas passadas." : ""}`)) return;
+    const r = await rpc("grade_publicar", { p_ano: g.ano, p_turmas: ids });
+    if (!r.publicado) {
+      document.getElementById("msg-grade-montar").innerHTML = aviso("erro", `<strong>Não publiquei: o servidor encontrou conflito.</strong><ul>${r.erros.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`);
+      window.scrollTo(0, 0);
+      return;
+    }
+    E.grade = null;
+    invalidar("tds");
+    sucesso(`Grade publicada: ${r.entraram} horário(s) novo(s), ${r.sairam} retirado(s).`);
+  }
+  async function confirmarChoque(td, professor, h) {
+    const c = await rpc("grade_choques", { p_td: td, p_professor: professor, p_dia: h?.dia ?? null, p_inicio: h?.inicio ?? null, p_fim: h?.fim ?? null });
+    return !c.length || confirmar(`Há choque de horário:\n\n${c.join("\n")}\n\nSalvar mesmo assim? (use só para turmas que têm aula juntas)`);
+  }
   let gradePendente = null;
   function relatorioGrade(r) {
     const bom = !r.erros.length && r.turmas + r.disciplinas.length + r.vinculos + r.trocas + r.horarios > 0;
@@ -1487,7 +1880,7 @@ ${t}` : t;
     const ativos = (id) => mats.filter((m) => m.turma_id === id && m.status === "ativa").length;
     const segs = segmentosDoEscopo(b);
     return shell(
-      `${cabecalho("Turmas e diários", "Turmas do seu escopo, vínculos (disciplina e professor) e grade horária")}
+      `${cabecalho("Turmas e diários", "Turmas do seu escopo, vínculos (disciplina e professor) e grade horária", '<a class="btn" href="#/grade">Montar a grade</a>')}
     <div class="grade grade-2">${ordenarPor(turmas, (t) => `${t.ano} ${t.codigo}`).map((t) => {
         const vs = lista.filter((x) => x.turma_id === t.id);
         return `<section class="cartao"><div class="linha"><h2 class="sem-margem">Turma ${esc(t.codigo)}</h2><span class="muted">${esc(t.serie)} · ${esc(SEGMENTOS[t.segmento] || t.segmento)} · ${esc(TURNOS[t.turno] || t.turno)} · ${t.ano}</span><span class="espaco"></span><a class="btn pequeno secundario" href="#/turma/${t.id}">Estudantes (${ativos(t.id)})</a></div>
@@ -2213,6 +2606,10 @@ ${t}` : t;
     "sorteio_lugares",
     "sorteio_fiscais",
     "drive_pastas",
+    "grade_quadros",
+    "grade_cargas",
+    "grade_professores",
+    "grade_rascunhos",
     "familia_contas",
     "familia_vinculos",
     "recados",
@@ -2473,9 +2870,9 @@ ${t}` : t;
         {
           id: "horarios",
           quem: "Coordenação",
-          rota: "#/turmas",
+          rota: "#/grade",
           titulo: "Horários das turmas",
-          como: "Com o horário, o professor vê a aula de agora e a coordenação vê as chamadas atrasadas em tempo real.",
+          como: "Em Montar a grade: informe tempos, aulas e bloqueios; o sistema encaixa tudo sem choque. Com o horário, o professor vê a aula de agora e a coordenação vê as chamadas atrasadas em tempo real.",
           auto: (s) => ({
             estado: !s.vinculos ? "pendente" : !s.vinculos_sem_horario ? "ok" : s.vinculos_sem_horario < s.vinculos ? "parcial" : "pendente",
             detalhe: s.vinculos ? `${s.vinculos - s.vinculos_sem_horario} de ${s.vinculos} disciplinas com horário` : "nenhuma disciplina nas turmas"
@@ -3371,6 +3768,8 @@ Todas as linhas devem ter o mesmo tamanho. Não conte a mesa do professor. No m�
         return exige(gestor(), () => telaPainel(rq));
       case "turmas":
         return exige(gestor(), () => telaTurmas());
+      case "grade":
+        return exige(gestor(), () => telaGrade(r1, rq));
       case "turma":
         return exige(gestor(), () => telaTurmaAlunos(r1));
       case "vinculo":
@@ -3625,6 +4024,69 @@ Todas as linhas devem ter o mesmo tamanho. Não conte a mesa do professor. No m�
       await rpc("regra_aprovar", { p_regra: el.dataset.id });
       sucesso("Regra aprovada.");
     }),
+    "grade-calcular": (el) => {
+      const f = el.closest("form"), d = dados(f), qtd = Math.min(12, Math.max(1, Number(d.qtd) || 6));
+      f.tempos.value = calcularTempos(d.ini || "07:00", Number(d.dur) || 50, qtd, Number(d.apos), Number(d.rec) || 0).map((x) => x.join(" - ")).join("\n");
+      for (let i = 0; i < 6; i++) if (Number(f[`d${i}`].value)) f[`d${i}`].value = qtd;
+    },
+    "grade-copiar": (el) => {
+      const de = el.closest("[data-turma-carga]"), v = new Map([...de.querySelectorAll("tr[data-td]")].map((r) => [r.dataset.disc, [...r.querySelectorAll("input")].map((i) => i.value)]));
+      document.querySelectorAll("[data-turma-carga]").forEach((s2) => {
+        if (s2 === de || s2.dataset.serie !== de.dataset.serie) return;
+        s2.querySelectorAll("tr[data-td]").forEach((r) => v.has(r.dataset.disc) && r.querySelectorAll("input").forEach((i, k) => i.value = v.get(r.dataset.disc)[k]));
+        somarCarga(s2);
+      });
+      document.getElementById("msg-cargas").innerHTML = aviso("info", "Copiado. Confira e clique em salvar.");
+    },
+    "grade-bl": (el) => mudarBloqueio([el]),
+    "grade-bl-linha": (el) => mudarBloqueio([...el.closest("table").querySelectorAll(el.dataset.dia ? `.cel-bl[data-dia="${el.dataset.dia}"]` : `.cel-bl[data-faixa="${el.dataset.faixa}"]`)]),
+    "grade-gerar": (el) => gerarGrade(el.dataset.modo),
+    "grade-parar": () => {
+      E.grade.parar = true;
+    },
+    "grade-desfazer": () => {
+      const g = E.grade, f = g.desfazer.pop();
+      if (!f) return;
+      Grade.voltar(g.e, f);
+      g.sel = g.ops = null;
+      g.recado = "";
+      redesenharGrade();
+      agendarGrade();
+    },
+    "grade-descartar": (el) => confirmar("Descartar o rascunho e voltar para a grade que está valendo?") && executar("msg-grade-montar", async () => {
+      clearTimeout(gradeEspera);
+      await gradeSalvando.catch(() => {
+      });
+      await rpc("grade_descartar", { p_turmas: Object.keys(E.grade.versao) });
+      E.grade = null;
+      sucesso("Rascunho descartado.");
+    }, el),
+    "grade-publicar": (el) => executar("msg-grade-montar", publicarGrade, el),
+    "grade-imprimir": () => window.print(),
+    "grade-pend": (el) => {
+      const b = E.grade.e.blocos[el.dataset.bloco];
+      escolherBloco(E.grade.sel === b ? null : b);
+    },
+    "grade-cel": (el) => {
+      const g = E.grade, b = el.dataset.bloco ? g.e.blocos[el.dataset.bloco] : null;
+      if (!g.sel) return b && escolherBloco(b);
+      if (g.sel === b) return escolherBloco(null);
+      if (g.sel.fixa) return escolherBloco(b);
+      usarOpcao(Number(el.dataset.dia), Number(el.dataset.t));
+    },
+    "grade-aplicar": (el) => usarOpcao(Number(el.dataset.dia), Number(el.dataset.t)),
+    "grade-soltar": () => escolherBloco(null),
+    "grade-travar": () => {
+      const b = E.grade.sel;
+      mudarGrade(() => b.fixa = !b.fixa);
+    },
+    "grade-tirar": () => {
+      const b = E.grade.sel;
+      mudarGrade(() => {
+        Grade.tirar(b);
+        b.fixa = false;
+      });
+    },
     "modelo-csv": (el) => salvarArquivoLocal(new Blob(["\ufeff" + MODELOS_CSV[el.dataset.modelo].join("\r\n") + "\r\n"], { type: "text/csv" }), `modelo-${el.dataset.modelo}.csv`),
     "grade-confirmar": (el) => executar("msg-grade", async () => {
       const r = await rpc("importar_grade", { p_linhas: gradePendente.linhas, p_ano: gradePendente.ano, p_simular: false });
@@ -3752,8 +4214,32 @@ Todas as linhas devem ter o mesmo tamanho. Não conte a mesa do professor. No m�
       render();
     });
   });
+  const somarCarga = (sec) => sec.querySelector("[data-total]").textContent = [...sec.querySelectorAll('[data-carga="aulas"]')].reduce((a, i) => a + (Number(i.value) || 0), 0);
+  // arrastar e soltar na grade (o toque faz o mesmo)
+  document.addEventListener("dragstart", (ev) => {
+    const el = ev.target.closest?.("[data-bloco][draggable]");
+    if (!el || !E.grade) return;
+    ev.dataTransfer.setData("text/plain", el.dataset.bloco);
+    ev.dataTransfer.effectAllowed = "move";
+    escolherBloco(E.grade.e.blocos[el.dataset.bloco]);
+  });
+  document.addEventListener("dragover", (ev) => {
+    if (E.grade?.sel && ev.target.closest?.('[data-acao="grade-cel"]')) ev.preventDefault();
+  });
+  document.addEventListener("drop", (ev) => {
+    const el = ev.target.closest?.('[data-acao="grade-cel"]');
+    if (!el || !E.grade?.sel) return;
+    ev.preventDefault();
+    if (!E.grade.sel.fixa) usarOpcao(Number(el.dataset.dia), Number(el.dataset.t));
+  });
   document.addEventListener("change", async (ev) => {
     const el = ev.target;
+    if (el.matches("select[data-grade-vista]") && E.grade) {
+      E.grade.vista = el.value;
+      E.grade.sel = E.grade.ops = null;
+      E.grade.recado = "";
+      return redesenharGrade();
+    }
     if (el.matches("select[data-ir-param]")) {
       const base2 = el.dataset.irParam;
       return ir(`${base2}?${el.dataset.param}=${encodeURIComponent(el.value)}`);
@@ -3816,11 +4302,13 @@ Todas as linhas devem ter o mesmo tamanho. Não conte a mesa do professor. No m�
       E.reg.conteudo = el.value;
       alterouAula();
     }
+    if (el.matches('input[data-carga="aulas"]')) somarCarga(el.closest("[data-turma-carga]"));
     if (el.matches("input[data-lanc]") && E.lanc) editarLanc(el);
     if (el.matches("input[data-nota]") && E.notas) editarNota(el);
   });
   document.addEventListener("keydown", (ev) => {
     const el = ev.target;
+    if (ev.key === "Escape" && E.grade?.sel && document.getElementById("grade-painel")) return escolherBloco(null);
     if (document.querySelector(".apresentacao") && !ev.altKey && !ev.ctrlKey && !ev.metaKey) {
       if (["ArrowRight", "PageDown", " ", "Enter"].includes(ev.key) && !el.closest?.("button, a")) {
         ev.preventDefault();
@@ -3917,6 +4405,7 @@ Todas as linhas devem ter o mesmo tamanho. Não conte a mesa do professor. No m�
         invalidar("tds");
         sucesso("Disciplina vinculada. Agora cadastre os horários.", r[0] ? `#/vinculo/${r[0].id}` : "#/turmas");
       } else {
+        if (d.professor_id && d.ativo === "true" && !await confirmarChoque(f.dataset.id, d.professor_id)) return;
         await q(sb.from("turma_disciplinas").update({ professor_id: d.professor_id || null, ativo: d.ativo === "true" }).eq("id", f.dataset.id));
         invalidar("tds");
         sucesso("Vínculo atualizado.");
@@ -3924,6 +4413,7 @@ Todas as linhas devem ter o mesmo tamanho. Não conte a mesa do professor. No m�
     }),
     horario: (f) => executar("msg-horario", async () => {
       const d = dados(f);
+      if (!await confirmarChoque(f.dataset.td, null, { dia: Number(d.dia), inicio: d.inicio, fim: d.fim })) return;
       await q(sb.from("horarios").insert({ td_id: f.dataset.td, dia: Number(d.dia), inicio: d.inicio, fim: d.fim, tempos: Number(d.tempos) }));
       sucesso("Horário adicionado.");
     }),
@@ -4021,6 +4511,31 @@ Todas as linhas devem ter o mesmo tamanho. Não conte a mesa do professor. No m�
       const r = await rpc("importar_alunos", { p_linhas: linhas, p_ano: Number(d.ano), p_simular: true });
       importacaoPendente = { linhas, ano: Number(d.ano) };
       app.innerHTML = await telaEstudantes(relatorioImportacao(r));
+    }),
+    "grade-quadro": (f) => executar("msg-quadro", async () => {
+      const d = dados(f), tempos = lerTempos(d.tempos);
+      await rpc("grade_quadro_salvar", { p_ano: Number(f.dataset.ano), p_segmento: f.dataset.segmento, p_turno: f.dataset.turno, p_tempos: tempos, p_dias: [0, 1, 2, 3, 4, 5].map((i) => Number(d[`d${i}`])) });
+      await recarregarNoLugar("Tempos salvos.");
+    }),
+    "grade-cargas": (f) => executar("msg-cargas", async () => {
+      const linhas = [...f.querySelectorAll("tr[data-td]")].map((r) => ({ r, td: r.dataset.td, prof: r.querySelector("select").value, aulas: Number(r.querySelector('[data-carga="aulas"]').value), geminadas: Number(r.querySelector('[data-carga="geminadas"]').value) }));
+      const ruim = linhas.find((x) => x.geminadas * 2 > x.aulas);
+      if (ruim) {
+        ruim.r.querySelector('[data-carga="geminadas"]').focus();
+        throw new ErroUsuario("Há mais duplas do que aulas: cada dupla usa duas aulas da semana.");
+      }
+      for (const x of linhas) if (x.prof !== x.r.dataset.prof) {
+        await q(sb.from("turma_disciplinas").update({ professor_id: x.prof || null }).eq("id", x.td));
+        x.r.dataset.prof = x.prof;
+      }
+      await rpc("grade_cargas_salvar", { p_itens: linhas.map(({ td, aulas, geminadas }) => ({ td, aulas, geminadas })) });
+      invalidar("tds");
+      await recarregarNoLugar("Aulas e professores salvos.");
+    }),
+    "grade-professor": (f) => executar("msg-bloqueio", async () => {
+      const bl = [...f.querySelectorAll(".cel-bl")].filter((c) => c.dataset.estado !== "livre").map((c) => ({ dia: Number(c.dataset.dia), inicio: c.dataset.inicio, fim: c.dataset.fim, tipo: c.dataset.estado }));
+      await rpc("grade_professor_salvar", { p_ano: Number(f.dataset.ano), p_professor: f.dataset.prof, p_bloqueios: bl, p_max_dia: Number(dados(f).max) || null });
+      await recarregarNoLugar("Bloqueios salvos.");
     }),
     "grade-importar": (f) => executar("msg-grade", async () => {
       const linhas = lerCsv(await textoDaPlanilha(f), ["turma", "serie", "segmento", "turno", "disciplina", "professor", "dia", "inicio", "fim", "tempos"]);
