@@ -92,6 +92,8 @@ p { margin: 0 0 0.75rem; }
 .topo .btn-sair { background: transparent; color: var(--branco); border: 1px solid rgba(255, 255, 255, 0.7); }
 .topo .btn-sair:hover { background: var(--verde-900); }
 
+/* ajuda, ao lado de Sair: visível também no celular, onde o menu rola */
+.topo .link-ajuda { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; padding: 11px 6px; }
 .navegacao { background: var(--branco); border-bottom: 1px solid var(--cinza-200); }
 .navegacao ul {
   max-width: var(--largura);

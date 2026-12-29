@@ -252,6 +252,14 @@
     add("conta", "Minha conta");
     return it;
   }
+  // guia da tela atual, na página de ajuda (abre em outra aba para não perder o que está sendo digitado)
+  const AJUDA_TELA = [[/^familia\/notas/, "f-notas"], [/^familia\/frequencia/, "f-frequencia"], [/^familia\/recados/, "f-recados"], [/^familia\/ocorrencias/, "f-ocorrencias"], [/^familia\/escola/, "f-horario"], [/^familia/, "f-inicio"],
+    [/^td\/[^/]+\/aula/, "p-chamada"], [/^td\/[^/]+\/notas\?.*ver=tabela/, "p-medias"], [/^td\/[^/]+\/notas/, "p-notas"], [/^td\/[^/]+\/diario/, "p-diario"], [/^provas/, "p-provas"], [/^sorteio/, "p-fiscal"], [/^retificacoes/, "p-correcao"], [/^recados\?.*ver=/, "p-respostas"], [/^recados/, "p-recado"], [/^ocorrencias/, "p-ocorrencia"], [/^professor/, "p-inicio"]];
+  function linkAjuda() {
+    const h = location.hash.replace(/^#\//, "");
+    const id = /^conta/.test(h) ? familia() ? "f-conta" : "p-conta" : AJUDA_TELA.find(([r]) => r.test(h))?.[1];
+    return `ajuda.html#${id || (familia() ? "familias" : "professores")}`;
+  }
   const nomeEscola = () => S.ctx?.escola?.nome || "Centro de Ensino de Jacarepaguá";
   function shell(conteudo, ativo) {
     const pap = rotuloPerfil(" · ");
@@ -260,7 +268,7 @@
   <a href="#/" class="marca-link" aria-label="CEJA OS — início">${marca(46, "marca-img")}
     <span class="titulo-app"><strong>CEJA OS — Gestão Acadêmica</strong><span>${esc(nomeEscola())}</span></span></a>
   <div class="usuario"><div><span class="nome-usuario">${esc(S.ctx.nome)}</span><small>${esc(pap)}</small></div>
-  <button type="button" class="btn pequeno btn-sair" data-acao="sair">Sair</button></div>
+  <a class="link-ajuda" href="${linkAjuda()}" target="_blank" rel="noopener">Ajuda</a><button type="button" class="btn pequeno btn-sair" data-acao="sair">Sair</button></div>
 </div></header>
 <nav class="navegacao" aria-label="Menu principal"><ul>${itensMenu().map(([h, r]) => `<li><a href="#/${h}" ${ativo === h ? 'aria-current="page"' : ""}>${esc(r)}</a></li>`).join("")}</ul></nav>
 <main class="conteudo" id="conteudo">${S.aviso ? aviso(S.aviso.tipo, esc(S.aviso.texto)) : ""}${conteudo}</main>
@@ -306,6 +314,7 @@ Senha provisória: ${c.senha_provisoria}`)}">Copiar</button></div>
       <label class="checks"><input type="checkbox" name="lembrar" value="1" ${lerLocal(CHAVE_LEMBRAR) === "1" ? "checked" : ""}> Manter conectado neste dispositivo <span class="muted">(não use em computadores compartilhados)</span></label>
       <button class="btn grande largura-total" type="submit">Entrar</button></form>
     <p class="pequeno muted centro-texto mt-2">Acesso individual e intransferível; todas as operações são registradas. Esqueceu a senha? A <strong>direção da escola</strong> gera uma nova senha provisória para você.</p>
+    <p class="centro-texto"><a href="ajuda.html" target="_blank" rel="noopener">Primeira vez aqui? Veja como entrar</a></p>
     <p class="pequeno centro-texto"><a href="#/recuperar">A direção perdeu o acesso? Usar a chave de recuperação</a></p>`
     );
   }

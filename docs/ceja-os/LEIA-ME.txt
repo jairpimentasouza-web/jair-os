@@ -16,6 +16,7 @@ Se algo der errado
 
 Manutenção
 - Depois de mudar qualquer arquivo: python3 ceja-os/selar.py (refaz as assinaturas; sem isso a página não abre).
+- Guias de uso (ajuda.html e PDFs em ajuda/): mude ceja-os/ajuda/guias.js, rode node ceja-os/ajuda/gerar.js e depois o selar.py.
 - NUNCA coloque aqui a chave secreta do Supabase nem dados de pessoas: este repositório é público.
 - Se o site mudar de endereço, informe o novo em config.js (endereco) e no segredo CEJA_ORIGENS_PERMITIDAS das funções.
 
