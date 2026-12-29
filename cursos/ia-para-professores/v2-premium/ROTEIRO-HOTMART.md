@@ -76,14 +76,16 @@ As outras 18 aulas estão gravadas, certificadas e aprovadas.
 
 | Material | Onde está |
 |---|---|
-| Apostila das aulas 1 a 11, ajustada à resolução (PDF) | [Abrir](https://drive.google.com/file/d/1QZHmLn0knIEYXYLvxeIKo54t9A8WGNnB/view) |
-| Pedidos prontos das aulas 1 a 11 | [Abrir](https://docs.google.com/document/d/1TsbMxy4i_8Zj_SZEgUQLMpLKme0P7W0hl83914o6JkE/edit) |
+| Apostila das aulas 1 a 11 e 13 a 20 (PDF) | [Abrir](https://drive.google.com/file/d/1XSs80uF9gkQ-cqZ_Gph0eoHWkO6whLTF/view) |
+| Pedidos prontos das aulas 1 a 11 e 13 a 20 | [Abrir](https://docs.google.com/document/d/1lbMUu2LoW6lFKp8rBzy2hNJc6dPtKGeTT0TSF1tcePU/edit) |
 | Materiais V2 das aulas 1 a 9 | [Abrir](https://docs.google.com/document/d/1hgQOik3ia80uwXzyPw67XP9g_F3_kl87auhVUOFakJ8/edit) |
 | Guia de Segurança e Privacidade | [Abrir](https://docs.google.com/document/d/1U1Ma1LsbMcmA206x9BP1V3hY12PJM5uCgKK_LtrLfDc/edit) |
 | Fichas de Segurança, para preencher | [Abrir](https://docs.google.com/document/d/1qcsxK-4ZjuyQz6VRyxjxIj_CVrh1zKtIu8v5SgKxjYQ/edit) |
 | Sexta Livre, edição de 1 turma (ZIP) | [Abrir](https://drive.google.com/file/d/128CJ-kGbH9TPsGFI4_nm-nlW_e2BN9Ju/view) |
 
-A apostila ainda não cobre as aulas 12 a 20. Não use a "Apostila — Aulas 1 a 10".
+A apostila só não traz a aula 12, que ainda não tem vídeo. Não use as apostilas da pasta "Versões anteriores".
+
+**Aula 19:** pode subir, mas a tela mostra uma regra antiga da ficha, que pede um código no lugar do nome do aluno. O kit e a apostila já trazem a regra certa. O trecho precisa ser regravado.
 
 ## Order bumps
 

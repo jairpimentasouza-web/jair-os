@@ -36,7 +36,7 @@ Os originais não foram apagados.
 
 ## Videoaulas: o que foi regravado
 
-As quatro aulas foram regravadas em 28/12/2026. As versões antigas usavam alunos inventados: o problema não era a gravação, era o hábito que ela ensinava.
+As aulas 8, 9, 15 e 17 foram regravadas em 28/12/2026. A aula 19 ainda tem um trecho a trocar. As versões antigas usavam alunos inventados: o problema não era a gravação, era o hábito que ela ensinava.
 
 | Aula | O que muda | Quanto regravar |
 |---|---|---|
@@ -44,7 +44,8 @@ As quatro aulas foram regravadas em 28/12/2026. As versões antigas usavam aluno
 | 17, conselho | A IA cria o modelo do relatório; o professor preenche com a Ficha | FEITA: regravada inteira, certificada e aprovada em 28/12/2026 |
 | 9 V2, recado | Recado e devolutiva com lacunas | FEITA: regravada inteira, certificada e aprovada em 28/12/2026 |
 | 8 V2, plano de ajuda | Pedido por dificuldade, sem código | FEITA: regravada inteira, certificada e aprovada em 28/12/2026 |
-| 1 a 7, 11, 13, 14, 16, 18 a 20 | Nada | Nenhum |
+| 19, assistente | A tela mostra a regra antiga da ficha: pedir um código no lugar do nome | FALTA: trocar as telas da ficha e da prova |
+| 1 a 7, 11, 13, 14, 16, 18 e 20 | Nada | Nenhum |
 
 As aulas 10 V2 e 12 ainda não foram gravadas por inteiro e não levam dado de aluno.
 
