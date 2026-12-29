@@ -2,6 +2,8 @@
 
 **Situação:** textos aprovados pelo Jair em 29/12/2026. Nada foi enviado nem publicado.
 
+**Vídeos curtos 1 a 5:** produzidos e aprovados em 29/12/2026; estão no Drive, em 05 Hotmart, pasta "Vídeos curtos". Os vídeos 6 a 10 esperam as 20 aulas prontas e a página no ar.
+
 ## Antes de usar
 
 - **Troque os colchetes:** [LINK] é o endereço da página de vendas e [DATA] é o dia da abertura.
