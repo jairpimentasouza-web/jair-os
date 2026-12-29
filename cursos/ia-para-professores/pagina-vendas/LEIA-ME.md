@@ -1,6 +1,6 @@
 # Página de vendas
 
-Texto e desenho aprovados pelo Jair em 29/12/2026. Vídeo de apresentação acrescentado no mesmo dia, a pedido dele. Ainda não publicada.
+Texto e desenho aprovados pelo Jair em 29/12/2026. Versão com o vídeo de apresentação também aprovada por ele no mesmo dia. Ainda não publicada.
 
 Página própria do curso. Enviar a pasta inteira (`index.html`, `img/`, `video/`) para a hospedagem.
 
