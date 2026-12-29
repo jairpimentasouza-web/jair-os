@@ -245,11 +245,11 @@
   "fila": [],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A156",
-    "titulo": "Agentes no n8n",
-    "duracao": "3:16",
+    "id": "A103",
+    "titulo": "Primeiros passos no n8n",
+    "duracao": "2:58",
     "data": "2026-12-29",
-    "arquivo": "Aula_n8n_A156_agentes_no_n8n_v1.mp4"
+    "arquivo": "Aula_n8n_A103_primeiros_passos_v1.mp4"
   },
   "drive_pendente": [],
   "drive_pastas": {
@@ -477,7 +477,8 @@
     "28/12: entregues A118, A120, A122, A133, A143, A147, A160 (primeira versao). A127 e A159 em remontagem por destaque deslocado.",
     "28/12: entregues A127 v2 e A159 v2 (destaques corrigidos). Restam 18. A140/A156: testar n8n do container com modelo local gratuito.",
     "A140 entregue 29/12 (192,5 s, Drive Modulo 3 via conector, 6293904 bytes). n8n real em conteiner com modelo local gratuito e dados ficticios; copia conferida em Videos\\CursoIA no Asus. Scripts em tela/n8n_local.",
-    "A156 entregue 29/12 (196,1 s, Drive Modulo 4 via conector, 5821724 bytes). Na gravacao real o 2o pedido chegou vazio a aprovacao e foi negado; a aula mostra isso. Modelo local qwen3:8b precisa de exemplo do formato toolParameters na instrucao. Das 19 aulas sem video falta so A139 (login Google do Jair)."
+    "A156 entregue 29/12 (196,1 s, Drive Modulo 4 via conector, 5821724 bytes). Na gravacao real o 2o pedido chegou vazio a aprovacao e foi negado; a aula mostra isso. Modelo local qwen3:8b precisa de exemplo do formato toolParameters na instrucao. Das 19 aulas sem video falta so A139 (login Google do Jair).",
+    "A103 regravada em 29/12 no n8n 3.7.6 real (177,6 s; 5035546 bytes; antiga em _versoes_antigas). ATENCAO: A140 e A156 foram gravadas no n8n 2.50.20; estavel atual e 3.7.6. Regravacao delas na 3.7.6 em andamento (blocos 300/301)."
   ],
   "v2": {
     "atualizado": "2026-12-25",
