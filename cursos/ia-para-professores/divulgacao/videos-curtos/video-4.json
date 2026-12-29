@@ -1,0 +1,77 @@
+{
+ "nome": "video-4-faltou-e-passou",
+ "titulo": "O aluno que faltou e passou",
+ "final": "Célula vazia não é zero",
+ "sessao": "v7/f3/sessao.mp4",
+ "falas": [
+  {
+   "texto": "Este aluno inventado faltou a uma prova.",
+   "img": 13.5,
+   "cam": [0,163,720],
+   "marca": {
+    "palavra": "faltou",
+    "box": [372,326,148,42]
+   },
+   "lupa": {
+    "html": "<small>Aluno inventado, A05</small><table><tr><td>Nota 1<td>8<tr><td>Nota 2<td>(vazia)<tr><td>Nota 3<td>7</table>"
+   }
+  },
+  {
+   "texto": "Tem oito, sete e uma célula vazia.",
+   "segue": true
+  },
+  {
+   "texto": "A planilha calculou a média: sete e meio.",
+   "img": 25.4,
+   "cam": [140,163,740],
+   "marca": {
+    "palavra": "sete",
+    "box": [676,326,148,42]
+   },
+   "lupa": {
+    "html": "<small>A conta da função MÉDIA</small><p>(8 + 7) ÷ 2 = 7,5</p>",
+    "palavra": "sete",
+    "nota": "passou!"
+   }
+  },
+  {
+   "texto": "Aprovado, sem um aviso.",
+   "segue": true
+  },
+  {
+   "texto": "É que a função MÉDIA pula a célula vazia.",
+   "segue": true
+  },
+  {
+   "texto": "Antes de fechar o bimestre, procure as notas em branco.",
+   "img": 13.5,
+   "cam": [0,163,720],
+   "marca": {
+    "palavra": "procure",
+    "box": [372,326,148,42]
+   },
+   "lupa": {
+    "html": "<small>Antes de fechar o bimestre</small><p>Procure as notas em branco: a planilha não avisa.</p>"
+   }
+  },
+  {
+   "texto": "Ou use uma fórmula que escreva “Falta nota” no lugar da média.",
+   "img": 85.7,
+   "cam": [600,163,720],
+   "marca": {
+    "palavra": "Falta",
+    "box": [665,326,625,42]
+   },
+   "lupa": {
+    "html": "<small>No lugar da média</small><p>Falta nota</p>",
+    "palavra": "Falta",
+    "nota": "agora sim!",
+    "corpo": 100
+   }
+  },
+  {
+   "texto": "Acabou a mamata do A zero cinco.",
+   "segue": true
+  }
+ ]
+}

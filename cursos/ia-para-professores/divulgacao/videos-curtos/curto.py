@@ -24,7 +24,7 @@ for n, (f, (pcm, pal)) in enumerate(zip(F, voz)):
         else: leg.append({'t': t0, 'x': ' '.join(parte)})
     if not f.get('segue'):
         if 'seq' in f:
-            a, b = f['seq']; M.ff('-ss', a, '-t', b - a, '-i', ses, '-vf', 'fps=12,scale=2304:-1', '-q:v', 3, f'{Q}/s{n}_%03d.jpg'); l = sorted(x for x in os.listdir(Q) if x.startswith(f's{n}_'))
+            a, b = f['seq']; M.ff('-ss', a, '-t', b - a, '-i', ses, '-vf', f'fps={min(12, 80 / (b - a)):.2f},scale=1920:-1', '-q:v', 3, f'{Q}/s{n}_%03d.jpg'); l = sorted(x for x in os.listdir(Q) if x.startswith(f's{n}_'))
         else: l = [f'i{n}.png']; M.ff('-ss', f['img'], '-i', ses, '-frames:v', 1, f'{Q}/{l[0]}')
         l = [f'file://{Q}/{x}' for x in l]; imgs += l; c = {'t': t if n else 0, 'imgs': l, 'cam': f['cam']}
         if 'marca' in f: c['marca'] = dict(f['marca'], t=t + M.instante(pal, f['marca']['palavra']))

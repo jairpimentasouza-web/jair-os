@@ -1,0 +1,48 @@
+{
+ "nome": "video-3-tres-niveis",
+ "titulo": "A folha que não rotula ninguém",
+ "final": "Sol, Lua e Estrela",
+ "sessao": "v5p/f2/sessao.mp4",
+ "falas": [
+  {
+   "texto": "Ninguém gosta de receber uma folha escrito “básico”.",
+   "img": 38.2,
+   "cam": [536,36,750],
+   "marca": {
+    "palavra": "básico",
+    "box": [550,58,102,46]
+   },
+   "lupa": {
+    "html": "<small>O que o aluno lê primeiro</small><p>Básico</p>",
+    "nota": "rótulo!"
+   }
+  },
+  {
+   "texto": "Faça a lista em três níveis, mas troque os nomes: Lista Sol, Lista Lua e Lista Estrela.",
+   "seq": [38.6,47.6],
+   "cam": [575,385,640],
+   "lupa": {
+    "html": "<small>O pedido</small><p>Troque os nomes dos níveis por Lista Sol, Lista Lua e Lista Estrela.</p>"
+   }
+  },
+  {
+   "texto": "Você escolhe quem começa em qual, e o aluno pode mudar quando quiser.",
+   "img": 60.1,
+   "cam": [480,72,940],
+   "lupa": {
+    "html": "<small>A folha do aluno</small><table style=\"zoom:.92\"><tr><td>Lista Sol<td>x + 7 = 15<tr><td>Lista Lua<td>2x – 5 = 11<tr><td>Lista Estrela<td>3(x – 2) + 4 = 19</table>",
+    "nota": "sem rótulo!",
+    "corpo": 84,
+    "topo": 414
+   }
+  },
+  {
+   "texto": "A IA só escreve os exercícios.",
+   "segue": true
+  },
+  {
+   "texto": "Ela não precisa saber nada do seu aluno.",
+   "segue": true
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "nome": "video-5-fora-da-ia",
+ "titulo": "O que nunca vai para a IA",
+ "final": "Quem preenche é você",
+ "sessao": "a9v/final/sessao.mp4",
+ "falas": [
+  {
+   "texto": "Vai pedir para a IA um recado para a família?",
+   "img": 4.4,
+   "cam": [575,262,680],
+   "lupa": {
+    "html": "<small>O pedido</small><p>Escreva um modelo de recado para a família de um aluno.</p>"
+   }
+  },
+  {
+   "texto": "Deixe o aluno fora dele.",
+   "img": 4.4,
+   "cam": [575,262,680],
+   "lupa": {
+    "html": "<small>Não vai para a IA</small><p>Nome, nota e o que aconteceu com o aluno</p>",
+    "nota": "fora!"
+   }
+  },
+  {
+   "texto": "Nem nome, nem nota, nem o que aconteceu.",
+   "segue": true
+  },
+  {
+   "texto": "Conte só a situação: tarefas não entregues.",
+   "img": 4.4,
+   "cam": [575,262,680],
+   "lupa": {
+    "html": "<small>Isto pode ir</small><p>A situação: tarefas não entregues.</p>"
+   }
+  },
+  {
+   "texto": "E peça espaços entre colchetes para o resto.",
+   "img": 4.4,
+   "cam": [575,262,680],
+   "marca": {
+    "palavra": "colchetes",
+    "box": [640,373,425,36]
+   },
+   "lupa": {
+    "html": "<small>Entre colchetes</small><p>[NOME], [O QUE VAI BEM], [FATO] e [DIA E HORA]</p>"
+   }
+  },
+  {
+   "texto": "Colchete é vaga de garagem: guarda o lugar, e quem estaciona é você, no aplicativo da escola.",
+   "img": 37.2,
+   "cam": [540,180,740],
+   "lupa": {
+    "html": "<small>No aplicativo da escola</small><p>[NOME], [FATO], [DIA E HORA]: você preenche</p>"
+   }
+  }
+ ]
+}

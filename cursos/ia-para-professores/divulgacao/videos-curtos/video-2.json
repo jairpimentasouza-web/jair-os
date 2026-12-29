@@ -1,0 +1,56 @@
+{
+ "nome": "video-2-garcom",
+ "titulo": "Garçom, quero comida",
+ "final": "Cinco peças em todo pedido",
+ "sessao": "v3p/f2/sessao.mp4",
+ "falas": [
+  {
+   "texto": "Crie uma atividade sobre frações.",
+   "seq": [1.6,5.0],
+   "cam": [575,235,640],
+   "lupa": {
+    "html": "<small>O pedido apressado</small><p>Crie uma atividade sobre frações.</p>"
+   }
+  },
+  {
+   "texto": "Pedir assim para a IA é sentar no restaurante e dizer: garçom, quero comida.",
+   "segue": true
+  },
+  {
+   "texto": "Vem alguma coisa. Talvez não a que você queria.",
+   "img": 17.0,
+   "cam": [534,46,750],
+   "marca": {
+    "palavra": "Talvez",
+    "box": [545,84,240,34]
+   },
+   "lupa": {
+    "html": "<small>A resposta veio assim</small><p>“Here is a ready‑to‑use fractions activity...”</p>",
+    "palavra": "Talvez",
+    "nota": "em inglês!",
+    "corpo": 96,
+    "topo": 424
+   }
+  },
+  {
+   "texto": "Diga cinco coisas: quem você é, o que quer, para qual série, em que formato e com qual regra.",
+   "seq": [23.2,38.2],
+   "cam": [575,240,640],
+   "lupa": {
+    "html": "<small>As cinco peças</small><p>Quem sou, o que quero, para quem, formato, regra</p>"
+   }
+  },
+  {
+   "texto": "Agora ela sabe que é sexto ano, vinte minutos, só papel e lápis.",
+   "img": 38.2,
+   "cam": [575,240,640],
+   "lupa": {
+    "html": "<small>O pedido completo</small><p>20 minutos, 6º ano, em tabela, só papel e lápis</p>"
+   }
+  },
+  {
+   "texto": "A impressora da escola também agradece.",
+   "segue": true
+  }
+ ]
+}
