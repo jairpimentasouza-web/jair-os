@@ -102,5 +102,5 @@ Consultado em 26/12/2026 por busca na Central de Ajuda; não foi conferido de no
 
 - Preço do curso: **R$ 97**, escolhido pelo Jair em 29/12/2026.
 - Preço dos order bumps: hipóteses de R$ 27, R$ 19 e R$ 17, ainda sem teste.
-- Vender antes ou depois de concluir as aulas 10 e 12.
+- Venda só com as 20 aulas prontas, decisão do Jair em 29/12/2026.
 - Liberar ou não os formulários da aula 6 para os compradores.
