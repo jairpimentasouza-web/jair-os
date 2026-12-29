@@ -1,6 +1,6 @@
 # Vídeo de apresentação do curso IA para Professores
 
-**Situação:** roteiro aprovado pelo Jair em 29/12/2026. Vídeo produzido no mesmo dia, esperando o aval dele. Não publicado: só vai ao ar com as aulas 10 e 12 prontas.
+**Situação:** roteiro aprovado pelo Jair em 29/12/2026. Vídeo produzido, aprovado por ele e certificado no mesmo dia; está no Drive, em 05 Hotmart. Não publicado: só vai ao ar com as aulas 10 e 12 prontas.
 
 **Para que serve:** mostrar em menos de 2 minutos o que o curso faz e convidar para a aula 3 gratuita. Vai para a página de vendas e para a Hotmart.
 

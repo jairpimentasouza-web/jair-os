@@ -188,6 +188,9 @@
   "data": "2026-12-29",
   "nota": "Quadros a cada 2 s e as 8 tarjas olhados: textos legíveis, marcações no lugar, nenhum dado pessoal. Fala da duração trocada porque soava 'treze a oito'."
  },
- "aval_humano": null,
- "situacao": "aguardando aval do Jair"
+ "aval_humano": {
+  "data": "2026-12-29",
+  "por": "Jair"
+ },
+ "situacao": "CERTIFICADO"
 }
