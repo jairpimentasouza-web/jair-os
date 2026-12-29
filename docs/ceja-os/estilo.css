@@ -61,6 +61,7 @@ h1, h2, h3 { line-height: 1.25; margin: 0 0 0.5rem; color: var(--cinza-950); }
 h1 { font-size: 1.6rem; }
 h2 { font-size: 1.25rem; }
 h3 { font-size: 1.05rem; }
+.cartao + section.pilha > h2:first-child { margin-top: 1rem; }
 p { margin: 0 0 0.75rem; }
 :focus-visible { outline: none; box-shadow: var(--foco); border-radius: 4px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; }
@@ -519,7 +520,7 @@ details > summary.btn::-webkit-details-marker { display: none; }
 .opcoes-presenca { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; padding: 0 10px 10px 50px; }
 .opcoes-presenca .opcao { min-height: 44px; padding: 6px 12px; border: 1px solid var(--cinza-400); border-radius: var(--raio-sm); background: var(--branco); color: var(--cinza-950); font: inherit; font-weight: 700; cursor: pointer; }
 .opcoes-presenca .opcao[aria-pressed='true'] { background: var(--verde-800); color: var(--branco); border-color: var(--verde-800); }
-.lista-presenca .campo-justificativa { grid-column: 1 / -1; margin: 0 10px 10px 50px; }
+.lista-presenca .campo-justificativa { grid-column: 1 / -1; width: calc(100% - 60px); margin: 0 10px 10px 50px; }
 .bloco-aula .conteudo-aula { width: 100%; min-height: 150px; font-size: 1.06rem; line-height: 1.5; padding: 12px 14px; }
 .sugestoes { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
 .chip { border: 1px solid var(--cinza-300); background: var(--cinza-50); color: var(--cinza-950); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 0.85rem; cursor: pointer; text-align: left; min-height: 36px; }
