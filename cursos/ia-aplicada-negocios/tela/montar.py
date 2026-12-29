@@ -12,7 +12,7 @@ R = json.load(open(sys.argv[1], encoding='utf-8')); NOVO = R.get('padrao') == '1
 if NOVO:
     erros = validar(R)
     if erros: raise SystemExit('\n'.join('PADRAO: ' + x for x in erros))
-FPS = 30; CROP = 'crop=1364:532:0:96'; SW, SH, SY = 1920, 748, 166
+FPS = 30; CROP = os.environ.get('TELA_CROP') or 'crop=1364:532:0:96'; SW, SH, SY = 1920, 748, 166
 VOZ = 'pt-BR-ThalitaMultilingualNeural'
 def ff(*a): subprocess.run([FFMPEG, '-y', '-loglevel', 'error', *a], check=True)
 norm = lambda w: re.sub(r'\W', '', w.lower())
