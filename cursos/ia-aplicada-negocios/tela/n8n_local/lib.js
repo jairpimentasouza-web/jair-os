@@ -19,7 +19,7 @@ exports.gravar=async(n,preparo,roteiro)=>{
    const y=(await p.locator('[data-test-id=chat-header]').boundingBox()).y;await p.mouse.move(700,y);await p.mouse.down();await p.mouse.move(700,(y+alt)/2,{steps:5});await p.mouse.move(700,alt,{steps:8});await p.mouse.up();await esp(1)};
  // estado real da ultima execucao do fluxo, pelo proprio n8n
  X.estado=()=>p.evaluate(async()=>{const id=location.pathname.split('/')[2];const r=await fetch('/rest/executions?limit=1&filter='+encodeURIComponent(JSON.stringify({workflowId:id})),{headers:{'browser-id':localStorage.getItem('n8n-browserId')||''}});const j=await r.json();const e=(j.data?.results||[])[0]||{};return {id:+(e.id||0),s:e.status}});
- X.livre=async(antes)=>{for(let k=0;k<900;k++){await esp(1);const e=await X.estado();if(antes!==undefined&&e.id<=antes)continue;if(e.s==='success'||e.s==='error')return e.s;if(e.s==='waiting'&&X.parar)return e.s}return 'demorou'};
+ X.livre=async(antes)=>{for(let k=0;k<240;k++){await esp(1);const e=await X.estado();if(antes!==undefined&&e.id<=antes)continue;if(e.s==='success'||e.s==='error')return e.s;if(e.s==='waiting'&&X.parar)return e.s}return 'demorou'};
  const marcas=[];let t0;
  X.marca=async nome=>{marcas.push({nome,t:(Date.now()-t0)/1000});require('child_process').spawnSync('ffmpeg',['-y','-loglevel','error','-f','x11grab','-draw_mouse','0','-video_size','1920x748','-i',D,'-frames:v','1',`videos/m${n}_${nome}.png`]);await esp(.6)};
  X.pedir=async(t,nome,parar)=>{X.parar=parar;const i=p.locator('[data-test-id=chat-input]');await X.clicar(i);await i.pressSequentially(t,{delay:55});await esp(.8);await X.marca(nome+'_pedido');const ant=(await X.estado()).id;await i.press('Enter');console.log(nome,await X.livre(ant));await esp(1.5);await X.marca(nome)};
