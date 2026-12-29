@@ -1,6 +1,6 @@
 # Aula 19 V2: O assistente que conhece a sua sala
 
-**Situação:** gravada em 29/12/2026, à espera do aval do Jair. A aula 19 antiga continua guardada.
+**Situação:** gravada, certificada e aprovada pelo Jair em 29/12/2026. A aula 19 antiga continua guardada.
 
 **Por que muda:** a tela da versão antiga mostrava a regra "peça para usar um código". Para a Resolução CNE/CP nº 1/2026, o código continua sendo dado do aluno. Mudaram as cenas da planilha, as do Gemini com a ficha nova e duas falas.
 

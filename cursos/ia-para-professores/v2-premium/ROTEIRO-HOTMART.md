@@ -1,6 +1,6 @@
 # Comece aqui: subir o curso na Hotmart
 
-Situação em 28/12/2026. Substitui o roteiro de 26/12, que apontava para vídeos antigos. Os arquivos ficam nas pastas originais; este roteiro aponta para cada um, na ordem de envio.
+Situação em 29/12/2026. Substitui o roteiro de 26/12, que apontava para vídeos antigos. Os arquivos ficam nas pastas originais; este roteiro aponta para cada um, na ordem de envio.
 
 ## Ainda não está pronto para vender
 
@@ -69,14 +69,14 @@ As outras 18 aulas estão gravadas, certificadas e aprovadas.
 | 16 · Folha para todos | [Vídeo](https://drive.google.com/file/d/1t3kFuBirx_SXU92t2E4QV2UPGYyIW0rO/view) | [Legenda](https://drive.google.com/file/d/1D63GKA2UajmBblWfrogIO154w09nRYcV/view) | [Folha para Todos: exemplo](https://docs.google.com/document/d/1uFmJLZ1DDptcDs8dOl0nsEeUhefLG32ZOnqdYO-IUXI/edit) e [limpa](https://docs.google.com/document/d/1oHN6s1XAbXFODOMEHLVUqqADekljMeaR-ddv_ucu9_o/edit) |
 | 17 · Conselho sem chute | [Vídeo V2](https://drive.google.com/file/d/1GWfsfEEMH-4f8VWda5TVj9t6pnS5H8Iw/view) | [Legenda](https://drive.google.com/file/d/1xjtmaSdaBVFyAjdvVGkaFeyWFihdvQkA/view) | [Ficha de Registros: exemplo](https://docs.google.com/spreadsheets/d/1rQfkcOHu7Fox5Rn1do8fi812VnjXTi5ytHH4Fd4MVHM/edit) e [limpa](https://docs.google.com/spreadsheets/d/1mISIB8x7vRB0Ge84VcRh76g9EvCY61gArFY--2ISXdQ/edit) |
 | 18 · A revisão vira jogo | [Vídeo](https://drive.google.com/file/d/16urpwtbDWO_3Y2KjhlECdzrLkW3xlZ23/view) | [Legenda](https://drive.google.com/file/d/1GdbIUyc_G6PBZq_NgsYc09zSvgif-ZgG/view) | [Planilha de Jogos: exemplo](https://docs.google.com/spreadsheets/d/1QWNzEOCiCWFVnjCehdqiwatgE7_nBAJVfcokz52HNNk/edit) e [limpa](https://docs.google.com/spreadsheets/d/13TPYE3M9nC-QzVHKvoAbr8iVwuXuK6C4zFwLL5oD898/edit) |
-| 19 · O assistente que conhece a sua sala | [Vídeo](https://drive.google.com/file/d/1iAUXMmrnrSm7Jt84nI2Sd_8DQ0jY8bqQ/view) | [Legenda](https://drive.google.com/file/d/1PwdubMAL4zh04D1Nhi0GYb79VhvU3qW9/view) | [Ficha do Assistente: exemplo](https://docs.google.com/spreadsheets/d/1iWrQE2Ghp-O8XaZqtsPayuqWXEGgqwQPsIuZCZDgjbk/edit) e [limpa](https://docs.google.com/spreadsheets/d/1sVHvNpheLPk890hbbWPDSj5nlchkAcLgzxZfLqbq4K0/edit) |
+| 19 · O assistente que conhece a sua sala | [Vídeo](https://drive.google.com/file/d/1VHxriuyxGFwSi7Si9DzMmVsOZoVnOkre/view) | [Legenda](https://drive.google.com/file/d/1WGh6Cal_7x5hwvDIfh8xJ7CmL_Bo8y9A/view) | [Ficha do Assistente: exemplo](https://docs.google.com/spreadsheets/d/1iWrQE2Ghp-O8XaZqtsPayuqWXEGgqwQPsIuZCZDgjbk/edit) e [limpa](https://docs.google.com/spreadsheets/d/1sVHvNpheLPk890hbbWPDSj5nlchkAcLgzxZfLqbq4K0/edit) |
 | 20 · Projeto final, uma semana a partir de um tema | [Vídeo](https://drive.google.com/file/d/1ZKrZN41CnDoKMoV0KasQmNIVkMwoPpYU/view) | [Legenda](https://drive.google.com/file/d/1o8uGMOs0Uz3L7E-NkBWbIeFXWLqVHq1t/view) | [Painel da Semana: exemplo](https://docs.google.com/spreadsheets/d/1ueBMM-ngINpS8AczYAYfbVWDCRPpYkovWnyIFsUJkpk/edit) e [limpo](https://docs.google.com/spreadsheets/d/1dRgZIiYFMflpY0OZrQFqADET1qI7HOVf9P-StGvTzi8/edit) |
 
 ## Material extra do curso inteiro
 
 | Material | Onde está |
 |---|---|
-| Apostila das aulas 1 a 11 e 13 a 20 (PDF) | [Abrir](https://drive.google.com/file/d/1XSs80uF9gkQ-cqZ_Gph0eoHWkO6whLTF/view) |
+| Apostila das aulas 1 a 11 e 13 a 20 (PDF) | [Abrir](https://drive.google.com/file/d/1dwMT9n4crm6yvUyh2NLQSDhGsKJTxLsO/view) |
 | Pedidos prontos das aulas 1 a 11 e 13 a 20 | [Abrir](https://docs.google.com/document/d/1lbMUu2LoW6lFKp8rBzy2hNJc6dPtKGeTT0TSF1tcePU/edit) |
 | Materiais V2 das aulas 1 a 9 | [Abrir](https://docs.google.com/document/d/1hgQOik3ia80uwXzyPw67XP9g_F3_kl87auhVUOFakJ8/edit) |
 | Guia de Segurança e Privacidade | [Abrir](https://docs.google.com/document/d/1U1Ma1LsbMcmA206x9BP1V3hY12PJM5uCgKK_LtrLfDc/edit) |
@@ -84,8 +84,6 @@ As outras 18 aulas estão gravadas, certificadas e aprovadas.
 | Sexta Livre, edição de 1 turma (ZIP) | [Abrir](https://drive.google.com/file/d/128CJ-kGbH9TPsGFI4_nm-nlW_e2BN9Ju/view) |
 
 A apostila só não traz a aula 12, que ainda não tem vídeo. Não use as apostilas da pasta "Versões anteriores".
-
-**Aula 19:** pode subir, mas a tela mostra uma regra antiga da ficha, que pede um código no lugar do nome do aluno. O kit e a apostila já trazem a regra certa. O trecho precisa ser regravado.
 
 ## Order bumps
 

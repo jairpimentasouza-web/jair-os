@@ -193,6 +193,9 @@
   "data": "2026-12-29",
   "nota": "Folhas geral e de tarjas olhadas em 29/12/2026: 17 tarjas no lugar, regra nova do dado de aluno na ficha e na prova, nenhuma tela antiga com código, nenhum dado pessoal"
  },
- "aval_humano": null,
- "situacao": "aguardando aval do Jair"
+ "aval_humano": {
+  "data": "2026-12-29",
+  "por": "Jair"
+ },
+ "situacao": "CERTIFICADO"
 }
