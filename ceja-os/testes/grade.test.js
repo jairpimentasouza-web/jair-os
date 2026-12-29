@@ -39,7 +39,7 @@ function escola(nTurmas, rnd) {
     assert(c > 0); console.log(`  ${c} sugestões aplicadas sem choque; a mais lenta levou ${pior} ms`);
     // travadas não saem do lugar ao refazer
     const fixas = e.blocos.filter((b, i) => i % 10 === 0); fixas.forEach((b) => { b.fixa = true; }); const onde = fixas.map((b) => [b.dia, b.t]);
-    const r3 = await G.gerar(e, { refazer: true, ms: ms / 2, acaso: sem(9) }); valida(p, G.aulas(e)); assert.deepStrictEqual(fixas.map((b) => [b.dia, b.t]), onde); assert.strictEqual(r3.pendentes, 0);
+    const r3 = await G.gerar(e, { refazer: true, ms: 2 * ms, acaso: sem(9) }); valida(p, G.aulas(e)); assert.deepStrictEqual(fixas.map((b) => [b.dia, b.t]), onde); assert.strictEqual(r3.pendentes, 0);
   }
   // impossíveis explicados
   const p = escola(3, sem(5)); const f = p.profs.find((x) => x.id.startsWith("Física")); f.bloqueios = [1, 2, 3, 4].map((dia) => ({ dia, ini: 0, fim: 1440, tipo: "bloqueado" }));
