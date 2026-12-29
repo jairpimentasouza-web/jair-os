@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><title>Capas dos módulos</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Figtree:wght@500;700;800&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Figtree;color:#17191d;background:#888;font-variant-numeric:tabular-nums}
+.p{position:relative;overflow:hidden;background:#c81e16;color:#fff;margin-bottom:20px;width:1920px;height:1080px}
+h1{position:absolute;left:100px;top:50%;transform:translateY(-50%);font-weight:800;font-size:142px;letter-spacing:-.035em;line-height:.96}
+.k{position:absolute;left:106px;top:92px;font-size:52px;font-weight:700}.r{position:absolute;left:106px;bottom:88px;font-size:42px;font-weight:500}
+.s{position:absolute;left:1070px;top:170px;width:750px;height:740px;padding:62px 46px 40px;background:#fff;color:#17191d;border-radius:6px;box-shadow:0 34px 60px -14px #4d0703;transform:rotate(-2.5deg)}
+.s:before{content:"";position:absolute;left:0;right:0;top:-13px;height:26px;background:radial-gradient(circle at 25px 13px,#9c130d 9px,transparent 10px) 0 0/50px 26px}
+.s h2{font-size:52px;font-weight:800;letter-spacing:-.02em;margin-bottom:22px}
+table{width:100%;border-collapse:collapse;font-size:46px;font-weight:700}td,th{padding:21px 10px;border-bottom:3px solid #ddd8d0;text-align:left}th{font-size:36px;color:#53565c}td+td,th+th{text-align:center}
+.y{background:#fff0ad}
+svg{position:absolute;overflow:visible}path{fill:none;stroke:#c81e16;stroke-width:11;stroke-linecap:round;stroke-linejoin:round}
+em{position:absolute;font:700 112px/1 Caveat;color:#c81e16;transform:rotate(-4deg);white-space:nowrap}
+.l div{font-size:50px;font-weight:700;padding:24px 26px;margin-bottom:18px;display:flex;justify-content:space-between}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.g div{height:142px;display:grid;place-items:center;font-size:64px;font-weight:800}
+</style><body><script>
+const O='M30 60C22 18 130 4 220 5 330 6 396 24 393 58 390 96 280 106 180 105 80 104 8 92 9 54 10 26 70 10 140 6';
+const o=(x,y,w,h)=>`<svg style="left:${x}px;top:${y}px;width:${w}px;height:${h}px" viewBox="0 0 400 110" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="${O}"/></svg>`;
+const v=(x,y,k=1)=>`<svg style="left:${x}px;top:${y}px" width="${90*k}" height="${80*k}" viewBox="0 0 90 80"><path d="M6 44 30 70 84 8"/></svg>`;
+const e=(x,y,t,z=112)=>`<em style="left:${x}px;top:${y}px;font-size:${z}px">${t}</em>`;
+const tab=(h,r)=>`<table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(l=>`<tr>${l.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table>`;
+[['0-boas-vindas','Comece por aqui','Boas-<br>vindas','Aula 1',`<h2>Ferramentas da aula</h2><div style="font-size:215px;font-weight:800;letter-spacing:-.05em;line-height:1;text-align:center;margin-top:88px">R$ 0</div>${o(50,195,650,310)}${e(165,555,'sem pagar!')}`],
+['1-provas-e-trabalhos','Módulo 1','Provas e<br>trabalhos','Aulas 2 a 5',`<h2>Gabarito</h2>${tab(['Questão','Prova A','Prova B'],[['1','B','C'],['2','D','A'],['3','B','B']])}${o(225,427,490,112)}${e(330,575,'repetiu!')}`],
+['2-notas-e-acompanhamento','Módulo 2','Correção,<br>notas e<br>acompanhamento','Aulas 6 a 9',`<h2>Notas do bimestre</h2>${tab(['Aluno','N1','N2','Média'],[['A01','8','7','7,5'],['A02','5','7','6,0'],['A03','8','','?']])}${o(388,427,320,112)}${e(255,575,'falta nota!')}`],
+['3-aulas-prontas','Módulo 3','Aulas<br>prontas','Aulas 10 e 11',`<h2>Para amanhã</h2><div class="l">${['Slides','Cartaz','Resumo','Áudio'].map(t=>`<div class="y">${t}</div>`).join('')}</div>${[0,1,2,3].map(i=>v(590,150+i*127,.95)).join('')}`],
+['4-tempo-de-volta','Módulo 4','Tempo<br>de volta','Aulas 12 e 13',`<h2>Hoje</h2><div class="l"><div style="background:#eceae6">Lançar notas<span>14h</span></div><div style="background:#eceae6">Montar a lista<span>15h</span></div><div class="y" style="height:290px">Fim<span>16h</span></div></div>${o(75,490,600,180)}${e(265,522,'livre!')}`],
+['5-bonus-professor-inteligente','Bônus','Professor<br>Inteligente','Aulas 14 a 20',`<h2>Bingo da revisão</h2><div class="g">${[12,56,27,42,81,35,64,18,49].map((t,i)=>`<div class="${i>2&&i<6?'y':''}" ${i>2&&i<6?'':'style="background:#eceae6"'}>${t}</div>`).join('')}</div>${o(22,284,706,162)}${e(270,618,'bingo!',104)}`]
+].forEach(([i,k,t,r,s])=>document.body.insertAdjacentHTML('beforeend',`<div class="p" id="m${i}"><p class="k">${k}</p><h1>${t}</h1><p class="r">${r}</p><div class="s">${s}</div></div>`));
+document.fonts.load('800 142px Figtree').then(()=>document.querySelectorAll('h1').forEach(h=>{let z=142;while(h.scrollWidth>890&&z>60)h.style.fontSize=(z-=4)+'px'}));
+</script></body></html>
