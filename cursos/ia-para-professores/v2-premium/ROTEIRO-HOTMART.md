@@ -6,7 +6,8 @@ Situação em 29/12/2026. Substitui o roteiro de 26/12, que apontava para vídeo
 
 - **Aula 10:** a versão que existe precisa ser refeita. Não suba.
 - **Aula 12:** faltam dois blocos. Ainda não há vídeo final.
-- **Página de vendas:** aprovada pelo Jair em 29/12/2026. O [pacote para a hospedagem](https://drive.google.com/file/d/1hSR6TLyvAcEGziHnY8eP326RlmLCCyHC/view) está nesta pasta. Só publicar com o link da Hotmart, os anos de sala de aula e as 20 aulas prontas.
+- **Página de vendas:** aprovada pelo Jair em 29/12/2026. O pacote para a hospedagem está nesta pasta, em duas partes: [parte 1](https://drive.google.com/file/d/1MxbeiaJd5N4P7-zIyIBWCTeusuDVa68p/view) e [parte 2](https://drive.google.com/file/d/1iqILNRNkX-amJrfhzWkM2uvo9e296Jfi/view). Descompacte as duas no mesmo lugar. Só publicar com o link da Hotmart, os anos de sala de aula e as 20 aulas prontas.
+- **Vídeo de apresentação:** [vídeo](https://drive.google.com/file/d/1VUCLMnK9tY2mf2TrodOvgaH1IavvmyFV/view) e [legenda](https://drive.google.com/file/d/1NnDWbBoN7zyelID2djEz8q-SHnMxrG9Z/view), aprovados pelo Jair em 29/12/2026. Ele fala em vinte aulas: só divulgar com a 10 e a 12 prontas. O convite para a aula 3 diz "nesta página": na Hotmart, libere a aula 3 como amostra.
 - **Capa, avaliação e certificado:** estão na subpasta "Capa, avaliação e certificado", aprovados pelo Jair em 29/12/2026. A avaliação tem 18 questões; as das aulas 10 e 12 entram depois. Falta você definir a carga horária.
 - **Formulários da aula 6:** só abrem para o comprador depois que você liberar o acesso.
 - **Sexta Livre, Prova Pronta e Volta às Aulas:** conferidos com a regra do curso em 28/12/2026, e o Sexta Livre foi ajustado. Ainda falta o teste com professores.
@@ -15,7 +16,7 @@ As outras 18 aulas estão gravadas, certificadas e aprovadas.
 
 ## Passo a passo
 
-1. Cadastre o curso na Hotmart e crie os módulos na ordem abaixo.
+1. Cadastre o curso na Hotmart e crie os módulos na ordem abaixo. A capa de cada um está em [Capas dos módulos](https://drive.google.com/drive/folders/1XBG8_hqwAYO0WJIThKnDiV-JbEvl8SNY), com o número do módulo no nome (0 é Boas-vindas, 5 é o bônus).
 2. Em cada aula, envie o vídeo, depois a legenda e, em Material extra, os arquivos da última coluna.
 3. Baixe os materiais em Excel, Word ou PDF antes de enviar. Não envie o link do seu Drive.
 4. Envie na aula 1 a apostila, os pedidos prontos e o Guia de Segurança.
