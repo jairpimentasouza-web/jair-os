@@ -101,13 +101,13 @@ Nº,Módulo,Componente,Título da aula,Duração-alvo (min),Roteiro,Slides,Apost
 100,M2,2.5,Apresentação ao dono e fechamento do Módulo 2 (entrega),15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 101,M3,3.1,O que é automação e onde ela paga,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 102,M3,3.1,"Gatilhos, ações e condições",15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-103,M3,3.1,Primeiros passos no n8n,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
+103,M3,3.1,Primeiros passos no n8n,15-25,Pronto,Pronto,Pronto,Gravado (tela real),,,2026-12-29,Regravada no n8n 3.7.6; narração não ouvida
 104,M3,3.1,Make e Zapier: quando usar cada um,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 105,M3,3.1,"Formulário, planilha e resposta automática",15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 106,M3,3.1,E-mails automáticos,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,Regravar em tela real no Asus (fila_tela); versão em slides já entregue
 107,M3,3.1,Agenda e lembretes,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-108,M3,3.1,IA no fluxo: classificar,15-25,A fazer,A fazer,A fazer,,,,,Aguarda gravação de tela real no Asus (fila_tela)
-109,M3,3.1,IA no fluxo: resumir e extrair dados,15-25,A fazer,A fazer,A fazer,,,,,Aguarda gravação de tela real no Asus (fila_tela)
+108,M3,3.1,IA no fluxo: classificar,15-25,Pronto,Não se aplica,Pronto,Gravado (tela real),,,2026-12-28,Entregue no Drive; narração não ouvida
+109,M3,3.1,IA no fluxo: resumir e extrair dados,15-25,Pronto,Não se aplica,Pronto,Gravado (tela real),,,2026-12-28,Entregue no Drive; narração não ouvida
 110,M3,3.1,Tratamento de erros,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 111,M3,3.1,Rotinas diárias agendadas,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 112,M3,3.1,Custos e limites das automações,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
@@ -116,36 +116,36 @@ Nº,Módulo,Componente,Título da aula,Duração-alvo (min),Roteiro,Slides,Apost
 115,M3,3.2,"Requisições, JSON e códigos de resposta",15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 116,M3,3.2,Chaves de acesso: onde guardar,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 117,M3,3.2,Webhooks,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-118,M3,3.2,Chamando uma IA por API,15-25,A fazer,A fazer,A fazer,,,,,Aguarda gravação de tela real no Asus (fila_tela)
+118,M3,3.2,Chamando uma IA por API,15-25,Pronto,Não se aplica,Pronto,Gravado (tela real),,,2026-12-28,Entregue no Drive; narração não ouvida
 119,M3,3.2,"Limites, custos e cotas",15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-120,M3,3.2,"Integração agenda, planilha e IA (entrega)",15-25,A fazer,A fazer,A fazer,,,,,Aguarda gravação de tela real no Asus (fila_tela)
+120,M3,3.2,"Integração agenda, planilha e IA (entrega)",15-25,Pronto,Não se aplica,Pronto,Gravado (tela real),,,2026-12-28,Entregue no Drive; narração não ouvida
 121,M3,3.3,Atendimento no WhatsApp: as regras do jogo,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-122,M3,3.3,WhatsApp Business: recursos nativos,15-25,A fazer,A fazer,A fazer,,,,,Aguarda gravação de tela real no Asus (fila_tela)
+122,M3,3.3,WhatsApp Business: recursos nativos,15-25,Pronto,Não se aplica,Pronto,Gravado (tela real),,,2026-12-28,Entregue no Drive; narração não ouvida
 123,M3,3.3,API oficial da Meta: como funciona,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 124,M3,3.3,Roteiro de conversa,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 125,M3,3.3,Menus ou respostas livres com IA,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 126,M3,3.3,Typebot: primeiro assistente,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-127,M3,3.3,Conectando a IA ao assistente,15-25,A fazer,A fazer,A fazer,,,,,Aguarda gravação de tela real no Asus (fila_tela)
+127,M3,3.3,Conectando a IA ao assistente,15-25,Pronto,Não se aplica,Pronto,Gravado (tela real),,,2026-12-28,Entregue no Drive; narração não ouvida
 128,M3,3.3,Passando a conversa para um humano,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 129,M3,3.3,Agendamento e confirmação automáticos,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 130,M3,3.3,Instagram Direct e site,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 131,M3,3.3,Métricas de atendimento,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 132,M3,3.3,Testando com 30 conversas,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-133,M3,3.3,Assistente da clínica-exemplo (entrega),15-25,A fazer,A fazer,A fazer,,,,,Aguarda gravação de tela real no Asus (fila_tela)
+133,M3,3.3,Assistente da clínica-exemplo (entrega),15-25,Pronto,Não se aplica,Pronto,Gravado (tela real),,,2026-12-28,Entregue no Drive; narração não ouvida
 134,M3,3.4,Por que a IA precisa dos seus documentos,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 135,M3,3.4,RAG sem jargão,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-136,M3,3.4,"Preparando documentos: preços, regras e FAQ",15-25,A fazer,A fazer,A fazer,,,,,Aguarda gravação de tela real no Asus (fila_tela)
+136,M3,3.4,"Preparando documentos: preços, regras e FAQ",15-25,Pronto,Não se aplica,Pronto,Gravado (tela real),,,2026-12-28,Entregue no Drive; narração não ouvida
 137,M3,3.4,Dividindo em trechos,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-138,M3,3.4,Busca por significado,15-25,A fazer,A fazer,A fazer,,,,,Aguarda gravação de tela real no Asus (fila_tela)
-139,M3,3.4,NotebookLM e projetos com arquivos,15-25,A fazer,A fazer,A fazer,,,,,Aguarda gravação de tela real no Asus (fila_tela)
-140,M3,3.4,Base de conhecimento no n8n,15-25,A fazer,A fazer,A fazer,,,,,Aguarda gravação de tela real no Asus (fila_tela)
+138,M3,3.4,Busca por significado,15-25,Pronto,Não se aplica,Pronto,Gravado (tela real),,,2026-12-28,Entregue no Drive; narração não ouvida
+139,M3,3.4,NotebookLM e projetos com arquivos,15-25,A fazer,A fazer,A fazer,,,,,Aguarda login Google do Jair no perfil do curso (Asus)
+140,M3,3.4,Base de conhecimento no n8n,15-25,Pronto,Não se aplica,Pronto,Gravado (tela real),,,2026-12-29,Entregue no Drive; narração não ouvida
 141,M3,3.4,Perguntas difíceis: testando a base,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 142,M3,3.4,Atualizando a base,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-143,M3,3.4,Assistente do condomínio-exemplo (entrega),15-25,A fazer,A fazer,A fazer,,,,,Aguarda gravação de tela real no Asus (fila_tela)
+143,M3,3.4,Assistente do condomínio-exemplo (entrega),15-25,Pronto,Não se aplica,Pronto,Gravado (tela real),,,2026-12-28,Entregue no Drive; narração não ouvida
 144,M3,3.5,Do diagnóstico ao protótipo: escopo mínimo,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 145,M3,3.5,Critérios de aceite,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 146,M3,3.5,Construindo o protótipo (parte 1),15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-147,M3,3.5,Construindo o protótipo (parte 2),15-25,A fazer,A fazer,A fazer,,,,,Aguarda gravação de tela real no Asus (fila_tela)
+147,M3,3.5,Construindo o protótipo (parte 2),15-25,Pronto,Não se aplica,Pronto,Gravado (tela real),,,2026-12-28,Entregue no Drive; narração não ouvida
 148,M3,3.5,Teste com usuário real,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 149,M3,3.5,Custo mensal e riscos,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 150,M3,3.5,Apresentação do protótipo e fechamento do Módulo 3 (entrega),15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
@@ -154,11 +154,11 @@ Nº,Módulo,Componente,Título da aula,Duração-alvo (min),Roteiro,Slides,Apost
 153,M4,4.1,Memória e contexto do agente,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 154,M4,4.1,Planejamento e verificação,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 155,M4,4.1,Aprovação humana nos pontos de risco,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-156,M4,4.1,Agentes no n8n,15-25,A fazer,A fazer,A fazer,,,,,Aguarda gravação de tela real no Asus (fila_tela)
+156,M4,4.1,Agentes no n8n,15-25,Pronto,Não se aplica,Pronto,Gravado (tela real),,,2026-12-29,Entregue no Drive; narração não ouvida
 157,M4,4.1,Limites de custo e de ação,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 158,M4,4.1,Quando não usar agente,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-159,M4,4.1,Agente de orçamento (parte 1),15-25,A fazer,A fazer,A fazer,,,,,Aguarda gravação de tela real no Asus (fila_tela)
-160,M4,4.1,"Agente de orçamento (parte 2, entrega)",15-25,A fazer,A fazer,A fazer,,,,,Aguarda gravação de tela real no Asus (fila_tela)
+159,M4,4.1,Agente de orçamento (parte 1),15-25,Pronto,Não se aplica,Pronto,Gravado (tela real),,,2026-12-28,Entregue no Drive; narração não ouvida
+160,M4,4.1,"Agente de orçamento (parte 2, entrega)",15-25,Pronto,Não se aplica,Pronto,Gravado (tela real),,,2026-12-28,Entregue no Drive; narração não ouvida
 161,M4,4.2,Injeção de instruções,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 162,M4,4.2,Vazamento de dados,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 163,M4,4.2,"Senhas, chaves e acessos",15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
@@ -172,7 +172,7 @@ Nº,Módulo,Componente,Título da aula,Duração-alvo (min),Roteiro,Slides,Apost
 171,M4,4.3,Comércio: pós-venda e recompra,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 172,M4,4.3,Serviços e beleza: agenda e recorrência,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 173,M4,4.3,Escritórios contábeis: documentos e prazos,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-174,M4,4.3,Condomínios: comunicados e regimento,15-25,A fazer,A fazer,A fazer,,,,,Aguarda gravação de tela real no Asus (fila_tela)
+174,M4,4.3,Condomínios: comunicados e regimento,15-25,Pronto,Não se aplica,Pronto,Gravado (tela real),,,2026-12-28,Entregue no Drive; narração não ouvida
 175,M4,4.3,Restaurantes e delivery,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 176,M4,4.3,Montando o pacote de solução,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 177,M4,4.3,Pacote setorial (entrega),15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
@@ -180,7 +180,7 @@ Nº,Módulo,Componente,Título da aula,Duração-alvo (min),Roteiro,Slides,Apost
 179,M4,4.4,Quadro de tarefas,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 180,M4,4.4,Custo de ferramenta e de hora,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 181,M4,4.4,Retorno estimado: horas e vendas,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-182,M4,4.4,Escrevendo a proposta comercial,15-25,A fazer,A fazer,A fazer,,,,,Aguarda gravação de tela real no Asus (fila_tela)
+182,M4,4.4,Escrevendo a proposta comercial,15-25,Pronto,Não se aplica,Pronto,Gravado (tela real),,,2026-12-28,Entregue no Drive; narração não ouvida
 183,M4,4.4,Contrato de manutenção,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 184,M4,4.4,Simulação de venda (entrega),15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 185,M4,4.5,"MEI, nota fiscal e preço",15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
@@ -191,7 +191,7 @@ Nº,Módulo,Componente,Título da aula,Duração-alvo (min),Roteiro,Slides,Apost
 190,M4,4.6,Implantação (parte 1),15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 191,M4,4.6,Implantação (parte 2),15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 192,M4,4.6,Treinando a equipe,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
-193,M4,4.6,Manual de uso,15-25,A fazer,A fazer,A fazer,,,,,Aguarda gravação de tela real no Asus (fila_tela)
+193,M4,4.6,Manual de uso,15-25,Pronto,Não se aplica,Pronto,Gravado (tela real),,,2026-12-28,Entregue no Drive; narração não ouvida
 194,M4,4.6,Medindo o antes,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 195,M4,4.6,Acompanhamento da 1ª semana,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,
 196,M4,4.6,Ajustes finos,15-25,Pronto,Pronto,Pronto,Gravado (IA),,,,

@@ -479,7 +479,8 @@
     "A140 entregue 29/12 (192,5 s, Drive Modulo 3 via conector, 6293904 bytes). n8n real em conteiner com modelo local gratuito e dados ficticios; copia conferida em Videos\\CursoIA no Asus. Scripts em tela/n8n_local.",
     "A156 entregue 29/12 (196,1 s, Drive Modulo 4 via conector, 5821724 bytes). Na gravacao real o 2o pedido chegou vazio a aprovacao e foi negado; a aula mostra isso. Modelo local qwen3:8b precisa de exemplo do formato toolParameters na instrucao. Das 19 aulas sem video falta so A139 (login Google do Jair).",
     "A103 regravada em 29/12 no n8n 3.7.6 real (177,6 s; 5035546 bytes; antiga em _versoes_antigas). ATENCAO: A140 e A156 foram gravadas no n8n 2.50.20; estavel atual e 3.7.6. Regravacao delas na 3.7.6 em andamento (blocos 300/301).",
-    "29/12: A140 v2 (184,7 s; 6061671) e A156 v2 (196,1 s; 5774786) regravadas no n8n 3.7.6 e trocadas no Drive; v1 em _versoes_antigas. Proximo: regravar A112 (209), A119 (210), A121 (211), A123 (212), A149 (213) no Asus, blocos em tela/blocos_a112_a149.js."
+    "29/12: A140 v2 (184,7 s; 6061671) e A156 v2 (196,1 s; 5774786) regravadas no n8n 3.7.6 e trocadas no Drive; v1 em _versoes_antigas. Proximo: regravar A112 (209), A119 (210), A121 (211), A123 (212), A149 (213) no Asus, blocos em tela/blocos_a112_a149.js.",
+    "29/12: gravacao dos blocos 209-213 iniciada 03:15 no Asus; 209 gravado e 210 em curso as 03:25; Asus saiu do ar ~03:55. Ao voltar: conferir etapa.ok e chk_209/211/213.png, regravar o que faltar, montar e trocar A112, A119, A121, A123, A149."
   ],
   "v2": {
     "atualizado": "2026-12-25",
