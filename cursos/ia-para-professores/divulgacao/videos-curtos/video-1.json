@@ -1,0 +1,9 @@
+{"nome":"video-1-versao-b","titulo":"A versão B que era a versão A","final":"Confira a versão B antes de imprimir","sessao":"v2/f3/sessao.mp4",
+"falas":[
+ {"texto":"Pedi para a IA fazer a versão B da prova.","seq":[65.6,73.1],"cam":[575,372,640],"lupa":{"html":"<small>O pedido</small><p>Faça a versão B: mesmas questões, com números diferentes.</p>"}},
+ {"texto":"Ela mudou os números, caprichou, e repetiu a resposta da questão três.","img":90.8,"cam":[530,100,760],"marca":{"palavra":"repetiu","box":[640,329,492,64]},"lupa":{"palavra":"repetiu","html":"<small>Gabarito da questão 3</small><table><tr><td>Versão A<td>B – 3,0 kg<tr><td>Versão B<td>B – 3,0 kg</table>","nota":"repetiu!"}},
+ {"texto":"Mesma letra, mesmo valor.","segue":true},
+ {"texto":"A turma do torcicolo agradeceu.","segue":true},
+ {"texto":"O conserto cabe em uma linha do pedido:","seq":[91.3,96.9],"cam":[575,372,640]},
+ {"texto":"a resposta certa precisa ter letra e valor diferentes da versão A.","img":99.3,"cam":[575,372,640],"lupa":{"html":"<small>A linha que faltava</small><p>Em cada questão, a resposta certa deve ter letra e valor diferentes da versão A.</p>"}},
+ {"texto":"E, antes de imprimir, coloque os dois gabaritos lado a lado.","img":115.8,"cam":[470,90,900],"lupa":{"html":"<small>Lado a lado</small><table style=\"margin-right:auto;zoom:.92\"><tr><td>1<td>B – 5,0<td>C – 3,0<tr><td>2<td>D – 12<td>A – 15<tr><td>3<td>B – 3,0<td>D – 5,0</table>","nota":"agora sim!","topo":560,"corpo":92}}]}

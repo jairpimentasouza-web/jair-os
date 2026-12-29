@@ -1,6 +1,6 @@
 # Divulgação do curso IA para Professores
 
-**Situação:** rascunho de 29/12/2026, esperando a aprovação do Jair. Nada foi enviado nem publicado.
+**Situação:** textos aprovados pelo Jair em 29/12/2026. Nada foi enviado nem publicado.
 
 ## Antes de usar
 

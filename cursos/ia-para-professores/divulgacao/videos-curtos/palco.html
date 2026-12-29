@@ -1,0 +1,29 @@
+<!DOCTYPE html><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Figtree:wght@500;700;800&display=block" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;background:#c81e16;color:#fff;font-family:Figtree;overflow:hidden;position:relative}
+h1{position:absolute;left:60px;right:60px;top:235px;height:210px;display:flex;align-items:flex-end;font-size:88px;font-weight:800;line-height:.98;letter-spacing:-.03em;text-wrap:balance}
+#f{position:absolute;left:40px;top:500px;width:1000px;height:820px;background:#f9f9f9;border-radius:6px;box-shadow:0 34px 60px -14px #4d0703}
+#f:before{content:"";position:absolute;z-index:3;left:0;right:0;top:-13px;height:26px;background:radial-gradient(circle at 25px 13px,#9c130d 9px,transparent 10px) 0 0/50px 26px}
+#j{position:absolute;left:0;top:0;width:1000px;height:400px;overflow:hidden;border-radius:6px 6px 0 0;border-bottom:3px solid #ddd8d0}
+#u{position:absolute;left:0;top:400px;width:1000px;height:420px;padding:0 54px;background:#fff0ad;color:#17191d;border-radius:0 0 6px 6px;display:flex;flex-direction:column;justify-content:center}
+#u small{font-size:38px;font-weight:700;color:#53565c;margin-bottom:12px}#u p{font-size:62px;font-weight:800;line-height:1.12;letter-spacing:-.02em;text-wrap:balance}#u table{border-collapse:collapse;font-size:66px;font-weight:800;letter-spacing:-.02em}#u td{padding:9px 44px 9px 0;white-space:nowrap}#u td:first-child{font-weight:500}#j img{position:absolute;transform-origin:0 0;width:1536px;height:600px;left:0;top:0;display:none}
+svg{position:absolute;inset:0;width:1000px;height:820px;overflow:visible}path{fill:none;stroke:#c81e16;stroke-linecap:round;stroke-width:9}
+#n{position:absolute;font:700 120px/1 Caveat;color:#c81e16;transform:rotate(-4deg);white-space:nowrap}
+#l{position:absolute;left:60px;right:60px;top:1370px;height:190px;display:grid;place-items:center;text-align:center;font-size:66px;font-weight:800;line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+#r{position:absolute;left:0;right:0;top:1600px;text-align:center;font-size:29px;font-weight:500}</style>
+<h1></h1><div id="f"><div id="j"></div><div id="u"></div><svg></svg><div id="n"></div></div><div id="l"></div><p id="r"><b>IA para Professores</b> · Prof. Jair Pimenta · voz sintética</p>
+<script>
+const $=q=>document.querySelector(q),im={};let T;
+const O=(x,y,w,h)=>[[30,60],[22,18,130,4,220,5],[330,6,396,24,393,58],[390,96,280,106,180,105],[80,104,8,92,9,54],[10,26,70,10,140,6]].map((p,i)=>(i?'C':'M')+p.map((v,k)=>k%2?y+v/110*h:x+v/400*w).join(' ')).join('');
+window.prepara=async t=>{T=t;await document.fonts.ready;for(const s of t.imgs){const i=new Image;i.src=s;$('#j').append(i);im[s]=i;await i.decode()}};
+const sv=x=>(x=Math.max(0,Math.min(1,x)),x*x*(3-2*x));
+window.quadro=t=>{const c=T.cenas.findLast(c=>t>=c.t)||T.cenas[0],p=T.cenas[T.cenas.indexOf(c)-1];
+$('h1').textContent=t>=T.tFinal?T.final:T.titulo;
+let s=c.imgs[Math.min(c.imgs.length-1,Math.floor((t-c.t)/c.dur*c.imgs.length*1.12))];for(const k in im)im[k].style.display=k===s?'block':'none';
+const k=c.cam[2]*(1-.035*sv((t-c.t)/c.dur)),z=1000/k,cx=c.cam[0]+c.cam[2]/2,cy=c.cam[1]+c.cam[2]*.2,X=v=>(v-cx)*z+500,Y=v=>(v-cy)*z+200;
+im[s].style.transform=`translate(${X(0)}px,${Y(0)}px) scale(${z})`;
+const m=c.marca,g=$('svg');g.innerHTML='';$('#n').textContent='';
+if(m&&t>=m.t){const a=sv((t-m.t)/.45);if(m.box){const[x,y,w,h]=m.box;g.innerHTML=`<path pathLength="100" stroke-dasharray="100" stroke-dashoffset="${100*(1-a)}" d="${O(X(x),Y(y),w*z,h*z)}"/>`;
+}}
+const u=T.cenas.findLast(c=>c.lupa&&t>=c.lupa.t)?.lupa;$('#u').innerHTML=u?u.html:'';if(u&&u.nota&&t>u.t+.9){const n=$('#n');n.textContent=u.nota;n.style.right='34px';n.style.top=(u.topo||418)+'px';n.style.fontSize=(u.corpo||120)+'px'}
+$('#l').textContent=(T.leg.findLast(l=>t>=l.t)||T.leg[0]).x};
+</script>
