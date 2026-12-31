@@ -139,6 +139,7 @@ def preparar_cena(
         "cor_destaque": v.cor_destaque,
         "cor_secundaria": v.cor_secundaria,
         "marca": v.marca,
+        "avatar": cena.avatar,
         "logo": _url(v.logo),
         "layout": "cheio" if cena.layout == "manim" else cena.layout,
         "titulo": cena.titulo,

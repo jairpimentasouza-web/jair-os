@@ -84,6 +84,7 @@ Faça pelo menos 3, em dificuldade crescente (ex.: achar `a`; achar `F`; resulta
     Texto falado com [[marcas]] e {{variaveis}}.
   elementos: [...]
   duracao_minima: 8          # opcional (s)
+  avatar: true               # opcional: rosto do professor (HeyGen) no canto; pago, só na versão final
   fundo: imagens/lab.jpg     # opcional, imagem de fundo esmaecida
 ```
 
@@ -94,6 +95,9 @@ Layouts:
 - `dividido`: visual à esquerda, título + texto à direita (padrão "app/celular").
 - `cheio`: conteúdo ocupa a tela (experimentos, gráficos grandes).
 - `manim`: cena renderizada pelo Manim (veja `robo/manim_render.py`).
+
+Com `avatar: true`, o canto inferior direito da cena fica ocupado pelo rosto: não ponha nada importante ali.
+Veja `robo/avatar.py` para a configuração.
 
 ## Elementos
 

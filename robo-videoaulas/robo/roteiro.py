@@ -117,6 +117,7 @@ class Cena(BaseModel):
     narracao: str
     elementos: list[Elemento] = Field(default_factory=list)
     fundo: str | None = None
+    avatar: bool = Field(default=False, description="Mostra o avatar do professor nesta cena (pago; só na versão final)")
     duracao_minima: float | None = None
     manim: dict[str, Any] | None = Field(default=None, description="{arquivo, classe} para layout manim")
     notas: str | None = None

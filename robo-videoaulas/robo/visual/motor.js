@@ -131,7 +131,7 @@
     const m = el("div");
     m.id = "marca";
     if (C.logo && C.layout !== "titulo" && C.layout !== "secao") m.innerHTML += `<img src="${C.logo}">`;
-    if (C.marca && C.layout !== "titulo") m.innerHTML += `<span>${C.marca}</span>`;
+    if (C.marca && (C.layout !== "titulo" || C.avatar)) m.innerHTML += `<span>${C.marca}</span>`;
     palco.appendChild(m);
   }
 

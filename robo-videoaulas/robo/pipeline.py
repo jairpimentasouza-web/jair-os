@@ -9,7 +9,7 @@ import time
 import unicodedata
 from pathlib import Path
 
-from robo import montagem, qa, render
+from robo import avatar, montagem, qa, render
 from robo.roteiro import Roteiro, carregar
 from robo.voz import NarracaoCena, narrar
 
@@ -42,6 +42,13 @@ def produzir(
         roteiro.visual.largura, roteiro.visual.altura, roteiro.visual.fps = roteiro.visual.largura // 2, roteiro.visual.altura // 2, 15
     pasta = Path(saida or Path("saida") / slug(roteiro.titulo))
     pasta.mkdir(parents=True, exist_ok=True)
+    com_avatar = [] if rascunho else [c.id for c in roteiro.cenas if c.avatar]
+    if com_avatar:
+        avatar.verificar_config()
+        marca = roteiro.visual.marca or roteiro.autor
+        roteiro.visual.marca = f"{marca} · {avatar.ROTULO}" if marca else avatar.ROTULO.capitalize()
+        if roteiro.voz.provedor != "elevenlabs":
+            print("  ⚠️  avatar com voz genérica; para sair com a sua voz use voz.provedor: elevenlabs")
     print(f"🤖 Robô de Videoaulas — {roteiro.titulo}")
     print(f"   saída: {pasta.resolve()}")
 
@@ -81,6 +88,11 @@ def produzir(
     mestre = pasta / "audio_master.wav"
     montagem.mixar_e_masterizar(trilha, roteiro.audio.musica, roteiro.audio.volume_musica, roteiro.audio.alvo_lufs, mestre)
     video = montagem.juntar_cenas(clipes, mestre, pasta / f"{nome}.mp4")
+    if com_avatar:
+        print(f"  🧑‍🏫 avatar em {len(com_avatar)} cena(s)")
+        trechos = [(avatar.gerar_clipe(narr[cid].wav, pasta / "avatar"), t0, dur) for cid, t0, dur in linha if cid in com_avatar]
+        v = roteiro.visual
+        avatar.sobrepor(video, trechos, v.largura, v.altura, v.fps, roteiro.audio.folga_inicio, qualidade)
     montagem.escrever_srt(linha, narr, roteiro.audio.folga_inicio, pasta / f"{nome}.srt")
     montagem.escrever_capitulos(linha, {c.id: c.titulo for c in roteiro.cenas}, pasta / "capitulos.txt")
     montagem.miniatura(video, min(1.6, linha[0][2] - 0.2), pasta / "miniatura.jpg")

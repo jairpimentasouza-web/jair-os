@@ -54,6 +54,9 @@ ELEVENLABS_API_KEY=...
 ROBO_ELEVENLABS_VOZ=<voice_id da voz clonada do Jair>
 OPENAI_API_KEY=...
 GEMINI_API_KEY=...
+HEYGEN_API_KEY=...                 # só para cenas com avatar: true
+ROBO_HEYGEN_AVATAR=<id do look do digital twin do Jair>
+# ROBO_HEYGEN_MOTOR=avatar_iii      # motor do avatar (muda o preço)
 ```
 
 O roteirista usa a API do Claude: `ant auth login` (ou `ANTHROPIC_API_KEY`).
