@@ -5,7 +5,7 @@
 //   trabalhos.json = { workers, trabalhos: [{ html, saida, duracao, fps, largura, altura, quadros?: [t...] }] }
 //   - com "quadros": salva PNGs (prévia) em saida_%02d.png em vez de vídeo.
 import { spawn } from "node:child_process";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, renameSync } from "node:fs";
 import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
 
@@ -60,7 +60,9 @@ async function renderizar(navegador, tr) {
     return;
   }
   const total = Math.max(1, Math.round(tr.duracao * tr.fps));
-  const { p, fim } = ffmpegPara(tr.saida, tr.fps, tr.largura, tr.altura, tr.qualidade);
+  // grava em arquivo provisório: cena interrompida não pode virar cache
+  const parcial = tr.saida.replace(/\.mp4$/, ".parcial.mp4");
+  const { p, fim } = ffmpegPara(parcial, tr.fps, tr.largura, tr.altura, tr.qualidade);
   const t0 = Date.now();
   for (let i = 0; i < total; i++) {
     await pagina.evaluate(t => window.__render(t), i / tr.fps);
@@ -70,6 +72,7 @@ async function renderizar(navegador, tr) {
   }
   p.stdin.end();
   await fim;
+  renameSync(parcial, tr.saida);
   await pagina.close();
   const seg = (Date.now() - t0) / 1000;
   console.log(`  🎞️  ${tr.nome || tr.saida}: ${total} quadros em ${seg.toFixed(1)} s (${(total / seg).toFixed(1)} q/s)`);

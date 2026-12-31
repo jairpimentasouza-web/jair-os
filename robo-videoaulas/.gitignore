@@ -3,3 +3,6 @@ saida/
 __pycache__/
 *.pyc
 .env
+bin/
+.uv/
+*.log

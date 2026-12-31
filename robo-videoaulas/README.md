@@ -43,7 +43,7 @@ tema ──► ROTEIRISTA (Claude) ──► REVISOR CIENTÍFICO (Claude) ──
 
 ```bash
 cd ~/JairOS && git clone <este repositório> && cd jair-os/robo-videoaulas
-brew install ffmpeg node
+# precisa só do Node 20+ e do Python 3; o ffmpeg é baixado em bin/ se o Mac não tiver
 ./robo.sh instalar
 ```
 
