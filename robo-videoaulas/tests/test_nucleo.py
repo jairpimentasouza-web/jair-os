@@ -96,3 +96,15 @@ def test_sintese_insere_silencio_das_pausas():
     # nenhuma palavra é falada durante o tempo para pensar
     assert all(not (ini + 0.01 < a < ini + 4.99) for a, _ in s.tempos)
     assert s.duracao > 5.0 + 3 * 0.5
+
+
+def test_linha_do_tempo_em_quadros_inteiros(monkeypatch):
+    from types import SimpleNamespace
+
+    from robo import pipeline, render
+
+    monkeypatch.setattr(render, "duracao_cena", lambda *a: 3.033)
+    roteiro = SimpleNamespace(cenas=[SimpleNamespace(id=f"c{i}") for i in range(20)], visual=SimpleNamespace(fps=15))
+    linha = pipeline._linha_do_tempo(roteiro, {f"c{i}": None for i in range(20)})
+    quadros = sum(round(d * 15) for _, _, d in linha)
+    assert sum(d for _, _, d in linha) == pytest.approx(quadros / 15, abs=1e-9)

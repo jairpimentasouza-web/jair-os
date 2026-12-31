@@ -22,7 +22,8 @@ def slug(txt: str) -> str:
 def _linha_do_tempo(r: Roteiro, narr: dict[str, NarracaoCena]) -> list[tuple[str, float, float]]:
     cenas, t = [], 0.0
     for c in r.cenas:
-        d = render.duracao_cena(c, narr[c.id], r)
+        # número inteiro de quadros: sem isso o arredondamento acumula e o áudio descola do vídeo
+        d = round(render.duracao_cena(c, narr[c.id], r) * r.visual.fps) / r.visual.fps
         cenas.append((c.id, round(t, 3), d))
         t += d
     return cenas
