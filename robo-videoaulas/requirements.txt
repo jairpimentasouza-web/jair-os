@@ -1,0 +1,10 @@
+pydantic>=2.6
+PyYAML>=6
+numpy>=1.26
+requests>=2.31
+kokoro-onnx>=0.4
+soundfile>=0.12
+anthropic>=0.70
+faster-whisper>=1.1   # alinhamento palavra a palavra (sincronia exata com Kokoro/OpenAI/Gemini)
+# opcional:
+# manim            # cenas com layout: manim

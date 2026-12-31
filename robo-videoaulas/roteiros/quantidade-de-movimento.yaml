@@ -1,0 +1,422 @@
+# Aula: Quantidade de movimento (momento linear) — padrão aprovado (docs/PADRAO-APROVADO.md)
+# Produzir:  python -m robo produzir roteiros/quantidade-de-movimento.yaml
+titulo: Quantidade de Movimento
+subtitulo: Por que é tão difícil parar um caminhão?
+autor: Prof. Jair Pimenta
+disciplina: Física
+publico: 1ª série do Ensino Médio
+
+voz:
+  provedor: kokoro        # versão final: elevenlabs com a voz clonada do Jair
+  voz: pm_alex
+  velocidade: 0.9
+  pausa_entre_frases: 0.7
+  pausa_pergunta: 1.2
+
+visual:
+  tema: escuro
+  cor_destaque: "#FFB020"
+  cor_secundaria: "#4FD1C5"
+  marca: Prof. Jair Pimenta
+  legendas: true
+
+# Todos os números da aula, calculados pelo robô.
+variaveis:
+  # gancho: bola chutada × caminhão manobrando
+  bola_m: 0.45      # kg
+  bola_v: 20        # m/s
+  bola_p: bola_m * bola_v
+  cam_m: 3000       # kg
+  cam_v: 1          # m/s
+  cam_p: cam_m * cam_v
+  vezes: cam_p / bola_p
+  # gráfico
+  g_m1: 2
+  g_m2: 4
+  # quiz: moto × carro
+  moto_m: 150
+  moto_v: 20
+  moto_p: moto_m * moto_v
+  carro_m: 1000
+  carro_v: 3
+  carro_p: carro_m * carro_v
+  # exercício 1 — skatista
+  e1_m: 60
+  e1_v: 3
+  e1_p: e1_m * e1_v
+  # exercício 2 — bola de boliche
+  e2_m: 7
+  e2_p: 14
+  e2_v: e2_p / e2_m
+  # exercício 3 — dois carrinhos em sentidos opostos
+  e3_mA: 2
+  e3_vA: 3
+  e3_mB: 1
+  e3_vB: -4
+  e3_pA: e3_mA * e3_vA
+  e3_pB: e3_mB * e3_vB
+  e3_pT: e3_pA + e3_pB
+  e3_vB_mod: -e3_vB
+  e3_pB_mod: -e3_pB
+
+cenas:
+  - id: abertura
+    layout: titulo
+    titulo: Quantidade de Movimento
+    subtitulo: Por que é tão difícil parar um caminhão?
+    narracao: >
+      Olá! Tudo bem? [[pausa:0.6]] Hoje a gente vai falar de uma grandeza que explica por que é tão difícil
+      parar algumas coisas: a quantidade de movimento.
+
+  - id: pergunta
+    layout: dividido
+    selo: Situação
+    titulo: Quem é mais difícil de parar?
+    subtitulo: Rapidinha e leve × lento e pesado
+    narracao: >
+      Imagine duas coisas vindo na sua direção. [[bola]]Uma bola de futebol, bem rápida, depois de um chute forte.
+      [[cam]]E um caminhão, bem devagarinho, manobrando no estacionamento. [[pausa]]
+      [[perg]]Qual dos dois você acha mais difícil de parar? [[pausa:1.5]]
+    elementos:
+      - tipo: personagem
+        personagem: aluno
+        area: esquerda
+        altura: 620
+        poses:
+          - { em: bola, pose: apontando }
+          - { em: cam, pose: pensando, expressao: pensativo }
+          - { em: perg, pose: cintura, expressao: surpreso }
+        baloes:
+          - { em: perg, texto: "Qual dos dois? 🤔", dur: 3.2 }
+      - tipo: diagrama
+        area: direita
+        largura: 820
+        vista: [160, 100]
+        formas:
+          - { tipo: texto, x: 80, y: 8, texto: "bola chutada", tamanho: 6, em: bola }
+          - { tipo: chao, y: 40 }
+          - { tipo: objeto, nome: bola_futebol, x: 15, y: 33, escala: 0.9, em: bola, movimento: { para: [150, 33], em: bola, dur: 0.9, suave: linear } }
+          - { tipo: texto, x: 80, y: 56, texto: "caminhão manobrando", tamanho: 6, em: cam, cor: "#FF5C6C" }
+          - { tipo: chao, y: 92, em: cam }
+          - { tipo: objeto, nome: caminhao, x: 30, y: 85, escala: 1.3, em: cam, movimento: { para: [52, 85], em: cam, dur: 5, suave: linear } }
+
+  - id: secao-conceito
+    layout: secao
+    titulo: O conceito
+    subtitulo: Massa e velocidade, juntas
+    narracao: >
+      Para responder, a gente precisa juntar duas coisas: a massa e a velocidade.
+
+  - id: formula
+    titulo: Quantidade de movimento
+    selo: Definição
+    narracao: >
+      A quantidade de movimento, que a gente representa pela letra [[p]]p, [[pausa:0.4]] é a massa, [[m]]m, [[pausa:0.4]]
+      vezes a velocidade, [[v]]v. [[pausa]]
+      [[vetor]]Ela é um vetor: tem a mesma direção e o mesmo sentido da velocidade. [[pausa:0.6]]
+      [[un]]E a unidade, no sistema internacional, é o quilograma metro por segundo.
+    elementos:
+      - tipo: formula
+        latex: '\destaque{p}{\vec{p}} = \destaque{m}{m} \cdot \destaque{v}{\vec{v}}'
+        rotulo: Quantidade de movimento (momento linear)
+        destacar:
+          - { nome: p, em: p, ate: m, cor: "#4FD1C5" }
+          - { nome: m, em: m, ate: v, cor: "#FF5C6C" }
+          - { nome: v, em: v, ate: vetor, cor: "#FFB020" }
+      - tipo: topicos
+        area: baixo
+        marcador: check
+        itens:
+          - { texto: "Vetor: mesmo sentido da **velocidade**", em: vetor }
+          - { texto: "Unidade: $\\text{kg} \\cdot \\text{m/s}$", em: un }
+
+  - id: experimento
+    layout: cheio
+    selo: Experimento
+    titulo: Bola × caminhão
+    narracao: >
+      Vamos comparar. [[vai]]A bola tem {{bola_m}} quilogramas e voa a {{bola_v}} metros por segundo.
+      O caminhão tem {{cam_m}} quilogramas e anda a só {{cam_v}} metro por segundo. [[pausa]]
+      [[setas]]Repare nas setas verdes: elas mostram a quantidade de movimento.
+      A da bola quase não aparece. [[pausa:0.6]] A do caminhão é enorme: cerca de {{vezes:.0f}} vezes maior! [[pausa]]
+      [[conc]]Por isso o caminhão, mesmo devagar, é muito mais difícil de parar.
+    elementos:
+      - tipo: experimento
+        modelo: momento
+        em: 0
+        iniciar_em: vai
+        largura: 1700
+        altura: 680
+        camera_lenta: 0.6
+        parametros:
+          tempo: 4
+          comprimento: 90
+          corpos:
+            - { massa: bola_m, v: bola_v, objeto: bola_futebol, rotulo: "bola", escala: 4, x0: 2 }
+            - { massa: cam_m, v: cam_v, objeto: caminhao, rotulo: "caminhão", escala: 4, x0: 8 }
+      - tipo: personagem
+        personagem: professora
+        area: esquerda
+        altura: 300
+        em: conc
+        anim: subir
+        poses:
+          - { em: conc, pose: apontando_cima }
+
+  - id: conta
+    titulo: Calculando p
+    selo: Exemplo resolvido
+    narracao: >
+      Agora a conta, com calma. [[p1]]Primeiro, os dados da bola: massa de {{bola_m}} quilogramas e velocidade de {{bola_v}} metros por segundo. [[pausa]]
+      [[p2]]Segundo, a equação: p é igual a m vezes v. [[pausa]]
+      [[p3]]Terceiro, substituímos: {{bola_m}} vezes {{bola_v}}. [[pausa]]
+      [[p4]]A quantidade de movimento da bola é de {{bola_p}} quilogramas metro por segundo. [[pausa:0.6]]
+      [[cam]]Do caminhão, {{cam_m}} vezes {{cam_v}}: {{cam_p}}.
+    elementos:
+      - tipo: passos
+        linhas:
+          - { latex: 'm = {{bola_m}}\,\text{kg}', em: p1, nota: "1 · dados" }
+          - { latex: 'v = {{bola_v}}\,\text{m/s}', em: p1 }
+          - { latex: 'p = m \cdot v', em: p2, nota: "2 · equação" }
+          - { latex: 'p = {{bola_m}} \cdot {{bola_v}}', em: p3, nota: "3 · substituir" }
+          - { latex: 'p = {{bola_p}}\,\text{kg}\cdot\text{m/s}', em: p4, final: true, nota: "4 · resposta" }
+      - tipo: personagem
+        personagem: professor
+        area: direita
+        altura: 540
+        poses:
+          - { em: p2, pose: explicando }
+          - { em: p4, pose: apontando }
+          - { em: cam, pose: comemorando }
+        baloes:
+          - { em: cam, texto: "Caminhão: {{cam_p}} kg·m/s!", dur: 3.5 }
+
+  - id: grafico
+    layout: dividido
+    selo: Gráfico
+    titulo: p cresce com a velocidade
+    subtitulo: p = m · v
+    narracao: >
+      No gráfico da quantidade de movimento pela velocidade, [[r1]]um corpo de {{g_m1}} quilogramas forma uma reta.
+      [[r2]]Com o dobro da massa, a reta fica mais inclinada. [[pausa]]
+      [[ponto]]Na mesma velocidade, mais massa significa mais quantidade de movimento.
+    elementos:
+      - tipo: grafico
+        area: esquerda
+        largura: 900
+        altura: 640
+        x: [0, 5]
+        y: [0, 20]
+        eixo_x: v (m/s)
+        eixo_y: p (kg·m/s)
+        funcoes:
+          - { expr: "g_m1 * x", rotulo: "m = {{g_m1}} kg", em: r1, dur: 2 }
+          - { expr: "g_m2 * x", rotulo: "m = {{g_m2}} kg", em: r2, dur: 2, cor: "#FF5C6C" }
+        ponto_movel: { em: ponto, de: 0, ate: 4, dur: 2.4, formato: "{y} kg·m/s", casas: 0 }
+
+  - id: quiz
+    titulo: Desafio rápido
+    selo: Quiz
+    narracao: >
+      Agora um desafio, e esse tem pegadinha. [[q]]Uma moto de {{moto_m}} quilogramas a {{moto_v}} metros por segundo,
+      e um carro de {{carro_m}} quilogramas a {{carro_v}} metros por segundo. Quem tem mais quantidade de movimento? [[pausa:0.6]]
+      Faça a conta, ou pause o vídeo. [[pensar:6]]
+      [[r]]Os dois têm a mesma! [[pausa:0.5]] {{moto_m}} vezes {{moto_v}} dá {{moto_p}}, e {{carro_m}} vezes {{carro_v}} também dá {{carro_p}}.
+    elementos:
+      - tipo: quiz
+        em: q
+        pergunta: "Moto ({{moto_m}} kg, {{moto_v}} m/s) × carro ({{carro_m}} kg, {{carro_v}} m/s)"
+        alternativas: ["a moto", "o carro", "os dois têm a mesma", "nenhum dos dois"]
+        correta: C
+        revelar_em: r
+
+  - id: secao-exercicios
+    layout: secao
+    titulo: Exercícios de aplicação
+    subtitulo: Agora é a sua vez
+    narracao: >
+      Agora é a sua vez. [[pausa:0.5]] Vamos fazer três exercícios juntos.
+
+  # ---------------------------------------------------------- exercício 1
+  - id: ex1
+    layout: dividido
+    selo: Exercício 1
+    titulo: O skatista
+    narracao: >
+      [[enun]]Um skatista de {{e1_m}} quilogramas, já contando o skate, desce a rua a {{e1_v}} metros por segundo.
+      [[perg]]Qual é a quantidade de movimento dele? [[pausa:0.6]] Tente resolver antes de continuar. [[pensar:5]]
+    elementos:
+      - tipo: diagrama
+        area: esquerda
+        largura: 760
+        vista: [160, 100]
+        formas:
+          - { tipo: chao, y: 72 }
+          - { tipo: personagem_mini, personagem: aluna, pose: comemorando, x: 30, y: 66, escala: 1.25, em: enun, movimento: { para: [110, 66], em: enun, dur: 4, suave: linear } }
+          - { tipo: objeto, nome: skate, x: 30, y: 68, escala: 1.4, em: enun, movimento: { para: [110, 68], em: enun, dur: 4, suave: linear } }
+          - { tipo: seta, x1: 100, y1: 22, x2: 140, y2: 22, rotulo: "$\\vec v$", em: perg }
+      - tipo: enunciado
+        area: direita
+        em: enun
+        texto: "Skatista de **{{e1_m}} kg** (com o skate) a **{{e1_v}} m/s**."
+        dados: ["$m = {{e1_m}}\\,\\text{kg}$", "$v = {{e1_v}}\\,\\text{m/s}$", "$p = \\,?$"]
+        pergunta: "Qual é a quantidade de movimento?"
+        pergunta_em: perg
+
+  - id: ex1-resolucao
+    selo: Resolução 1
+    titulo: Como resolver
+    narracao: >
+      Vamos lá. [[p1]]Passo um: os dados. Massa de {{e1_m}} quilogramas, velocidade de {{e1_v}} metros por segundo. [[pausa]]
+      [[p2]]Passo dois: a equação. p igual a m vezes v. [[pausa]]
+      [[p3]]Passo três: substituir. {{e1_m}} vezes {{e1_v}}. [[pausa]]
+      [[p4]]Resposta: {{e1_p}} quilogramas metro por segundo, no sentido do movimento. [[pausa:0.5]]
+      [[ok]]Acertou? Muito bem!
+    elementos:
+      - tipo: passos
+        linhas:
+          - { latex: 'm = {{e1_m}}\,\text{kg}', em: p1, nota: "1 · dados" }
+          - { latex: 'v = {{e1_v}}\,\text{m/s}', em: p1 }
+          - { latex: 'p = m \cdot v', em: p2, nota: "2 · equação" }
+          - { latex: 'p = {{e1_m}} \cdot {{e1_v}}', em: p3, nota: "3 · substituir" }
+          - { latex: 'p = {{e1_p}}\,\text{kg}\cdot\text{m/s}', em: p4, final: true, nota: "4 · resposta" }
+      - tipo: personagem
+        personagem: professora
+        area: direita
+        altura: 560
+        poses:
+          - { em: p2, pose: explicando }
+          - { em: p3, pose: apontando }
+          - { em: ok, pose: comemorando }
+
+  # ---------------------------------------------------------- exercício 2
+  - id: ex2
+    layout: dividido
+    selo: Exercício 2
+    titulo: A bola de boliche
+    narracao: >
+      [[enun]]Agora, o caminho contrário. Uma bola de boliche de {{e2_m}} quilogramas rola pela pista
+      com quantidade de movimento de {{e2_p}} quilogramas metro por segundo.
+      [[perg]]Qual é a velocidade da bola? [[pausa:0.6]] Pense, e se quiser, pause o vídeo. [[pensar:5]]
+    elementos:
+      - tipo: diagrama
+        area: esquerda
+        largura: 760
+        vista: [160, 100]
+        formas:
+          - { tipo: chao, y: 70 }
+          - { tipo: objeto, nome: esfera, x: 25, y: 62, escala: 0.9, cor: "#7C3AED", em: enun, movimento: { para: [125, 62], em: enun, dur: 5, suave: linear } }
+          - { tipo: texto, x: 80, y: 30, texto: "p = {{e2_p}} kg·m/s", tamanho: 7, cor: "#4FD1C5", em: enun }
+      - tipo: enunciado
+        area: direita
+        em: enun
+        texto: "Bola de boliche de **{{e2_m}} kg** com **p = {{e2_p}} kg·m/s**."
+        dados: ["$m = {{e2_m}}\\,\\text{kg}$", "$p = {{e2_p}}\\,\\text{kg}\\cdot\\text{m/s}$", "$v = \\,?$"]
+        pergunta: "Qual é a velocidade?"
+        pergunta_em: perg
+
+  - id: ex2-resolucao
+    selo: Resolução 2
+    titulo: Como resolver
+    narracao: >
+      [[p1]]Passo um, os dados: massa de {{e2_m}} quilogramas e quantidade de movimento de {{e2_p}}. [[pausa]]
+      [[p2]]Passo dois: agora queremos a velocidade. Então isolamos v: v é igual a p dividido por m. [[pausa]]
+      [[p3]]Passo três: {{e2_p}} dividido por {{e2_m}}. [[pausa]]
+      [[p4]]A bola rola a {{e2_v}} metros por segundo.
+    elementos:
+      - tipo: passos
+        linhas:
+          - { latex: 'm = {{e2_m}}\,\text{kg}', em: p1, nota: "1 · dados" }
+          - { latex: 'p = {{e2_p}}\,\text{kg}\cdot\text{m/s}', em: p1 }
+          - { latex: 'v = \dfrac{p}{m}', em: p2, nota: "2 · equação" }
+          - { latex: 'v = \dfrac{ {{e2_p}} }{ {{e2_m}} }', em: p3, nota: "3 · substituir" }
+          - { latex: 'v = {{e2_v}}\,\text{m/s}', em: p4, final: true, nota: "4 · resposta" }
+      - tipo: personagem
+        personagem: professor
+        area: direita
+        altura: 560
+        poses:
+          - { em: p2, pose: apontando_cima }
+          - { em: p4, pose: comemorando }
+
+  # ---------------------------------------------------------- exercício 3
+  - id: ex3
+    layout: cheio
+    selo: Exercício 3
+    titulo: Dois carrinhos, sentidos opostos
+    narracao: >
+      [[enun]]O último é um pouco mais difícil. Dois carrinhos andam um em direção ao outro.
+      [[a]]O carrinho A tem {{e3_mA}} quilogramas e vai para a direita a {{e3_vA}} metros por segundo.
+      [[b]]O carrinho B tem {{e3_mB}} quilograma e vai para a esquerda a {{e3_vB_mod}} metros por segundo.
+      [[perg]]Qual é a quantidade de movimento total do sistema? [[pausa:0.6]] Dica: lembre que p é um vetor. [[pensar:6]]
+    elementos:
+      - tipo: experimento
+        modelo: momento
+        em: enun
+        iniciar_em: a
+        painel: false
+        largura: 1700
+        altura: 640
+        camera_lenta: 0.5
+        parametros:
+          tempo: 1.6
+          comprimento: 20
+          mostrar_p: false
+          corpos:
+            - { massa: e3_mA, v: e3_vA, objeto: carrinho, rotulo: "A", escala: 5, x0: 1.5, cor: "#2F6FED" }
+            - { massa: e3_mB, v: e3_vB, objeto: carrinho, rotulo: "B", escala: 5, x0: 18.5, cor: "#EF4444" }
+
+  - id: ex3-resolucao
+    selo: Resolução 3
+    titulo: Como resolver
+    narracao: >
+      [[p0]]Passo um, e esse é o pulo do gato: escolher um sentido positivo. Vamos usar a direita como positiva. [[pausa]]
+      [[p1]]Então o carrinho A tem {{e3_mA}} vezes {{e3_vA}}, que dá {{e3_pA}}. [[pausa:0.5]]
+      [[p2]]E o B, que vai para a esquerda, tem velocidade negativa: {{e3_mB}} vezes {{e3_vB}}, que dá {{e3_pB}}. [[pausa]]
+      [[p3]]Passo dois: somar, respeitando o sinal. {{e3_pA}} mais o menos {{e3_pB_mod}}, que é o mesmo que {{e3_pA}} menos {{e3_pB_mod}}. [[pausa]]
+      [[p4]]A quantidade de movimento total é de {{e3_pT}} quilogramas metro por segundo, para a direita. [[pausa:0.6]]
+      [[dica]]Guarde essa: quantidade de movimento tem sentido. Sempre escolha o positivo antes de somar.
+    elementos:
+      - tipo: passos
+        linhas:
+          - { texto: "Sentido positivo: **para a direita** →", em: p0, nota: "1 · sinal" }
+          - { latex: 'p_A = {{e3_mA}} \cdot {{e3_vA}} = {{e3_pA}}', em: p1 }
+          - { latex: 'p_B = {{e3_mB}} \cdot ({{e3_vB}}) = {{e3_pB}}', em: p2 }
+          - { latex: 'p_T = {{e3_pA}} + ({{e3_pB}})', em: p3, nota: "2 · somar" }
+          - { latex: 'p_T = {{e3_pT}}\,\text{kg}\cdot\text{m/s}\ \rightarrow', em: p4, final: true, nota: "3 · resposta" }
+      - tipo: personagem
+        personagem: professora
+        area: direita
+        altura: 560
+        poses:
+          - { em: p0, pose: explicando }
+          - { em: p2, pose: apontando }
+          - { em: dica, pose: apontando_cima }
+        baloes:
+          - { em: dica, texto: "p tem sentido!", dur: 3.5 }
+
+  - id: resumo
+    titulo: Para levar
+    selo: Resumo
+    narracao: >
+      Para fechar. [[r1]]Quantidade de movimento é massa vezes velocidade. [[pausa:0.5]]
+      [[r2]]É um vetor, com o mesmo sentido da velocidade. [[pausa:0.5]]
+      [[r3]]Um corpo pesado e lento pode ter muito mais quantidade de movimento que um leve e rápido. [[pausa:0.5]]
+      [[r4]]E para somar, escolha um sentido positivo. [[pausa]]
+      [[tchau]]Na próxima aula, a gente vê o que muda a quantidade de movimento: o impulso. Até lá!
+    elementos:
+      - tipo: topicos
+        area: esquerda
+        marcador: check
+        itens:
+          - { texto: "$\\vec p = m \\cdot \\vec v$", em: r1 }
+          - { texto: "Vetor: mesmo sentido de $\\vec v$", em: r2 }
+          - { texto: "Pesado e lento pode ter **mais** $p$", em: r3 }
+          - { texto: "Some com **sinal**: escolha o positivo", em: r4 }
+      - tipo: personagem
+        personagem: professor
+        area: direita
+        altura: 600
+        poses:
+          - { em: r1, pose: explicando }
+          - { em: tchau, pose: acenando }
