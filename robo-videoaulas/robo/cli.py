@@ -109,9 +109,15 @@ def _vozes(args) -> int:
 
 
 def _chaves(args) -> int:
-    from robo.chaves import guardar
+    from robo import chaves
 
-    return guardar()
+    if args.preparar_envio:
+        print(chaves.preparar_envio())
+    elif args.importar:
+        print("guardadas: " + (", ".join(chaves.importar(args.importar)) or "nenhuma"))
+    else:
+        return chaves.guardar()
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -170,6 +176,8 @@ def main(argv: list[str] | None = None) -> int:
     p.set_defaults(f=_vozes)
 
     p = sub.add_parser("chaves", help="guarda as chaves das IAs sem mostrar na tela")
+    p.add_argument("--preparar-envio", action="store_true", help="mostra a chave pública para digitar as chaves em outro PC")
+    p.add_argument("--importar", metavar="ARQUIVO", help="guarda as chaves cifradas vindas de outro PC")
     p.set_defaults(f=_chaves)
 
     args = ap.parse_args(argv)

@@ -8,9 +8,11 @@ sessão gráfica (Mac na tela de login).
 
 from __future__ import annotations
 
+import base64
 import getpass
 import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -78,3 +80,47 @@ def guardar() -> int:
     for nome, pergunta, _ in CAMPOS:
         print(f"  {'✅' if valores.get(nome) else '—'} {pergunta}")
     return 0
+
+
+# ------------------------------------------- chaves digitadas em outro PC ---
+# O outro computador cifra com a chave pública; só este Mac tem a privada.
+
+def _par() -> Path:
+    return arquivo().with_name("transporte.pem")
+
+
+def preparar_envio() -> str:
+    """Cria o par (uma vez) e devolve a chave pública no formato do .NET/PowerShell."""
+    par = _par()
+    if not par.exists():
+        par.parent.mkdir(parents=True, exist_ok=True)
+        os.chmod(par.parent, 0o700)
+        antes = os.umask(0o077)
+        try:
+            subprocess.run(["openssl", "genrsa", "-out", str(par), "3072"], check=True, capture_output=True)
+        finally:
+            os.umask(antes)
+    r = subprocess.run(["openssl", "rsa", "-in", str(par), "-noout", "-modulus"], check=True, capture_output=True, text=True)
+    modulo = base64.b64encode(bytes.fromhex(r.stdout.strip().split("=", 1)[1])).decode()
+    return f"<RSAKeyValue><Modulus>{modulo}</Modulus><Exponent>AQAB</Exponent></RSAKeyValue>"
+
+
+def importar(caminho: str | Path) -> list[str]:
+    """Decifra o arquivo vindo do outro PC, junta às chaves guardadas e apaga o arquivo."""
+    caminho = Path(caminho)
+    nomes = {nome for nome, _, _ in CAMPOS}
+    valores, novos = ler(), []
+    for linha in caminho.read_text(encoding="utf-8-sig").split():
+        nome, _, cifrado = linha.partition("=")
+        if nome not in nomes:
+            continue
+        r = subprocess.run(["openssl", "pkeyutl", "-decrypt", "-inkey", str(_par()), "-pkeyopt", "rsa_padding_mode:oaep"],
+                           input=base64.b64decode(cifrado), capture_output=True)
+        texto = r.stdout.decode("utf-8", errors="replace")
+        if r.returncode != 0 or not VALOR_VALIDO.fullmatch(texto):
+            raise ValueError(f"não consegui abrir {nome}: refaça o envio")
+        valores[nome] = texto
+        novos.append(nome)
+    _salvar(valores)
+    caminho.unlink()
+    return novos

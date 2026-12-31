@@ -30,3 +30,23 @@ def test_recusa_fora_do_terminal(tmp_path, monkeypatch):
     monkeypatch.setattr(chaves.sys.stdin, "isatty", lambda: False, raising=False)
     assert chaves.guardar() == 1
     assert not (tmp_path / "x.env").exists()
+
+
+def test_envio_cifrado_de_outro_pc(tmp_path, monkeypatch):
+    import base64
+    import subprocess
+
+    monkeypatch.setenv("ROBO_CHAVES", str(tmp_path / "c" / "chaves.env"))
+    xml = chaves.preparar_envio()
+    assert xml.startswith("<RSAKeyValue><Modulus>") and xml == chaves.preparar_envio()
+    par = tmp_path / "c" / "transporte.pem"
+    assert stat.S_IMODE(par.stat().st_mode) == 0o600
+    pub = tmp_path / "pub.pem"
+    subprocess.run(["openssl", "rsa", "-in", str(par), "-pubout", "-out", str(pub)], check=True, capture_output=True)
+    cifrado = subprocess.run(["openssl", "pkeyutl", "-encrypt", "-pubin", "-inkey", str(pub), "-pkeyopt", "rsa_padding_mode:oaep"],
+                             input=b"sk_abc-12345", capture_output=True, check=True).stdout
+    envio = tmp_path / "envio.txt"
+    envio.write_text(f"HEYGEN_API_KEY={base64.b64encode(cifrado).decode()}\r\nOUTRA=xx\r\n")
+    assert chaves.importar(envio) == ["HEYGEN_API_KEY"]
+    assert chaves.ler()["HEYGEN_API_KEY"] == "sk_abc-12345"
+    assert not envio.exists()
