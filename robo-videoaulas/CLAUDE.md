@@ -39,7 +39,8 @@ muita animação com personagens). Use `exemplos/segunda-lei-newton.yaml` como m
 - Rode comandos longos com `start_process` e acompanhe com `read_process_output`
   (a produção imprime o progresso por cena). Ex.:
   `cd ~/JairOS/robo-videoaulas && source .venv/bin/activate && python -m robo produzir roteiros/aula.yaml`
-- Chaves ficam em `~/JairOS/robo-videoaulas/.env` (carregado pelo `robo.sh`); nunca as copie para o chat.
+- Chaves: o Jair guarda com `./robo.sh chaves` (ou o atalho na Mesa), em `~/.config/robo-videoaulas/chaves.env`.
+  Para saber o que está preenchido, olhe só os nomes (`cut -d= -f1`); nunca abra os valores nem os copie para o chat.
 
 ## Vozes
 

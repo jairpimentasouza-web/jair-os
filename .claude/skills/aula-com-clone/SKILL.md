@@ -17,18 +17,19 @@ O motor é o `robo-videoaulas/`. Leia `robo-videoaulas/CLAUDE.md` (como operar n
 | 3 | nível 2 + rosto do Jair no canto | avatar (digital twin) no HeyGen |
 
 Comece pelo nível mais alto que já esteja configurado e diga qual é. Para conferir sem expor chaves,
-olhe só os nomes das variáveis: `cut -d= -f1 robo-videoaulas/.env`.
+olhe só os nomes das variáveis: `cut -d= -f1 ~/.config/robo-videoaulas/chaves.env`.
 
 ## Preparação (uma vez, feita pelo Jair)
 
 1. **Robô no Mac**: clonar o repositório em `~/JairOS`, instalar `ffmpeg` e `node`, `./robo.sh instalar`.
 2. **Voz** (elevenlabs.io): clonagem profissional no plano Creator ou acima. Gravar de 30 min a 3 h de fala
-   limpa, só ele, no tom de aula. Há verificação de voz. No `.env`: `ELEVENLABS_API_KEY`, `ROBO_ELEVENLABS_VOZ`.
+   limpa, só ele, no tom de aula. Há verificação de voz. Guardar `ELEVENLABS_API_KEY` e `ROBO_ELEVENLABS_VOZ`.
 3. **Rosto** (developers.heygen.com): digital twin a partir de ~2 min de vídeo em 1080p, de frente, sala
-   silenciosa, e o vídeo de consentimento. No `.env`: `HEYGEN_API_KEY`, `ROBO_HEYGEN_AVATAR` (id do *look*).
+   silenciosa, e o vídeo de consentimento. Guardar `HEYGEN_API_KEY` e `ROBO_HEYGEN_AVATAR` (id do *look*).
    A API é cobrada à parte dos planos do site.
 
-Chaves vão direto no `.env` do Mac. Nunca pedir nem colar no chat, nunca versionar.
+O próprio Jair guarda as chaves no Mac com `./robo.sh chaves`. Nunca pedir nem colar no chat, nunca ler os
+valores, nunca versionar.
 
 ## Fazer uma aula
 

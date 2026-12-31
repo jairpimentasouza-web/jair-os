@@ -150,4 +150,4 @@ Então pegue o seu caderno, respire fundo e venha comigo. A gente se vê na aula
 
 ### Depois de gravar
 
-O HeyGen vai pedir um **vídeo de consentimento** separado: você lê, olhando para a câmera, a frase que aparecer na tela deles. Depois, coloque o código do avatar e a chave no arquivo `.env` do robô, nunca no chat.
+O HeyGen vai pedir um **vídeo de consentimento** separado: você lê, olhando para a câmera, a frase que aparecer na tela deles. Depois, guarde o código do avatar e a chave com o atalho **Guardar chaves do robô**, nunca no chat.

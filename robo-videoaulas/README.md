@@ -47,7 +47,9 @@ cd ~/JairOS && git clone <este repositório> && cd jair-os/robo-videoaulas
 ./robo.sh instalar
 ```
 
-Chaves (opcionais, conforme o provedor) em `robo-videoaulas/.env`:
+Chaves (opcionais, conforme o provedor): rode `./robo.sh chaves` num Terminal. Elas ficam em
+`~/.config/robo-videoaulas/chaves.env`, fora do repositório, e não aparecem na tela. Também vale
+`robo-videoaulas/.env`, que tem prioridade:
 
 ```bash
 ELEVENLABS_API_KEY=...

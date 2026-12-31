@@ -108,6 +108,12 @@ def _vozes(args) -> int:
     return 0
 
 
+def _chaves(args) -> int:
+    from robo.chaves import guardar
+
+    return guardar()
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="robo", description="Robô de Videoaulas do Jair OS")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -163,7 +169,14 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("-o", "--saida")
     p.set_defaults(f=_vozes)
 
+    p = sub.add_parser("chaves", help="guarda as chaves das IAs sem mostrar na tela")
+    p.set_defaults(f=_chaves)
+
     args = ap.parse_args(argv)
+    if args.cmd != "chaves":
+        from robo.chaves import carregar as carregar_chaves
+
+        carregar_chaves()
     try:
         return args.f(args)
     except Exception as e:  # mensagens limpas para quem opera pelo Desktop Commander
