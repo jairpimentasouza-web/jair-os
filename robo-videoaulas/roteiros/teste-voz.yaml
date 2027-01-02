@@ -1,0 +1,52 @@
+titulo: Teste da voz
+subtitulo: Força, massa e aceleração
+autor: Prof. Jair Pimenta
+disciplina: Física
+publico: 1ª série do Ensino Médio
+
+voz:
+  provedor: elevenlabs
+  velocidade: 0.9
+  pausa_entre_frases: 0.7
+  pausa_pergunta: 1.2
+
+visual:
+  tema: escuro
+  marca: Prof. Jair Pimenta · voz por IA
+
+variaveis:
+  m: 5
+  F: 20
+  a: F / m
+
+cenas:
+  - id: gancho
+    layout: titulo
+    narracao: >
+      Olá, tudo bem? Que bom ter você aqui. [[pausa:0.5]]
+      Hoje a gente vai entender, com calma, por que uma caixa mais pesada é mais difícil de acelerar.
+    elementos:
+      - {tipo: titulo, texto: "Por que o pesado demora?", sub: "Força, massa e aceleração"}
+
+  - id: conta
+    selo: Exemplo
+    titulo: A caixa empurrada
+    narracao: >
+      Uma caixa de {{m}} kg recebe uma força resultante de {{F}} N. Qual é a aceleração? [[pausa]]
+      [[lei]]A força é igual à massa vezes a aceleração.
+      [[isola]]Então a aceleração é a força dividida pela massa.
+      [[resposta]]{{F}} dividido por {{m}} dá {{a}} metros por segundo ao quadrado.
+    elementos:
+      - tipo: passos
+        linhas:
+          - {latex: "F = m \\cdot a", em: lei}
+          - {latex: "a = \\dfrac{F}{m}", em: isola}
+          - {latex: "a = \\dfrac{ {{F}} }{ {{m}} } = {{a}}\\ m/s^2", em: resposta, final: true}
+
+  - id: fim
+    layout: titulo
+    narracao: >
+      Viu só? Quando cada passo tem um motivo, a conta fica simples. [[pausa:0.5]]
+      Um abraço, e até a próxima aula.
+    elementos:
+      - {tipo: titulo, texto: Até a próxima!}
