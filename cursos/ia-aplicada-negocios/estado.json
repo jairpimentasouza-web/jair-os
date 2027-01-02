@@ -245,11 +245,11 @@
   "fila": [],
   "em_producao": null,
   "ultima_entrega": {
-    "id": "A123",
-    "titulo": "API oficial da Meta: como funciona",
-    "duracao": "2:35",
+    "id": "A119",
+    "titulo": "Limites, custos e cotas",
+    "duracao": "2:45",
     "data": "2027-01-02",
-    "arquivo": "Aula_Claude_A123_api_oficial_da_meta_v1.mp4"
+    "arquivo": "Aula_Claude_A119_limites_custos_e_cotas_v2.mp4"
   },
   "drive_pendente": [],
   "drive_pastas": {
@@ -481,7 +481,8 @@
     "A103 regravada em 29/12 no n8n 3.7.6 real (177,6 s; 5035546 bytes; antiga em _versoes_antigas). ATENCAO: A140 e A156 foram gravadas no n8n 2.50.20; estavel atual e 3.7.6. Regravacao delas na 3.7.6 em andamento (blocos 300/301).",
     "29/12: A140 v2 (184,7 s; 6061671) e A156 v2 (196,1 s; 5774786) regravadas no n8n 3.7.6 e trocadas no Drive; v1 em _versoes_antigas. Proximo: regravar A112 (209), A119 (210), A121 (211), A123 (212), A149 (213) no Asus, blocos em tela/blocos_a112_a149.js.",
     "29/12: gravacao dos blocos 209-213 iniciada 03:15 no Asus; 209 gravado e 210 em curso as 03:25; Asus saiu do ar ~03:55. Ao voltar: conferir etapa.ok e chk_209/211/213.png, regravar o que faltar, montar e trocar A112, A119, A121, A123, A149.",
-    "02/01: A121 (159,2 s; 4528165) e A123 (154,8 s; 4383544) trocadas no Drive; antigas em _versoes_antigas (anterior 02-01). Blocos 209 e 210 tinham saido pretos no OBS e foram regravados 02/01 06:26-06:29; montar.py agora recusa gravacao preta. Falta: remedir e montar A112 e A119; A149 remontada com caixas corrigidas. Fontes editaveis da V2 (IA_NEGOCIOS_V2_FINAL/_gerador) perdidas na troca do container."
+    "02/01: A121 (159,2 s; 4528165) e A123 (154,8 s; 4383544) trocadas no Drive; antigas em _versoes_antigas (anterior 02-01). Blocos 209 e 210 tinham saido pretos no OBS e foram regravados 02/01 06:26-06:29; montar.py agora recusa gravacao preta. Falta: remedir e montar A112 e A119; A149 remontada com caixas corrigidas. Fontes editaveis da V2 (IA_NEGOCIOS_V2_FINAL/_gerador) perdidas na troca do container.",
+    "02/01: A112 v2 (164,2 s; 4594296), A149 v2 (169,8 s; 4561997) e A119 v2 (165,3 s) trocadas no Drive; antigas em _versoes_antigas. Os cinco videos da serie 209-213 estao prontos. Proximo bloco livre no Asus: 214."
   ],
   "v2": {
     "atualizado": "2026-12-25",
