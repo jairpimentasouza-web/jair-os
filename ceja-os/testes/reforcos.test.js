@@ -77,6 +77,11 @@ const j = (o) => `'${JSON.stringify(o).replace(/'/g, "''")}'::jsonb`, J = (x) =>
   trancado(per[0], av.A1T); const mediasAbertas = medias(per[1]); livre(); faz(coord, `select periodo_acao('${per[1]}','encerrar')`); trancado(per[1], av.A2T);
   faz(dir, `select periodo_acao('${per[1]}','reabrir','Reabertura para o teste')`); livre(); assert.strictEqual(medias(per[1]), mediasAbertas);
 
+  // 3c) O segmento da turma escolhe a regra: com período fechado não troca; sem período fechado, e nos outros campos, pode
+  const seg2 = sql(`select codigo from segmentos where escola_id='${E}' and codigo<>'EM' order by 1 limit 1`), antesSeg = medias(per[0]); assert(seg2);
+  nega(/PERIODO_ENCERRADO/, dir, `update turmas set segmento='${seg2}' where id='${turma}'`); assert.strictEqual(faz(dir, `update turmas set segmento='EM', turno=turno where id='${turma}' returning segmento`), "EM");
+  const vazia = sql(`insert into turmas(escola_id,ano,codigo,serie,segmento) values('${E}',2027,'2199','1ª série','EM') returning id`); assert.strictEqual(faz(dir, `update turmas set segmento='${seg2}' where id='${vazia}' returning segmento`), seg2); sql(`delete from turmas where id='${vazia}'`); assert.strictEqual(medias(per[0]), antesSeg);
+
   // 4) Regra nova: período encerrado não muda; fórmula vazia não passa; mudanças ficam registradas
   const m1 = medias(per[0]), m2 = medias(per[1]), velha = propor("2027-01-15", def(3));
   assert(/REGRA_RETROATIVA.*1º trimestre/.test(como(dir, `select regra_aprovar('${velha}')`).erro)); assert.strictEqual(medias(per[0]), m1); assert.strictEqual(medias(per[1]), mediasAbertas);
