@@ -21,4 +21,3 @@
 
 - SEBRAE. *Transformação Digital nos Pequenos Negócios*, 2026 (divulgada em agosto de 2026).
 - SEBRAE. *Pesquisa Pulso dos Pequenos Negócios*, 12ª edição, 2026.
-- CATHO. Levantamento de vagas que exigem conhecimentos em IA, janeiro a julho de 2026.

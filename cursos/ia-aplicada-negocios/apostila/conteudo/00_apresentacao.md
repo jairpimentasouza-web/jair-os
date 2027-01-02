@@ -4,7 +4,7 @@
 **Formação em IA Aplicada a Negócios — Módulo 1: Fundamentos e IA no escritório**
 
 Autor: **Jair Gabriel Pimenta de Souza** (Prof. Jair Pimenta)
-Versão 1.0 — novembro de 2026
+Versão 1.2 — janeiro de 2027
 Carga horária do módulo: 300 horas · 50 aulas
 Certificação: Assistente de IA para Rotinas Administrativas
 
