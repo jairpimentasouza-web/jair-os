@@ -24,6 +24,7 @@ def bloco(n):
         j = json.load(open(os.path.join(V, f'bloco{n}.json'), encoding='utf-8'))
         raw = subprocess.run([FFMPEG, '-loglevel', 'error', '-t', '15', '-i', j['video'], '-vf', f'fps={FPS},{CROP},scale=1:1:flags=area', '-f', 'rawvideo', '-pix_fmt', 'rgb24', 'pipe:1'], capture_output=True, check=True).stdout
         ini = next((i for i in range(len(raw) // 3) if raw[3*i] > 200 and raw[3*i+1] < 70 and raw[3*i+2] > 200), None)
+        if ini is None and max(raw, default=0) < 24: raise SystemExit(f'GRAVACAO PRETA no bloco {n}: regravar')
         if ini is None: ini = int(4.5 * FPS); print(f'AVISO bloco {n}: sem marca de sincronismo, uso 4.5 s e alinhamento por imagem')
         j['vsync'] = ini / FPS; j['m'] = alinhar(j, V, FFMPEG, CROP, n)
         blocos[n] = j
