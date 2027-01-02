@@ -1,0 +1,75 @@
+# Conjunto CEGO do dia a dia (dez/2026): escrito depois de ajustar frases_reais.yaml,
+# só para medir. Não ajuste padrões olhando estas frases.
+
+- {f: "Jarvis, toca aquele som do New Order.", i: youtube.tocar}
+- {f: "manda ver um Joy Division", i: youtube.tocar}
+- {f: "quero escutar um rock pesado", i: youtube.tocar}
+- {f: "põe uma música animada aí", i: youtube.tocar}
+- {f: "toca uma playlist de post punk brasileiro", i: youtube.tocar}
+- {f: "bota Legião baixinho", i: youtube.tocar}
+- {f: "coloca Titãs pra tocar no YouTube", i: youtube.tocar}
+- {f: "toca a música Love Will Tear Us Apart", i: youtube.tocar}
+- {f: "coloca um som pra eu trabalhar", i: youtube.tocar}
+- {f: "toca alguma coisa", i: youtube.tocar}
+- {f: "liga uma música ambiente", i: youtube.tocar}
+- {f: "toca jazz no volume baixo", i: youtube.tocar}
+- {f: "pausa o vídeo", i: midia.pausar}
+- {f: "dá uma pausa na música", i: midia.pausar}
+- {f: "pode continuar a música", i: midia.continuar}
+- {f: "pula essa música", i: midia.proxima}
+- {f: "próxima", i: midia.proxima}
+- {f: "aumenta o som", i: volume.aumentar}
+- {f: "tá muito baixo, aumenta", i: volume.aumentar}
+- {f: "abaixa um pouco", i: volume.diminuir}
+- {f: "tá muito alto", i: volume.diminuir}
+- {f: "coloca o volume em 40", i: volume.definir, s: {nivel: 40}}
+- {f: "deixa no mudo", i: volume.mudo}
+- {f: "abre o Spotify", i: app.abrir}
+- {f: "abre o PowerPoint aí", i: app.abrir, s: {app: powerpoint}}
+- {f: "abre o bloco de notas", i: app.abrir}
+- {f: "fecha o Word", i: app.fechar, s: {app: word}}
+- {f: "entra no YouTube", i: site.abrir, s: {site: youtube}}
+- {f: "abre o meu Drive", i: site.abrir, s: {site: drive}}
+- {f: "abre a minha agenda", i: agenda.consultar}
+- {f: "abre o Google Agenda", i: site.abrir}
+- {f: "procura no YouTube aula de MRU", i: site.pesquisar, s: {site: youtube}}
+- {f: "pesquisa sobre a segunda lei de Newton", i: web.pesquisar}
+- {f: "busca na internet previsão do tempo", i: web.pesquisar}
+- {f: "o que significa empuxo?", i: conhecimento.perguntar}
+- {f: "explica o que é energia potencial", i: conhecimento.perguntar}
+- {f: "manda um e-mail pro Rafael perguntando se ele vem amanhã", i: gmail.escrever}
+- {f: "escreve para a coordenação um e-mail avisando que a prova mudou", i: gmail.escrever}
+- {f: "envia e-mail para a Ana", i: gmail.escrever}
+- {f: "preciso mandar um e-mail", i: gmail.escrever}
+- {f: "algum e-mail novo?", i: gmail.ler}
+- {f: "confere meu e-mail", i: gmail.ler}
+- {f: "tem e-mail da coordenação?", i: gmail.ler}
+- {f: "o que tem na minha agenda hoje", i: agenda.consultar}
+- {f: "tenho aula amanhã?", i: agenda.consultar}
+- {f: "qual é a minha agenda de segunda", i: agenda.consultar}
+- {f: "como tá a semana", i: agenda.consultar}
+- {f: "marca na agenda reunião de pais quinta às 7 da noite", i: agenda.criar}
+- {f: "me avisa daqui a meia hora pra tirar o bolo", i: lembrete.criar}
+- {f: "me lembra às 5 de buscar o carro", i: lembrete.criar}
+- {f: "cria um lembrete pra amanhã de pagar a luz", i: lembrete.criar}
+- {f: "adiciona uma tarefa: lançar as notas", i: tarefa.criar}
+- {f: "mostra minhas tarefas", i: tarefa.listar}
+- {f: "como tá meu dia", i: briefing.diario}
+- {f: "dá um print na tela", i: tela.capturar}
+- {f: "quanto de memória tá usando", i: sistema.recurso}
+- {f: "que horas são agora", i: conversa.hora}
+- {f: "você tá me escutando?", i: conversa.teste}
+- {f: "oi Jarvis, tá funcionando?", i: conversa.teste}
+- {f: "teste de áudio", i: conversa.teste}
+- {f: "boa, agora foi", i: conversa.elogio}
+- {f: "ficou ótimo", i: conversa.elogio}
+- {f: "não, você entendeu errado", i: conversa.reclamacao}
+- {f: "não era isso", i: conversa.reclamacao}
+- {f: "o que você consegue fazer?", i: conversa.ajuda}
+- {f: "brigado", i: conversa.agradecimento}
+- {f: "tchau, Jarvis", i: conversa.despedida}
+- {f: "Obrigado por assistir.", i: null}
+- {f: "Legendas pela comunidade Amara.org", i: null}
+- {f: "Hmm.", i: null}
+- {f: "É isso aí, cara, a gente se vê na escola.", i: null}
+- {f: "Ela falou que ia chegar mais tarde.", i: null}
