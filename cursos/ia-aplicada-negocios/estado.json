@@ -325,6 +325,8 @@
     "A117: juntar no Asus com juntar_videos.ps1 A117 3 6485647 'M*dulo 3*' 'A117 - Webhooks'. A118 (Chamando uma IA por API) movida para fila_tela."
   ],
   "fila_tela": [
+    "M3",
+    "X4",
     "I1",
     "I2",
     "I3",
@@ -482,7 +484,8 @@
     "29/12: A140 v2 (184,7 s; 6061671) e A156 v2 (196,1 s; 5774786) regravadas no n8n 3.7.6 e trocadas no Drive; v1 em _versoes_antigas. Proximo: regravar A112 (209), A119 (210), A121 (211), A123 (212), A149 (213) no Asus, blocos em tela/blocos_a112_a149.js.",
     "29/12: gravacao dos blocos 209-213 iniciada 03:15 no Asus; 209 gravado e 210 em curso as 03:25; Asus saiu do ar ~03:55. Ao voltar: conferir etapa.ok e chk_209/211/213.png, regravar o que faltar, montar e trocar A112, A119, A121, A123, A149.",
     "02/01: A121 (159,2 s; 4528165) e A123 (154,8 s; 4383544) trocadas no Drive; antigas em _versoes_antigas (anterior 02-01). Blocos 209 e 210 tinham saido pretos no OBS e foram regravados 02/01 06:26-06:29; montar.py agora recusa gravacao preta. Falta: remedir e montar A112 e A119; A149 remontada com caixas corrigidas. Fontes editaveis da V2 (IA_NEGOCIOS_V2_FINAL/_gerador) perdidas na troca do container.",
-    "02/01: A112 v2 (164,2 s; 4594296), A149 v2 (169,8 s; 4561997) e A119 v2 (165,3 s) trocadas no Drive; antigas em _versoes_antigas. Os cinco videos da serie 209-213 estao prontos. Proximo bloco livre no Asus: 214."
+    "02/01: A112 v2 (164,2 s; 4594296), A149 v2 (169,8 s; 4561997) e A119 v2 (165,3 s) trocadas no Drive; antigas em _versoes_antigas. Os cinco videos da serie 209-213 estao prontos. Proximo bloco livre no Asus: 214.",
+    "02/01: M3 (Copilot Pro mudou) e X4 (SuperGrok mudou) entraram no topo da fila_tela para atualizar: conferir nomes e planos nos sites oficiais, paginas publicas sem conta (perfil_vazio) ou chat temporario. C3 e G1-G5 dependem de conta/login; A65 do Data Studio precisa de login Google. Mapa: 47 linhas antigas corrigidas para tela real, com base em _versoes_antigas do Drive."
   ],
   "v2": {
     "atualizado": "2026-12-25",
