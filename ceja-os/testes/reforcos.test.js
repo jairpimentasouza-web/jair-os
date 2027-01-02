@@ -68,9 +68,18 @@ const j = (o) => `'${JSON.stringify(o).replace(/'/g, "''")}'::jsonb`, J = (x) =>
   const aula = sql(`insert into aulas(escola_id,td_id,periodo_id,professor_id,data,hora,tempos) values('${E}','${tdA}','${per[0]}','${ana}','2027-03-01','07:00',1) returning id`);
   const r3 = faz(ana, `select retificacao_solicitar(${j({ tipo: "frequencia", aula_id: aula, matricula_id: alunos[2].m, status: "J", justificativa_falta: "Atestado", justificativa: "Atestado entregue depois" })})`); assert.strictEqual(vista(dir)[0].aula.data, "2027-03-01"); assert.strictEqual(decide(dir, r3, true).erro, undefined); assert.strictEqual(sql(`select status from frequencias where aula_id='${aula}'`), "J");
 
+  // 3b) Avaliações de período fechado não mudam nem por fora da tela; com o período aberto, tudo segue funcionando
+  const mexer = (p, a) => [`update avaliacoes set status='bloqueada' where id='${a}'`, `update avaliacoes set prazo='2027-12-01' where id='${a}'`, `update avaliacoes set data=null where id='${a}'`, `delete from avaliacoes where id='${a}'`,
+    `insert into avaliacoes(escola_id,periodo_id,td_id,nome,componente) values('${E}','${p}','${tdA}','Extra','TESTE')`];
+  const trancado = (p, a) => { const antes = medias(p), lista = sql(`select json_agg(x order by id) from avaliacoes x where periodo_id='${p}'`); for (const quem of [dir, coord]) for (const q of mexer(p, a)) nega(/PERIODO_ENCERRADO/, quem, q); assert.strictEqual(medias(p), antes); assert.strictEqual(sql(`select json_agg(x order by id) from avaliacoes x where periodo_id='${p}'`), lista); };
+  const livre = () => { for (const quem of [dir, coord]) { for (const s of ["bloqueada", "liberada"]) assert.strictEqual(faz(quem, `update avaliacoes set status='${s}' where id='${av.A2T}' returning status`), s);
+    faz(quem, `select criar_avaliacoes(${j({ nome: "Extra", componente: "TESTE", periodo_id: per[1], td_ids: [tdA] })})`); const x = sql("select id from avaliacoes where nome='Extra'"); faz(quem, `select avaliacao_editar('${x}','{"nome":"Extra dois"}')`); assert.strictEqual(faz(quem, `delete from avaliacoes where id='${x}' returning nome`), "Extra dois"); } };
+  trancado(per[0], av.A1T); const mediasAbertas = medias(per[1]); livre(); faz(coord, `select periodo_acao('${per[1]}','encerrar')`); trancado(per[1], av.A2T);
+  faz(dir, `select periodo_acao('${per[1]}','reabrir','Reabertura para o teste')`); livre(); assert.strictEqual(medias(per[1]), mediasAbertas);
+
   // 4) Regra nova: período encerrado não muda; fórmula vazia não passa; mudanças ficam registradas
   const m1 = medias(per[0]), m2 = medias(per[1]), velha = propor("2027-01-15", def(3));
-  assert(/REGRA_RETROATIVA.*1º trimestre/.test(como(dir, `select regra_aprovar('${velha}')`).erro)); assert.strictEqual(medias(per[0]), m1); assert.strictEqual(medias(per[1]), m2);
+  assert(/REGRA_RETROATIVA.*1º trimestre/.test(como(dir, `select regra_aprovar('${velha}')`).erro)); assert.strictEqual(medias(per[0]), m1); assert.strictEqual(medias(per[1]), mediasAbertas);
   const nova = propor("2027-05-01", def(3)); for (const ruim of ["{}", "null", '{"componentes":[]}']) { assert(!como(coord, `update regras_avaliacao set definicao='${ruim}' where id='${nova}'`).erro); assert(/REGRA_INVALIDA/.test(como(dir, `select regra_aprovar('${nova}')`).erro), ruim); }
   assert.strictEqual(medias(per[1]), m2); faz(coord, `update regras_avaliacao set definicao=${j(def(3))} where id='${nova}'`); nega(/SEM_PERMISSAO/, coord, `select regra_aprovar('${nova}')`); faz(dir, `select regra_aprovar('${nova}')`);
   assert.strictEqual(medias(per[0]), m1, "trimestre homologado intacto"); assert.notStrictEqual(medias(per[1]), m2);
