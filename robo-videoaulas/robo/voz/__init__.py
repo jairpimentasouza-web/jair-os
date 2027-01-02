@@ -84,7 +84,7 @@ def narrar(roteiro: Roteiro, pasta: Path, cenas: list[str] | None = None, refina
         fala = falas[cena.id]
         antes = falas[ids[i - 1]].texto if i > 0 else ""
         depois = falas[ids[i + 1]].texto if i + 1 < len(ids) else ""
-        chave = chave_cache(prov.identidade(), fala.texto, extra=f"refinar={refinar}")
+        chave = chave_cache(prov.identidade(), fala.com_tags() if prov.aceita_tags else fala.texto, extra=f"refinar={refinar}")
         meta = pasta_audio / f"{cena.id}.{chave}.json"
         wav = pasta_audio / f"{cena.id}.{chave}.wav"
         if meta.exists() and wav.exists():

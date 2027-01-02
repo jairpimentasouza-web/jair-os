@@ -1,0 +1,373 @@
+# Versão com humor e fala mais natural (modelo expressivo, indicações [laughs] etc.). Voz clonada do Jair (gasta créditos da ElevenLabs).
+# Produzir:  ./robo.sh produzir roteiros/segunda-lei-newton-humor.yaml
+titulo: Segunda Lei de Newton
+subtitulo: Força, massa e aceleração
+autor: Prof. Jair Pimenta
+disciplina: Física
+publico: 1ª série do Ensino Médio
+
+voz:
+  provedor: elevenlabs    # o ID da voz vem de ROBO_ELEVENLABS_VOZ
+  modelo: eleven_v4       # entende [laughs], [sarcastic]…
+  estabilidade: 0.35      # mais variação = mais natural
+  similaridade: 0.85
+  velocidade: 0.9         # ritmo calmo de aula
+  pausa_entre_frases: 0.7 # respiro entre frases (s)
+  pausa_pergunta: 1.2     # respiro maior depois de pergunta
+
+visual:
+  tema: escuro
+  cor_destaque: "#FFB020"
+  cor_secundaria: "#4FD1C5"
+  marca: Prof. Jair Pimenta · voz por IA
+  legendas: true
+
+pronuncia:
+  Newton: Níuton
+
+# Números da aula: calculados pelo robô, nunca digitados à mão na narração.
+variaveis:
+  m: 2          # kg
+  F: 6          # N
+  a: F / m      # m/s²
+  t: 4          # s
+  v: a * t      # m/s
+  d: a * t**2 / 2
+  # exercício 1 — caixa empurrada
+  e1_m: 5
+  e1_F: 20
+  e1_a: e1_F / e1_m
+  # exercício 2 — carro acelerando
+  e2_m: 800
+  e2_a: 2.5
+  e2_F: e2_m * e2_a
+  # exercício 3 — força com atrito
+  e3_m: 4
+  e3_F1: 30
+  e3_fat: 10
+  e3_FR: e3_F1 - e3_fat
+  e3_a: e3_FR / e3_m
+
+cenas:
+  - id: abertura
+    layout: titulo
+    titulo: Segunda Lei de Newton
+    subtitulo: Por que as coisas aceleram?
+    narracao: >
+      [excited] Fala, meu povo! [[pausa:0.4]] Hoje é dia de Segunda Lei de Newton. [sarcastic] Eu sei, eu sei... você acordou pensando exatamente nisso.
+      [laughs] Mentira! Você acordou pensando em como voltar a dormir. [warmly] Mas fica, que hoje a Física vai fazer sentido. Ou pelo menos vai doer menos que o boleto.
+
+  - id: pergunta
+    layout: dividido
+    selo: Situação
+    titulo: Empurrar é igual para tudo?
+    subtitulo: Mesma força, massas diferentes
+    narracao: >
+      [mischievously] [[empurra]]Imagina a cena: você no mercado, carrinho vazio. Um toquinho... e ele sai voando, derruba a torre de biscoito, e você finge que não é com você.
+      [[cheio]]Agora enche esse carrinho. Arroz, feijão, leite pra um batalhão e a dignidade que sobrou no fim do mês. [sighs] Você empurra... empurra... e ele olha pra você como quem diz: hoje não. [[pausa]]
+      [[pergunta]][dramatically] O que mudou? [[pausa:1.2]]
+    elementos:
+      - tipo: personagem
+        personagem: aluna
+        area: esquerda
+        altura: 620
+        em: empurra
+        poses:
+          - { em: empurra, pose: explicando }
+          - { em: cheio, pose: pensando, expressao: pensativo }
+          - { em: pergunta, pose: cintura, expressao: surpreso }
+        baloes:
+          - { em: pergunta, texto: "Esse carrinho me odeia! 😤", dur: 3 }
+      - tipo: diagrama
+        area: direita
+        largura: 800
+        vista: [160, 100]
+        formas:
+          - { tipo: texto, x: 80, y: 6, texto: "vazio", tamanho: 6, em: empurra }
+          - { tipo: chao, y: 40 }
+          - { tipo: objeto, nome: carrinho, x: 22, y: 33, escala: 1.5, em: empurra, movimento: { para: [135, 33], em: empurra, dur: 1.8, suave: out } }
+          - { tipo: texto, x: 80, y: 56, texto: "lotado", tamanho: 6, em: cheio, cor: "#FF5C6C" }
+          - { tipo: chao, y: 92, em: cheio }
+          - { tipo: objeto, nome: caixa, x: 22, y: 71, escala: 0.9, em: cheio, movimento: { para: [44, 71], em: cheio, dur: 2.2, suave: out } }
+          - { tipo: objeto, nome: carrinho, x: 22, y: 85, escala: 1.5, em: cheio, movimento: { para: [44, 85], em: cheio, dur: 2.2, suave: out } }
+
+  - id: secao-lei
+    layout: secao
+    titulo: A lei
+    subtitulo: A resposta cabe numa equação
+    narracao: >
+      [sarcastic] E a resposta pra todo esse drama cabe numa equação menor que a senha do seu wi-fi.
+
+  - id: formula
+    titulo: Força resultante
+    selo: Segunda Lei
+    narracao: >
+      [excited] A segunda lei de Newton diz: a força resultante, [[f]]F, [[pausa:0.3]] é igual à massa, [[m]]m, [[pausa:0.3]] vezes a aceleração, [[a]]a. [[pausa]]
+      [[ler]]Traduzindo: quanto mais massa, mais força pra fazer andar. [chuckles] Por isso empurrar uma geladeira é academia... e empurrar um chinelo é só chinelada.
+    elementos:
+      - tipo: formula
+        latex: '\destaque{F}{\vec{F}_{R}} = \destaque{m}{m} \cdot \destaque{a}{\vec{a}}'
+        rotulo: Princípio fundamental da dinâmica
+        destacar:
+          - { nome: F, em: f, ate: m, cor: "#FF5C6C" }
+          - { nome: m, em: m, ate: a, cor: "#4FD1C5" }
+          - { nome: a, em: a, ate: ler, cor: "#FFB020" }
+      - tipo: texto
+        estilo: corpo
+        em: ler
+        texto: "Mais **massa** → mais força para a **mesma aceleração**"
+
+  - id: experimento
+    layout: cheio
+    selo: Experimento
+    titulo: Carrinho com força constante
+    narracao: >
+      Bora testar, porque professor que só fala é podcast. [mischievously] Um carrinho de {{m}} quilos, com uma força constante de {{F}} newtons. [[solta]]E lá vai ele! Olha as marcas: cada vez mais espaçadas. [[pausa]]
+      [[vel]]A seta amarela é a velocidade, e ela só cresce. [[pausa:0.4]] [excited] Isso é aceleração! [sarcastic] Bem diferente do salário do professor, que segue em repouso absoluto.
+    elementos:
+      - tipo: experimento
+        modelo: carrinho
+        em: 0
+        iniciar_em: solta
+        largura: 1700
+        altura: 640
+        parametros:
+          massa: m
+          forca: F
+          v0: 0
+          tempo: t
+          escala_vetor: 30
+          escala_forca: 8
+
+  - id: conta
+    titulo: Calculando a aceleração
+    selo: Exemplo resolvido
+    narracao: >
+      [warmly] Agora a conta. Respira. [[p1]]Primeiro, os dados: força de {{F}} newtons e massa de {{m}} quilos. [[pausa]]
+      [[p2]]Segundo, a equação: a é igual a F dividido por m. [[pausa]]
+      [[p3]]Terceiro, substitui: {{F}} dividido por {{m}}. [[pausa]]
+      [[p4]][dramatically] E a aceleração é de... rufem os tambores... {{a}} metros por segundo ao quadrado! [chuckles] Viu? Ninguém saiu ferido.
+    elementos:
+      - tipo: passos
+        linhas:
+          - { latex: 'F_R = {{F}}\,\text{N} \qquad m = {{m}}\,\text{kg}', em: p1, nota: dados }
+          - { latex: 'a = \dfrac{F_R}{m}', em: p2, nota: isolando }
+          - { latex: 'a = \dfrac{ {{F}} }{ {{m}} }', em: p3, nota: substituindo }
+          - { latex: 'a = {{a}}\,\text{m/s}^2', em: p4, final: true }
+      - tipo: personagem
+        personagem: professor
+        area: direita
+        altura: 560
+        poses:
+          - { em: p2, pose: apontando }
+          - { em: p4, pose: comemorando }
+
+  - id: grafico
+    layout: dividido
+    selo: Gráfico
+    titulo: A velocidade cresce em linha reta
+    subtitulo: v = a · t
+    narracao: >
+      No gráfico da velocidade pelo tempo, [[reta]]aceleração constante vira uma reta. [sarcastic] Reta, previsível e sem surpresa. Tudo o que o seu ex não era. [[pausa]]
+      [[ponto]]Depois de {{t}} segundos, o carrinho já está a {{v}} metros por segundo.
+    elementos:
+      - tipo: grafico
+        area: esquerda
+        largura: 900
+        altura: 640
+        x: [0, 5]
+        y: [0, 16]
+        eixo_x: t (s)
+        eixo_y: v (m/s)
+        funcoes:
+          - { expr: "a * x", rotulo: "v = {{a}}·t", em: reta, dur: 2 }
+        ponto_movel: { em: ponto, de: 0, ate: 4, dur: 2.4, formato: "{y} m/s", casas: 0 }
+
+  - id: quiz
+    titulo: Desafio rápido
+    selo: Quiz
+    narracao: >
+      [excited] Desafio! [[q]]Se a gente dobrar a massa e mantiver a mesma força, o que acontece com a aceleração? [[pausa:0.5]]
+      [mischievously] Pensa aí. Pode colar, eu não tô vendo. [[pensar:5]]
+      [[r]][excited] Cai pela metade! [[pausa:0.4]] Mesma força, o dobro de massa: metade da aceleração. [sarcastic] Quem marcou que chama o suporte... a gente conversa depois.
+    elementos:
+      - tipo: quiz
+        em: q
+        pergunta: "Massa dobra, força igual. A aceleração…"
+        alternativas: ["dobra", "cai pela metade", "fica igual", "chama o suporte"]
+        correta: B
+        revelar_em: r
+
+  - id: secao-exercicios
+    layout: secao
+    titulo: Exercícios de aplicação
+    subtitulo: Agora é a sua vez
+    narracao: >
+      [dramatically] Chegou a hora que separa os fortes... [mischievously] dos que vão ao banheiro bem na hora do exercício. [[pausa:0.4]] Três questões, juntos.
+
+  # ---------------------------------------------------------- exercício 1
+  - id: ex1
+    selo: Exercício 1
+    titulo: A caixa empurrada
+    narracao: >
+      [[enun]]Uma caixa de {{e1_m}} quilos é empurrada num chão liso, com força resultante de {{e1_F}} newtons. [mischievously] O que tem dentro? Ninguém sabe. Pode ser livro, pode ser pote de sorvete cheio de feijão.
+      [[perg]]Qual é a aceleração da caixa? [[pausa:0.5]] Tenta aí. [[pensar:5]]
+    elementos:
+      - tipo: enunciado
+        em: enun
+        texto: "Uma caixa de **{{e1_m}} kg** é empurrada num piso liso com força resultante de **{{e1_F}} N**."
+        dados: ["$m = {{e1_m}}\\,\\text{kg}$", "$F_R = {{e1_F}}\\,\\text{N}$", "$a = \\,?$"]
+        pergunta: "Qual é a aceleração da caixa?"
+        pergunta_em: perg
+
+  - id: ex1-resolucao
+    selo: Resolução 1
+    titulo: Como resolver
+    narracao: >
+      [excited] Bora! [[p1]]Passo um, anota os dados: massa de {{e1_m}} quilos, força de {{e1_F}} newtons. [[pausa]]
+      [[p2]]Passo dois, a equação: a igual a F dividido por m. [[pausa]]
+      [[p3]]Passo três: {{e1_F}} dividido por {{e1_m}}. [[pausa]]
+      [[p4]]Resposta: {{e1_a}} metros por segundo ao quadrado. [[pausa:0.4]]
+      [[ok]][excited] Acertou? Pode contar pra família. [chuckles] Eles não vão entender, mas vão fingir orgulho.
+    elementos:
+      - tipo: passos
+        linhas:
+          - { latex: 'm = {{e1_m}}\,\text{kg} \qquad F_R = {{e1_F}}\,\text{N}', em: p1, nota: "1 · dados" }
+          - { latex: 'a = \dfrac{F_R}{m}', em: p2, nota: "2 · equação" }
+          - { latex: 'a = \dfrac{ {{e1_F}} }{ {{e1_m}} }', em: p3, nota: "3 · substituir" }
+          - { latex: 'a = {{e1_a}}\,\text{m/s}^2', em: p4, final: true, nota: "4 · resposta" }
+      - tipo: personagem
+        personagem: professora
+        area: direita
+        altura: 560
+        poses:
+          - { em: p2, pose: explicando }
+          - { em: p3, pose: apontando }
+          - { em: ok, pose: comemorando }
+
+  # ---------------------------------------------------------- exercício 2
+  - id: ex2
+    selo: Exercício 2
+    titulo: O carro na largada
+    layout: dividido
+    narracao: >
+      [[enun]]Agora o contrário. Um carro de {{e2_m}} quilos arranca no sinal verde com aceleração de {{e2_a}} metros por segundo ao quadrado. [sarcastic] E o de trás já tá buzinando, porque no Rio o sinal abre e a buzina vem junto.
+      [[perg]]Qual é a força resultante sobre o carro? [[pausa:0.5]] Pensa. [[pensar:5]]
+    elementos:
+      - tipo: diagrama
+        area: esquerda
+        largura: 760
+        vista: [160, 100]
+        formas:
+          - { tipo: chao, y: 70 }
+          - { tipo: objeto, nome: carro, x: 40, y: 64, escala: 1.6, em: enun, movimento: { para: [110, 64], em: enun, dur: 3, suave: in } }
+          - { tipo: seta, x1: 70, y1: 40, x2: 105, y2: 40, rotulo: "$\\vec a$", em: perg, cor: "#FFB020" }
+      - tipo: enunciado
+        area: direita
+        em: enun
+        texto: "Um carro de **{{e2_m}} kg** acelera a **{{e2_a}} m/s²**."
+        dados: ["$m = {{e2_m}}\\,\\text{kg}$", "$a = {{e2_a}}\\,\\text{m/s}^2$", "$F_R = \\,?$"]
+        pergunta: "Qual é a força resultante?"
+        pergunta_em: perg
+
+  - id: ex2-resolucao
+    selo: Resolução 2
+    titulo: Como resolver
+    narracao: >
+      [[p1]]Dados: massa de {{e2_m}} quilos, aceleração de {{e2_a}} metros por segundo ao quadrado. [[pausa]]
+      [[p2]]Agora a gente quer a força, então é a lei pura: F igual a m vezes a. [[pausa]]
+      [[p3]]{{e2_m}} vezes {{e2_a}}. [[pausa]]
+      [[p4]][excited] {{e2_F}} newtons! [chuckles] E a buzina continua.
+    elementos:
+      - tipo: passos
+        linhas:
+          - { latex: 'm = {{e2_m}}\,\text{kg}', em: p1, nota: "1 · dados" }
+          - { latex: 'a = {{e2_a}}\,\text{m/s}^2', em: p1 }
+          - { latex: 'F_R = m \cdot a', em: p2, nota: "2 · equação" }
+          - { latex: 'F_R = {{e2_m}} \cdot {{e2_a}}', em: p3, nota: "3 · substituir" }
+          - { latex: 'F_R = {{e2_F}}\,\text{N}', em: p4, final: true, nota: "4 · resposta" }
+      - tipo: personagem
+        personagem: professor
+        area: direita
+        altura: 560
+        poses:
+          - { em: p2, pose: apontando_cima }
+          - { em: p4, pose: comemorando }
+
+  # ---------------------------------------------------------- exercício 3
+  - id: ex3
+    selo: Exercício 3
+    titulo: Empurrando contra o atrito
+    layout: dividido
+    narracao: >
+      [[enun]][dramatically] Agora, o chefão final. Um bloco de {{e3_m}} quilos, puxado com {{e3_F1}} newtons...
+      [[fat]]mas o atrito puxa pra trás com {{e3_fat}} newtons. [sarcastic] O atrito é aquele amigo que quer ir embora justo quando o rolê ficou bom.
+      [[perg]]Qual é a aceleração do bloco? [[pausa:0.5]] Dica: força resultante primeiro. [[pensar:6]]
+    elementos:
+      - tipo: diagrama
+        area: esquerda
+        largura: 780
+        vista: [160, 100]
+        formas:
+          - { tipo: chao, y: 66 }
+          - { tipo: caixa, x: 80, y: 55, l: 30, a: 22, rotulo: "{{e3_m}} kg", tamanho: 6, em: enun }
+          - { tipo: seta, x1: 95, y1: 55, x2: 140, y2: 55, cor: "#4FD1C5", rotulo: "{{e3_F1}} N", ry: -8, em: enun }
+          - { tipo: seta, x1: 65, y1: 62, x2: 28, y2: 62, cor: "#FF5C6C", rotulo: "atrito {{e3_fat}} N", ry: 9, em: fat }
+      - tipo: enunciado
+        area: direita
+        em: enun
+        texto: "Bloco de **{{e3_m}} kg**, puxado com **{{e3_F1}} N**; o atrito vale **{{e3_fat}} N**."
+        dados: ["$m = {{e3_m}}\\,\\text{kg}$", "$F = {{e3_F1}}\\,\\text{N}$", "$f_{at} = {{e3_fat}}\\,\\text{N}$"]
+        pergunta: "Qual é a aceleração?"
+        pergunta_em: perg
+
+  - id: ex3-resolucao
+    selo: Resolução 3
+    titulo: Como resolver
+    narracao: >
+      [[p1]]Pulo do gato: a lei usa a força resultante. [[pausa:0.4]] Uma puxa pra um lado, a outra pro outro, então subtrai: {{e3_F1}} menos {{e3_fat}} dá {{e3_FR}} newtons. [[pausa]]
+      [[p2]]A equação: a igual a F resultante dividido por m. [[pausa]]
+      [[p3]]{{e3_FR}} dividido por {{e3_m}}. [[pausa]]
+      [[p4]][excited] {{e3_a}} metros por segundo ao quadrado! [[pausa:0.4]]
+      [[dica]][mischievously] E pra quem usou {{e3_F1}} direto... o atrito mandou um abraço.
+    elementos:
+      - tipo: passos
+        linhas:
+          - { latex: 'F_R = {{e3_F1}} - {{e3_fat}} = {{e3_FR}}\,\text{N}', em: p1, nota: "1 · resultante" }
+          - { latex: 'a = \dfrac{F_R}{m}', em: p2, nota: "2 · equação" }
+          - { latex: 'a = \dfrac{ {{e3_FR}} }{ {{e3_m}} }', em: p3, nota: "3 · substituir" }
+          - { latex: 'a = {{e3_a}}\,\text{m/s}^2', em: p4, final: true, nota: "4 · resposta" }
+      - tipo: personagem
+        personagem: professora
+        area: direita
+        altura: 560
+        poses:
+          - { em: p1, pose: explicando }
+          - { em: p3, pose: apontando }
+          - { em: dica, pose: apontando_cima }
+        baloes:
+          - { em: dica, texto: "Primeiro a resultante!", dur: 3.5 }
+
+  - id: resumo
+    titulo: Para levar
+    selo: Resumo
+    narracao: >
+      [warmly] Pra fechar. [[r1]]Força resultante produz aceleração. [[pausa:0.4]] [[r2]]Mais massa, menos aceleração. [[pausa:0.4]]
+      [[r3]]F igual a m vezes a. [[pausa]]
+      [[tchau]][excited] Agora vai lá empurrar o carrinho do mercado com embasamento científico. [chuckles] Se a roda continuar torta, aí não é Física: é maldição. Até a próxima!
+    elementos:
+      - tipo: topicos
+        area: esquerda
+        marcador: check
+        itens:
+          - { texto: "Força resultante → **aceleração**", em: r1 }
+          - { texto: "Mais massa → **menos** aceleração", em: r2 }
+          - { texto: "$F_R = m \\cdot a$", em: r3 }
+          - { texto: "Calcule **primeiro** a força resultante", em: tchau }
+      - tipo: personagem
+        personagem: professor
+        area: direita
+        altura: 600
+        poses:
+          - { em: r1, pose: explicando }
+          - { em: tchau, pose: acenando }

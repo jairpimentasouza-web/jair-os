@@ -108,3 +108,21 @@ def test_linha_do_tempo_em_quadros_inteiros(monkeypatch):
     linha = pipeline._linha_do_tempo(roteiro, {f"c{i}": None for i in range(20)})
     quadros = sum(round(d * 15) for _, _, d in linha)
     assert sum(d for _, _, d in linha) == pytest.approx(quadros / 15, abs=1e-9)
+
+
+def test_tags_de_interpretacao_nao_aparecem_na_legenda():
+    from robo.fala import preparar
+    from robo.voz.elevenlabs import _tempos_por_palavra
+
+    f = preparar("[excited] Fala, povo! [[a]][laughs] Mentira.")
+    assert f.texto == "Fala, povo! Mentira."
+    assert f.exibicao == ["Fala,", "povo!", "Mentira."]
+    assert f.marcas["a"] == 2
+    assert f.com_tags() == "[excited] Fala, povo! [laughs] Mentira."
+    falado = "[sighs] a"  # a letra "a" dentro da tag não pode contar
+    alin = {
+        "characters": list(falado),
+        "character_start_times_seconds": list(range(len(falado))),
+        "character_end_times_seconds": list(range(1, len(falado) + 1)),
+    }
+    assert _tempos_por_palavra(["a"], alin) == [(8, 9)]

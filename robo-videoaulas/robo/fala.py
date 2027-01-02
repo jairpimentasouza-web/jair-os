@@ -177,10 +177,16 @@ class Fala:
     marcas: dict[str, int] = field(default_factory=dict)  # marca → índice da palavra falada
     frases: list[tuple[int, int]] = field(default_factory=list)  # [ini, fim) em palavras faladas
     pausas: dict[int, tuple[float, str]] = field(default_factory=dict)  # antes da palavra i: (segundos, "pausa"|"pensar")
+    tags: dict[int, str] = field(default_factory=dict)  # antes da palavra i: "[laughs] "
 
     @property
     def texto(self) -> str:
         return " ".join(self.palavras)
+
+    def com_tags(self, a: int = 0, b: int | None = None) -> str:
+        """Texto falado com as indicações de interpretação (só para vozes que as entendem)."""
+        b = len(self.palavras) if b is None else b
+        return " ".join(self.tags.get(i, "") + self.palavras[i] for i in range(a, b))
 
     def texto_frase(self, i: int) -> str:
         a, b = self.frases[i]
@@ -233,7 +239,9 @@ def _tokenizar(texto: str) -> list[str]:
     return texto.split()
 
 
-_DIVISOR_RE = re.compile(f"({MARCA_RE.pattern}|{PAUSA_RE.pattern})")
+# indicação de interpretação para vozes expressivas: [laughs], [sarcastic]… (colchete simples, em inglês)
+TAG_RE = re.compile(r"(?<!\[)\[[a-z][a-z ]{1,30}\](?!\])")
+_DIVISOR_RE = re.compile(f"({MARCA_RE.pattern}|{PAUSA_RE.pattern}|{TAG_RE.pattern})")
 
 
 def preparar(narracao: str, pronuncia: dict[str, str] | None = None) -> Fala:
@@ -249,6 +257,9 @@ def preparar(narracao: str, pronuncia: dict[str, str] | None = None) -> Fala:
     trechos.append(("texto", narracao[pos:]))
 
     for tipo, pedaco in trechos:
+        if tipo == "marca" and TAG_RE.fullmatch(pedaco):
+            f.tags[len(f.palavras)] = f.tags.get(len(f.palavras), "") + pedaco + " "
+            continue
         if tipo == "marca":
             if mp := PAUSA_RE.fullmatch(pedaco):
                 dur = float((mp.group(2) or ("5" if mp.group(1) == "pensar" else "1")).replace(",", "."))

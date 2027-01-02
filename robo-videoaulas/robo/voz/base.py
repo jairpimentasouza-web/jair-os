@@ -47,6 +47,7 @@ class Provedor:
     # (ElevenLabs) implementam _bloco() e recebem trechos maiores, cortados
     # só nas pausas explícitas, para manter a entonação contínua.
     por_bloco = False
+    aceita_tags = False  # entende [laughs], [sarcastic]…
 
     def _frase(self, texto: str) -> np.ndarray:
         raise NotImplementedError
@@ -98,7 +99,7 @@ class Provedor:
             elif gi > 0:
                 silencio(self._respiro(fala.palavras[a - 1], gi))
             if self.por_bloco:
-                texto = " ".join(fala.palavras[a:b])
+                texto = fala.com_tags(a, b) if self.aceita_tags else " ".join(fala.palavras[a:b])
                 ant = " ".join(fala.palavras[max(0, a - 60):a]) or antes
                 dep = " ".join(fala.palavras[b:b + 60]) or depois
                 audio, rel = self._bloco(texto, fala.palavras[a:b], ant, dep)
